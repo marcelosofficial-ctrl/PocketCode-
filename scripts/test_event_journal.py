@@ -237,6 +237,25 @@ class EventJournalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             EventJournal(expected_audience=" ")
 
+    def test_receipt_snapshot_linearizes_around_append_return(self):
+        before = self.journal.receipt_snapshot("effect-1", "attempt-1")
+        self.assertEqual(before.observation_high_water, 0)
+        self.assertEqual(before.accepted_event_high_water, 0)
+        self.assertEqual(before.conflict_sequences, ())
+        accepted = self.append(event_id="evt-snap", effect_id="effect-1", attempt_id="attempt-1")
+        self.assertEqual(accepted.disposition, "accepted")
+        during = self.journal.receipt_snapshot("effect-1", "attempt-1")
+        self.assertEqual(during.accepted_event_high_water, accepted.sequence)
+        self.assertEqual(during.conflict_sequences, ())
+        quarantined = self.append(
+            event_id="evt-snap", payload=b"changed-payload",
+            effect_id="effect-1", attempt_id="attempt-1")
+        self.assertEqual(quarantined.disposition, "quarantined")
+        after = self.journal.receipt_snapshot("effect-1", "attempt-1")
+        self.assertEqual(after.conflict_sequences, (quarantined.sequence,))
+        self.assertEqual(during.conflict_sequences, ())
+        self.assertGreater(after.observation_high_water, during.observation_high_water)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
