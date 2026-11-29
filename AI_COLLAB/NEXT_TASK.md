@@ -1,23 +1,27 @@
-# NEXT TASK: PocketCode — synchronize journal mutation and receipt snapshot coherence
+# NEXT TASK: PocketCode — do not lock the journal with threading
 
-## CI follow-up CLOSED (VERIFIED)
-- Actions run #77 / 46007181395 for exact SHA 208a9ee2aedc1396754578164f01a8770cb9d109: both unittest and unittest-head SUCCESS.
-- Exact-head unittest-head log: 280 tests, OK (0.431s), Python 3.12.16 / Ubuntu. Run proves test suite only at this SHA, not adapter/device/CASE acceptance.
-- STATE.md records this evidence.
+## CI follow-up CLOSED (VERIFIED 2026-11-29 by Grok, Actions API and job log)
+- Actions run #77 / 46007181395 for exact SHA `208a9ee2aedc1396754578164f01a8770cb9d109`: jobs `unittest-head` and `unittest` both SUCCESS.
+- `unittest-head` log: `Ran 280 tests in 0.431s` then `OK`. That is the exact-head suite only.
+- The `unittest` job is a different set of suites (26, 22, 27, 59, 31, and 266). Do not describe that job as 280 tests.
+- Python on the exact-head log line was not re-copied here. Environment claims beyond the two job names and the 280-count line stay as recorded in the previous checkpoint.
+- This run does not prove a phone, Pyodide, adapter, or CASE acceptance.
 
-## Remaining unit: journal coherence locking (model only)
-Inspection at SHA 208a9ee:
-- scripts/event_journal.py EventJournal mutable state is _events, _conflicts, _identity, _fences, _sequence. append performs validation/identity lookup then changes sequence and appends event/conflict separately. receipt_snapshot reads conflict sequence list, observation high-water, and accepted-event high-water in separate steps. advance_fence also mutates _fences without synchronization. Read-only properties return tuple snapshots but do not synchronize.
-- INFERRED race: concurrent append/fence/snapshot can interleave across multi-step operations, so snapshots can observe inconsistent watermarks/conflict refs, and fence check/update can race. GIL is not a transaction or thread-safety contract.
-- No code change yet: source files are large and GitHub connector offers whole-file replacement, not a surgical patch; full-file reconstruction is not allowed. Test file scripts/test_result_receipts.py is ~45KB, avoid rewrite.
+## WITHDRAWN: threading.RLock proposal
+The proposal at `2fe68014dd1ff0d0a5a51043e451f23fb31813b9` (add `threading.RLock`, plus a test that pauses `append` mid-mutation) is withdrawn. Do not implement it.
 
-## Exact proposed change (do when patch-capable path exists)
-1. Add threading.RLock to EventJournal. Lock all mutable state read/write access: append's entire validation-through-commit critical section; advance_fence; receipt_snapshot; events/conflicts and sequence/watermark properties. Ensure nested read access remains safe (RLock or private unlocked helpers). Preserve current duplicate/conflict disposition, fence validation, sequence semantics and accepted-event high-water.
-2. Prefer a small helper wrapper/private append implementation to minimize diff, but ensure validation + fence lookup + producer identity check + sequence increment + list/dict mutation stay atomic under the same journal lock.
-3. Add deterministic coherence regression in scripts/test_event_journal.py: force a conflict append to pause between sequence increment and conflict list append via controlled instrumented list/append hook; assert receipt_snapshot blocks until append finishes and then sees coherent high-water/conflict sequence. Also exercise fence advance vs append with a barrier if safely deterministic. Do not rely on stress-only loops.
-4. Keep locking in-memory only; do not imply cross-process persistence/atomicity. Store and journal locking are separate; no integrated receipt-store transaction is established.
-5. Validation: run focused event-journal/receipt tests, then exact-head Actions unittest-head at commit SHA; log exact run, job, environment, test count. Until captured output, tests NOT RUN.
+Reason, already decided in this repo: `AI_COLLAB/RESEARCH_PASS_2026-11-16_PYODIDE_CONCURRENCY_OUTBOX_CI_TRUST.md` records that the Pyodide 0.27 / 314 compatibility page says `threading` is included but not functional, and it withdraws a shared `threading.Lock` for the Pyodide profile. The portable baseline is one synchronous owner. A Web Worker is a separate global, not a second thread sharing the journal object.
 
-## Remaining caller migration scan
-- Verified by test log: migrated receipt API tests pass at 208a9ee. GitHub code-search tool returned no matches (search/index limitation, NOT evidence of zero callsites).
-- Before edits, scan all scripts callsites for create_receipt using journal_snapshot/legacy scalar kwargs and migrate if found, ≤2 files/commit. Don't change workflow, PRs, adapters or runtime.
+`scripts/event_journal.py` at `2fe68014` does not import `threading`. `append` does not call back into the journal. On one thread, `receipt_snapshot` cannot observe the gap between `_sequence += 1` and the list append unless something re-enters, and nothing in this method does.
+
+## Replacement unit (not started)
+Synchronous single-owner snapshot semantics only.
+
+1. Do not import `threading`, `multiprocessing`, or locks. Do not add a test that starts a thread or instruments `list.append` to pause.
+2. The linearization point is the return of `append` and the return of `receipt_snapshot` on the same owner. A snapshot taken after `append` returns must include that event or quarantined conflict. A snapshot taken before the call must not.
+3. Before writing a test, read `scripts/test_event_journal.py` far enough to see whether that before/after pair already exists. Do not add a duplicate.
+4. A future native adapter that truly shares one journal across host threads must supply its own synchronization outside this baseline. That requirement is UNKNOWN and is not this unit.
+5. Cross-worker safety is message passing of immutable inputs and returned snapshots. Do not claim two workers share one `EventJournal`.
+6. The callsite scan in the withdrawn task is still open: GitHub code search returning nothing is not proof there are no `create_receipt` callers. Scan before any receipt edit. At most two files in a commit.
+
+No source or test file was changed by the commit that wrote this correction.
