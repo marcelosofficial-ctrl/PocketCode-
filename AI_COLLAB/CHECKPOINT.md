@@ -1,1 +1,1 @@
-IN PROGRESS: Recover startup files, reconcile recent commits, then scan create_receipt callsites and refine EventJournal single-owner/snapshot semantics. No threading locks; no code changes until exact targets are reviewed. 2026-11-29.
+RECOVERED: After previous DONE at 2fe680, commits 4aa505c withdrew threading.RLock (no code), 02e1c7 added same-thread snapshot test (30 tests OK, Actions NOT RUN), 2ceab26 updated NEXT_TASK, and 560b465 began this unit. Current next unit: scan create_receipt callsites. Locks remain withdrawn; no pending code test result.
