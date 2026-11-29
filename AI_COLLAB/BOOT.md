@@ -34,3 +34,9 @@ Read in order: BOOT.md (this file) → STATE.md → NEXT_TASK.md → CHECKPOINT.
 
 ## Roles
 Claude: reviewer and small verified tasks, and since 2026-11-24 also whole units the owner assigns (Claude reads CI results from Gmail run emails). Gemini: independent security/spec auditor. ChatGPT: lead, continuity, evidence reconciliation, acceptance architecture and cross-project coordination. One lead writer per branch/work item; other AIs review or take disjoint files.
+
+## Device-independent development update (owner, 2026-11-28)
+- Work may begin from iPhone, Windows laptop, or available AI cloud environment; never assume laptop availability. GitHub branch and coordination files remain the durable bridge, not shared live filesystems.
+- Cloud-capable collaborators can handle bounded research, review, edits, and suitable tests without waiting for local access. Windows is for tasks requiring local OS/runtime, terminal, builds, Android tooling, or behavior checks; use only scoped, justified tools and non-admin execution.
+- Before integration, establish branch/commit and preserve local uncommitted work; laptop changes are invisible to collaborators until committed/pushed, and cloud changes do not automatically update a local checkout. Avoid destructive sync and overwrite actions.
+- Keep one writer per shared task/file; parallel collaborators use distinct files/branches or review-only ownership. Preserve safety, no-spend, provider/runtime gates, phone-first workflow, budgets, and evidence labels. Never claim local validation without captured output.
