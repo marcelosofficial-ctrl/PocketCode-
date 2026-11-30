@@ -1,1 +1,1 @@
-DONE: Single-owner synchronous EventJournal ordering test and host-thread adapter lock note committed; no source changes. Starting HEAD 372735a54bc27ce68f62be6cf635bf0a8ba50351; exact-head CI pending. Next: await owner direction.
+DONE: Single-owner synchronous EventJournal ordered-call test and host-thread adapter lock note landed; no source changes. Test commit: a4bc6e9b25d296c5f63cc28ae2b1c23718630b10. Exact-head Actions run 81 (46537658984) passed, full scripts suite 282 tests (0.398s). Next: await owner direction.

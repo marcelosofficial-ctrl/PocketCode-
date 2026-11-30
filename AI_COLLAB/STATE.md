@@ -1,6 +1,6 @@
 # STATE: PocketCode
 
-Updated: 2026-11-15. Current facts only; use INDEX.md for source documents and older evidence.
+Updated: 2026-11-30. Current facts only; use INDEX.md for source documents and older evidence.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane for iOS and Android. MVP: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report for any AI -> corrected rerun as a distinct attempt.

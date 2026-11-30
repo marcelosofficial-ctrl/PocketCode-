@@ -20,6 +20,11 @@ Command: `python -m unittest discover -s <working-copy> -p 'test_event_journal.p
 
 **21/21 passed** under the current local Python interpreter. This is a deterministic unit-test result only. It does not test multi-process races, durable append atomicity, process/power-loss recovery, key rotation, signature verification, credential revocation, or a mobile runtime.
 
+## Latest exact-head verification (2026-11-30)
+
+**VERIFIED:** Actions run 81 (`46537658984`) exact-head job `unittest-head` passed on commit `a4bc6e9b25d296c5f63cc28ae2b1c23718630b10`; the new ordered-call test was reported `ok`, and the full scripts suite ran **282 tests** in 0.398s with `headsuite=success`. ChatGPT did not run tests locally. This evidence is for that exact commit and the model test suite only.
+
+
 ## Security boundary and required production adapter
 
 `AuthenticatedProducer` is a value object representing the output of a trusted authentication adapter. Python callers can construct it, so its presence alone is not cryptographic proof. Production must keep the journal behind an adapter that verifies the credential/signature, issuer, subject, key status, audience, source authorization, revocation and replay policy before constructing this value. Do not accept this object directly from untrusted app/provider payloads.
