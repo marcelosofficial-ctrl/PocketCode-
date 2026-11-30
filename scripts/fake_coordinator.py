@@ -447,6 +447,7 @@ class FakeCoordinator:
             uncertainties=uncertainties, created_at_ms=created_at_ms,
             predecessor_receipt_id=predecessor_receipt_id,
             revision_reason=revision_reason,
+            journal=self.journal,
         )
 
     def rebuild_effect(self, effect_id: str) -> RebuiltEffect:
