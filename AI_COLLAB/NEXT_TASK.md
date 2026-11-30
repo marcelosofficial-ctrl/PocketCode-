@@ -1,10 +1,15 @@
 # NEXT TASK: PocketCode — validate journal propagation regression
 
 ## Completed source/test change (NOT YET TEST-VERIFIED)
-- Commit `df2b2d5`: FakeCoordinator.create_result_receipt now passes `journal=self.journal` into ResultReceiptStore.create_receipt, so its receipt snapshot derives from the live journal rather than defaulting to empty watermarks.
-- Commit `a4e02ae`: existing coordinator receipt test now compares receipt observation/accepted-event high-water values and conflict sequences against `self.journal.receipt_snapshot(effect-1, attempt-1)` after the 3 accepted reserve/claim/dispatch events.
-- This narrowly covers the known caller gap. No locks, no adapter/device changes, and no caller inventory repeat.
-- **NOT RUN:** `scripts/test_result_receipts.py`, `scripts/test_fake_coordinator.py`, and CI. GitHub tool access can commit files but no executable test environment/workflow dispatch was available in this pass. Do not mark tests PASS until captured output.
+- Commit `df2b2d5f19c18270732b0f3c18b1999d22db6920`: FakeCoordinator.create_result_receipt passes `journal=self.journal` into ResultReceiptStore.create_receipt, deriving receipt evidence from the live journal.
+- Commit `a4e02aeb8fd33f6f115b9ae5980af51ebeb59b27`: coordinator receipt regression asserts observation high-water, accepted-event high-water and conflict sequences match the scoped live journal snapshot.
+- Static review confirms the regression assertion is placed immediately after the three expected evidence refs/digests and before a deliberately conflicting duplicate event is appended. No lock, adapter or device changes.
+
+## Current validation state
+- **NOT RUN:** `scripts/test_result_receipts.py` and `scripts/test_fake_coordinator.py`; no repository execution environment is available in this ChatGPT session.
+- **VERIFIED:** active branch HEAD is `4156af0e11b83e163d6196b44bc786fdf6cb0dca`. No status checks or workflow runs are associated with it.
+- **VERIFIED:** existing workflow runs on branch pushes only when `scripts/**` or `.github/workflows/pocketcode-python-tests.yml` changes (or via manual `workflow_dispatch`). The checkpoint-only commit did not trigger it. No Actions-dispatch tool is exposed here; do not alter source/workflow merely to manufacture a trigger.
+- **HANDOFF OPEN:** `INBOX_claude.md`, message `2026-11-30-1`, asks Claude to run both targeted test modules against the exact HEAD and return captured output/environment/totals. No edits requested.
 
 ## Exact next step
-Run both test files locally on laptop or an approved runnable environment; inspect failures and fix only this unit. Then trigger/observe exact-head CI if authorized and available. If tests pass, record exact output/CI SHA and move to next receipt-flow unit. No Android tools, no locks.
+Obtain captured targeted-test output from Claude or another approved runnable environment. Inspect failures and fix only this unit. Then run/observe the exact-head CI workflow if authorized and available. Record exact SHA and output; do not mark tests PASS until verified. No Android tools, locks, adapters or workflow edits.
