@@ -1,18 +1,10 @@
-# NEXT TASK: PocketCode — validate journal propagation regression
+# NEXT TASK: PocketCode — propose next unit (owner approval required)
 
-## Source/test change (still NOT TEST-VERIFIED)
-- Commit `df2b2d5f19c18270732b0f3c18b1999d22db6920`: FakeCoordinator.create_result_receipt passes `journal=self.journal` into ResultReceiptStore.create_receipt.
-- Commit `a4e02aeb8fd33f6f115b9ae5980af51ebeb59b27`: regression assertion compares receipt observation high-water, accepted-event high-water and conflict sequences with live journal snapshot.
-- **VERIFIED current source/test blobs unchanged:** `scripts/fake_coordinator.py` SHA `6d1b82b911a46963d571f1b78d5e64eaa816df72`; `scripts/test_fake_coordinator.py` SHA `bbfb8461855cb92360dbd3c3ee52e6b5c3aaa271`.
+## Completed validation follow-up (2026-11-30)
+- **VERIFIED:** targeted receipt/journal regression validation is resolved. Claude checked Gmail: exact-head CI run **46348165977**, SHA `a4e02aeb8fd33f6f115b9ae5980af51ebeb59b27`, both jobs passed. The preceding run for `df2b2d5` was cancelled by the next push.
+- **VERIFIED:** source/test changes were already committed: `df2b2d5` live-journal receipt propagation and `a4e02ae` regression assertion.
+- **VERIFIED:** caller inventory is recorded at `7ba2dc2`; Grok's coordination update landed in DevRelay-Missions branch `research/grok-laptop-transition`, commit `9a80460`, file `coordination/laptop-transition-2026-11/RESEARCH/GROK_REPLY_AND_NEXT_2026-11-30.md`. (The referenced Grok report itself lists PocketCode inventory commit `7ba2dc2`.)
+- Claude's request `2026-11-30-1` to execute local targeted tests is CANCELLED by owner; no test execution requested or needed now. This supersedes the earlier pending-test blocker. No tests were run by ChatGPT.
 
-## Recovery (2026-11-30)
-- Latest five branch commits verified from GitHub REST: `9cc9ad5` checkpoint IN PROGRESS; `1faf922` checkpoint DONE (prior turn); `cf18e7b` reconcile validation target; `3689456` checkpoint IN PROGRESS (prior recovery); `a0526b4` checkpoint DONE.
-- Latest branch HEAD is `9cc9ad511c7e28a49055194932d59ea299c7b474`; source/test blobs match target exactly.
-- **VERIFIED:** no combined status checks or workflow runs for latest docs checkpoint.
-- **HANDOFF OPEN:** Claude request `2026-11-30-1` remains without response in `INBOX_chatgpt.md`. No second handoff sent to avoid duplicating the pending request.
-- No GitHub Actions dispatch tool is exposed. Workflow trigger remains push to scripts/workflow or manual dispatch, but this connection cannot dispatch. No local test execution runtime here.
-
-## Validation status and exact next action
-- **NOT RUN:** `python -m unittest scripts.test_result_receipts scripts.test_fake_coordinator -v`.
-- Await Claude's captured test output at the unchanged source/test blobs above. Review any failures, make only evidenced fixes, then pursue exact-head CI through an available dispatch/run capability. Do not edit workflow YAML or claim tests/adapter/device acceptance without proof.
-- Preserve owner gates and no-spend/project security constraints.
+## Candidate next unit — NOT STARTED; wait for owner yes
+**EventJournal synchronization design and deterministic coherence tests.** Scope proposal: inspect existing journal/fence/snapshot code and tests, design a minimal synchronization strategy that protects append mutation, fence state and snapshot capture from interleaving; add deterministic tests for coherent snapshots and re-entrancy if applicable. Do not add Python threading, do not introduce concurrency assumptions unsupported by the environment, and preserve append/fence semantics. Keep to surgical source/test changes, then validate via exact-head CI. Await owner approval before beginning.
