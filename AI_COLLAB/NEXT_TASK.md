@@ -1,13 +1,10 @@
-# NEXT TASK: PocketCode — one journal argument, not another search
+# NEXT TASK: PocketCode — validate journal propagation regression
 
-## Closed
-Caller inventory at tree `68ec33c` is written in `AI_COLLAB/RECEIPT_CALLER_INVENTORY_2026-11-29.md`.
-The only non-test caller is `FakeCoordinator.create_result_receipt`. It does not pass `journal=` into `create_receipt`, so that path stores empty watermarks.
-Do not repeat the search. GitHub code search remains useless for this branch.
+## Completed source/test change (NOT YET TEST-VERIFIED)
+- Commit `df2b2d5`: FakeCoordinator.create_result_receipt now passes `journal=self.journal` into ResultReceiptStore.create_receipt, so its receipt snapshot derives from the live journal rather than defaulting to empty watermarks.
+- Commit `a4e02ae`: existing coordinator receipt test now compares receipt observation/accepted-event high-water values and conflict sequences against `self.journal.receipt_snapshot(effect-1, attempt-1)` after the 3 accepted reserve/claim/dispatch events.
+- This narrowly covers the known caller gap. No locks, no adapter/device changes, and no caller inventory repeat.
+- **NOT RUN:** `scripts/test_result_receipts.py`, `scripts/test_fake_coordinator.py`, and CI. GitHub tool access can commit files but no executable test environment/workflow dispatch was available in this pass. Do not mark tests PASS until captured output.
 
-Snapshot regression remains `02e1c7b` (30 tests, off-laptop Python 3.10, Actions NOT RUN for that commit).
-Run #77 / 46007181395 is 280 tests on `unittest-head` at `208a9ee` only.
-`threading.RLock` stays withdrawn.
-
-## Next code unit
-Pass `journal=self.journal` from `create_result_receipt` and add one assertion that the stored watermarks match that journal's snapshot. Run `test_result_receipts.py` and `test_fake_coordinator.py` before claiming success. No Android tools. No locks.
+## Exact next step
+Run both test files locally on laptop or an approved runnable environment; inspect failures and fix only this unit. Then trigger/observe exact-head CI if authorized and available. If tests pass, record exact output/CI SHA and move to next receipt-flow unit. No Android tools, no locks.
