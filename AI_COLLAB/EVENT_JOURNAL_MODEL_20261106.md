@@ -30,6 +30,10 @@ The in-memory `advance_fence` method is a model operation. A durable implementat
 
 No event transport, signature algorithm, credential store, key-rotation mechanism, database, runtime, provider, budget or release mechanism is selected. Existing canonical LOOP/CASE/D IDs and CASE-04 semantics are unchanged.
 
+## Single-owner synchronous model
+
+`append`, `advance_fence` and `receipt_snapshot` are synchronous calls under a single-owner caller; deterministic tests assert order and snapshots taken after each completed call. This model does not provide host-thread synchronization. Any host-thread adapter must bring its own lock outside the model.
+
 ## Next gate
 
 Combine outbox and journal state in a fake coordinator, then test crash points across reservation, dispatch intent, event append, acknowledgement and projection rebuild. Only after those semantics are stable should a durable store be selected and tested with concurrent workers and process restart.

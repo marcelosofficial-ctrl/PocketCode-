@@ -257,5 +257,42 @@ class EventJournalTests(unittest.TestCase):
         self.assertGreater(after.observation_high_water, during.observation_high_water)
 
 
+    def test_append_fence_and_snapshot_are_ordered_within_single_caller(self):
+        initial = self.journal.receipt_snapshot("effect-1", "attempt-1")
+        self.assertEqual((initial.observation_high_water,
+                         initial.accepted_event_high_water,
+                         initial.conflict_sequences), (0, 0, ()))
+
+        self.journal.advance_fence("effect-1", "attempt-1", 1)
+        after_fence = self.journal.receipt_snapshot("effect-1", "attempt-1")
+        self.assertEqual((after_fence.observation_high_water,
+                         after_fence.accepted_event_high_water,
+                         after_fence.conflict_sequences), (0, 0, ()))
+
+        accepted = self.append(event_id="ordered-1", effect_id="effect-1",
+                              attempt_id="attempt-1", fence=1)
+        after_append = self.journal.receipt_snapshot("effect-1", "attempt-1")
+        self.assertEqual(accepted.disposition, "accepted")
+        self.assertEqual((after_append.observation_high_water,
+                         after_append.accepted_event_high_water,
+                         after_append.conflict_sequences), (1, 1, ()))
+
+        self.journal.advance_fence("effect-1", "attempt-1", 2)
+        with self.assertRaises(JournalConflict):
+            self.append(event_id="ordered-stale", effect_id="effect-1",
+                        attempt_id="attempt-1", fence=1)
+        after_rejected_call = self.journal.receipt_snapshot("effect-1", "attempt-1")
+        self.assertEqual((after_rejected_call.observation_high_water,
+                         after_rejected_call.accepted_event_high_water,
+                         after_rejected_call.conflict_sequences), (1, 1, ()))
+
+        second = self.append(event_id="ordered-2", effect_id="effect-1",
+                            attempt_id="attempt-1", fence=2)
+        final_snapshot = self.journal.receipt_snapshot("effect-1", "attempt-1")
+        self.assertEqual(second.disposition, "accepted")
+        self.assertEqual((final_snapshot.observation_high_water,
+                         final_snapshot.accepted_event_high_water,
+                         final_snapshot.conflict_sequences), (2, 2, ()))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
