@@ -256,6 +256,10 @@ class FakeCoordinatorTests(unittest.TestCase):
         )
         self.assertEqual(len(receipt.evidence_refs), 3)
         self.assertEqual(len(receipt.evidence_sha256), 3)
+        snapshot = self.journal.receipt_snapshot("effect-1", "attempt-1")
+        self.assertEqual(receipt.journal_observation_high_water, snapshot.observation_high_water)
+        self.assertEqual(receipt.journal_accepted_event_high_water, snapshot.accepted_event_high_water)
+        self.assertEqual(receipt.journal_conflict_sequences, snapshot.conflict_sequences)
         event = next(e for e in self.journal.events if e.producer_event_id.startswith("dispatch:"))
         self.journal.append(
             producer=self.producer, source=event.source,
