@@ -1,1 +1,1 @@
-DONE: Single-owner synchronous EventJournal ordered-call test and host-thread adapter lock note landed; no source changes. Test commit: a4bc6e9b25d296c5f63cc28ae2b1c23718630b10. Exact-head Actions run 81 (46537658984) passed, full scripts suite 282 tests (0.398s). Next: await owner direction.
+DONE: No open unit. Live journal is passed into create_result_receipt (df2b2d5f19) and asserted (a4e02aeb8f). Exact-head run 81 on a4bc6e9b25d296c5f63cc28ae2b1c23718630b10 passed, 282 tests. Do not commit on a bare continue.
