@@ -1,0 +1,20 @@
+# START HERE (AI chats): PocketCode
+Updated 2026-12-01 by Claude (laptop). Chats are short, so this is the ONLY mandatory read. Open other files only if the unit names them. Do not read CHAT_START_HERE, the handoff files or CHAT_WORK_LOG (all very large).
+
+## Rules
+1. Use the GitHub connector tools. Never use a coding-workspace or Codex handoff.
+2. One unit per chat, at most 2 commits. Docs or tests only unless the unit says otherwise.
+3. In the same commit as the work, set that unit's status below to DONE, plus the run id or SHA. Then stop.
+4. Never claim CI passed without a run id. Tags: VERIFIED / INFERRED / UNKNOWN / NOT RUN.
+5. If a read or write fails, retry once, then reply BLOCKED with the exact error and stop. A 404 on a file that does not exist (for example CURRENT_PAGE.md) is not a block: note it and continue.
+6. No threading, locks or re-entrancy. Do not modify draft PRs #2, #3 or #4. Never rewrite a file over 1,500 words. This repo is public: no private data.
+7. Reply in 12 lines or fewer.
+
+## APPROVED QUEUE (do the first unit not marked DONE; if none, reply QUEUE_EMPTY and make no commit)
+1. [TODO] Test-only grant-model coverage: envelope identity; transition replay and ordering; outbox delivery semantics (STATE "Next priorities" item 2). Inspect the existing grant tests first. Add deterministic tests only for confirmed gaps. Change source only if a test exposes a specific defect: report it and stop. Report the exact-head CI run id.
+
+## Facts
+- Repo marcelosofficial-ctrl/PocketCode- (public), branch pocketcode-ai-workflow-director-research-2026-10-28.
+- Last exact-head CI: Actions run 81 (46537658984) at a4bc6e9, 282 tests passed. Later commits are docs-only; `scripts/` has not changed since a4bc6e9.
+- Baseline: single-owner synchronous model. A host-thread adapter must bring its own lock outside the model (threading stays withdrawn). Name stays PocketCode. Pyodide is the runtime baseline. $0 budget. PocketCode and RevDev stay separate (no copied code or acceptance IDs).
+- Open items: issue #1 (MVP gate), issue #5 (CI log mirror), draft PRs #2 to #4 (untouched).
