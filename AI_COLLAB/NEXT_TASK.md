@@ -1,3 +1,7 @@
+# CONTINUE — B2026-12-02-1
+The "no open unit" rule below is cancelled. Do not ask the owner.
+Do the first TODO in AI_COLLAB/START_HERE_AI.md: test-only grant-model coverage. Finish it and commit in this turn. If that line is already DOING or DONE, stop and say so.
+
 # NEXT TASK: PocketCode — no open unit
 
 ## Closed

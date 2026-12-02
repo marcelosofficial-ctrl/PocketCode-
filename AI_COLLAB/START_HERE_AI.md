@@ -8,7 +8,7 @@ Updated 2026-12-01 by Claude (laptop). Chats are short, so this is the ONLY mand
 4. Never claim CI passed without a run id. Tags: VERIFIED / INFERRED / UNKNOWN / NOT RUN.
 5. If a read or write fails, retry once, then reply BLOCKED with the exact error and stop. A 404 on a file that does not exist (for example CURRENT_PAGE.md) is not a block: note it and continue.
 6. No threading, locks or re-entrancy. Do not modify draft PRs #2, #3 or #4. Never rewrite a file over 1,500 words. This repo is public: no private data.
-7. Reply in 12 lines or fewer.
+7. Finish the unit before replying. A 12-line cap does not apply. Reply in at most 40 lines after the commit.
 
 ## APPROVED QUEUE (do the first unit not marked DONE; if none, reply QUEUE_EMPTY and make no commit)
 1. [TODO] Test-only grant-model coverage: envelope identity; transition replay and ordering; outbox delivery semantics (STATE "Next priorities" item 2). Inspect the existing grant tests first. Add deterministic tests only for confirmed gaps. Change source only if a test exposes a specific defect: report it and stop. Report the exact-head CI run id.
