@@ -279,5 +279,30 @@ class ReleaseGrantConformanceTests(unittest.TestCase):
         self.assertEqual(self.store.consumer_versions.get(event.grant_id, 0), 0)
 
 
+    def test_outbox_delivery_is_idempotent_and_preserves_event(self):
+        self.reserve()
+        identity, item = next(iter(self.store.outbox.items()))
+        event = item.event
+        self.assertFalse(item.delivered)
+
+        self.store.mark_outbox_delivered(*identity)
+        delivered = self.store.outbox[identity]
+        self.assertTrue(delivered.delivered)
+        self.assertEqual(delivered.event, event)
+        self.assertEqual(self.store.events[identity], event)
+
+        self.store.mark_outbox_delivered(*identity)
+        self.assertEqual(self.store.outbox[identity], delivered)
+
+    def test_outbox_delivery_rejects_unknown_identity_without_mutation(self):
+        self.reserve()
+        before = dict(self.store.outbox)
+        with self.assertRaisesRegex(ContractConflict, "outbox event not found"):
+            self.store.mark_outbox_delivered(
+                "urn:pocketcode:release-grants", "release-grant-1:v999",
+            )
+        self.assertEqual(self.store.outbox, before)
+
+
 if __name__ == "__main__":
     unittest.main()
