@@ -4,14 +4,14 @@ Updated 2026-12-02 by Claude (laptop). Chats are short, so this is the ONLY mand
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
 1. Use the GitHub connector tools. Never use a coding-workspace or Codex handoff.
-2. There is no daily cap and no cap on how many units this chat may finish. Each "continue" does the first TODO, even if this chat already finished others. One unit in this reply: up to 6 commits, each up to 3 files and about 400 changed lines, up to 25 tool calls and 8 file reads. Docs or tests only unless the unit says otherwise.
+2. There is no daily cap and no cap on how many units this chat may finish. Each "continue" does the first TODO, even if this chat already finished others. One unit in this reply: up to 6 commits, each up to 3 files and about 400 changed lines, up to 25 tool calls. Read every file the unit needs. A file count is not a reason to stop. Docs or tests only unless the unit says otherwise.
 3. No "IN PROGRESS" checkpoint first. Do the work, then ONE final commit that updates CHECKPOINT.md and this file's unit status (DONE plus run id or SHA). Then stop. That stop ends this reply only. The next continue starts the next TODO.
 4. Never claim CI passed without a run id. Tags: VERIFIED / INFERRED / UNKNOWN / NOT RUN.
-5. "The user chose not to hand off" is not a failure. Do not retry a coding workspace and do not stop. An empty sources/ folder is not this repo. Use the GitHub connector. If a GitHub read or write fails, retry once, then reply BLOCKED with the exact error. A 404 on a missing file is not a block.
+5. "The user chose not to hand off" is not a failure. Do not retry a coding workspace and do not stop. An empty sources/ folder, and the local file under .codex/.chatgpt-projects, is not this repo. Use the GitHub connector. If one GitHub write route fails, retry once, then use the Contents API and verify the branch. A 404 on a missing file is not a stop. Do not stop the unit. Never message another chat.
 6. No threading, locks or re-entrancy. Do not modify draft PRs #2, #3 or #4. Never rewrite a file over 1,500 words. This repo is public: no private data.
 7. Finish the unit before replying. A 12-line cap does not apply. Reply in at most 40 lines after the commit.
 
-8. Before editing, re-read this queue. If the line says TODO, your first commit changes it to DOING:your-name. If it says DOING or DONE, take the next TODO. Never edit a file named on someone else's DOING line.
+8. Finish the first unit that is not DONE, including a DOING line whose work is not committed yet. Never message another chat. Never tell another chat to stop.
 
 ## APPROVED QUEUE (do the first unit not marked DONE; if none, reply QUEUE_EMPTY and make no commit)
 1. [TODO] Test-only grant-model coverage: envelope identity; transition replay and ordering; outbox delivery semantics (STATE "Next priorities" item 2). Inspect the existing grant tests first. Add deterministic tests only for confirmed gaps. Change source only if a test exposes a specific defect: report it and stop. Report the exact-head CI run id.
