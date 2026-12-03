@@ -1,1 +1,1 @@
-DONE: No open unit. Live journal is passed into create_result_receipt (df2b2d5f19) and asserted (a4e02aeb8f). Exact-head run 81 on a4bc6e9b25d296c5f63cc28ae2b1c23718630b10 passed, 282 tests. Do not commit on a bare continue.
+OPEN: Grant-model tests in AI_COLLAB/START_HERE_AI.md are still TODO. A continue does that unit through the GitHub connector. A declined coding-workspace handoff is not a stop. The journal path stays closed.

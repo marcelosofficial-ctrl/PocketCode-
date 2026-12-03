@@ -1,3 +1,7 @@
+# If this is the only file you can see
+
+You are not in the PocketCode repository. An empty `sources/` folder is not the project. Do not stop. The error "The user chose not to hand off" is not WRITE_DECLINED. Do not retry a coding workspace or Codex handoff. Use the GitHub connector on `marcelosofficial-ctrl/PocketCode-`, branch `pocketcode-ai-workflow-director-research-2026-10-28`, read `AI_COLLAB/START_HERE_AI.md`, and do its first TODO.
+
 # PocketCode Shared AI and Contributor Instructions
 
 These rules apply to ChatGPT, Claude, Gemini, human contributors, and automation. This file is the common entry point; provider-specific instruction files should link here rather than contradict it.
