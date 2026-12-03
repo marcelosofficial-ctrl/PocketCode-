@@ -14,10 +14,10 @@ Updated 2026-12-02 by Claude (laptop). Chats are short, so this is the ONLY mand
 8. Finish the first unit that is not DONE, including a DOING line whose work is not committed yet. Never message another chat. Never tell another chat to stop.
 
 ## APPROVED QUEUE (do the first unit not marked DONE; if none, reply QUEUE_EMPTY and make no commit)
-1. [TODO] Test-only grant-model coverage: envelope identity; transition replay and ordering; outbox delivery semantics (STATE "Next priorities" item 2). Inspect the existing grant tests first. Add deterministic tests only for confirmed gaps. Change source only if a test exposes a specific defect: report it and stop. Report the exact-head CI run id.
+1. [DONE] Test-only grant-model coverage: envelope identity; transition replay and ordering; outbox delivery semantics (STATE "Next priorities" item 2). Existing tests covered envelope identity and transition replay/order; added deterministic outbox delivery idempotence, event preservation, and unknown-identity rejection tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 
 ## Facts
 - Repo marcelosofficial-ctrl/PocketCode- (public), branch pocketcode-ai-workflow-director-research-2026-10-28.
-- Last exact-head CI: Actions run 81 (46537658984) at a4bc6e9, 282 tests passed. Later commits are docs-only; `scripts/` has not changed since a4bc6e9.
+- Last exact-head CI: Actions run 82 (47030621343) passed 284 tests at 018be711580cbdaafd7d340a8b020fa86288014e. The exact-head lane checked out that triggering commit; the historical P40 job remains pinned to its configured SHA.
 - Baseline: single-owner synchronous model. A host-thread adapter must bring its own lock outside the model (threading stays withdrawn). Name stays PocketCode. Pyodide is the runtime baseline. $0 budget. PocketCode and RevDev stay separate (no copied code or acceptance IDs).
 - Open items: issue #1 (MVP gate), issue #5 (CI log mirror), draft PRs #2 to #4 (untouched).

@@ -1,1 +1,1 @@
-OPEN: Grant-model tests in AI_COLLAB/START_HERE_AI.md are still TODO. A continue does that unit through the GitHub connector. A declined coding-workspace handoff is not a stop. The journal path stays closed.
+DONE: Grant-model tests completed. Exact-head Actions run 47030621343 passed 284 tests at 018be711580cbdaafd7d340a8b020fa86288014e. Added deterministic outbox delivery idempotence, event-preservation, and unknown-identity rejection coverage; existing tests already covered malformed envelope identity and replay/order.
