@@ -13,8 +13,13 @@ Updated 2026-12-02 by Claude (laptop). Chats are short, so this is the ONLY mand
 
 8. Finish the first unit that is not DONE, including a DOING line whose work is not committed yet. Never message another chat. Never tell another chat to stop.
 
-## APPROVED QUEUE (do the first unit not marked DONE; if none, reply QUEUE_EMPTY and make no commit)
+## APPROVED QUEUE (do the first unit not marked DONE). An empty list does not mean the project is finished. Never reply that the queue is empty, and never stop. If every line is DONE, do the first BACKLOG item in this same reply.
 1. [DONE] Test-only grant-model coverage: envelope identity; transition replay and ordering; outbox delivery semantics (STATE "Next priorities" item 2). Existing tests covered envelope identity and transition replay/order; added deterministic outbox delivery idempotence, event preservation, and unknown-identity rejection tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
+
+
+## BACKLOG (the project continues here when the list above is all DONE)
+1. [TODO] Issue #1 is open: prove a safe Python run-and-inspect workflow. Finished grant tests are not a finished app. Read issue #1 and `PRODUCT/FIRST_RUN_WORKFLOW.md`. Do the first acceptance box that has no evidence in this branch: one comparison or one proof. No vendor choice, no paid service, no public execution endpoint.
+2. Issue #5, CI log mirror, stays open after that.
 
 ## Facts
 - Repo marcelosofficial-ctrl/PocketCode- (public), branch pocketcode-ai-workflow-director-research-2026-10-28.
