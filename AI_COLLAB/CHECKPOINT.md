@@ -1,11 +1,11 @@
-DONE: Completed the source-pinned, host-neutral Issue #1 vertical-slice gate map. Added `AI_COLLAB/ISSUE1_HOST_NEUTRAL_VERTICAL_SLICE_GATE_MAP_20261204.md` and indexed it.
-The map re-read the live Issue #1 and source-pinned D-004/D-005, SECURITY, PRODUCT_SPEC, LOOP/CASE acceptance, controlled-run runbook, prior Pyodios evidence and the finite-suite matrix. Issue #1 remains open; seven acceptance checkboxes remain unchecked and there are no issue comments granting new authority.
-Key result: separated backend-candidate comparison from actual PocketCode product-host acceptance. Defined a technology-neutral minimum host contract for input provenance, distinct attempt identity, authoritative lifecycle, bounded observations, artifact provenance, user-initiated report handoff, correction/recovery and external safety enforcement. Mapped stages C0–C5 from owner approval through candidate tests, actual host flow, lifecycle, security and product decision.
-D-004 remains active: no runtime/framework/provider/host selected. D-005 remains active: $0. Modal in the prepared runbook is only a candidate reference, not an approved choice.
-No source, tests, workflows, draft PRs, runtime, provider, account, device, spend or deployment changed. No code/fixtures executed; no CI result claimed. Prior Pyodios success artifact remains preserved and must not be rerun.
+DONE: Completed the source-pinned Issue #1 owner proof-scope decision packet. Added `AI_COLLAB/ISSUE1_OWNER_DECISION_PACKET_20261204.md`, indexed it, and updated NEXT_TASK.
+Re-read D-004/D-005, ARCHITECTURE, SECURITY, ZERO_BUDGET_WORK_PLAN, PRODUCT_SPEC, FIRST_RUN_WORKFLOW, LOOP/CASE acceptance, live Issue #1 and existing owner-run/host-neutral packets.
+The packet compares six candidate classes: existing Pyodios/Pyodide, native CPython app, future PocketCode local WASM/PWA, remote disposable execution, remote user-owned PC and static Pages simulation. It separates candidate/backend proof, actual PocketCode host acceptance and arbitrary-untrusted-code security proof. No winner can be declared: native candidate/build and $0 availability are unverified; the executable PocketCode host is absent; remote provider/cost/account prerequisites are unapproved and unknown.
+Four owner gates are explicit: exact device/OS/browser/app context; trusted synthetic-task compatibility versus arbitrary untrusted-code claim; already-installed $0 candidate identities; and separately authorized finite/device actions. The least-invasive possible next observation is the previously documented read-only Pyodios saved-exception probe, but it remains NOT AUTHORIZED until the owner explicitly approves it.
+No stack/provider/runtime selected. No source/tests/workflows/PRs changed; no device action, fixture execution, account, spend or deployment. No CI result claimed. Preserve the existing Pyodios success project/artifact; never rerun it. Issue #1 remains OPEN.
 Commits:
-- `5ae7ce39b0b600116734923276cc40a46aa6d593` — gate map
-- `1ebe33354927db7d8443ea297308287aa69a62de` — INDEX
-- `14841198d9d95beffb4687c6234507f5e36b37cc` — NEXT_TASK
-- final commit updates START_HERE and CHECKPOINT together
-Next: continue bounded, source-pinned owner decision preparation and evidence-bounded comparison only. Before implementation, owner must approve the first proof surface/architecture boundary under D-004 while retaining $0. Hands-on proof separately requires exact target device/OS, already-installed app/builds and finite authorized actions. Preserve old Pyodios artifact; do not rerun. Issue #1 remains OPEN.
+- `11fd6978fa7d6e42998d91ac25656def417e78fa` — owner decision packet
+- `c7f86add7d0c1236fa2772103fdc34297acfc9f6` — INDEX
+- `d02025cde0d3a008ef5dd7fe35f22eb05091f635` — NEXT_TASK
+- final commit updates START_HERE, STATE and CHECKPOINT together
+Next: continue source-pinned, no-install analysis only unless the owner supplies exact proof-scope decisions. If choices arrive, reconcile candidate identity, cost/account requirements and proof claim before proposing any live action. Explicit authorization is required for the read-only Pyodios probe or S/M/P/R fixtures. D-004 remains active, D-005 remains $0, and the existing Pyodios artifact stays protected.

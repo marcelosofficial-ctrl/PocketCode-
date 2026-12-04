@@ -44,6 +44,11 @@ Updated: 2026-12-04. Current facts only; use INDEX.md for source documents and o
 - The branch HEAD at verification was 9e181394e703778d7a01a7458966d97ca6183eda, eight commits after the tested SHA. Compare confirmed those eight commits touched only AI_COLLAB documentation; the workflow file was unchanged. Do not describe the later docs-only HEAD as having its own CI run.
 - The workflow failure path is exercised by the four historical issue comments (runs 44914272442, 46006585240, 46006763418 and 46006805176). Issue closure comment: 7398098705. No workflow edit was needed.
 
+## 2026-12-04 Issue #1 owner decision preparation
+- **VERIFIED (source review):** `AI_COLLAB/ISSUE1_OWNER_DECISION_PACKET_20261204.md` compares Pyodios/Pyodide, native CPython, future PocketCode local WASM/PWA, remote disposable execution, remote PC and static simulation. It explicitly separates backend-candidate proof, PocketCode product-host proof and arbitrary-untrusted-code safety proof.
+- No winner or architecture selected. D-004 remains active; D-005 remains $0. The packet is preparation only, not authorization. Exact device/browser/app build, intended proof claim, already-installed $0 candidates and separately authorized finite actions remain owner decisions.
+- Existing Pyodios artifact remains preserved; read-only saved-exception probe is not authorized until explicitly approved. No new tests or device actions were run.
+
 ## Next priorities
 1. Issue #1 remains OPEN. The preflight packet is indexed; the acceptance/evidence crosswalk is `AI_COLLAB/ISSUE1_ACCEPTANCE_GAP_AND_EVIDENCE_CROSSWALK_20261204.md`. Correction: Pyodios is not wholly untested—the 2026-11-06 owner-reported record confirms an oracle-matching success artifact, but the Editor bridge showed PythonError, so the complete run remains INCONCLUSIVE. Preserve that artifact; do not rerun it. Native CPython app/build and an actual PocketCode executable host remain unestablished. No device test is authorized by preparation alone. Timeout/cancellation, output limits, isolation, secret separation, egress and cleanup remain NOT RUN / UNKNOWN safety gates.
 2. Preserve D-005/D-006 $0; no runtime/provider/storage selection or public untrusted-code endpoint.
