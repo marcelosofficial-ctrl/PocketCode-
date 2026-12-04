@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-03 by ChatGPT. Chats are short, so this is the ONLY mandatory read. Open other files only if the unit names them. Do not read CHAT_START_HERE, the handoff files or CHAT_WORK_LOG (all very large).
+Updated 2026-12-04 by ChatGPT. Chats are short, so this is the ONLY mandatory read. Open other files only if the unit names them. Do not read CHAT_START_HERE, the handoff files or CHAT_WORK_LOG (all very large).
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -21,7 +21,8 @@ Updated 2026-12-03 by ChatGPT. Chats are short, so this is the ONLY mandatory re
 ## BACKLOG (the project continues here when the list above is all DONE)
 1. [DONE — bounded desk comparison; Issue #1 remains OPEN] Compared browser-local Pyodide/WASM with native embedded CPython against the same frozen first-run task and lifecycle/safety matrix. Evidence: `AI_COLLAB/FIRST_RUN_BACKEND_COMPARISON_20261203.md`. This is NOT a hands-on backend run and does not satisfy Issue #1's live same-suite acceptance gate; both candidates remain NOT RUN. No vendor choice, paid service, installation, account, deployment or public execution endpoint.
 2. [DONE — Issue #5 closed] Exact-head CI failure mirror verified; see approved queue item 2 and `AI_COLLAB/STATE.md`.
-3. Issue #1 live same-suite first-run comparison remains OPEN. First prepare a no-install, synthetic-only owner-run test packet and checklist; both candidates remain NOT RUN. No app installation, account creation, private upload, hosted service, spending, or device test until explicitly authorized.
+3. [DONE — preflight packet prepared; hands-on gate remains] Created and indexed `AI_COLLAB/ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md`. It defines the no-install, $0, synthetic-only finite success/malformed-header owner-run comparison for Pyodios/Pyodide and an already-available native embedded CPython app, with exact fixture provenance, fresh workspaces, file read-back and evidence capture. Preparation is NOT authorization; both candidates remain NOT RUN. Timeout/cancellation and security probes remain separate NOT RUN gates.
+4. Issue #1 live same-suite comparison remains OPEN. Await explicit owner selection/authorization before any device test. Until then, do bounded no-install desk analysis only; no app installation, account, private upload, hosted service, spend, deployment, runtime selection or adversarial test.
 
 ## Facts
 - Repo marcelosofficial-ctrl/PocketCode- (public), branch pocketcode-ai-workflow-director-research-2026-10-28.
