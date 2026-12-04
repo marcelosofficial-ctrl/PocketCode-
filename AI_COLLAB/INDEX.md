@@ -86,13 +86,13 @@ FIRST_RUN_BACKEND_COMPARISON_20261203.md — bounded desk comparison of browser-
 ## Device evidence
 PYODIOS_DEVICE_BASELINE_AND_HANDS_ON_PROTOCOL_20261106.md; PYODIOS_PYTHONERROR_BRIDGE_TRIAGE_20261106.md (O-1); PHONE_DEVICE_VALIDATION_RUNBOOK_20261112.md (read-only, owner/device evidence pending); PRODUCT_FIXED_TASK_COMPARISON_WORKSHEET_20261028.md (XL); IOS_PYTHON_RUNNER_COMPETITIVE_BASELINE_20261103.md.
 
-## Research and review (read by section)
+## Research and review
 COMPETITOR_FEATURE_AND_OPEN_SOURCE_REUSE_DEEP_DIVE_20261105.md; OPEN_SOURCE_REUSE_AUDIT_20261029.md; OPEN_SOURCE_CANDIDATE_DEEP_DIVE_20261101.md; GEMINI_OPEN_SOURCE_RESEARCH_REVIEW_20261101.md; REVDEV_POCKETCODE_CROSSWALK_INDEPENDENT_REVIEW_20261101.md (XL); POCKETCODE_TASK_EVIDENCE_RECOVERY_RESEARCH_20261106.md; PRODUCT_PATH_COMPARISON_DESK_REVIEW_20261101.md (XL); RESOURCE_CONTAINMENT_AND_TEARDOWN_EVIDENCE_REVIEW_20261101.md (XL); PYODIDE/MOBILE audits from 2026-11-03.
 
-## Process and history
-RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_20261106.md; CHAT_CONTINUITY_AND_MULTI_CHAT_OPERATING_PROTOCOL_20261106.md (superseded start-up); kit/ (templates/work kit). History files (never load whole): CHAT_START_HERE, STATE_LEDGER_20261106, CHAT_WORK_LOG, old handoffs/checkpoints, four-month phone-only plan, old audits, Gemini logs and cross-project continuity files.
+## History
+RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_20261106.md; CHAT_CONTINUITY_AND_MULTI_CHAT_OPERATING_PROTOCOL_20261106.md (superseded start-up); kit/ (templates/work kit). History files (large; read selectively).
 
-Rule: add every new doc here in the same commit that creates it.
 
 ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md — exploratory behavioral validation protocol; NOT AUTHORIZED / NOT RUN (S).
 ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md — conceptual identities, manifests, attempts, observations, receipts, artifacts, publication, retry/recovery and LOOP/CASE crosswalk; NOT IMPLEMENTED / NOT RUN (S).
+ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned map of contract invariants to exact model tests, missing deterministic coverage, adapter/host-only proof and format-1 compatibility; source-only, NOT RUN (S).
