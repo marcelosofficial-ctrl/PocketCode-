@@ -1,16 +1,19 @@
-DONE: Unit 24 — owner-response intake and T8 format-1 source baseline inventory.
+DONE: Unit 25 — D-INT-04 publication/receipt source audit.
 
-Re-fetched the active branch startup set and verified live HEAD before work. `INBOX_chatgpt.md` contains no newer owner answer (1,064 words); live Issue #1 remains OPEN with zero comments. No D-INT-01..05 decision was inferred, and T1–T9 gates were not relaxed.
+Verified active branch `pocketcode-ai-workflow-director-research-2026-10-28`. Startup set was re-read; live Issue #1 remains OPEN with zero comments and the current ChatGPT inbox contains no owner decision. D-INT-01..05 remain OPEN; no response or silence was treated as authorization.
 
-Added `AI_COLLAB/ISSUE1_T8_FORMAT1_SOURCE_BASELINE_20261204.md` (source-only inventory). Pinned formatter source revision: commit `1b0e8fa422a290a62989d60bfeb610ec8a788d4b`; formatter blob `2459137b6f8d4b6bfadd6218e5a9bd92e75b0817`; focused test blob `85109f056009d65a274e9306deb39b68e1fefbd2`. The note records report sections/order, verdict precedence, simulation behavior, escaping, character-based limits and the seven verdict/four rendering tests visible in source.
+At pinned source HEAD `6c1d49c11774563027a02b057f06c75ec624e9fd`, inspected:
+- `scripts/result_receipts.py` blob `fb35c47e5b423f2b56b6631095b24a595b0a8a18`
+- `scripts/test_result_receipts.py` blob `5ddf77b52c3e8419c13e99210a327e0a87d3405e`
+- `scripts/report_contract.py` blob `2459137b6f8d4b6bfadd6218e5a9bd92e75b0817`
+- `scripts/test_report_contract.py` blob `85109f056009d65a274e9306deb39b68e1fefbd2`
 
-Important boundary: this is not an executed formatter capture. Exact rendered bytes are NOT CAPTURED / NOT RUN; no normative golden vectors or compatibility target are approved. T8 remains source-inventoried only, with normative golden assertions BLOCKED. T7 and other dependent cases remain BLOCKED as recorded in the decision register and Unit 23 audit.
+Created `AI_COLLAB/ISSUE1_DINT04_PUBLICATION_RECEIPT_SOURCE_AUDIT_20261204.md` (1,145 words), source commit `e306c0f8de774de987277a5f5d4ce5cb83609c2f`; indexed in `INDEX.md` (commit `c204a85a6001cdff359cf868f5ab364d3dc6e843`). NEXT_TASK commit: `ba7e24816caf40452d1a335a48e637a487a2a092`.
 
-Commits:
-- Source baseline: `d2628eaae1307ddcdc680d30827038e2d4841be7`
-- INDEX: `f9ebbc4f38956149d2b0a79c05d734d094202d15`
-- NEXT_TASK: `a24fea4310b6f86a10206afc2c94547264441484`
+Source findings: receipt ID identifies one immutable revision in the in-memory store; publication key is optional and scoped by receipt ID + destination + key. Its fingerprint covers caller-supplied boolean outcome and observation time only. Existing tests cover same-key replay, changed outcome/time conflict, new-key retry, destination scoping and basic validation. The formatter accepts arbitrary caller mappings; there is no receipt-derived renderer/publication bridge, exact report-byte/format/length/digest binding, host copy evidence or receiver acknowledgement in PublicationAttempt.
 
-No source, tests, workflows, canonical IDs, PRs, report format or acceptance criteria changed. No tests/CI/device actions, installation, account, workload, deployment or spend. Pyodios artifact preserved/no rerun; PRs #2/#3/#4 remain owner-controlled. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
+D-INT-04 remains OPEN; T7 remains BLOCKED pending owner-defined projection, serialization/UTF-8/newline rules, bounds, digest/length, key scope and outcome vocabulary. T8 normative golden assertions remain BLOCKED. No test execution, CI, device validation or host proof.
 
-Next: Unit 25 — source-only D-INT-04 publication/receipt path audit at a pinned HEAD. Map current receipt revision, destination, key, caller outcome and report-byte behavior to actual implementation/tests; identify only concrete, non-duplicative gaps. Do not change key scope, format, code or tests; keep T7 BLOCKED.
+No code, tests, workflows, format, key scope, canonical IDs, release semantics or PRs changed. No installation, account, workload, deployment or spend. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios no-rerun and owner-controlled PRs #2/#3/#4.
+
+Next: Unit 26 — source-only D-INT-05 artifact provenance/release-evidence audit. Inspect artifact digest/length/object version, receipt membership, attempt association, quarantine, release authorization snapshot and transfer grant. Separate model integrity from trusted producer provenance, durable storage and host enforcement. Keep T9 provenance-specific and adapter/host proof BLOCKED; no test execution or semantic changes.
