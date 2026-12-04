@@ -31,8 +31,8 @@ Size: S <8 KB, M 8–25 KB, L 25–50 KB, XL >50 KB (never load XL whole). “Hi
 
 ## Contracts and recovery
 | Path | Purpose / status |
-| GITHUB_SURGICAL_PATCH_WORKFLOW.md | Safe exact-anchor in-memory patches using Git blobs/trees/commits with expected-head lease; procedure (S) |
 |---|---|
+| GITHUB_SURGICAL_PATCH_WORKFLOW.md | Safe exact-anchor in-memory patches using Git blobs/trees/commits with expected-head lease; procedure (S) |
 | EXECUTION_EVIDENCE_AND_RECOVERY_CONTRACT_20261106.md | Lifecycle/recovery/evidence (L) |
 | EVENT_JOURNAL_MODEL_20261106.md; FAKE_OUTBOX_MODEL_20261106.md | In-memory journal and effect-dispatch models |
 | DURABLE_ADAPTER_CONTRACT_20261106.md | Adapter-neutral transaction obligations |
@@ -68,6 +68,7 @@ ISSUE1_ACCEPTANCE_GAP_AND_EVIDENCE_CROSSWALK_20261204.md — reconciles full iss
 
 ## First-run backend comparison
 ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — no-install, $0 owner-run packet for the finite Pyodide/WASM vs native embedded CPython comparison; prepared only, not authorization or test evidence (S).
+ISSUE1_FINITE_ERROR_FIXTURE_EXTENSION_20261204.md — separate deterministic finite syntax-error and runtime-exception fixture definitions; desk spec only, NOT RUN and not authorization (S).
 FIRST_RUN_BACKEND_COMPARISON_20261203.md — bounded desk comparison of browser-local Pyodide/WASM and native embedded CPython against the same frozen task; NOT a hands-on backend pass (S).
 
 ## Device evidence
