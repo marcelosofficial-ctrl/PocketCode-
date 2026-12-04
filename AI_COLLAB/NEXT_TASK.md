@@ -2,14 +2,14 @@
 
 Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
 
-## Completed — Unit 24: owner-response intake and T8 source baseline
+## Completed — Unit 25: D-INT-04 publication/receipt source audit
 
-Rechecked the complete current ChatGPT inbox (1,064 words), live Issue #1 (zero comments; OPEN), branch HEAD and startup set. No owner response or decision was present; D-INT-01..05 remain OPEN and no test gate was changed.
+At pinned HEAD `6c1d49c11774563027a02b057f06c75ec624e9fd`, inspected `scripts/result_receipts.py`, its focused tests, `report_contract.py` and report tests. Added `AI_COLLAB/ISSUE1_DINT04_PUBLICATION_RECEIPT_SOURCE_AUDIT_20261204.md` (1,145 words), source commit `e306c0f8de774de987277a5f5d4ce5cb83609c2f`.
 
-Added `AI_COLLAB/ISSUE1_T8_FORMAT1_SOURCE_BASELINE_20261204.md` (source inventory only). It pins formatter commit `1b0e8fa422a290a62989d60bfeb610ec8a788d4b`, `report_contract.py` blob `2459137b6f8d4b6bfadd6218e5a9bd92e75b0817`, and test blob `85109f056009d65a274e9306deb39b68e1fefbd2`. It inventories format-1 sections, verdict precedence, escaping, character limits and existing test coverage. Exact output bytes were NOT CAPTURED / NOT RUN; normative T8 golden assertions remain BLOCKED pending owner-approved compatibility target and fixture selection. Source doc commit: `d2628eaae1307ddcdc680d30827038e2d4841be7`; INDEX commit: `f9ebbc4f38956149d2b0a79c05d734d094202d15`.
+Findings: publication references an immutable receipt by receipt ID (which identifies one receipt revision in this store); optional idempotency key scope is (receipt ID, destination, key); its fingerprint binds caller-supplied boolean outcome and observation time, not report bytes. Tests already cover same-key replay, changed outcome/time conflict, new-key retry, destination scope and basic validation. The format-1 renderer consumes arbitrary caller mappings and is not joined to a receipt-derived report snapshot. No report format, byte length/digest, host copy evidence or recipient acknowledgement is bound in PublicationAttempt. The audit names only those non-duplicative gaps and future test dimensions gated by D-INT-04.
 
-No source/tests/workflows/report format/canonical IDs/PRs changed. No tests/CI/device actions, installation, account, workload, deployment or spend.
+D-INT-04 remains OPEN. T7 remains BLOCKED pending receipt projection, exact serialization/UTF-8/newline rules, bounds, digest/length coverage, key scope and outcome vocabulary. T8 normative assertions remain BLOCKED. No code/tests/workflows/format/key scope changed; no tests/CI/device execution.
 
-## Next unit — Unit 25
+## Next unit — Unit 26
 
-Perform a source-only D-INT-04 publication/receipt path audit: inspect the current publication implementation and its focused tests at a pinned HEAD; map receipt revision, destination, idempotency key, caller-supplied outcome and report bytes to the actual identity/fingerprint; distinguish existing guarantees from missing exact-payload binding and acknowledgement evidence; identify only concrete non-duplicative coverage gaps. Do not change D-INT-04, report format, key scope, code or tests. Keep T7 BLOCKED and T8 normative assertions BLOCKED. No implementation or test execution.
+Perform a source-only D-INT-05 artifact provenance and release-evidence audit at a freshly pinned HEAD. Trace the existing artifact bytes, digest/length, object version, receipt membership, attempt association, quarantine, release authorization snapshot and transfer grant through implementation and focused tests. Distinguish model integrity/authorization behavior from trusted producer provenance, durable storage and real host enforcement. Identify only concrete gaps not already covered by existing tests or prior audits. Do not change D-INT-05, OD-01..13, code, tests, release semantics or canonical IDs. Keep provenance-specific T9 and adapter/host acceptance BLOCKED; no test execution or live proof.
