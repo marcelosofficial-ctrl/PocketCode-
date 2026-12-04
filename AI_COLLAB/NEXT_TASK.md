@@ -12,10 +12,10 @@ Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-202
 
 Issue #1 remains OPEN with seven unchecked criteria. No candidate newly eligible or selected. C0 remains BLOCKED / INCOMPLETE. D-004 unchanged; D-005/D-006 remain $0. Preserve Pyodios artifact/no-rerun; draft PRs #2/#3/#4 untouched.
 
+## Completed — Issue #1 mobile UI proceed/no-proceed synthesis
+
+Added/indexed `AI_COLLAB/ISSUE1_MOBILE_UI_PROCEED_NO_PROCEED_SYNTHESIS_20261204.md` (1,402 words; source commit `f2c0745b35163c7ed659f4c5f6c70e6a87f47f58`). Recommendation: defer broader mobile UI investment; proceed with provider-neutral receipt/interoperability definition. Generic iOS Python and phone-based agent control are already advertised by competitors. The audited repository has no executable PocketCode host; its mobile page is a static simulation. Direct target-user demand and differentiation remain UNKNOWN. Issue #1 stays OPEN; no UI implementation, runtime/provider choice, device action, account, workload, deployment or spend.
+
 ## Next unit
 
-Source-only synthesis of whether evidence supports proceeding to a narrow mobile UI prototype or pivoting toward an interoperability/receipt layer:
-- Reconcile the existing iOS runner competitive baseline, competitor workflow studies, product hypothesis and Issue #1 acceptance.
-- Separate directly observed user demand from vendor claims, desk research and hypotheses. Identify the smallest differentiated workflow and what remains unvalidated.
-- Make a bounded proceed / defer / pivot recommendation without selecting a runtime/provider, implementing UI, changing D-004/D-005/D-006 or claiming user validation.
-- Keep Issue #1 open; no device action, account, workload, deployment or spend. Preserve LOOP-01..14, CASE-01..16 and all D/OD identifiers.
+Prepare a falsifiable Issue #1 user-demand validation plan for the proposed import → receipt → AI handoff → approved correction → new-attempt workflow. Define target-user questions, low-friction comparison tasks, evidence classes, success/stop thresholds and what would change the product decision. Planning only; no outreach or user-validation claim. Preserve D-004/D-005/D-006, LOOP-01..14, CASE-01..16 and D/OD identifiers.
