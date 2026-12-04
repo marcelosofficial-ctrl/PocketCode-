@@ -19,6 +19,21 @@ Concrete gaps/deltas documented: no authenticated ExecutionId/producer-to-bytes 
 
 D-INT-05 remains OPEN. T9 provenance-specific tests and adapter/host proof remain BLOCKED. No code/tests/workflows/OD/release semantics/canonical IDs changed; no tests/CI/device/host execution.
 
-## Next unit — Unit 27
+## Completed — Unit 27: D-INT-03 current-attempt projection and history source audit
 
-Perform a source-only D-INT-03 current-attempt projection and history audit at a freshly pinned HEAD. Trace the actual current-attempt/attempt-fence selection and stale observation handling through `scripts/execution_projection.py`, `scripts/fake_coordinator.py`, `scripts/dispatch_reconciliation.py` and their focused tests. Compare concrete source/test behavior with D-INT-03, T5 and existing LOOP/CASE/OD constraints. Distinguish per-attempt stale-evidence rejection from any global command/effect currentness policy. Identify only non-duplicative gaps; preserve existing IDs and behavior. Do not invent a current-pointer rule, infer ordering from timestamps/arrival, edit code/tests, execute tests, or change D-INT-03. Keep T5 BLOCKED and cross-attempt T9 blocked pending owner decision. No adapter/host proof.
+Audited exact source HEAD d67b5d0c068fb4b39173cae79bc6154770fb38af. Read and pinned:
+- execution_projection.py f32237c8c5ee5d62b0416b3dd867515ce567c21b; test_execution_projection.py cbd756cce1bc42a6aab0d5c48d8fac6f56cce7c1
+- fake_coordinator.py 6d1b82b911a46963d571f1b78d5e64eaa816df72; test_fake_coordinator.py bbfb8461855cb92360dbd3c3ee52e6b5c3aaa271
+- fake_outbox.py bc31c2c241ce898374cbb145963e9fd12150c194; test_fake_outbox.py a99bf56978931af92f8823b6301cdd1ca195cf00
+- dispatch_reconciliation.py 165d141bc6ab47ad9d19d1ba537ab0e3e39aa16d; test_dispatch_reconciliation.py 7bcfa95c5a077b3a5d31825f0db73f593ac4d6a9
+- D-INT decision register, T1–T9 test specification and decision/evidence traceability matrix.
+
+Created AI_COLLAB/ISSUE1_DINT03_CURRENT_ATTEMPT_PROJECTION_HISTORY_AUDIT_20261204.md; source commit 406b21cc4fe71f9fbe84623253aadbb40e877b39; indexed in INDEX commit 97d92930298dad8583b6adbea937bc4ef4e5249f.
+
+Key finding: FakeOutboxStore has a private in-memory per-effect _active_attempt selector. A new attempt can replace it only after the selected predecessor is terminal and new_attempt_authorized is True. This is model behavior, not an owner-defined durable/user-facing current-result policy. Explicit per-attempt projection checks attempt IDs and fences; journal-sequence order governs observations within an attempt; dispatch reconciliation preserves an attempt and never allocates one. No cross-attempt reverse-completion/history view is established. No non-duplicative T5 assertion can be added until D-INT-03 and relevant D-INT-02 semantics are answered.
+
+D-INT-03 remains OPEN; T5 and cross-attempt T9 remain BLOCKED. No code/tests/workflows/IDs/semantics changed; tests/CI/device/host execution NOT RUN.
+
+## Next unit — Unit 28
+
+Perform a source-only D-INT-01 manifest canonicalization and versioning audit at a freshly pinned HEAD. Inspect scripts/request_manifest.py, scripts/test_request_manifest.py, receipt manifest-digest binding in scripts/result_receipts.py and focused receipt tests. Compare actual canonical bytes/digest inputs, input ordering/name validation, optional digest compatibility and test coverage with D-INT-01, T1/T2/T6 and existing LOOP/CASE/OD obligations. Identify only concrete, non-duplicative gaps. Do not invent canonical serialization/version rules, tighten optional receipt binding, edit code/tests, execute tests, or change D-INT-01. Keep dependent tests BLOCKED pending owner decision; no host/adapter proof.
