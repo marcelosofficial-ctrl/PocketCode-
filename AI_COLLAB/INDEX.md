@@ -108,3 +108,4 @@ ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — source-only audit of 
 
 ISSUE1_T8_FORMAT1_SOURCE_BASELINE_20261204.md — pinned source-only inventory of format-1 fields, verdict/escaping/bounds and existing tests; exact bytes NOT CAPTURED, normative T8 golden assertions BLOCKED (S).
 ISSUE1_DINT04_PUBLICATION_RECEIPT_SOURCE_AUDIT_20261204.md — pinned source audit of receipt revision, publication key/outcome fingerprint, report-byte binding and acknowledgement gaps; source-only, NOT RUN (S).
+ISSUE1_DINT05_ARTIFACT_PROVENANCE_RELEASE_AUDIT_20261204.md — pinned source audit of artifact bytes, receipt membership, quarantine, release grants, authorization replay parity and missing trusted producer/read-back proof; source-only, NOT RUN (S).
