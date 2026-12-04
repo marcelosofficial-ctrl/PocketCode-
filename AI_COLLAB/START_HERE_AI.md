@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-04 by ChatGPT; Unit 21 DONE, Unit 22 queued; final continuity synchronized. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-04 by ChatGPT; Units 21–22 DONE, Unit 23 queued. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -36,9 +36,9 @@ Updated 2026-12-04 by ChatGPT; Unit 21 DONE, Unit 22 queued; final continuity sy
 
 ## Facts
 - Repo marcelosofficial-ctrl/PocketCode- (public), branch pocketcode-ai-workflow-director-research-2026-10-28.
-- Last exact-head CI: Actions run 82 (47030621343) passed 284 tests at 018be711580cbdaafd7d340a8b020fa86288014e. The exact-head lane checked out that triggering commit; the historical P40 job remains pinned to its configured SHA.
-- Baseline: single-owner synchronous model. A host-thread adapter must bring its own lock outside the model (threading stays withdrawn). Name stays PocketCode. Pyodide is the runtime baseline. $0 budget. PocketCode and RevDev stay separate (no copied code or acceptance IDs).
-- Open items: issue #1 (MVP gate); draft PRs #2 to #4 remain owner-controlled and untouched. Issue #5 (CI log mirror) closed as completed after exact-head verification.
+- Last exact-head CI: run 82 (47030621343), 284 tests passed at 018be711580cbdaafd7d340a8b020fa86288014e; historical P40 job remains pinned.
+- Baseline: single-owner synchronous model; host-thread adapter supplies its own lock. Name PocketCode; Pyodide baseline; $0. PocketCode/RevDev remain separate.
+- Open: Issue #1. PRs #2–#4 owner-controlled/untouched. Issue #5 CI mirror closed.
 
 11. [DONE — semantic provenance trace] Added/indexed `ISSUE1_SEMANTIC_REQUEST_ATTEMPT_PROVENANCE_TRACE_20261204.md` (commit `f29ad7ac8db8e618b3fe4ac88b01a175da9ed313`). Identifies missing end-to-end manifest binding across attempts/corrections/reports and maps proposed invariants to LOOP/CASE. NOT IMPLEMENTED / NOT RUN.
 12. [DONE — report-copy truthfulness] `ISSUE1_REPORT_COPY_TRUTHFULNESS_REVIEW_20261204.md` (source `658db9e`; index `c045727`) identifies missing exact report-byte/receipt binding and separates clipboard-write from recipient acknowledgement. Proposal only; NOT IMPLEMENTED / NOT RUN.
@@ -46,16 +46,18 @@ Updated 2026-12-04 by ChatGPT; Unit 21 DONE, Unit 22 queued; final continuity sy
 14. [DONE — Issue #1 pricing/cost ledger; source `7bee698a0f188e4f1a9a70f8bcc72beafd62ebfe`; index `7c399ff2cd913378fa675ea36373ca3d23628f7a`] Added/indexed `ISSUE1_PRICING_ASSUMPTIONS_AND_RUN_COST_LEDGER_20261204.md` (1,427 words). Reconciles dated app-store, hosting, sandbox-provider and model-cache claims; defines per-run/monthly cost formula and evidence sheet. No current rates refreshed, no cost measured; criterion NOT SATISFIED. No web/vendor call, account, trial, workload or spend.
 15. [DONE — Issue #1 mobile UI proceed/no-proceed synthesis; source commit `f2c0745b35163c7ed659f4c5f6c70e6a87f47f58`] Added/indexed `ISSUE1_MOBILE_UI_PROCEED_NO_PROCEED_SYNTHESIS_20261204.md` (1,402 words). Decision: defer broader mobile UI investment; proceed with provider-neutral receipt/interoperability definition. Direct user demand and differentiation remain UNKNOWN; no implementation, runtime choice, device action or spend.
 
-16. [DONE — Issue #1 user-demand validation plan; source `TBD`] Added/indexed `ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md` (1410 words). Defines a behavioral segment, 6–8 exploratory sessions (minimum 5), recent-behavior interview, synthetic CSV baseline, concept-only walkthrough, evidence classes, directional thresholds, consent/privacy rules and separate technical/$0 gates. NOT AUTHORIZED / NOT RUN; no recruitment or outreach.
+16. [DONE] User-demand validation protocol `ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md` (1,410 words); 6–8 exploratory sessions, evidence/privacy and separate $0 gates; NOT AUTHORIZED / NOT RUN.
 
-17. [DONE — provider-neutral task/attempt/receipt interoperability contract; source `b9eb2773e1d737b02071921b7ef11ac5f7b982fd`] Added/indexed `ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md` (1,467 words). Defines distinct identities, canonical manifest fields, dispatch/retry/correction/recovery rules, evidence authority, immutable receipt revisions, artifact/publication separation and LOOP/CASE crosswalk. Current model gaps are explicit; proposal only, NOT IMPLEMENTED / NOT RUN. No schema freeze or architecture choice.
+17. [DONE] Interoperability contract `ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md` (1,467 words); identity, manifest, attempt, receipt and publication proposal; NOT IMPLEMENTED / NOT RUN.
 
-18. [DONE — Issue #1 interoperability conformance inventory; source `6395eb0e29ec7bcd4cc50ec40da7a6000458c067`, index `17b4064744b41fe0d5b14de19ce2be7bc3342a71`] Added/indexed `ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md` (1,126 words). Maps existing assertions, missing model tests and host-only proof; identifies manifest→attempt→receipt and receipt→exact report bytes as major cross-layer gaps. NOT RUN; no implementation/migration/selection.
+18. [DONE] Conformance inventory `ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md` (1,126 words); existing/missing tests and host-only proof; NOT RUN.
 
-19. [DONE — deterministic interoperability test specification; source `38d5740288fd4d9667c285694e1c940910467e68`, index `a2d776b58aa44f2a5d7c82d69b187474786c94aa`] Added/indexed `ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md` (1,087 words). Defines prerequisite decisions and nine ordered model-test cases, source seams, format-1 guards and adapter/host proof boundary. Design only; NOT IMPLEMENTED / NOT RUN.
+19. [DONE] Deterministic test spec `ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md` (1,087 words); prerequisites and T1–T9; NOT RUN.
 
-20. [DONE] Decision register `ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md` (1,422 words); five OPEN decisions and T1–T9 dependencies; no decisions made.
+20. [DONE] Decision register `ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md`; five OPEN decisions and T1–T9 dependencies.
 
-21. [DONE — decision-to-evidence traceability; source `b9cc38e9b5bad4a2e4dd0f7bd0b2b613d9ab46da`, index `9564ab02331db2d4baeba7bf4044b5023b557d55`] Added `ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md` (1,455 words). Maps D-INT-01..05 to contract/source/tests, T1–T9, LOOP/CASE/OD, owner answers, dependencies and duplicate-coverage guards. No owner decisions; NOT IMPLEMENTED / NOT RUN.
+21. [DONE] Decision/evidence matrix `ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md`; maps D-INT-01..05 to source, tests, T1–T9 and LOOP/CASE/OD.
 
-22. [TODO — Issue #1 owner decision response packet] Convert the five OPEN D-INT entries into a compact answer-ready owner packet: present only the irreducible alternatives and consequences, highlight decisions that can be answered together, and list the exact downstream changes/tests each answer would authorize. Separate explicit owner choices from factual clarifications that can be established from existing source. No default selection, implementation, test edits/execution, migration, host/provider/runtime/storage/transport selection or live proof. Issue #1 remains OPEN.
+22. [DONE — owner response packet; source `9414edb6aea822ad92a8523f480708e91ef0e423`; index `eb9a1706720da0263ba5c2c66decc5ea37a922de`] Added/indexed `ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md` (1,296 words). Presents A/B/C choices, consequences, grouped decisions, source facts, owner reply template and authorization boundary. No decisions or permission inferred.
+
+23. [TODO — Issue #1 contract decision response reconciliation] When the owner responds, reconcile each answer against D-INT-01..05, record partial/UNKNOWN answers without filling gaps, identify exactly which T-cases are unblocked, and prepare a versioned contract/register delta plan. If no owner answers exist, do a source-only quality audit of the packet and unresolved dependencies; do not invent choices. No implementation, test edits/execution, migration, host/provider/runtime/storage/transport selection or live proof.
