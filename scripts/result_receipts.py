@@ -71,6 +71,7 @@ class ResultReceipt:
     journal_observation_high_water: int = 0
     journal_accepted_event_high_water: int = 0
     journal_conflict_sequences: tuple[int, ...] = ()
+    request_manifest_sha256: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -437,6 +438,7 @@ class ResultReceiptStore:
         revision_reason: Optional[str] = None,
         projection_reason: Optional[str] = None,
         journal: Optional[EventJournal] = None,
+        request_manifest_sha256: Optional[str] = None,
     ) -> ResultReceipt:
         identity = (revision_key, effect_id, attempt_id, contract_version,
                     execution_outcome, collection_state, lifecycle_disposition,
@@ -533,6 +535,11 @@ class ResultReceiptStore:
             "journal_accepted_event_high_water": journal_accepted_event_high_water,
             "journal_conflict_sequences": list(journal_conflict_sequences),
         }
+        if request_manifest_sha256 is not None:
+            if (not isinstance(request_manifest_sha256, str)
+                    or not self._SHA256.fullmatch(request_manifest_sha256)):
+                raise ReceiptConflict("request manifest digest must be lowercase SHA-256 hex")
+            canonical["request_manifest_sha256"] = request_manifest_sha256
         fingerprint = sha256(json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         prior = self._receipt_by_revision.get(revision_key)
         if prior is not None:
@@ -561,6 +568,7 @@ class ResultReceiptStore:
             predecessor_receipt_id, revision_reason, created_at_ms, fingerprint,
             journal_observation_high_water, journal_accepted_event_high_water,
             journal_conflict_sequences,
+            request_manifest_sha256,
         )
         self._receipts.append(receipt)
         self._receipt_by_revision[revision_key] = receipt

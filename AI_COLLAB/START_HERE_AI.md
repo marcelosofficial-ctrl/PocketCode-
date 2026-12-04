@@ -32,6 +32,8 @@ Updated 2026-12-04 by ChatGPT. Chats are short, so this is the ONLY mandatory re
 
 8. [DONE — digest only; Issue #1 stays OPEN] `scripts/request_manifest.py` and `scripts/test_request_manifest.py`. The same source and inputs keep one digest. A changed source, input, or input order is a different request. The digest does not keep source text. `ResultReceipt` does not carry it yet. This is not a host and not acceptance.
 
+11. [DONE — receipt binds the digest when supplied] `create_receipt` accepts `request_manifest_sha256`. Omitting it leaves existing receipt hashes unchanged. A changed source digest changes the receipt hash. Source text is not stored. Local: existing receipt tests 66 passed, plus 4 new tests. Issue #1 stays OPEN. Not a phone run.
+
 ## Facts
 - Repo marcelosofficial-ctrl/PocketCode- (public), branch pocketcode-ai-workflow-director-research-2026-10-28.
 - Last exact-head CI: Actions run 82 (47030621343) passed 284 tests at 018be711580cbdaafd7d340a8b020fa86288014e. The exact-head lane checked out that triggering commit; the historical P40 job remains pinned to its configured SHA.
