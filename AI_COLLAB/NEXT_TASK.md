@@ -2,23 +2,22 @@
 
 Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
 
-## Completed this unit — host-neutral vertical-slice gate map
+## Completed this unit — Issue #1 owner proof-scope decision packet
 
-- Added and indexed `AI_COLLAB/ISSUE1_HOST_NEUTRAL_VERTICAL_SLICE_GATE_MAP_20261204.md`.
-- Re-read live Issue #1 and source-pinned D-004/D-005, SECURITY, PRODUCT_SPEC, LOOP/CASE acceptance, controlled-run runbook, Pyodios evidence crosswalk and four-case suite matrix.
-- Issue #1 is open; its seven checkboxes remain unaccepted and there are no issue comments granting new authority.
-- Split the proof into backend-candidate comparison versus actual PocketCode product-host acceptance. A third-party interpreter cannot prove the product host; static Pages simulation proves neither.
-- Defined a technology-neutral minimum host contract: input provenance, distinct attempt identity, authoritative lifecycle, bounded observations, artifact provenance, user-initiated report handoff, correction/recovery and externally enforced safety boundary.
-- Mapped staged gates C0–C5 from owner availability/authorization through finite candidate suite, actual host flow, lifecycle, security and product decision.
-- Explicitly preserved D-004 (no premature stack/framework/vendor choice) and D-005 ($0). The Modal mention in the prepared runbook remains a candidate reference, not an approved selection.
-- No source, tests, workflows, PRs, runtime, provider, account, device, spend or deployment changed. No fixtures/code executed; no CI result claimed.
+- Added and indexed `AI_COLLAB/ISSUE1_OWNER_DECISION_PACKET_20261204.md`.
+- Re-read current D-004/D-005, ARCHITECTURE, SECURITY, ZERO_BUDGET_WORK_PLAN, PRODUCT_SPEC, FIRST_RUN_WORKFLOW, LOOP/CASE acceptance, live Issue #1 and existing owner-run/host-neutral packets.
+- Compared six candidate classes using only branch-backed evidence: Pyodios/Pyodide, native CPython app, future PocketCode local WASM/PWA, remote disposable execution, remote user-owned PC and static Pages simulation.
+- Corrected the decision frame: a candidate runtime test, actual PocketCode host proof and arbitrary-untrusted-code safety proof are different things. No winner can be declared from current evidence.
+- Made four separate owner gates explicit: exact target context; trusted synthetic task vs arbitrary untrusted code claim; already-installed $0 candidate identities; and separately authorized finite/device actions.
+- Identified the least-invasive possible next device observation as the already-documented read-only Pyodios saved-exception probe. It is still NOT AUTHORIZED until the owner explicitly says yes. Existing success project/artifact must remain untouched.
+- No stack/provider/runtime selected; no source/tests/workflows/PRs changed; no device action, fixture execution, account, spend or deployment. No CI result claimed.
 
 ## Next work
 
-- Issue #1 remains OPEN. Continue with a source-pinned owner decision packet and evidence-bounded option comparison. Do not ask for or assume blanket authorization.
-- Before implementation, the owner must choose/approve the first proof surface and architecture boundary under D-004 while retaining $0. Exact device/OS, already-installed candidate builds and finite authorized actions are separately required for hands-on proof.
-- If a candidate's exact app/build or zero-cost availability is unverified, mark UNKNOWN/BLOCKED; do not install, pay, trial, create accounts or substitute a hosted service.
-- Preserve the prior Pyodios success artifact; do not rerun or overwrite it. The saved-exception probe is read-only and still requires separate authorization. New four-case S/M/P/R attempts require distinct fresh workspaces and explicit authorization.
-- The actual PocketCode host remains absent from the audited branch. Do not implement/select a stack implicitly. Do not edit product source/workflows/draft PRs #2–#4, change runtime settings or deploy.
-- Keep timeout/cancel/output caps/isolation/egress/secrets/cleanup as separate safety gates. No infinite-loop, output-flood, traversal, subprocess, secret or network probes in third-party apps.
-- Update START_HERE and CHECKPOINT only after the next unit is actually complete; preserve all LOOP/CASE/D/OD identifiers and evidence labels.
+- Issue #1 remains OPEN. If owner choices are not yet supplied, continue source-pinned, no-install architecture and acceptance analysis only; do not treat this packet as authorization.
+- If a target and candidate are confirmed, first reconcile the exact app/build, cost/account prerequisites and proof claim against D-004/D-005 before proposing any live action.
+- If only trusted synthetic compatibility is approved, keep claims narrow and mark isolation, termination, timeout/cancel, egress and secret protections UNKNOWN / NOT PROVEN.
+- Arbitrary untrusted-code execution requires a reviewed, disposable, externally constrained boundary before execution. Browser/WASM or a local interpreter alone is not sufficient evidence.
+- Preserve the existing Pyodios success artifact; never rerun or overwrite it. Any new S/M/P/R finite attempt requires explicit authorization and a distinct fresh workspace. No adversarial probes in third-party apps.
+- No installation, trial, account, billing, hosted workload, private upload, public endpoint, deployment, runtime selection or draft PR #2/#3/#4 changes without separate explicit approval. D-005 remains $0.
+- Continue to preserve LOOP-01..14, CASE-01..16 and all D/OD identifiers; use VERIFIED / INFERRED / UNKNOWN / NOT RUN accurately.
