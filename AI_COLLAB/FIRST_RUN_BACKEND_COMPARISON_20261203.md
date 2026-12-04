@@ -50,7 +50,7 @@ The fixture logic was sanity-checked in an isolated Python 3.13.5 Linux x86_64 h
 
 ### Browser-local Pyodide/WASM
 
-- **VERIFIED (documentation/source research):** Pyodide 0.?? is not asserted here; the prior worker-control research specifically examined Pyodide **0.??** — use the exact version in that source rather than assuming a current deployment version. The project records the owner's earlier Pyodios device report as Pyodide 314.0.5, but current deployed runtime identity is UNKNOWN.
+- **VERIFIED (documentation/source research):** The prior worker-control research examined the official Pyodide 314.0.5 documentation, matching the owner's earlier Pyodios device report. The currently deployed runtime identity is still UNKNOWN.
 - **VERIFIED (project baseline):** PocketCode's documented runtime baseline is Pyodide, with browser/PWA execution intended for trusted light tasks.
 - **VERIFIED (security limitation):** Pyodide's documented FFI exposes JavaScript globals to Python; the prior red-team note identifies a conditional risk if guest code and the wrapper share a worker's default message channel. A private control channel is a protocol mitigation to test, not a process sandbox.
 - **INFERRED:** This is the lowest-friction candidate for a PocketCode prototype because it fits the existing browser-first direction and avoids a separate hosted runner. That is not evidence of mobile compatibility, hard quotas, hostile-code containment or durable artifacts.
