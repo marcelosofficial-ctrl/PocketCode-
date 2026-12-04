@@ -1,30 +1,30 @@
 # INDEX (map of PocketCode docs; target under 1,200 words)
 
-Size: S <8 KB, M 8–25 KB, L 25–50 KB, XL >50 KB (never load XL whole). “History” means named/date only; verify before relying on it.
+Size: S <8 KB, M 8–25 KB, L 25–50 KB, XL >50 KB. History: named/date only; verify first.
 
 ## Entry set
 | Path | Purpose / status |
 |---|---|
 | BOOT.md, STATE.md, NEXT_TASK.md, CHECKPOINT.md | Start, current state, next task, last unit (live) |
 | MAILBOX.md, INBOX_<name>.md, MOVES.tsv | AI coordination, messages, move log (live) |
-| kit/docs/WORK_PROTOCOL.md | Work rules v2 (live) |
-| kit/docs/PLUGIN_LESSONS.md, REUSE_BACKLOG.md | Plugin learnings and reuse candidates (live) |
-| kit/docs/AI_LANES_AND_DISPATCH.md | Task packets and AI routing (proposed; indexed once) |
+| kit/docs/WORK_PROTOCOL.md | Work rules (live) |
+| kit/docs/PLUGIN_LESSONS.md, REUSE_BACKLOG.md | Plugin lessons/reuse candidates (live) |
+| kit/docs/AI_LANES_AND_DISPATCH.md | Task packets/AI routing (proposed) |
 
 ## Product program (research/proposals)
 | Path | Purpose / status |
 |---|---|
 | STRATEGY_PROGRAM_20261108.md | Strategy tracker (live) |
-| APPLE_DESIGN_ENGINEERING_SPEC_20261108.md | PoCo web design proposal; corrected 2026-11-10; not implemented |
+| APPLE_DESIGN_ENGINEERING_SPEC_20261108.md | PoCo web design proposal; corrected 2026-11-10; unimplemented |
 | APPLE_HIG_ADDENDUM_20261123.md | HIG Typography, Layout, Buttons, Sheets and Accessibility read; contrast check of the spec's tokens; proposed, extends the spec (S) |
-| PHONE_ONLY_CI_VISIBILITY_20261124.md | How AI collaborators read CI results without Actions log access; evidence-branch pattern; proposed (S) |
-| PROVIDER_CACHING_AND_CONTEXT_ENGINEERING_20261110.md; CLAUDE_PROVIDER_AND_LANES_INDEPENDENT_AUDIT_20261111.md | Provider cache/context proposal and independent audit; no provider selected |
+| PHONE_ONLY_CI_VISIBILITY_20261124.md | CI visibility without Actions access; evidence-branch proposal (S) |
+| PROVIDER_CACHING_AND_CONTEXT_ENGINEERING_20261110.md; CLAUDE_PROVIDER_AND_LANES_INDEPENDENT_AUDIT_20261111.md | Provider cache/context proposal/audit; none selected |
 | RED_TEAM_CORRECTIONS_CLAUDE_20261110.md | Corrections to earlier Claude documents |
 | NAME_COLLISION_RESEARCH_20261111.md | PocketCode/PoCo naming collisions; no rename; clearance pending |
 | IPHONE_ONLY_APP_STORE_ROADMAP_20261108.md | Phone-only build/signing/submission; paid steps deferred by D-006 |
 | WEBSITE_AUDIT_AND_POCO_PAGE_PLAN_20261108.md | Portfolio audit/page plan; proposed |
 | GOVERNANCE_AUDIT_20261108.md | Governance review; proposed |
-| COMPETITOR_FLOW_HAPPY_20261122.md; COMPETITOR_FLOW_VIBE_KANBAN_20261123.md; COMPETITOR_FLOW_CLOUDCLI_20261123.md; COMPETITOR_FLOW_CLINE_AIDER_20261123.md | Strategy question 1: flow comparisons of five tools plus roll-up (last file); documents read, code not read; no PocketCode claims (S each) |
+| COMPETITOR_FLOW_HAPPY_20261122.md; COMPETITOR_FLOW_VIBE_KANBAN_20261123.md; COMPETITOR_FLOW_CLOUDCLI_20261123.md; COMPETITOR_FLOW_CLINE_AIDER_20261123.md | Five-tool flow comparison/roll-up; no PocketCode claims (S) |
 
 ## Repo root (outside AI_COLLAB)
 ../AGENTS.md decision rights; ../ARCHITECTURE.md architecture; ../DECISIONS.md D-IDs; ../ROADMAP.md; ../PRODUCT_SPEC.md; ../SECURITY.md; ../PROJECT_STATUS.md (XL history); ../CLAUDE.md; ../GEMINI.md.
@@ -98,3 +98,5 @@ ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md — conceptual
 ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned map of contract invariants to exact model tests, missing deterministic coverage, adapter/host-only proof and format-1 compatibility; source-only, NOT RUN (S).
 
 ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — ordered future model-test plan with prerequisites, operation sequences, expected invariants, source seams, format-1 guards and adapter/host proof boundary; design-only, NOT RUN (S).
+
+ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, dependent test gates, compatibility risks, safe defaults and adapter/host proof separation; no decisions made (S).
