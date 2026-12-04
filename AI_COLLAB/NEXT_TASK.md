@@ -2,10 +2,10 @@
 
 Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
 
-## Completed — Unit 21: decision-to-evidence traceability
+## Completed — Unit 22: owner interoperability response packet
 
-Created/indexed `AI_COLLAB/ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md` (1,455 words; source commit `b9cc38e9b5bad4a2e4dd0f7bd0b2b613d9ab46da`; index commit `9564ab02331db2d4baeba7bf4044b5023b557d55`). Crosswalks D-INT-01..05 to contract sections, exact source seams and existing tests, blocked T1–T9 cases, LOOP/CASE/OD obligations, minimum owner answers and dependency order. Identifies duplicate coverage and the safe read-only format-1 baseline exception. No owner decisions; NOT IMPLEMENTED / NOT RUN.
+Created/indexed `AI_COLLAB/ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md` (1,296 words; source commit `9414edb6aea822ad92a8523f480708e91ef0e423`; index commit `eb9a1706720da0263ba5c2c66decc5ea37a922de`). It presents bounded A/B/C alternatives and consequences for D-INT-01..05; groups related decisions; distinguishes source-verifiable facts from owner choices; provides a reply template and states exactly what answers would and would not authorize. No decision, permission or default was inferred.
 
-## Next unit — Unit 22
+## Next unit — Unit 23
 
-Prepare an answer-ready owner decision response packet for D-INT-01..05. Present only irreducible alternatives and consequences; identify which decisions can be answered together; list exact downstream changes/tests each answer would authorize. Separate owner choices from factual clarifications recoverable from existing source. No default selection, implementation, test edits/execution, migration, host/provider/runtime/storage/transport selection or live proof. Issue #1 remains OPEN.
+Reconcile any owner response against D-INT-01..05, record partial/UNKNOWN answers without filling gaps, identify precisely which T-cases are unblocked and prepare a versioned contract/register delta plan. If no owner response exists, perform a source-only quality audit of the packet and unresolved dependencies; do not invent choices. No implementation, test edits/execution, migration, host/provider/runtime/storage/transport selection or live proof. Issue #1 remains OPEN.
