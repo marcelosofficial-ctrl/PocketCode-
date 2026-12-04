@@ -8,5 +8,5 @@ Commits:
 - `01a386df9f734933b60912ff6b3bb781faa57339` — security evidence matrix
 - `0b7506665b8bc289e3a144195fe5b5420458385c` — INDEX
 - `e48db9732933359f11773f08f91c2279f5e5d88c` — NEXT_TASK
-- final commit updates START_HERE, STATE and CHECKPOINT together
+- `cb1452b370155bba9dad9f3ff57625fcaae26207` — continuity update (START_HERE, STATE, CHECKPOINT); this final touch records the source SHA in START_HERE
 Next: continue candidate-neutral $0 evidence analysis. Do not invent availability or capability. If no exact candidate/build is confirmed already installed and free, keep it BLOCKED / UNKNOWN and improve architecture-neutral decision preparation. Any live security probe requires an exact disposable boundary and separate explicit authorization. Preserve the existing Pyodios artifact; its read-only probe and S/M/P/R suite remain NOT AUTHORIZED / NOT RUN.
