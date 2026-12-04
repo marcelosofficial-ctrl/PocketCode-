@@ -1,11 +1,13 @@
-# CONTINUE — B2026-12-02-1
-The "no open unit" rule below is cancelled. Do not ask the owner.
-Do the first TODO in AI_COLLAB/START_HERE_AI.md: test-only grant-model coverage. Finish it and commit in this turn. If that line is already DOING or DONE, stop and say so.
+# NEXT TASK — PocketCode
 
-# NEXT TASK: PocketCode — no open unit
+Updated 2026-12-03. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
 
-## Closed
-`create_result_receipt` passes `journal=self.journal` at `df2b2d5f19`. The watermark assertion is `a4e02aeb8f`. Both are ancestors of `a4bc6e9b25d296c5f63cc28ae2b1c23718630b10`. Actions run 81 (`46537658984`) on that SHA passed: `unittest-head`, 282 tests, 0.398s. `threading` stays withdrawn.
+## Completed this turn
+- First-run backend desk comparison: `AI_COLLAB/FIRST_RUN_BACKEND_COMPARISON_20261203.md`.
+- Compared browser-local Pyodide/WASM with native embedded CPython against the same frozen CSV-to-JSON task and lifecycle/safety matrix.
+- This is a documented desk comparison only. No hands-on backend run, vendor selection, install, account, deployment, spend or public execution endpoint.
+- Issue #1 remains OPEN. The comparison does not check off its hands-on acceptance criterion; both candidates remain NOT RUN against the real suite.
 
-## Rule
-A "continue" that finds this file still saying no open unit must not commit. Do not write a checkpoint-only commit. Do not invent a research pass. Wait for a named defect.
+## Next approved work
+- Start with the first remaining BACKLOG item in `AI_COLLAB/START_HERE_AI.md`: Issue #5, CI log mirror. Read the issue and its current branch evidence before changing anything.
+- Preserve no-spend, no-provider-selection and no-workflow-edit boundaries unless the owner explicitly authorizes otherwise.
