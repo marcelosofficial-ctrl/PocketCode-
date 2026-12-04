@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-04 by ChatGPT; item 19 complete, item 20 next. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-04 by ChatGPT; item 20 complete, item 21 next. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -54,4 +54,6 @@ Updated 2026-12-04 by ChatGPT; item 19 complete, item 20 next. Mandatory resume 
 
 19. [DONE — deterministic interoperability test specification; source `38d5740288fd4d9667c285694e1c940910467e68`, index `a2d776b58aa44f2a5d7c82d69b187474786c94aa`] Added/indexed `ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md` (1,087 words). Defines prerequisite decisions and nine ordered model-test cases, source seams, format-1 guards and adapter/host proof boundary. Design only; NOT IMPLEMENTED / NOT RUN.
 
-20. [TODO — Issue #1 contract decision register and dependency map] Extract unresolved prerequisites from Units 17–19 into a concise owner-decision register: manifest canonicalization/version fields, attempt/correction authority, current-attempt projection, report payload/key semantics and artifact provenance. For each, record decision needed, downstream tests blocked, compatibility risk and safe no-decision default (remain BLOCKED/UNKNOWN). No owner decisions made, schema freeze, implementation, tests, migration, host/provider/runtime/storage/transport selection or live proof. Preserve all canonical IDs; Issue #1 remains OPEN.
+20. [DONE — interoperability contract decision register; source `51162b79789410c0c48836454da0cad5dd28bca5`, index `c9b119037125cfce5bc1a77d3cc4fe7785babda8`] Added/indexed `ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md` (1,422 words). Records five OPEN owner decisions, T1–T9 dependencies, compatibility risks, safe no-decision defaults and separate adapter/host proof. No owner decisions made; NOT IMPLEMENTED / NOT RUN.
+
+21. [TODO — Issue #1 decision-to-evidence traceability matrix] Crosswalk each OPEN D-INT-01..05 decision to exact contract sections, current source fields/functions, existing tests, blocked proposed T-cases, canonical LOOP/CASE/OD obligations and the minimum owner answer/evidence needed to unblock it. Identify any dependency ordering conflicts or duplicated coverage. Source-only; no owner decisions, schema freeze, implementation/test edits/execution, migration, host/provider/runtime/storage/transport selection or live proof. Preserve all canonical IDs; Issue #1 remains OPEN.
