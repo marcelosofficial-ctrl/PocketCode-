@@ -1,6 +1,6 @@
 # STATE: PocketCode
 
-Updated: 2026-12-03. Current facts only; use INDEX.md for source documents and older evidence.
+Updated: 2026-12-04. Current facts only; use INDEX.md for source documents and older evidence.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane for iOS and Android. MVP: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report for any AI -> corrected rerun as a distinct attempt.
@@ -45,7 +45,7 @@ Updated: 2026-12-03. Current facts only; use INDEX.md for source documents and o
 - The workflow failure path is exercised by the four historical issue comments (runs 44914272442, 46006585240, 46006763418 and 46006805176). Issue closure comment: 7398098705. No workflow edit was needed.
 
 ## Next priorities
-1. Issue #1 remains OPEN: live same-suite first-run comparison of Pyodide/WASM and native embedded CPython is NOT RUN. First prepare a precise no-install, synthetic-only test packet and owner-run checklist. Do not install apps, create accounts, upload private data, run a hosted service, or initiate a device test without the required explicit owner choice.
+1. Issue #1 remains OPEN. PREPARED: `AI_COLLAB/ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md` defines the no-install, $0, synthetic-only finite success/malformed-header session for Pyodios/Pyodide and an already-available native embedded CPython app. This packet is NOT authorization. Both candidates remain NOT RUN; do not install apps, create accounts, upload private data, run hosted services, or initiate device tests without explicit owner choice. Timeout/cancellation, output-limit, isolation, secret-separation, egress and cleanup remain separate NOT RUN safety gates.
 2. Preserve D-005/D-006 $0; no runtime/provider/storage selection or public untrusted-code endpoint.
 3. Keep report-v2 migration gated; preserve format 1 and CASE-04 status.
 4. Preserve Pyodios summary and resolve shared-origin threat boundary before sensitive persistence.
