@@ -1,15 +1,15 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-03. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
+Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
 
-## Completed this turn — Issue #5, CI log mirror
-- Verified the existing exact-head mirror in `.github/workflows/pocketcode-python-tests.yml`; no workflow change was necessary.
-- Confirmed four historical bot-generated failure comments in Issue #5, proving the failure-report path has been exercised.
-- Verified Actions run #82 / 47030621343 at exact SHA `018be711580cbdaafd7d340a8b020fa86288014e`: exact checkout assertion passed, Python 3.12.16, full suite 284/284, both `unittest` and `unittest-head` successful. Mirror step correctly skipped on success.
-- Closed Issue #5 as completed with resolution comment 7398098705.
-- Current branch HEAD at verification: `9e181394e703778d7a01a7458966d97ca6183eda`; eight commits after the tested SHA were documentation-only. The current documentation HEAD is not independently CI-tested.
+## Completed this unit — Issue #1 owner-run test preflight
+- Created `AI_COLLAB/ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md` and indexed it in `AI_COLLAB/INDEX.md`.
+- Packet defines a no-install, $0, synthetic-only finite success/malformed-header comparison: Pyodios/Pyodide local path versus an already-available native embedded CPython app.
+- Reuses the frozen `main.py` and exact CSV fixtures from `AI_COLLAB/PRODUCT_FIXED_TASK_COMPARISON_WORKSHEET_20261028.md`; requires fresh workspaces, evidence capture, file read-back and honest UNKNOWN/NOT RUN values.
+- This is preparation only, NOT authorization. No device test, script run, installation, account, upload, hosted request, payment, runtime selection or deployment occurred.
+- Both candidates remain NOT RUN. Pyodios' documented timeout behavior means no intentional timeout/cancellation probe in the first session; timeout, cancellation, resource limits, isolation, secret separation, egress and cleanup remain separate safety gates.
 
 ## Next approved work
-- Issue #1 remains OPEN. Prepare a precise no-install, synthetic-only live comparison packet and owner-run checklist for the first-run Pyodide/WASM vs native embedded CPython suite.
-- Keep both candidates NOT RUN until an explicitly selected hands-on test is authorized and completed. No installs, accounts, private uploads, paid/hosted services, deployments, runtime selection or public execution endpoint.
-- Preserve the frozen fixture and all lifecycle/safety criteria in `AI_COLLAB/PRODUCT_FIXED_TASK_COMPARISON_WORKSHEET_20261028.md`.
+- Issue #1 remains OPEN. Await explicit owner selection/authorization for any hands-on device session. Until then, continue only bounded no-install desk analysis that materially advances Issue #1 without selecting a runtime or claiming live evidence.
+- If authorization is provided, run only the two finite synthetic fixtures in the packet, using already-available apps and a strict $0 ceiling. Do not run adversarial, infinite-loop, resource-exhaustion or network/secret probes in third-party apps.
+- Preserve PR #2/#3/#4 and all D-IDs/acceptance IDs; no workflow changes or CI claims without a run ID.
