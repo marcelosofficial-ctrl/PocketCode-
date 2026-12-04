@@ -105,3 +105,5 @@ ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT-01.
 
 ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — answer-ready D-INT-01..05 choices, consequences, grouped decisions, source-verifiable facts and authorization boundaries; PREPARED, no decisions (S).
 ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — source-only audit of owner packet prerequisites; exact T1–T9 unblock gates and versioned contract/register delta procedure; no decisions inferred (S).
+
+ISSUE1_T8_FORMAT1_SOURCE_BASELINE_20261204.md — pinned source-only inventory of format-1 fields, verdict/escaping/bounds and existing tests; exact bytes NOT CAPTURED, normative T8 golden assertions BLOCKED (S).
