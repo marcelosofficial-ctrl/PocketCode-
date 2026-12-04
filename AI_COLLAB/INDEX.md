@@ -64,8 +64,9 @@ Size: S <8 KB, M 8–25 KB, L 25–50 KB, XL >50 KB (never load XL whole). “Hi
 | CANONICAL_ACCEPTANCE_TRACEABILITY_20261029.md; OWNER_DECISION_REGISTER_20261029.md | LOOP/CASE traceability and earlier owner decisions |
 
 ## Issue #1 acceptance
-ISSUE1_ACCEPTANCE_GAP_AND_EVIDENCE_CROSSWALK_20261204.md — reconciles full issue acceptance, Pyodios' prior owner-reported artifact-level success / bridge-level inconclusive evidence, native comparator availability and the separate actual PocketCode host gate (S).
-ISSUE1_EXECUTABLE_HOST_SOURCE_AUDIT_20261204.md — exact-branch-tree audit: static simulation and model modules exist, but no executable PocketCode browser/PWA host, API or runtime adapter exists in the audited tree; Issue #1 remains open (S).
+ISSUE1_ACCEPTANCE_GAP_AND_EVIDENCE_CROSSWALK_20261204.md — reconciles full issue acceptance, Pyodios' prior owner-reported artifact-level success / bridge-level inconclusive evidence, native comparator availability and actual PocketCode host gate (S).
+ISSUE1_EXECUTABLE_HOST_SOURCE_AUDIT_20261204.md — exact-branch-tree audit: static simulation and model modules exist, but no executable PocketCode browser/PWA host, API or runtime adapter exists in the audited tree (S).
+ISSUE1_HOST_NEUTRAL_VERTICAL_SLICE_GATE_MAP_20261204.md — source-pinned, technology-neutral owner/architecture gate, minimum host conformance contract and staged acceptance sequence; no stack/provider selected (S).
 
 ## First-run backend comparison
 ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — no-install, $0 owner-run packet for the finite Pyodide/WASM vs native embedded CPython comparison; prepared only, not authorization or test evidence (S).
