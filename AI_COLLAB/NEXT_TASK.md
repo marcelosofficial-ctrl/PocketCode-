@@ -2,10 +2,10 @@
 
 Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
 
-## Completed — Issue #1 interoperability contract decision register
+## Completed — Unit 21: decision-to-evidence traceability
 
-Created/indexed `AI_COLLAB/ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md` (1,422 words; source commit `51162b79789410c0c48836454da0cad5dd28bca5`; index commit `c9b119037125cfce5bc1a77d3cc4fe7785babda8`). Records five OPEN owner decisions: manifest canonicalization/versioning; attempt/redelivery/correction authority; current-attempt projection; report payload/publication identity; artifact provenance/release evidence. Each includes exact question, blocked T-cases, compatibility risk and safe pause default. Dependency map sequences T1–T9. No decisions inferred or made. NOT IMPLEMENTED / NOT RUN.
+Created/indexed `AI_COLLAB/ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md` (1,455 words; source commit `b9cc38e9b5bad4a2e4dd0f7bd0b2b613d9ab46da`; index commit `9564ab02331db2d4baeba7bf4044b5023b557d55`). Crosswalks D-INT-01..05 to contract sections, exact source seams and existing tests, blocked T1–T9 cases, LOOP/CASE/OD obligations, minimum owner answers and dependency order. Identifies duplicate coverage and the safe read-only format-1 baseline exception. No owner decisions; NOT IMPLEMENTED / NOT RUN.
 
-## Next unit
+## Next unit — Unit 22
 
-Unit 21: create a decision-to-evidence traceability matrix for D-INT-01..05. Crosswalk each to exact Unit 17 contract sections, current source fields/functions, existing tests, blocked proposed T-cases, canonical LOOP/CASE/OD obligations and minimum owner answer/evidence needed to unblock it. Identify dependency-order conflicts and duplicate coverage. Source-only; no owner decisions, schema freeze, implementation/test edits/execution, migration, host/provider/runtime/storage/transport selection or live proof. Preserve all canonical IDs. Issue #1 remains OPEN.
+Prepare an answer-ready owner decision response packet for D-INT-01..05. Present only irreducible alternatives and consequences; identify which decisions can be answered together; list exact downstream changes/tests each answer would authorize. Separate owner choices from factual clarifications recoverable from existing source. No default selection, implementation, test edits/execution, migration, host/provider/runtime/storage/transport selection or live proof. Issue #1 remains OPEN.
