@@ -1,23 +1,16 @@
-DONE: Completed Issue #1 mobile UI proceed/no-proceed evidence synthesis.
+DONE: Completed Issue #1 user-demand validation plan.
 
-Created and indexed `AI_COLLAB/ISSUE1_MOBILE_UI_PROCEED_NO_PROCEED_SYNTHESIS_20261204.md` (1,402 words; source commit `f2c0745b35163c7ed659f4c5f6c70e6a87f47f58`).
+Created and indexed `AI_COLLAB/ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md` (1410 words).
 
-Decision:
-- DEFER a broader mobile UI prototype as the next product investment. The current mobile runner is a static interactive simulation; the audited branch has no executable PocketCode host, run API, runtime adapter, real run identity, artifact path or recovery workflow.
-- PROCEED with provider-neutral receipt/interoperability definition as the next product-definition priority. The candidate workflow binds exact source/inputs to attempts, host-observed execution evidence, artifact hashes, truthful publication state, no-rerun recovery and user-approved correction as a distinct attempt.
-- This is a bounded priority decision, not a permanent rejection of mobile UI, a final market pivot or validated demand.
+Protocol:
+- Target hypothesis: recent AI-assisted small-Python-script users who attempted to run/debug on a phone or while away from a PC.
+- Exploratory sample: 6–8 eligible sessions, minimum 5 in one coherent behavioral segment; not statistically representative.
+- Sequence: recent-behavior interview before concept exposure; synthetic CSV baseline using existing tools; clearly labelled static concept walkthrough; neutral choice probes.
+- Evidence classes separate observed behavior, participant report, artifact-verified evidence, concept reaction, inference and unknown.
+- Directional thresholds require at least 3/5 independent recent concrete friction cases plus meaningful workaround; workflow signal also requires comprehension of receipt limits and a concrete improvement. Weak/negative or inconclusive outcomes are explicitly defined.
+- Consent, optional recording, no sensitive data, pseudonymous notes and no public participant details. No recruitment without owner approval.
+- Positive demand does not satisfy technical acceptance or authorize UI implementation.
 
-Evidence:
-- iOS competitor listings advertise local Python, offline use, files, consoles, debugging and stop controls; these remain vendor/listing claims, not hands-on tests.
-- Happy, Vibe Kanban, CloudCLI, Cline and Aider describe phone access, agent orchestration, review, approvals, Git/checkpoints or terminal workflows. Anthropic's Claude Code mobile access further means phone control is not unique.
-- Reviewed materials do not prove competitors lack exact-bound receipts or no-rerun recovery. That gap remains a hypothesis.
-- No target-user interviews, usability sessions, usage/retention data or willingness-to-pay evidence were found in reviewed project sources. Direct demand and differentiation remain UNKNOWN.
-- Existing Pyodios artifact remains owner-reported oracle-matching evidence with unresolved Editor PythonError; full run INCONCLUSIVE. Preserve/no rerun.
-- Static Pages simulation and in-memory model tests do not prove a real PocketCode host or user workflow.
+Status: NOT AUTHORIZED / NOT RUN. No participant contact, sessions, recordings, device actions, prototype, account, installation or spend. Issue #1 remains OPEN with seven unchecked criteria. D-004/D-005/D-006 unchanged; LOOP-01..14, CASE-01..16 and D/OD identifiers preserved; PR #2/#3/#4 untouched.
 
-Governance:
-- Issue #1 remains OPEN; all seven acceptance criteria remain unchecked. The mobile UI criterion is NOT SATISFIED.
-- D-004 unchanged; D-005/D-006 remain $0. No runtime, provider, framework, database, transport, storage or monetization choice.
-- No UI/code/test/workflow changes, device action, install, account, workload, deployment, CI, billing or spend. LOOP-01..14, CASE-01..16 and D/OD identifiers unchanged; PR #2/#3/#4 untouched.
-
-Next: prepare a falsifiable user-demand validation plan for the proposed import → receipt → AI handoff → approved correction → new-attempt workflow. Define interview/usability prompts, low-friction comparison tasks, evidence classes and success/stop thresholds. Planning only; no outreach or validation claim.
+Next: source-only provider-neutral task/attempt/receipt interoperability contract. Consolidate manifest, provenance, receipt, artifact and publication research into entities, identities, bindings, transitions, evidence attribution, uncertainty, retry/recovery and compatibility invariants mapped to model fields and LOOP/CASE obligations. No implementation, ID change, report-format migration, runtime/provider/storage/transport selection or adapter-conformance claim.

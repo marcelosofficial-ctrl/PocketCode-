@@ -93,3 +93,5 @@ COMPETITOR_FEATURE_AND_OPEN_SOURCE_REUSE_DEEP_DIVE_20261105.md; OPEN_SOURCE_REUS
 RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_20261106.md; CHAT_CONTINUITY_AND_MULTI_CHAT_OPERATING_PROTOCOL_20261106.md (superseded start-up); kit/ (templates/work kit). History files (never load whole): CHAT_START_HERE, STATE_LEDGER_20261106, CHAT_WORK_LOG, old handoffs/checkpoints, four-month phone-only plan, old audits, Gemini logs and cross-project continuity files.
 
 Rule: add every new doc here in the same commit that creates it.
+
+ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md — exploratory 6–8-session protocol for recent AI-assisted phone/mobile Python script users; behavioral baseline, concept-only walkthrough, evidence coding, directional thresholds and consent/$0/technical gates; NOT AUTHORIZED / NOT RUN (S).
