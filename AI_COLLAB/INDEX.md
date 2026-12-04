@@ -69,6 +69,7 @@ ISSUE1_EXECUTABLE_HOST_SOURCE_AUDIT_20261204.md — exact-branch-tree audit: sta
 ISSUE1_HOST_NEUTRAL_VERTICAL_SLICE_GATE_MAP_20261204.md — source-pinned, technology-neutral owner/architecture gate, minimum host conformance contract and staged acceptance sequence; no stack/provider selected (S).
 ISSUE1_OWNER_DECISION_PACKET_20261204.md — decision-ready scope/architecture packet: source-pinned candidate classes, proof boundaries, exact owner decisions and authorization separation; PREPARED, no selection or authorization (S).
 ISSUE1_SECURITY_EVIDENCE_AND_CLAIM_BOUNDARY_20261204.md — maps each Issue #1 security control to its enforcement point, minimum proof, insufficient evidence, safe sequence and claim vocabulary; desk-only, all live controls NOT RUN/UNKNOWN (S).
+ISSUE1_CANDIDATE_NEUTRAL_ZERO_BUDGET_ELIGIBILITY_GATE_20261204.md — conjunctive identity/availability/$0/account/execution-locus/capability/scope gate; current candidate dispositions and required evidence bundle; no candidate newly eligible (S).
 
 ## First-run backend comparison
 ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — no-install, $0 owner-run packet for the finite Pyodide/WASM vs native embedded CPython comparison; prepared only, not authorization or test evidence (S).
