@@ -1,18 +1,20 @@
-DONE: Completed Unit 18 — Issue #1 interoperability conformance gap/test inventory.
+DONE: Completed Unit 19 — Issue #1 deterministic interoperability test specification.
 
-Created `AI_COLLAB/ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md` (1,126 words; source commit `6395eb0e29ec7bcd4cc50ec40da7a6000458c067`) and indexed it (INDEX commit `17b4064744b41fe0d5b14de19ce2be7bc3342a71`).
+Created `AI_COLLAB/ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md` (1,087 words; source commit `38d5740288fd4d9667c285694e1c940910467e68`) and indexed it (INDEX commit `a2d776b58aa44f2a5d7c82d69b187474786c94aa`).
 
-The source-only inventory inspects exact active-branch source/test assertions for:
-- Manifest digest/order and optional receipt digest binding.
-- Ambiguous dispatch reconciliation and distinction from a genuinely new attempt.
-- Receipt revisions, predecessor constraints and immutable historical values.
-- Attempt mismatch/fencing and reverse-order result limitations.
-- Publication idempotency versus missing exact report-byte identity.
-- Artifact integrity, receipt membership, authorization and release-grant model.
-- Report format 1 behavior and missing golden compatibility fixture.
+The design-only specification orders nine future deterministic model-test cases:
+1. Manifest canonicalization golden vectors and schema-version separation.
+2. Attempt reservation bound to exact manifest/effect.
+3. Transport redelivery reuses attempt; explicit user rerun gets a new attempt.
+4. Correction lineage creates a new attempt while preserving prior evidence.
+5. Reverse completion cannot displace the current attempt projection.
+6. Receipt rejects missing/mismatched reserved manifest.
+7. Publication binds exact report bytes, digest/length, receipt revision and key.
+8. Format-1 golden bytes and verdict-precedence compatibility.
+9. Artifact/attempt/receipt association negative matrix.
 
-Key conclusions: existing model tests cover meaningful slices, but manifest→attempt→receipt binding, cross-attempt correction lineage, explicit A/B current-view isolation, and receipt→exact report-byte publication identity remain unproven at model level. Receipt revision and artifact/release tests are stronger, but in-memory and caller-input based. Pure tests cannot establish real provider authority, durable atomicity, containment, fresh external authorization, mobile clipboard behavior or recipient acknowledgement.
+It first identifies five prerequisite decisions and marks dependent tests blocked until settled. It distinguishes pure model assertions from provider/host/durable-storage/containment/clipboard/recipient proof. Existing artifact tests are already strong; future work should extend only confirmed gaps.
 
-Status: source-only inspection; NOT IMPLEMENTED / NOT RUN. No tests/CI/device actions, code/workflow/canonical acceptance/PR changes, migration, spend or architecture selection. Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve Pyodios artifact/no-rerun, PR #2/#3/#4 and all LOOP/CASE/D/OD identifiers.
+Status: design only; NOT IMPLEMENTED / NOT RUN. No code/tests edited or executed, no CI/device action, schema freeze, report migration, architecture selection, spend or canonical acceptance changes. Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve Pyodios artifact/no-rerun, PR #2/#3/#4 and all LOOP/CASE/D/OD identifiers.
 
-Next: Unit 19 — source-only deterministic interoperability test specification, defining preconditions, operation sequences, expected invariants, source seams and compatibility guards for Unit 18's missing model tests. Separate model behavior from adapter/host proof. No implementation or execution.
+Next: Unit 20 — concise owner-decision register and dependency map for manifest canonicalization, attempt/correction authority, current projection, report payload/key semantics and artifact provenance. Record exact decisions, dependent tests, compatibility risks and safe BLOCKED defaults. Do not make owner decisions.
