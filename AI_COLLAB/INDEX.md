@@ -64,18 +64,18 @@ Size: S <8 KB, M 8–25 KB, L 25–50 KB, XL >50 KB. History: named/date only; v
 | CANONICAL_ACCEPTANCE_TRACEABILITY_20261029.md; OWNER_DECISION_REGISTER_20261029.md | LOOP/CASE traceability and earlier owner decisions |
 
 ## Issue #1 acceptance
-ISSUE1_ACCEPTANCE_GAP_AND_EVIDENCE_CROSSWALK_20261204.md — reconciles full issue acceptance, Pyodios' prior owner-reported artifact-level success / bridge-level inconclusive evidence, native comparator availability and actual PocketCode host gate (S).
-ISSUE1_EXECUTABLE_HOST_SOURCE_AUDIT_20261204.md — exact-branch-tree audit: static simulation and model modules exist, but no executable PocketCode browser/PWA host, API or runtime adapter exists in the audited tree (S).
-ISSUE1_HOST_NEUTRAL_VERTICAL_SLICE_GATE_MAP_20261204.md — source-pinned, technology-neutral owner/architecture gate, minimum host conformance contract and staged acceptance sequence; no stack/provider selected (S).
-ISSUE1_OWNER_DECISION_PACKET_20261204.md — decision-ready scope/architecture packet: source-pinned candidate classes, proof boundaries, exact owner decisions and authorization separation; PREPARED, no selection or authorization (S).
-ISSUE1_SECURITY_EVIDENCE_AND_CLAIM_BOUNDARY_20261204.md — maps each Issue #1 security control to its enforcement point, minimum proof, insufficient evidence, safe sequence and claim vocabulary; desk-only, all live controls NOT RUN/UNKNOWN (S).
-ISSUE1_CANDIDATE_NEUTRAL_ZERO_BUDGET_ELIGIBILITY_GATE_20261204.md — conjunctive identity/availability/$0/account/execution-locus/capability/scope gate; current candidate dispositions and required evidence bundle; no candidate newly eligible (S).
-ISSUE1_C0_OWNER_INPUT_AND_EVIDENCE_INTAKE_20261204.md — narrow C0 target/candidate/cost/claim intake; separately gated action authorizations; blank/unknown stays BLOCKED (S).
-ISSUE1_SEMANTIC_REQUEST_ATTEMPT_PROVENANCE_TRACE_20261204.md — source-pinned trace from submitted source/input manifest through EffectId/DispatchAttemptId, corrected attempts, immutable receipts and report; identifies missing end-to-end manifest binding in current models; proposal only, NOT IMPLEMENTED / NOT RUN (S).
-ISSUE1_REPORT_COPY_TRUTHFULNESS_REVIEW_20261204.md — source-pinned gap between immutable receipt, format-1 report bytes and caller-asserted publication result; proposed exact-payload/receipt binding and narrow copy/ack states; desk-only, NOT IMPLEMENTED / NOT RUN (S).
-ISSUE1_RETENTION_LATENCY_FAILURE_PROVIDER_LIMITS_REVIEW_20261204.md — source-pinned review of browser/app/provider retention, measured-vs-modeled latency, fail-closed reconciliation and provider-specific limits; criterion remains NOT SATISFIED, no live measurements or provider selected (S).
-ISSUE1_PRICING_ASSUMPTIONS_AND_RUN_COST_LEDGER_20261204.md — reconciles dated app/provider/free-tier/cache claims against D-005; defines all-in per-run and monthly cost formula plus measurement sheet; no current rates refreshed or cost measured, pricing criterion NOT SATISFIED (S).
-ISSUE1_MOBILE_UI_PROCEED_NO_PROCEED_SYNTHESIS_20261204.md — source-only decision: defer broader mobile UI investment; prioritize provider-neutral receipt/interoperability definition; user demand and differentiation remain UNKNOWN (S).
+ISSUE1_ACCEPTANCE_GAP_AND_EVIDENCE_CROSSWALK_20261204.md — Issue #1 acceptance, Pyodios/native comparator and actual-host gaps (S).
+ISSUE1_EXECUTABLE_HOST_SOURCE_AUDIT_20261204.md — audited tree has simulation/models, no executable host/API/adapter (S).
+ISSUE1_HOST_NEUTRAL_VERTICAL_SLICE_GATE_MAP_20261204.md — host-neutral gate and staged acceptance; no stack selected (S).
+ISSUE1_OWNER_DECISION_PACKET_20261204.md — candidate classes, proof boundaries and separate owner gates; no selection/authorization (S).
+ISSUE1_SECURITY_EVIDENCE_AND_CLAIM_BOUNDARY_20261204.md — security controls, proof and claim boundaries; live NOT RUN/UNKNOWN (S).
+ISSUE1_CANDIDATE_NEUTRAL_ZERO_BUDGET_ELIGIBILITY_GATE_20261204.md — conjunctive $0/capability gate; no candidate eligible (S).
+ISSUE1_C0_OWNER_INPUT_AND_EVIDENCE_INTAKE_20261204.md — C0 target/cost/claim intake; unknown stays BLOCKED (S).
+ISSUE1_SEMANTIC_REQUEST_ATTEMPT_PROVENANCE_TRACE_20261204.md — source-to-attempt/receipt/report lineage gaps; proposal, NOT RUN (S).
+ISSUE1_REPORT_COPY_TRUTHFULNESS_REVIEW_20261204.md — report-byte binding and copy/ack truthfulness gaps; NOT RUN (S).
+ISSUE1_RETENTION_LATENCY_FAILURE_PROVIDER_LIMITS_REVIEW_20261204.md — retention, measured latency and provider limits; criterion NOT SATISFIED (S).
+ISSUE1_PRICING_ASSUMPTIONS_AND_RUN_COST_LEDGER_20261204.md — $0 assumptions and per-run/monthly cost ledger; NOT MEASURED (S).
+ISSUE1_MOBILE_UI_PROCEED_NO_PROCEED_SYNTHESIS_20261204.md — defer broad UI; prioritize interoperability; demand UNKNOWN (S).
 
 ## First-run backend comparison
 ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — no-install, $0 owner-run packet for the finite Pyodide/WASM vs native embedded CPython comparison; prepared only, not authorization or test evidence (S).
@@ -102,3 +102,5 @@ ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — T1–T9 model-te
 ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, blocked tests, risks and safe defaults (S).
 
 ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT-01..05 crosswalk to contract/source/tests, blocked T-cases, LOOP/CASE/OD, owner answers, dependency order and duplicate-coverage guards; source-only (S).
+
+ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — answer-ready D-INT-01..05 choices, consequences, grouped decisions, source-verifiable facts and authorization boundaries; PREPARED, no decisions (S).
