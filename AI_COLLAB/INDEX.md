@@ -72,6 +72,7 @@ ISSUE1_SECURITY_EVIDENCE_AND_CLAIM_BOUNDARY_20261204.md — maps each Issue #1 s
 ISSUE1_CANDIDATE_NEUTRAL_ZERO_BUDGET_ELIGIBILITY_GATE_20261204.md — conjunctive identity/availability/$0/account/execution-locus/capability/scope gate; current candidate dispositions and required evidence bundle; no candidate newly eligible (S).
 ISSUE1_C0_OWNER_INPUT_AND_EVIDENCE_INTAKE_20261204.md — narrow C0 target/candidate/cost/claim intake; separately gated action authorizations; blank/unknown stays BLOCKED (S).
 ISSUE1_SEMANTIC_REQUEST_ATTEMPT_PROVENANCE_TRACE_20261204.md — source-pinned trace from submitted source/input manifest through EffectId/DispatchAttemptId, corrected attempts, immutable receipts and report; identifies missing end-to-end manifest binding in current models; proposal only, NOT IMPLEMENTED / NOT RUN (S).
+ISSUE1_REPORT_COPY_TRUTHFULNESS_REVIEW_20261204.md — source-pinned gap between immutable receipt, format-1 report bytes and caller-asserted publication result; proposed exact-payload/receipt binding and narrow copy/ack states; desk-only, NOT IMPLEMENTED / NOT RUN (S).
 
 ## First-run backend comparison
 ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — no-install, $0 owner-run packet for the finite Pyodide/WASM vs native embedded CPython comparison; prepared only, not authorization or test evidence (S).
