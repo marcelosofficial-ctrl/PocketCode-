@@ -1,6 +1,6 @@
 # STATE: PocketCode
 
-Updated: 2026-11-30. Current facts only; use INDEX.md for source documents and older evidence.
+Updated: 2026-12-03. Current facts only; use INDEX.md for source documents and older evidence.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane for iOS and Android. MVP: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report for any AI -> corrected rerun as a distinct attempt.
@@ -38,11 +38,17 @@ Updated: 2026-11-30. Current facts only; use INDEX.md for source documents and o
 - Pages preview last successful run #17 / 39433670146 was static simulation from main SHA 90cc378df1f7c7f1b5f5535c322eddcfbfb9b26c, not app runtime. PocketCode and portfolio Pages share one github.io origin. No secrets, tokens, private source or authority there; live headers/scripts/device context UNKNOWN.
 - O-7: official Catrobat Pocket Code and POCO C++ naming/search collisions verified; Xiaomi POCO trademark scope UNKNOWN. No rename or PoCo publication pending direct clearance.
 
+## 2026-12-03 CI log mirror closure
+- **VERIFIED:** Issue #5 (CI log mirror, exact-head lane) closed as completed after inspecting the branch workflow, four historical bot-generated failure mirror comments, and exact-head Actions run #82 / 47030621343.
+- **VERIFIED:** Run #82 checked out triggering SHA 018be711580cbdaafd7d340a8b020fa86288014e and asserted it equaled GITHUB_SHA; Python 3.12.16; full scripts suite 284/284; both `unittest` and `unittest-head` succeeded. The mirror step was correctly skipped because the suite passed.
+- The branch HEAD at verification was 9e181394e703778d7a01a7458966d97ca6183eda, eight commits after the tested SHA. Compare confirmed those eight commits touched only AI_COLLAB documentation; the workflow file was unchanged. Do not describe the later docs-only HEAD as having its own CI run.
+- The workflow failure path is exercised by the four historical issue comments (runs 44914272442, 46006585240, 46006763418 and 46006805176). Issue closure comment: 7398098705. No workflow edit was needed.
+
 ## Next priorities
-1. Await owner direction for the next bounded unit; do not begin new work without approval.
-2. Extend grant model coverage for envelope identity, transition replay/order and outbox delivery semantics. Keep relay fencing, atomic inbox adapters and provider integrations gated.
+1. Issue #1 remains OPEN: live same-suite first-run comparison of Pyodide/WASM and native embedded CPython is NOT RUN. First prepare a precise no-install, synthetic-only test packet and owner-run checklist. Do not install apps, create accounts, upload private data, run a hosted service, or initiate a device test without the required explicit owner choice.
+2. Preserve D-005/D-006 $0; no runtime/provider/storage selection or public untrusted-code endpoint.
 3. Keep report-v2 migration gated; preserve format 1 and CASE-04 status.
-4. Device/browser acceptance needs approved synthetic data and exact target-device evidence. Preserve Pyodios summary. Resolve shared-origin threat boundary before sensitive persistence.
+4. Preserve Pyodios summary and resolve shared-origin threat boundary before sensitive persistence.
 
 Evidence: VERIFIED / INFERRED / UNKNOWN / NOT RUN. Tests: PASS / FAIL / NOT RUN. Chat assertions are not proof.
 
