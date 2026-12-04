@@ -1,0 +1,54 @@
+# Issue #1 — interoperability contract decision register
+
+**Date:** 2026-12-04  
+**Status:** Owner decisions pending; source-only register, NOT IMPLEMENTED / NOT RUN.  
+**Inputs:** Units 17–19 (contract, conformance inventory, deterministic test specification).  
+**Authority:** This document identifies decisions; it makes none. No schema freeze, implementation, test edit/execution, migration, architecture selection or live proof is authorized.
+
+## Decision status vocabulary
+
+- **OPEN:** owner has not selected the semantic rule.
+- **BLOCKED:** dependent model tests must not encode a guessed rule.
+- **SAFE DEFAULT:** preserve current behavior and label the invariant UNKNOWN/NOT RUN; this is a pause rule, not a product decision.
+- **COMPATIBILITY GUARD:** behavior that must remain stable unless separately approved.
+
+## 1. Owner decision register
+
+| ID / subject | Exact decision required from owner | Tests and dependencies | Compatibility risk | Safe default if undecided |
+|---|---|---|---|---|
+| **D-INT-01 — Manifest canonicalization and versioning** | Decide which fields constitute semantic request identity; manifest schema and canonicalization version representation; canonical byte encoding/serialization; input ordering; logical-name normalization, case and duplicate handling; empty-source/input policy; and whether entrypoint/runtime/effective resource-policy revisions are required, optional or explicitly unavailable. Decide whether a version change itself changes identity and how old manifests remain interpretable. | T1 is BLOCKED until byte rules and semantic fields are explicit. T2/T6 depend on stable manifest version+fingerprint. T3/T4 depend on changed-semantic-request comparison. | Changing field order, encoding, normalization or included fields silently changes digests and can make old receipt/attempt associations ambiguous. Tightening optional fields could break legacy manifest callers. A digest cannot authenticate or recover bytes. | Keep current source/input digest model and its existing tests unchanged. Do not invent canonical bytes or add fields. Treat schema/canonicalization identity and missing semantic fields as UNKNOWN; do not claim complete semantic identity. |
+| **D-INT-02 — Attempt creation, redelivery and correction authority** | Decide which user action authorizes a new attempt; who/what allocates CommandId, EffectId and DispatchAttemptId; whether one command can contain multiple effects and how effect identity is scoped; what exact immutable request is replayed on transport redelivery; and how an authorized correction references its predecessor (including same-byte reruns). Decide whether correction is a new command or a new attempt under the same command/effect. | T2 reservation requires this identity authority. T3 requires a precise redelivery-versus-rerun boundary. T4 requires correction predecessor semantics. T6 needs the reservation as source of truth. | Reusing an attempt for a new execution risks duplicate/misattributed work; minting one for redelivery risks duplicate effects. Reusing receipt predecessor across attempts violates existing same-effect/same-attempt receipt rule. Changing effect scope may alter idempotency behavior. | Preserve current helper semantics: `decide_ambiguous_dispatch` only reconciles an existing attempt and does not mint one. Do not create new identity allocator or correction model. Unknown acknowledgement remains RECONCILING/UNKNOWN; explicit new-attempt authorization is unmodeled. |
+| **D-INT-03 — Current-attempt projection and history** | Decide the authoritative rule for which attempt is “current” for a logical command/effect: explicit current pointer/selection, monotonically accepted authorization order, or another owner-defined relation. Define whether a later authorized attempt immediately becomes current, how cancellation/failure affects currentness, how concurrent attempts are handled, and how historical receipts/artifacts remain discoverable without being shown as current. Decide how projection behaves when ordering evidence is missing or contradictory. | T5 is BLOCKED until currentness and ordering semantics are defined. T4 and T6 depend on attempt lineage. T9's cross-attempt association checks depend on the same scope. | Choosing by completion time, producer timestamp or last-arriving callback can let stale A overwrite B. Changing currentness could affect release authorization and report selection; existing projection helpers require caller-supplied expected attempt/fencing. | Keep per-attempt projections only; do not invent a global winner/current pointer. Reject mismatched attempts as existing helpers do. Cross-attempt current-view behavior remains UNKNOWN; no “latest result” claim. |
+| **D-INT-04 — Report payload and publication identity** | Decide which immutable receipt revision fields are reportable; whether format-1 bytes must remain exactly frozen or only semantically compatible; serialization and UTF-8/newline rules; report byte/field bounds; whether digest/length cover exact rendered bytes; publication-key scope (receipt revision, destination, format, payload); and which outcomes mean clipboard write requested, host-reported success, selectable fallback, failure or receiver acknowledgement. Decide whether acknowledgement is in scope and what receiver evidence binds it to the exact digest. | T7 depends on receipt projection, serialization and key scope. T8 needs an owner-approved format-1 compatibility target before a golden fixture is adopted. T3/T4 must keep execution retry separate from publication retry. | Current `format_report` accepts arbitrary mappings and emits format 1. Current `publish_report` fingerprints caller-supplied success/time and key scope is receipt+destination+key. Binding new fields or changing keys may break replay compatibility. Clipboard success must not be overstated as delivery/consumption. | Preserve report format 1 and existing publication behavior. Do not change formatter, key scope or report fields. No recipient acknowledgement claim; exact report-payload identity remains NOT IMPLEMENTED / UNKNOWN. |
+| **D-INT-05 — Artifact provenance and release evidence** | Decide what trusted evidence establishes that bytes were produced by a specific ExecutionId/DispatchAttemptId (e.g. authenticated runner output manifest, coordinator-observed stream, or other owner-approved provenance); which boundary computes and verifies length/digest; how partial writes, read-back, quarantine and object-version rollover are represented; and what fresh authorization must bind at release. Clarify whether the model needs a provenance link beyond its existing effect/attempt/object/receipt association. | T9 can extend model association checks now only where a concrete missing assertion exists; provenance-specific tests are BLOCKED until evidence boundary is chosen. T5/T6 rely on attempt identity. Host release proof is a separate gate and cannot be supplied by T9. | A digest proves byte identity only relative to the measured bytes, not which process produced them. Treating caller-provided metadata as provenance overstates trust. Changing object-version or release semantics risks OD-02..OD-08 and current grant/recovery behavior. | Preserve existing artifact integrity, membership, quarantine and release model tests. Keep producer provenance and real adapter authorization UNKNOWN; do not equate a valid digest or caller authorization snapshot with trusted execution origin. |
+
+## 2. Dependency map and safe sequencing
+
+1. **D-INT-01 → T1 → T2/T6:** no attempt/receipt binding test can assert a stable manifest identity until canonical fields and version rules are settled.
+2. **D-INT-02 → T2 → T3/T4 → T5/T6:** establish reservation identity and explicit rerun/correction authority before testing lineage, projection or required receipt binding.
+3. **D-INT-03 → T5 and cross-attempt parts of T9:** do not assert a current-result winner without the owner-defined currentness rule.
+4. **D-INT-04 → T7/T8:** define receipt projection and publication identity; capture format-1 baseline before any separately authorized formatter change. Keep copy retry independent of execution retry.
+5. **D-INT-05 → provenance extension to T9 and adapter acceptance:** first specify trusted evidence boundary; pure tests cannot establish actual process origin, durable storage or atomic external authorization.
+
+**Parallel safe work:** preserve existing test coverage and source pins; map current fields and tests; prepare test fixtures that do not encode unresolved serialization/currentness; document UNKNOWN boundaries. Do not create provisional schemas, canonical vectors, current pointers, publication-key migrations or provenance attestations.
+
+## 3. Existing semantics to preserve while decisions are open
+
+- `RequestManifest` currently hashes source bytes and ordered named inputs; it does not retain bytes or represent full runtime/policy/entrypoint identity.
+- Receipt manifest digest is optional; omission preserves legacy receipt fingerprints.
+- Receipt revisions are append-only in the in-memory model and predecessors must belong to the same effect and attempt.
+- Dispatch reconciliation preserves an existing attempt; it does not allocate a new user-authorized attempt.
+- Artifact tests already cover digest/length, immutable object version, effect/attempt/receipt membership, quarantine, current receipt and release grant/transfer invariants. These are model guarantees only.
+- Format 1 remains the current formatter; publication records caller-supplied outcome and does not bind exact report bytes or recipient acknowledgement.
+
+These are descriptions of current source behavior, not owner-approved expansion of the interoperability contract.
+
+## 4. Separate adapter/host decisions and proof
+
+Even after all five semantic decisions are made, pure model tests cannot prove authenticated producer identity, provider idempotency/lookup authority, durable atomic reservation and journal recovery, actual child exit, external resource/network/filesystem containment, object-store durability, atomic fresh authorization at release, mobile clipboard behavior or receiver acknowledgement. Each needs separate owner authorization, a named target/build/environment, explicit trust boundary, repeatable negative/positive procedure and raw evidence. Keep these claims UNKNOWN / NOT RUN until that evidence exists.
+
+## 5. Current disposition
+
+All five decisions remain **OPEN**; dependent tests remain **BLOCKED** where noted. No owner answer is inferred from prior proposals. No code/tests/workflows, canonical IDs, Issue #1 criteria, PRs or report format changed. No tests/CI/device actions, installations, accounts, workloads, deployment or spend occurred.
+
+Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
