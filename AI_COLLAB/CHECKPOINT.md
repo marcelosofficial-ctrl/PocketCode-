@@ -1,20 +1,16 @@
-DONE: Completed Unit 19 — Issue #1 deterministic interoperability test specification.
+DONE: Completed Unit 20 — Issue #1 interoperability contract decision register.
 
-Created `AI_COLLAB/ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md` (1,087 words; source commit `38d5740288fd4d9667c285694e1c940910467e68`) and indexed it (INDEX commit `a2d776b58aa44f2a5d7c82d69b187474786c94aa`).
+Created `AI_COLLAB/ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md` (1,422 words; source commit `51162b79789410c0c48836454da0cad5dd28bca5`) and indexed it (INDEX commit `c9b119037125cfce5bc1a77d3cc4fe7785babda8`).
 
-The design-only specification orders nine future deterministic model-test cases:
-1. Manifest canonicalization golden vectors and schema-version separation.
-2. Attempt reservation bound to exact manifest/effect.
-3. Transport redelivery reuses attempt; explicit user rerun gets a new attempt.
-4. Correction lineage creates a new attempt while preserving prior evidence.
-5. Reverse completion cannot displace the current attempt projection.
-6. Receipt rejects missing/mismatched reserved manifest.
-7. Publication binds exact report bytes, digest/length, receipt revision and key.
-8. Format-1 golden bytes and verdict-precedence compatibility.
-9. Artifact/attempt/receipt association negative matrix.
+The register records five OPEN owner decisions:
+1. D-INT-01 manifest canonicalization, semantic fields and versioning.
+2. D-INT-02 attempt allocation, transport redelivery, explicit rerun and correction authority.
+3. D-INT-03 current-attempt projection and historical visibility.
+4. D-INT-04 exact report payload, publication-key scope, format-1 compatibility and acknowledgement meaning.
+5. D-INT-05 artifact provenance, integrity and release evidence boundary.
 
-It first identifies five prerequisite decisions and marks dependent tests blocked until settled. It distinguishes pure model assertions from provider/host/durable-storage/containment/clipboard/recipient proof. Existing artifact tests are already strong; future work should extend only confirmed gaps.
+For each it records the exact decision question, dependent T1–T9 cases, compatibility risks and safe no-decision behavior. It also supplies dependency ordering and separates model-test decisions from adapter/host acceptance.
 
-Status: design only; NOT IMPLEMENTED / NOT RUN. No code/tests edited or executed, no CI/device action, schema freeze, report migration, architecture selection, spend or canonical acceptance changes. Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve Pyodios artifact/no-rerun, PR #2/#3/#4 and all LOOP/CASE/D/OD identifiers.
+No owner decisions were inferred or made. No code/tests/workflows/acceptance IDs/PRs/report format changed. No tests/CI/device actions, installation, account, workload, deployment or spend. Status: NOT IMPLEMENTED / NOT RUN. Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
 
-Next: Unit 20 — concise owner-decision register and dependency map for manifest canonicalization, attempt/correction authority, current projection, report payload/key semantics and artifact provenance. Record exact decisions, dependent tests, compatibility risks and safe BLOCKED defaults. Do not make owner decisions.
+Next: Unit 21 — decision-to-evidence traceability matrix for D-INT-01..05, connecting contract sections, exact source/test seams, blocked test cases, canonical obligations and minimum owner answers/evidence. Identify dependency conflicts and duplicate coverage. No owner decisions.
