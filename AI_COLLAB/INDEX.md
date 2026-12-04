@@ -71,6 +71,7 @@ ISSUE1_OWNER_DECISION_PACKET_20261204.md — decision-ready scope/architecture p
 ISSUE1_SECURITY_EVIDENCE_AND_CLAIM_BOUNDARY_20261204.md — maps each Issue #1 security control to its enforcement point, minimum proof, insufficient evidence, safe sequence and claim vocabulary; desk-only, all live controls NOT RUN/UNKNOWN (S).
 ISSUE1_CANDIDATE_NEUTRAL_ZERO_BUDGET_ELIGIBILITY_GATE_20261204.md — conjunctive identity/availability/$0/account/execution-locus/capability/scope gate; current candidate dispositions and required evidence bundle; no candidate newly eligible (S).
 ISSUE1_C0_OWNER_INPUT_AND_EVIDENCE_INTAKE_20261204.md — narrow C0 target/candidate/cost/claim intake; separately gated action authorizations; blank/unknown stays BLOCKED (S).
+ISSUE1_SEMANTIC_REQUEST_ATTEMPT_PROVENANCE_TRACE_20261204.md — source-pinned trace from submitted source/input manifest through EffectId/DispatchAttemptId, corrected attempts, immutable receipts and report; identifies missing end-to-end manifest binding in current models; proposal only, NOT IMPLEMENTED / NOT RUN (S).
 
 ## First-run backend comparison
 ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — no-install, $0 owner-run packet for the finite Pyodide/WASM vs native embedded CPython comparison; prepared only, not authorization or test evidence (S).
