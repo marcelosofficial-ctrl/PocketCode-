@@ -104,3 +104,4 @@ ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN own
 ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT-01..05 crosswalk to contract/source/tests, blocked T-cases, LOOP/CASE/OD, owner answers, dependency order and duplicate-coverage guards; source-only (S).
 
 ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — answer-ready D-INT-01..05 choices, consequences, grouped decisions, source-verifiable facts and authorization boundaries; PREPARED, no decisions (S).
+ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — source-only audit of owner packet prerequisites; exact T1–T9 unblock gates and versioned contract/register delta procedure; no decisions inferred (S).
