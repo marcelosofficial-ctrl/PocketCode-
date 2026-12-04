@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-04 by ChatGPT; Units 21–23 DONE, Unit 24 queued. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-04 by ChatGPT; Units 21–24 DONE, Unit 25 queued. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -62,4 +62,5 @@ Updated 2026-12-04 by ChatGPT; Units 21–23 DONE, Unit 24 queued. Mandatory res
 
 23. [DONE — owner packet audit/delta plan; packet correction `14438a3`; audit `7f484e5`; index `f516511`] Audited packet against contract/register/T1–T9/matrix and source seams. Tightened incomplete prerequisite wording; documented exact T1–T9 gates, T8 baseline-vs-normative-test distinction, T9 duplicate-coverage guard and versioned response reconciliation. No owner answers; no choices inferred, NOT IMPLEMENTED / NOT RUN.
 
-24. [TODO — Issue #1 interoperability response follow-through] Recheck inbox for owner answers; if present, reconcile exact sub-fields and authorize only the downstream specification delta. If absent, take the next source-only task in the approved queue/backlog, keeping D-INT-01..05 OPEN and T-case gates explicit. Do not invent decisions or authorize implementation/tests/migration/host/provider/runtime/storage/transport/live proof.
+24. [DONE — owner-response intake and T8 source baseline] Rechecked inbox and live Issue #1 (no owner response; zero issue comments); no D-INT decisions inferred. Added/indexed `ISSUE1_T8_FORMAT1_SOURCE_BASELINE_20261204.md`, pinning formatter/test blobs and inventorying format-1 sections, verdict, escaping, character bounds and existing tests. Exact bytes NOT CAPTURED / NOT RUN; normative T8 golden assertions remain BLOCKED. Source `d2628eaae1307ddcdc680d30827038e2d4841be7`; INDEX `f9ebbc4f38956149d2b0a79c05d734d094202d15`; NEXT_TASK `a24fea4310b6f86a10206afc2c94547264441484`; CHECKPOINT `419765eab59aba3d964d37008f4a3a8afcc0ece7`. No code/test/format/CI/device changes or execution.
+25. [TODO — D-INT-04 publication/receipt source audit] At pinned HEAD, inspect publication implementation and focused tests; map receipt revision, destination, idempotency key, caller-supplied outcome and report bytes to actual identity/fingerprint. Separate existing guarantees from exact-payload binding and receiver-ack gaps; identify only concrete non-duplicative gaps. Source-only: no D-INT-04 decision, key/format/code/test change or test execution. Keep T7 BLOCKED.
