@@ -50,10 +50,9 @@ Updated: 2026-12-04. Current facts only; use INDEX.md for source documents and o
 - Existing Pyodios artifact remains preserved; read-only saved-exception probe is not authorized until explicitly approved. No new tests or device actions were run.
 
 ## Next priorities
-1. Issue #1 remains OPEN. The preflight packet is indexed; the acceptance/evidence crosswalk is `AI_COLLAB/ISSUE1_ACCEPTANCE_GAP_AND_EVIDENCE_CROSSWALK_20261204.md`. Correction: Pyodios is not wholly untested—the 2026-11-06 owner-reported record confirms an oracle-matching success artifact, but the Editor bridge showed PythonError, so the complete run remains INCONCLUSIVE. Preserve that artifact; do not rerun it. Native CPython app/build and an actual PocketCode executable host remain unestablished. No device test is authorized by preparation alone. Timeout/cancellation, output limits, isolation, secret separation, egress and cleanup remain NOT RUN / UNKNOWN safety gates.
-2. Preserve D-005/D-006 $0; no runtime/provider/storage selection or public untrusted-code endpoint.
-3. Keep report-v2 migration gated; preserve format 1 and CASE-04 status.
-4. Preserve Pyodios summary and resolve shared-origin threat boundary before sensitive persistence.
+1. Issue #1 remains OPEN. Indexed evidence includes the owner-run packet, acceptance crosswalk, finite-suite matrix, host audit/gate map, owner decision packet and security evidence matrix. Pyodios has an owner-reported oracle-matching success artifact, but Editor showed PythonError; full run remains INCONCLUSIVE. Preserve it; do not rerun. Native app/build and actual PocketCode host remain unestablished. Security controls remain NOT RUN / UNKNOWN; candidate-specific scoring is BLOCKED until exact candidate/build and enforcement boundary are known.
+2. No device action is authorized by preparation alone. Preserve D-005/D-006 $0; no runtime/provider/storage selection, public untrusted-code endpoint, installation, account, hosted workload or deployment.
+3. Keep report-v2 migration gated; preserve format 1 and CASE-04 status. Resolve shared-origin threat boundary before sensitive persistence.
 
 Evidence: VERIFIED / INFERRED / UNKNOWN / NOT RUN. Tests: PASS / FAIL / NOT RUN. Chat assertions are not proof.
 
