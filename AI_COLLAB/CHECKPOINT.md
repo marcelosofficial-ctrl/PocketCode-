@@ -1,16 +1,18 @@
-DONE: Completed provider-neutral task/attempt/receipt interoperability contract.
+DONE: Completed Unit 18 — Issue #1 interoperability conformance gap/test inventory.
 
-Created and indexed `AI_COLLAB/ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md` (1,467 words; source commit `b9eb2773e1d737b02071921b7ef11ac5f7b982fd`).
+Created `AI_COLLAB/ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md` (1,126 words; source commit `6395eb0e29ec7bcd4cc50ec40da7a6000458c067`) and indexed it (INDEX commit `17b4064744b41fe0d5b14de19ce2be7bc3342a71`).
 
-The proposal:
-- Preserves distinct CommandId, EffectId, RequestManifest, DispatchAttemptId, ExecutionId, ObservationSequence, ResultReceiptId/revision, ArtifactId/object version and PublicationAttemptId identities.
-- Defines manifest contents, lifecycle bindings, transport retry vs new execution, semantic correction, ambiguous acknowledgement reconciliation and reverse-order completion isolation.
-- Separates execution verdict, overall job/evidence disposition, artifact disposition and report publication.
-- Requires immutable receipt revisions, exact artifact identity, future exact report-byte-to-receipt binding and recipient acknowledgement only when observed.
-- Maps LOOP-01/07/08/09/11, CASE-12/13/16, CASE-04 and OD-09..13 without changing canonical meaning.
+The source-only inventory inspects exact active-branch source/test assertions for:
+- Manifest digest/order and optional receipt digest binding.
+- Ambiguous dispatch reconciliation and distinction from a genuinely new attempt.
+- Receipt revisions, predecessor constraints and immutable historical values.
+- Attempt mismatch/fencing and reverse-order result limitations.
+- Publication idempotency versus missing exact report-byte identity.
+- Artifact integrity, receipt membership, authorization and release-grant model.
+- Report format 1 behavior and missing golden compatibility fixture.
 
-Current gaps are explicit: request_manifest.py does not yet bind schema/entrypoint/runtime/policy or command/effect/attempt; receipt manifest digest is optional; PublicationAttempt lacks explicit PublicationAttemptId and report payload digest/length; publish_report accepts caller-supplied success. These are documented model gaps, not production-host defects.
+Key conclusions: existing model tests cover meaningful slices, but manifest→attempt→receipt binding, cross-attempt correction lineage, explicit A/B current-view isolation, and receipt→exact report-byte publication identity remain unproven at model level. Receipt revision and artifact/release tests are stronger, but in-memory and caller-input based. Pure tests cannot establish real provider authority, durable atomicity, containment, fresh external authorization, mobile clipboard behavior or recipient acknowledgement.
 
-Status: NOT IMPLEMENTED / NOT RUN. No source/test/workflow/canonical acceptance/PR changes, tests/CI, device actions, installations, accounts, workloads, deployments, spend or architecture selections. Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve Pyodios artifact/no-rerun, PR #2/#3/#4 and all LOOP/CASE/D/OD identifiers.
+Status: source-only inspection; NOT IMPLEMENTED / NOT RUN. No tests/CI/device actions, code/workflow/canonical acceptance/PR changes, migration, spend or architecture selection. Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve Pyodios artifact/no-rerun, PR #2/#3/#4 and all LOOP/CASE/D/OD identifiers.
 
-Next: source-only interoperability conformance gap/test inventory mapping contract invariants to existing source/tests, and separating missing deterministic model tests from adapter/host proof. Cover manifest, attempt/retry/correction, reverse-order completion, receipt revision, exact report bytes, artifact/release and format-1 compatibility. No implementation, tests, migration or live proof.
+Next: Unit 19 — source-only deterministic interoperability test specification, defining preconditions, operation sequences, expected invariants, source seams and compatibility guards for Unit 18's missing model tests. Separate model behavior from adapter/host proof. No implementation or execution.
