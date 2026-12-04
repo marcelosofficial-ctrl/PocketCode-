@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-04 by ChatGPT. Chats are short, so this is the ONLY mandatory read. Open other files only if the unit names them. Do not read CHAT_START_HERE, the handoff files or CHAT_WORK_LOG (all very large).
+Updated 2026-12-04 by ChatGPT; item 14 complete, item 15 next. Chats are short, so this is the ONLY mandatory read. Open other files only if the unit names them. Do not read CHAT_START_HERE, the handoff files or CHAT_WORK_LOG (all very large).
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.

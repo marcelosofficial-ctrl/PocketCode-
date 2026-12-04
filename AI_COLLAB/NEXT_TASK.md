@@ -2,22 +2,20 @@
 
 Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
 
-## Completed — Issue #1 retention, latency, failure behaviour and provider limits
+## Completed — Issue #1 pricing assumptions and representative-run cost ledger
 
-- Added `AI_COLLAB/ISSUE1_RETENTION_LATENCY_FAILURE_PROVIDER_LIMITS_REVIEW_20261204.md` (source commit `0101266a643c4d90ea611a93da66b1c8218f38dc`) and indexed it (commit `5935fb76045935c9ccd7bbbe5135c643440faf34`).
-- Pinned acceptance, browser/PWA storage contracts, execution/recovery contract, provider research, fake coordinator/outbox, dispatch reconciliation, event journal and result receipts.
-- Retention: inspected models are in-memory; no durable product store, configured retention/deletion policy or backup is established. Browser storage is best-effort; Home Screen ITP exemption is not permanent-storage protection.
-- Latency: model timestamps are caller-supplied deterministic values, not host timings. No target-build duration or latency distribution exists.
-- Failure: source models distinguish pre-send lease expiry from post-send ambiguity and require exact-scope authoritative provider reconciliation before retry. They do not prove live enforcement.
-- Provider limits: no provider/account/API/build selected; rate, concurrency, execution, output, egress, retention, lookup and billing limits remain UNKNOWN pending exact candidate evidence.
-- Issue #1's combined criterion remains NOT SATISFIED. No tests, scripts, workflows or CI run; no live measurement, device action, provider call, installation, account, upload, spend, runtime selection or deployment.
+- Added `AI_COLLAB/ISSUE1_PRICING_ASSUMPTIONS_AND_RUN_COST_LEDGER_20261204.md` (final source commit `7bee698a0f188e4f1a9a70f8bcc72beafd62ebfe`; 1,427 words) and indexed it (commit `7c399ff2cd913378fa675ea36373ca3d23628f7a`).
+- Reconciled the $0 policy and D-004/D-005/D-006 against historical provider, app-store, static-host and model-cache pricing evidence.
+- Classified old prices/free-tier statements as dated, region/model-specific snapshots—not current entitlement or zero-cost proof. Local execution may avoid hosted metering but does not erase app purchase/IAP, device/data/storage/battery or maintenance costs. Manual AI copy/paste avoids PocketCode API calls but not the user's separate AI-service costs.
+- Defined a complete ledger for app access, compute, idle/queue, storage, network, control plane, logs, optional AI API, build/deploy, retries, operations and user-side costs; added per-run/monthly formulas and a future evidence capture/reconciliation sheet.
+- Numeric representative-run cost remains UNKNOWN / NOT RUN: no exact eligible candidate/account/region/rate card or measured resource usage exists. Pricing criterion NOT SATISFIED. No current rates refreshed, no web/vendor call, account, trial, workload, install, billing or spend.
 
-Issue #1 remains OPEN with seven unchecked criteria. C0 remains BLOCKED / INCOMPLETE. Preserve the historical Pyodios artifact and no-rerun rule. D-004 remains active; D-005/D-006 remain $0. Draft PRs #2/#3/#4 remain untouched.
+Issue #1 remains OPEN with seven unchecked criteria. No candidate newly eligible or selected. C0 remains BLOCKED / INCOMPLETE. D-004 unchanged; D-005/D-006 remain $0. Preserve Pyodios artifact/no-rerun; draft PRs #2/#3/#4 untouched.
 
-## Next work
+## Next unit
 
-- First TODO in `AI_COLLAB/START_HERE_AI.md`: source-only Issue #1 pricing and representative-run cost assumptions review.
-- Reconcile dated app/provider pricing and historical free-tier claims with the $0 gate; define a complete cost ledger (account/tier, setup, per-run compute, storage, bandwidth, idle/queue/retention, egress and operational overhead). Mark current price and eligibility UNKNOWN unless exact current evidence is already present in the repository.
-- Do not use web/vendor calls, create accounts, start trials, purchase, run workloads, or spend. Do not select a provider or change D-004/D-005/D-006.
-- Keep C0 BLOCKED / INCOMPLETE. No live action is authorized: read-only inspection, Pyodios saved-exception probe, S/M/P/R and device/runtime activity require separate exact owner authorization.
-- Preserve LOOP-01..14, CASE-01..16 and all D/OD identifiers. Use VERIFIED / OWNER-REPORTED / DOCUMENTED / INFERRED / UNKNOWN / NOT RUN / NOT AUTHORIZED / BLOCKED accurately.
+Source-only synthesis of whether evidence supports proceeding to a narrow mobile UI prototype or pivoting toward an interoperability/receipt layer:
+- Reconcile the existing iOS runner competitive baseline, competitor workflow studies, product hypothesis and Issue #1 acceptance.
+- Separate directly observed user demand from vendor claims, desk research and hypotheses. Identify the smallest differentiated workflow and what remains unvalidated.
+- Make a bounded proceed / defer / pivot recommendation without selecting a runtime/provider, implementing UI, changing D-004/D-005/D-006 or claiming user validation.
+- Keep Issue #1 open; no device action, account, workload, deployment or spend. Preserve LOOP-01..14, CASE-01..16 and all D/OD identifiers.
