@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-02 by Claude (laptop). Chats are short, so this is the ONLY mandatory read. Open other files only if the unit names them. Do not read CHAT_START_HERE, the handoff files or CHAT_WORK_LOG (all very large).
+Updated 2026-12-03 by ChatGPT. Chats are short, so this is the ONLY mandatory read. Open other files only if the unit names them. Do not read CHAT_START_HERE, the handoff files or CHAT_WORK_LOG (all very large).
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -18,7 +18,7 @@ Updated 2026-12-02 by Claude (laptop). Chats are short, so this is the ONLY mand
 
 
 ## BACKLOG (the project continues here when the list above is all DONE)
-1. [TODO] Issue #1 is open: prove a safe Python run-and-inspect workflow. Finished grant tests are not a finished app. Read issue #1 and `PRODUCT/FIRST_RUN_WORKFLOW.md`. Do the first acceptance box that has no evidence in this branch: one comparison or one proof. No vendor choice, no paid service, no public execution endpoint.
+1. [DONE — bounded desk comparison; Issue #1 remains OPEN] Compared browser-local Pyodide/WASM with native embedded CPython against the same frozen first-run task and lifecycle/safety matrix. Evidence: `AI_COLLAB/FIRST_RUN_BACKEND_COMPARISON_20261203.md`. This is NOT a hands-on backend run and does not satisfy Issue #1's live same-suite acceptance gate; both candidates remain NOT RUN. No vendor choice, paid service, installation, account, deployment or public execution endpoint.
 2. Issue #5, CI log mirror, stays open after that.
 
 ## Facts
