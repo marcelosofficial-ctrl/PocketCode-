@@ -15,14 +15,16 @@ Updated 2026-12-03 by ChatGPT. Chats are short, so this is the ONLY mandatory re
 
 ## APPROVED QUEUE (do the first unit not marked DONE). An empty list does not mean the project is finished. Never reply that the queue is empty, and never stop. If every line is DONE, do the first BACKLOG item in this same reply.
 1. [DONE] Test-only grant-model coverage: envelope identity; transition replay and ordering; outbox delivery semantics (STATE "Next priorities" item 2). Existing tests covered envelope identity and transition replay/order; added deterministic outbox delivery idempotence, event preservation, and unknown-identity rejection tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
+2. [DONE — Issue #5 closed] Verified exact-head CI failure mirror: the workflow checks out and asserts the triggering SHA, captures the full suite output, and posts matching failures plus the last 70 lines to Issue #5. Four historical bot comments prove the mirror path was exercised. Actions run 47030621343 (run #82) verified exact SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs succeeded and the mirror correctly skipped on success. Issue #5 closed with resolution comment 7398098705. Workflow unchanged; eight later docs-only commits mean current HEAD is not independently CI-tested.
 
 
 ## BACKLOG (the project continues here when the list above is all DONE)
 1. [DONE — bounded desk comparison; Issue #1 remains OPEN] Compared browser-local Pyodide/WASM with native embedded CPython against the same frozen first-run task and lifecycle/safety matrix. Evidence: `AI_COLLAB/FIRST_RUN_BACKEND_COMPARISON_20261203.md`. This is NOT a hands-on backend run and does not satisfy Issue #1's live same-suite acceptance gate; both candidates remain NOT RUN. No vendor choice, paid service, installation, account, deployment or public execution endpoint.
-2. Issue #5, CI log mirror, stays open after that.
+2. [DONE — Issue #5 closed] Exact-head CI failure mirror verified; see approved queue item 2 and `AI_COLLAB/STATE.md`.
+3. Issue #1 live same-suite first-run comparison remains OPEN. First prepare a no-install, synthetic-only owner-run test packet and checklist; both candidates remain NOT RUN. No app installation, account creation, private upload, hosted service, spending, or device test until explicitly authorized.
 
 ## Facts
 - Repo marcelosofficial-ctrl/PocketCode- (public), branch pocketcode-ai-workflow-director-research-2026-10-28.
 - Last exact-head CI: Actions run 82 (47030621343) passed 284 tests at 018be711580cbdaafd7d340a8b020fa86288014e. The exact-head lane checked out that triggering commit; the historical P40 job remains pinned to its configured SHA.
 - Baseline: single-owner synchronous model. A host-thread adapter must bring its own lock outside the model (threading stays withdrawn). Name stays PocketCode. Pyodide is the runtime baseline. $0 budget. PocketCode and RevDev stay separate (no copied code or acceptance IDs).
-- Open items: issue #1 (MVP gate), issue #5 (CI log mirror), draft PRs #2 to #4 (untouched).
+- Open items: issue #1 (MVP gate); draft PRs #2 to #4 remain owner-controlled and untouched. Issue #5 (CI log mirror) closed as completed after exact-head verification.
