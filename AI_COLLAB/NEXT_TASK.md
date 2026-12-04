@@ -2,20 +2,18 @@
 
 Updated 2026-12-04. Active branch: pocketcode-ai-workflow-director-research-2026-10-28.
 
-## Completed this unit — Issue #1 C0 owner-input and evidence intake
+## Completed this unit — Issue #1 semantic request / attempt provenance trace
 
-- Added and indexed AI_COLLAB/ISSUE1_C0_OWNER_INPUT_AND_EVIDENCE_INTAKE_20261204.md.
-- Re-fetched live Issue #1 and comments: OPEN, seven acceptance criteria unchecked, zero comments; no owner authorization or narrowed acceptance scope has appeared.
-- Converted the missing C0 facts into a minimal evidence intake: exact target device/OS/execution surface, exact already-available candidate/build, end-to-end $0 prerequisites, intended proof claim, and evidence provenance. Unknown/not applicable are explicit; no secrets/private data requested.
-- Separated owner context from action authorization. Read-only version inspection, Pyodios saved-exception observation, four-case S/M/P/R, and any additional action remain NOT AUTHORIZED unless separately named and approved.
-- Defined C0 acceptance as readiness for a separate owner decision—not permission to execute. Candidate/backend evidence cannot substitute for actual PocketCode-host acceptance.
-- Preserved the prior Pyodios artifact and the no-rerun rule. No device action, app install/update, account/sign-in, private upload, hosted workload, spend, test/fixture execution, runtime/provider selection, deployment, or adversarial probe.
-- No source code, tests, workflows or draft PRs changed. No CI result claimed. Issue #1 remains OPEN; D-004 active; D-005/D-006 remain $0.
+- Added `AI_COLLAB/ISSUE1_SEMANTIC_REQUEST_ATTEMPT_PROVENANCE_TRACE_20261204.md` (source commit `f29ad7ac8db8e618b3fe4ac88b01a175da9ed313`) and indexed it.
+- Pinned the current acceptance, execution/recovery, lifecycle/receipt, projection, receipt-model and report source blobs by exact SHA.
+- Identified a bounded design-to-model traceability gap: current observations/receipts correlate to an attempt, but the typed projection and receipt shape do not expose a first-class canonical source/input request-manifest digest through correction and report handoff.
+- Specified neutral minimum request-manifest fields and retry/correction/out-of-order rules, mapped to LOOP-01/07/09 and CASE-13/16. This is a proposal, not implementation or acceptance evidence.
+- No source, tests, workflows, canonical acceptance files or draft PRs changed. No code or fixture executed; no device action, install, account, spend, private upload, hosted workload, runtime/provider selection or deployment. No CI result claimed.
+- Issue #1 remains OPEN with seven unchecked criteria; C0 remains BLOCKED / INCOMPLETE. Preserve the existing Pyodios artifact and no-rerun rule. D-004 remains active; D-005/D-006 remain $0.
 
 ## Next work
 
-- With no new owner facts in this turn, continue source-only review of the existing host contract and Issue #1 acceptance criteria. Identify a concrete unresolved requirement that can be improved by a bounded, source-pinned specification or traceability record without repeating the completed source audit, gate map, security matrix or candidate analysis.
-- Prefer closing evidence ambiguity in input provenance, authoritative lifecycle, artifact provenance, report truthfulness, or correction/recovery. Do not claim implementation or acceptance from a design document.
-- Keep C0 BLOCKED / INCOMPLETE until exact target/build and $0 prerequisites are evidenced. Any live action requires separate, exact owner authorization.
-- Preserve the historical Pyodios artifact; saved-exception probe and S/M/P/R remain NOT AUTHORIZED / NOT RUN. Do not modify draft PRs #2/#3/#4, choose a runtime/provider/host, or relax D-004/D-005/D-006.
-- Preserve LOOP-01..14, CASE-01..16 and all D/OD identifiers. Use VERIFIED / OWNER-REPORTED / DOCUMENTED / INFERRED / UNKNOWN / NOT RUN / NOT AUTHORIZED / BLOCKED accurately.
+- Continue source-only review of a remaining Issue #1 criterion not already covered by the source audit, host gate map, security matrix, candidate/$0 analysis, lifecycle contract or semantic-request trace.
+- Prefer a bounded, source-pinned gap in artifact provenance/release, report-copy truthfulness, or retention/latency/provider-limit evidence. Do not repeat completed analysis or claim a design note satisfies live acceptance.
+- Keep C0 BLOCKED / INCOMPLETE. No live action is authorized: read-only inspection, Pyodios saved-exception probe, S/M/P/R, and any other device/runtime activity require separate exact owner authorization.
+- Do not modify draft PRs #2/#3/#4, choose a runtime/provider/host, or relax D-004/D-005/D-006. Preserve LOOP-01..14, CASE-01..16 and all D/OD identifiers. Use VERIFIED / OWNER-REPORTED / DOCUMENTED / INFERRED / UNKNOWN / NOT RUN / NOT AUTHORIZED / BLOCKED accurately.
