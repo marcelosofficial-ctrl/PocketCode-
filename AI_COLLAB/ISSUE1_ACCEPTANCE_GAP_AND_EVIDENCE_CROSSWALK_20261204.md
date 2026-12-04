@@ -2,19 +2,13 @@
 
 **Updated:** 2026-12-04  
 **Status:** Desk reconciliation only. No device action, installation, script execution, account, spend, runtime selection or implementation authorization.  
-**Purpose:** Reconcile Issue #1's full acceptance criteria with the frozen fixture, first-run workflow, backend desk comparison, Pyodios device record and owner-run packet. Prevent evidence from one layer being mistaken for another.
+**Purpose:** Reconcile Issue #1 acceptance with the fixture, workflow, desk comparison and prior Pyodios evidence.
 
 ## Executive finding
 
-Issue #1 is **OPEN**. The current owner-run packet is useful preparation, but it is not yet a complete acceptance plan for the whole issue. It compares two execution classes (Pyodide/WASM and native embedded CPython) while the product workflow also requires proof of the actual PocketCode browser/PWA host, evidence/report handoff and correction/recovery behavior.
+Issue #1 is **OPEN**. The packet prepares a Pyodide/WASM vs native-CPython comparison, but does not yet prove the actual PocketCode browser/PWA host, report handoff or correction/recovery workflow.
 
-Keep three layers separate:
-
-1. **Runtime-substrate feasibility:** can a local Pyodide/WASM or native embedded CPython environment run the exact fixture and produce inspectable files?
-2. **Existing-tool competitive baseline:** can an already-available phone app complete the same task with less friction and adequate evidence? Existing research names a-Shell and one native IDE as candidate controls; their current owner-device availability and prices are not verified.
-3. **PocketCode product acceptance:** can an actual PocketCode phone-browser build bind exact inputs to a run/attempt, capture truthful host-observed lifecycle/output/artifact evidence, produce a useful portable report, recover without accidental rerun, and support a user-approved correction as a distinct attempt?
-
-A pass at layer 1 or 2 does not prove layer 3. Pyodios is a third-party iOS app using Pyodide; it is not a PocketCode build. The existing Pages simulation is not an executable runner.
+Keep three layers separate: (1) runtime-substrate feasibility (Pyodide/WASM vs native CPython); (2) existing-tool competition (e.g. a-Shell and one native IDE, neither currently confirmed available/priced); and (3) actual PocketCode product acceptance (browser host, run identity, truthful evidence, report handoff, recovery and corrected rerun). A pass at 1 or 2 does not prove 3. Pyodios is a third-party app, not PocketCode; the Pages simulation is not an executable runner.
 
 ## Evidence reconciliation and correction
 
@@ -42,7 +36,7 @@ This corrects the broad "both candidates NOT RUN" wording in the newer packet: t
 | PocketCode browser/PWA build | Actual product host, UI-to-run binding, host evidence, report and recovery | No real executable runner build established; static Pages preview is simulation only | Cannot be inferred from Pyodios or isolated harness results |
 | Existing local app baseline (e.g. a-Shell plus one native IDE) | Competitive friction and workflow evidence | Desk research only; current availability/pricing not verified | Does not by itself validate PocketCode's run receipt or recovery model |
 
-Do not force a false "strongest two" selection. First name the comparison question and layer. For substrate feasibility, Pyodios is the documented Pyodide control and an already-available native CPython app would be the comparison control only if the owner confirms one is already accessible at $0. For product differentiation, the eventual comparison must include an actual PocketCode build and one or more existing tools. If no second candidate is already available at $0, record BLOCKED / NOT RUN; do not install or pay to fill the cell.
+Do not force a false "strongest two" selection. For substrate feasibility, use Pyodios and only a native app the owner confirms is already available at $0. Product differentiation additionally requires a real PocketCode build and an existing-tool control. If a second candidate is unavailable, mark BLOCKED / NOT RUN; do not install or pay.
 
 ## Issue #1 acceptance crosswalk
 
@@ -64,11 +58,10 @@ Before any live action, owner identifies the target device/OS, exact apps alread
 
 ### Phase 1 — preserve and resolve existing Pyodios evidence
 
-- Do not rerun the prior success workspace or replace its artifact.
-- If owner authorizes it, perform only the existing protocol's read-only saved-exception probe in the current session and preserve exact output.
-- If separately authorized, run the frozen malformed-header case once in a fresh project; record visible error and whether an artifact exists. Treat exit status as UNAVAILABLE unless genuinely exposed.
-- Export/read back the existing artifact only if it can be done without altering it; compare bytes if accessible.
-- This is third-party runtime evidence, not PocketCode product acceptance.
+- Preserve the prior success workspace; do not rerun or overwrite it.
+- If authorized, perform the documented read-only saved-exception probe; retain exact output.
+- Only if separately authorized, run the malformed-header fixture once in a fresh project and record error/artifact status. Exit status is UNAVAILABLE unless genuinely exposed.
+- Export/read back the existing artifact only if non-destructive. This remains third-party runtime evidence.
 
 ### Phase 2 — native local control
 
@@ -80,15 +73,15 @@ Do not claim this phase can be performed against the static Pages simulation. It
 
 ### Phase 4 — lifecycle and containment gates
 
-Syntax/runtime errors can be tested with deterministic finite fixtures after authorization. Timeout, cancellation, resource/output limits, per-job isolation, secret separation, restricted egress and cleanup require their own scoped design and suitable external enforcement. No infinite loop, resource exhaustion, secret-read, network probe, traversal or subprocess test in Pyodios or another third-party app. A timeout banner or stop-button press is not proof of termination.
+Finite syntax/runtime fixtures may be tested after authorization. Timeout, cancellation, limits, isolation, secret separation, egress and cleanup need separately designed external enforcement. Never run infinite loops, resource exhaustion, secret/network probes, traversal or subprocess tests in third-party apps. A timeout banner or Stop press is not termination proof.
 
 ### Phase 5 — cost and product decision
 
-Compare current app-store prices/account gates, actual observed setup/run friction, and cost per representative run. Separate one-time app price, recurring subscription, hosting/bandwidth, provider usage and owner-device costs. If a path is $0 only because it relies on a paid tier, it does not meet the $0 gate. Decide on a narrow evidence/report prototype only after product-layer proof; do not select a production runtime from this desk note.
+Record current storefront price/account gates and observed friction. Separate app price, subscription, hosting/bandwidth, provider usage and device costs. A paid-tier dependency fails the $0 gate. Do not select a runtime or commit to a broad UI before product-layer proof.
 
 ## Evidence vocabulary and resume state
 
-Use VERIFIED only for exact source/run or direct artifact evidence; owner-reported observations must retain that provenance. Use INFERRED for interpretations, UNKNOWN for unavailable facts and NOT RUN for unattempted tests. Keep script result, host terminal status, artifact disposition, publication state and cleanup state separate.
+Retain owner-reported provenance. Use VERIFIED, INFERRED, UNKNOWN and NOT RUN precisely; keep script result, host status, artifact, publication and cleanup states separate.
 
 **Current decision:** Issue #1 remains OPEN. No runtime is selected. Pyodios prior artifact evidence is partial and inconclusive at the editor/run boundary; native comparator and actual PocketCode host are not established. No new device test or script execution was performed in this reconciliation.
 
