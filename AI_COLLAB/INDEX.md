@@ -94,4 +94,5 @@ RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_2026
 
 Rule: add every new doc here in the same commit that creates it.
 
-ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md — exploratory 6–8-session protocol for recent AI-assisted phone/mobile Python script users; behavioral baseline, concept-only walkthrough, evidence coding, directional thresholds and consent/$0/technical gates; NOT AUTHORIZED / NOT RUN (S).
+ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md — exploratory behavioral validation protocol; NOT AUTHORIZED / NOT RUN (S).
+ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md — conceptual identities, manifests, attempts, observations, receipts, artifacts, publication, retry/recovery and LOOP/CASE crosswalk; NOT IMPLEMENTED / NOT RUN (S).
