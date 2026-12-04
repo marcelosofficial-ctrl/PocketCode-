@@ -20,7 +20,7 @@ Choose an option for each decision or write **UNKNOWN / defer**. Deferred answer
 
 Also confirm canonical encoding/serialization version; input-order significance; logical-name normalization, case and duplicate policy; empty source/input policy; and legacy-version interpretation. These cannot be inferred from current hashing.
 
-**Consequences:** A authorizes source/input-only T1 vectors and explicit exclusion wording. B authorizes vectors for selected context and unavailable-field rules. C requires a field list first. Preserve old receipt fingerprints unless migration is separately approved.
+**Consequences:** A or B selects only the identity field scope; neither alone unblocks T1. T1 remains BLOCKED until every canonicalization item above, version behavior and legacy interpretation are answered and a versioned byte contract can be written. C likewise requires a complete field list. Preserve old receipt fingerprints unless migration is separately approved.
 
 **Unblocks:** T1, then manifest identity portions of T2/T6 and changed-request comparisons in T3/T4.
 
@@ -32,11 +32,11 @@ Also confirm canonical encoding/serialization version; input-order significance;
 - **B — New command/effect:** correction creates new CommandId and EffectId linked explicitly to prior command/effect.
 - **C — Other:** owner defines cardinality and correction linkage.
 
-For every option, confirm transport redelivery after lost acknowledgement reuses the reserved attempt and exact immutable request; an explicitly user-authorized new execution gets a distinct attempt even for identical bytes. Identify who records authorization and allocates identities. A provider task ID is not that authority.
+For every option, confirm transport redelivery after lost acknowledgement reuses the reserved attempt and exact immutable request; an explicitly user-authorized new execution gets a distinct attempt even for identical bytes. Specify command-to-effect cardinality (including whether one command can contain multiple effects), who records authorization and allocates each identity, and what durable reservation source is authoritative. A provider task ID is not that authority.
 
 **Consequences:** A preserves effect scope; B creates a new effect/idempotency boundary; C needs a transition table. decide_ambiguous_dispatch remains a same-attempt reconciliation helper, never an allocator. Receipt predecessors remain same-effect/same-attempt only.
 
-**Unblocks:** T2 reservation, T3 redelivery versus rerun, T4 correction lineage, then T6 receipt binding.
+**Unblocks:** only after all identity/authority sub-questions are answered: T2 reservation, T3 redelivery versus rerun, T4 correction lineage, then T6 receipt binding. Choosing A/B without those details leaves the affected tests BLOCKED.
 
 ### 3. D-INT-03 — When does a new attempt become current?
 
@@ -62,9 +62,9 @@ Also decide how failure, timeout, cancellation or incomplete evidence affect cur
 
 For the chosen format specify reportable immutable receipt fields, deterministic UTF-8/newline/escaping rules, bounds, whether digest/length cover exact rendered bytes, and publication-key scope (receipt revision, destination, format, payload). Separately choose recipient acknowledgement: **out of scope**, or **in scope with receiver evidence bound to exact report digest**.
 
-**Consequences:** A allows a read-only format-1 golden baseline, not publication changes. B requires a migration/dual-version plan before implementation. Clipboard request, host-reported success, selectable fallback and receiver acknowledgement are distinct; copy does not prove delivery or AI consumption.
+**Consequences:** A must name the source revision and exact golden vectors that define the frozen format-1 byte contract; the current formatter accepts arbitrary mappings, so “freeze current bytes” is not a complete fixture by itself. A read-only source capture may document the current output, but is not test authorization or an owner-approved compatibility assertion. B requires a migration/dual-version plan before implementation. Clipboard request, host-reported success, selectable fallback and receiver acknowledgement are distinct; copy does not prove delivery or AI consumption.
 
-**Unblocks:** T7 after payload/key rules; T8 compatibility baseline and format assertions. Verdict precedence and CASE-04 remain unchanged absent separate approval.
+**Unblocks:** T7 only after receipt projection, serialization, bounds and key scope are all specified. A read-only format-1 source baseline can be recorded independently; T8 golden assertions require an owner-approved compatibility target and remain blocked until then. Verdict precedence and CASE-04 remain unchanged absent separate approval.
 
 ### 5. D-INT-05 — What establishes artifact producer provenance?
 
@@ -78,7 +78,7 @@ Also decide who performs read-back verification, partial-write/quarantine/object
 
 **Consequences:** A requires authenticated runner identity and manifest integrity. B requires authenticated channel and coordinator measurement. Neither is proved by caller-supplied digest/model association. C/defer blocks provenance tests and host acceptance. Preserve existing integrity, membership, quarantine and release tests.
 
-**Unblocks:** only a narrow T9 provenance extension after the boundary is defined. Real producer-origin and durable release proof remain adapter/host evidence.
+**Unblocks:** only a narrow T9 provenance extension after the trust boundary, measurement/read-back responsibility, partial-write/object-version behavior and release authorization are defined. Real producer-origin and durable release proof remain adapter/host evidence.
 
 ## B. Decisions that can be grouped
 
@@ -117,4 +117,4 @@ Until then preserve current behavior, mark dependent tests BLOCKED/UNKNOWN, reta
 - Grouped clarifications:
 - Separate authorization requested: none unless explicitly named.
 
-**Disposition:** decision aid only; no choices or permission granted. D-INT-01..05 and Issue #1 remain OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
+**Disposition:** decision aid only; no choices or permission granted. A selected A/B option is not sufficient by itself where the additional sub-questions above remain unanswered; dependent T-cases stay BLOCKED until their full prerequisites are explicit. D-INT-01..05 and Issue #1 remain OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
