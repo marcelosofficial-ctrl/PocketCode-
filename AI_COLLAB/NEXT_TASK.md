@@ -2,12 +2,14 @@
 
 Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
 
-## Completed — Unit 23: owner packet audit and delta plan
+## Completed — Unit 24: owner-response intake and T8 source baseline
 
-Audited the owner packet against the Unit 17 contract, Unit 19 test spec, Unit 20 decision register, Unit 21 traceability matrix and current manifest/dispatch/report/receipt source. Corrected the packet's implication that high-level A/B choices alone unblock tests. Packet update commit: `14438a32c1cf1a47d3aeb7ad6754c657fae7f7aa`. Added `AI_COLLAB/ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md` (1,001 words; commit `7f484e5db7f1f92e9304dca96051c8c772564d55`), indexed at `f516511e58020b13e896b78ceeef803daf5ee8e7`.
+Rechecked the complete current ChatGPT inbox (1,064 words), live Issue #1 (zero comments; OPEN), branch HEAD and startup set. No owner response or decision was present; D-INT-01..05 remain OPEN and no test gate was changed.
 
-Exact T1–T9 prerequisites and a versioned contract/register delta procedure are recorded. No owner answer was present; no choice inferred. T1–T7 remain blocked; T8 source-only baseline is distinct from normative golden assertions; T9 existing integrity coverage is preserved, with no new assertion justified yet. No code/tests changed or run.
+Added `AI_COLLAB/ISSUE1_T8_FORMAT1_SOURCE_BASELINE_20261204.md` (source inventory only). It pins formatter commit `1b0e8fa422a290a62989d60bfeb610ec8a788d4b`, `report_contract.py` blob `2459137b6f8d4b6bfadd6218e5a9bd92e75b0817`, and test blob `85109f056009d65a274e9306deb39b68e1fefbd2`. It inventories format-1 sections, verdict precedence, escaping, character limits and existing test coverage. Exact output bytes were NOT CAPTURED / NOT RUN; normative T8 golden assertions remain BLOCKED pending owner-approved compatibility target and fixture selection. Source doc commit: `d2628eaae1307ddcdc680d30827038e2d4841be7`; INDEX commit: `f9ebbc4f38956149d2b0a79c05d734d094202d15`.
 
-## Next unit — Unit 24
+No source/tests/workflows/report format/canonical IDs/PRs changed. No tests/CI/device actions, installation, account, workload, deployment or spend.
 
-Recheck the inbox for owner answers and reconcile exact sub-fields if present. If absent, take the next source-only task in the approved queue/backlog, without inventing decisions. Keep D-INT-01..05 OPEN and test gates explicit. No implementation, test execution, migration, host/provider/runtime/storage/transport selection or live proof.
+## Next unit — Unit 25
+
+Perform a source-only D-INT-04 publication/receipt path audit: inspect the current publication implementation and its focused tests at a pinned HEAD; map receipt revision, destination, idempotency key, caller-supplied outcome and report bytes to the actual identity/fingerprint; distinguish existing guarantees from missing exact-payload binding and acknowledgement evidence; identify only concrete non-duplicative coverage gaps. Do not change D-INT-04, report format, key scope, code or tests. Keep T7 BLOCKED and T8 normative assertions BLOCKED. No implementation or test execution.
