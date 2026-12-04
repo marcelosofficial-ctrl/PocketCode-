@@ -63,6 +63,9 @@ Size: S <8 KB, M 8–25 KB, L 25–50 KB, XL >50 KB (never load XL whole). “Hi
 | VERDICT_EVIDENCE_EXIT_PROVENANCE_MATRIX_20261105.md; PROVIDER_NEUTRAL_RECIPE_AND_DURABLE_TASK_MANIFEST_PROPOSAL_20261105.md | Exit matrix and manifest proposal |
 | CANONICAL_ACCEPTANCE_TRACEABILITY_20261029.md; OWNER_DECISION_REGISTER_20261029.md | LOOP/CASE traceability and earlier owner decisions |
 
+## First-run backend comparison
+FIRST_RUN_BACKEND_COMPARISON_20261203.md — bounded desk comparison of browser-local Pyodide/WASM and native embedded CPython against the same frozen task; NOT a hands-on backend pass (S).
+
 ## Device evidence
 PYODIOS_DEVICE_BASELINE_AND_HANDS_ON_PROTOCOL_20261106.md; PYODIOS_PYTHONERROR_BRIDGE_TRIAGE_20261106.md (O-1); PHONE_DEVICE_VALIDATION_RUNBOOK_20261112.md (read-only, owner/device evidence pending); PRODUCT_FIXED_TASK_COMPARISON_WORKSHEET_20261028.md (XL); IOS_PYTHON_RUNNER_COMPETITIVE_BASELINE_20261103.md.
 
