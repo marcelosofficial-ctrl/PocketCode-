@@ -64,6 +64,7 @@ Size: S <8 KB, M 8–25 KB, L 25–50 KB, XL >50 KB (never load XL whole). “Hi
 | CANONICAL_ACCEPTANCE_TRACEABILITY_20261029.md; OWNER_DECISION_REGISTER_20261029.md | LOOP/CASE traceability and earlier owner decisions |
 
 ## First-run backend comparison
+ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — no-install, $0 owner-run packet for the finite Pyodide/WASM vs native embedded CPython comparison; prepared only, not authorization or test evidence (S).
 FIRST_RUN_BACKEND_COMPARISON_20261203.md — bounded desk comparison of browser-local Pyodide/WASM and native embedded CPython against the same frozen task; NOT a hands-on backend pass (S).
 
 ## Device evidence
