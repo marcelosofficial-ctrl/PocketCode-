@@ -29,6 +29,9 @@ Updated 2026-12-04 by ChatGPT. Chats are short, so this is the ONLY mandatory re
 
 10. [DONE — C0 owner-input/evidence intake prepared; Issue #1 remains OPEN] Added and indexed AI_COLLAB/ISSUE1_C0_OWNER_INPUT_AND_EVIDENCE_INTAKE_20261204.md. Source commit: 94be5df9a411430773cfb580aace3ddf2ec0df28. Captures exact target context, already-available candidate/build, end-to-end $0 prerequisites, proof claim and evidence provenance; keeps read-only inspection, Pyodios saved-exception probe and S/M/P/R separately NOT AUTHORIZED. C0 readiness is not execution permission. Live Issue #1 rechecked OPEN with seven unchecked criteria and no comments. No new owner facts or authorizations.
 
+
+8. [DONE — digest only; Issue #1 stays OPEN] `scripts/request_manifest.py` and `scripts/test_request_manifest.py`. The same source and inputs keep one digest. A changed source, input, or input order is a different request. The digest does not keep source text. `ResultReceipt` does not carry it yet. This is not a host and not acceptance.
+
 ## Facts
 - Repo marcelosofficial-ctrl/PocketCode- (public), branch pocketcode-ai-workflow-director-research-2026-10-28.
 - Last exact-head CI: Actions run 82 (47030621343) passed 284 tests at 018be711580cbdaafd7d340a8b020fa86288014e. The exact-head lane checked out that triggering commit; the historical P40 job remains pinned to its configured SHA.
