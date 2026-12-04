@@ -97,6 +97,8 @@ ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md — exploratory behavioral valida
 ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md — conceptual identities, manifests, attempts, observations, receipts, artifacts, publication, retry/recovery and LOOP/CASE crosswalk; NOT IMPLEMENTED / NOT RUN (S).
 ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned map of contract invariants to exact model tests, missing deterministic coverage, adapter/host-only proof and format-1 compatibility; source-only, NOT RUN (S).
 
-ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — ordered future model-test plan with prerequisites, operation sequences, expected invariants, source seams, format-1 guards and adapter/host proof boundary; design-only, NOT RUN (S).
+ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — T1–T9 model-test plan, prerequisites, source seams and adapter/host boundary; NOT RUN (S).
 
-ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, dependent test gates, compatibility risks, safe defaults and adapter/host proof separation; no decisions made (S).
+ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, blocked tests, risks and safe defaults (S).
+
+ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT-01..05 crosswalk to contract/source/tests, blocked T-cases, LOOP/CASE/OD, owner answers, dependency order and duplicate-coverage guards; source-only (S).
