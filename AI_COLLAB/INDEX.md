@@ -75,6 +75,7 @@ ISSUE1_SEMANTIC_REQUEST_ATTEMPT_PROVENANCE_TRACE_20261204.md — source-pinned t
 ISSUE1_REPORT_COPY_TRUTHFULNESS_REVIEW_20261204.md — source-pinned gap between immutable receipt, format-1 report bytes and caller-asserted publication result; proposed exact-payload/receipt binding and narrow copy/ack states; desk-only, NOT IMPLEMENTED / NOT RUN (S).
 ISSUE1_RETENTION_LATENCY_FAILURE_PROVIDER_LIMITS_REVIEW_20261204.md — source-pinned review of browser/app/provider retention, measured-vs-modeled latency, fail-closed reconciliation and provider-specific limits; criterion remains NOT SATISFIED, no live measurements or provider selected (S).
 ISSUE1_PRICING_ASSUMPTIONS_AND_RUN_COST_LEDGER_20261204.md — reconciles dated app/provider/free-tier/cache claims against D-005; defines all-in per-run and monthly cost formula plus measurement sheet; no current rates refreshed or cost measured, pricing criterion NOT SATISFIED (S).
+ISSUE1_MOBILE_UI_PROCEED_NO_PROCEED_SYNTHESIS_20261204.md — source-only decision: defer broader mobile UI investment; prioritize provider-neutral receipt/interoperability definition; user demand and differentiation remain UNKNOWN (S).
 
 ## First-run backend comparison
 ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — no-install, $0 owner-run packet for the finite Pyodide/WASM vs native embedded CPython comparison; prepared only, not authorization or test evidence (S).
