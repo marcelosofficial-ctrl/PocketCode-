@@ -1,14 +1,9 @@
-DONE: Unit 35 — owner response packet T2/T3/T4/T6 source-evidence audit.
+DONE: Unit 36 — owner decision-prompt and grouped-dependency audit.
 
-Repository: marcelosofficial-ctrl/PocketCode-; branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Unit began from Unit 34 HEAD `289ce6422a42f7c5751b56c2a213e2867c395e5e`; packet update commit `d5cac6381077c6f84065a8a6cf9414c720478a30`. Issue #1 remains OPEN; seven acceptance criteria unchecked; zero comments.
+Repository: marcelosofficial-ctrl/PocketCode-; branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Unit began at verified Unit 35 HEAD `c1e8305ba88e3ad658e124c3b3458f78f6c83cfa`. Owner packet correction commit: `4c26c0707e50ae2353b11ff4a4763e3784fe2d7b`.
 
-Updated only Section C of `AI_COLLAB/ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md`:
-- Named lower-level new-attempt authorization test; distinguished it from coordinator initial reserve/replay/repair tests and noted coordinator cannot accept/forward authorization.
-- Clarified same-attempt transport retry is not explicit rerun/new-attempt coverage.
-- Named receiver duplicate/conflict tests and confirmed EffectId-only input (no AttemptId).
-- Named direct-store digest/legacy tests; coordinator cannot forward the digest and no reservation-to-receipt comparison exists.
-- Named receipt predecessor/fork tests; scope is same-effect/same-attempt revision, not cross-attempt correction parentage.
+Compared all five packet prompts and grouped clarifications with the decision register, interoperability contract and T1–T9 specification. The individual prompts cover the required semantic choices, sub-questions, authorities and test dependencies. Corrected two related grouped-section defects: shorthand D-01..05 references became canonical D-INT-01..05; and wording that implied new attempts become current only after selection was replaced with an explicit separation between D-INT-02 attempt identity/authority and D-INT-03 currentness timing. This preserves D-INT-03 option A (current at reservation commit) without selecting it.
 
-Packet re-fetched at 1,466 words (<1,500). All A/B/C options, grouped decisions, owner prompts, authorization boundaries and blocked statuses preserved. D-INT-01..05 OPEN; T2/T3/T4/T6 BLOCKED. Issue #1 OPEN, seven acceptance criteria unchecked, zero comments. No contract/register/spec/source/test/ID/PR changes. Tests/CI/device/host execution NOT RUN.
+Packet re-fetched at 1,482 words (<1,500). D-INT-01..05 remain OPEN; T1–T9 dependencies/statuses unchanged. Issue #1 OPEN; seven acceptance criteria unchecked; zero comments. No owner choice inferred; no contract/register/spec/source/test/ID/PR edits. Tests/CI/device/host execution NOT RUN.
 
-Next: Unit 36 — source-only audit the five owner decision prompts and grouped clarifications against the decision register, interoperability contract and T1–T9 specification; correct only demonstrated packet omissions/ambiguities, preserve all gates and permissions, no execution.
+Next: Unit 37 — audit the decision/evidence traceability matrix against the decision register, contract, T1–T9 specification and corrected owner packet; fix only demonstrated dependency/status inconsistencies, preserve all gates and IDs, no execution.
