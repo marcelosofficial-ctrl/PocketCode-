@@ -94,10 +94,20 @@ Packet update commit: 0dfeeb52d226b6fff25a3c18710d287ecded2af9; INDEX descriptio
 
 D-INT-01..05 remain OPEN. T1–T7 remain BLOCKED on recorded prerequisites; T8 golden assertions BLOCKED; T9 existing coverage preserved and extensions BLOCKED. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
 
-## Next unit — Unit 32
+## Completed — Unit 32: coordinator/receiver composition test-coverage audit
 
-Perform a narrowly scoped, source-only test-coverage delta audit for the three newly explicit coordinator/receiver seams:
-- Check whether focused tests exercise coordinator-level authorized new-attempt behavior (not just lower-level store authorization).
-- Check whether receiver tests establish EffectId-only idempotency and the implications for a later AttemptId/correction decision without assuming desired policy.
-- Check whether coordinator receipt creation can carry the optional manifest digest, versus direct receipt-store tests; distinguish tested optional digest behavior from untested reservation binding.
-Map each exact existing test to T2/T3/T4/T6 and D-INT-01/02; identify only genuinely missing composition assertions, avoid duplicate coverage, and state why each remains BLOCKED pending owner decisions. Do not edit tests, code, contract, decision register, T1–T9, D-statuses or canonical IDs; do not infer policy or execute tests. If a new test would encode an unanswered semantic choice, explicitly defer it. Create a compact source-only audit artifact, index it, and update continuity files; keep INDEX ≤1,200 words and START_HERE ≤1,500. Verify final branch and issue status.
+Created and indexed `AI_COLLAB/ISSUE1_COORDINATOR_RECEIVER_COMPOSITION_TEST_COVERAGE_AUDIT_20261204.md` (983 words). Audited exact source/test blobs at HEAD `1741590f`: fake coordinator/outbox and tests, result receipt store/tests, request-manifest receipt tests and manifest builder.
+
+Findings:
+- Lower-level new-attempt authorization is tested in `test_effect_id_new_attempt_requires_terminal_and_explicit_authorization`; coordinator initial reservation/replay/repair is tested, but `FakeCoordinator.reserve` has no authorization parameter. No coordinator-level authorized-new-attempt composition test exists.
+- Receiver same-EffectId/same-fingerprint duplicate and changed-fingerprint conflict are already tested. `consume` has no AttemptId parameter, so cross-attempt behavior cannot be asserted without D-INT-02 identity-scope policy.
+- Direct receipt-store tests cover omitted-digest legacy shape, digest binding, changed-source digest and malformed digest. Coordinator receipt creation does not accept/forward the digest; no reservation-to-receipt manifest comparison exists.
+- T2/T3/T4/T6 coverage and dependencies are mapped precisely. No new assertion is safe before D-INT-01/02 decisions; duplicate lower-level tests are not proposed.
+
+Audit commit: e356027f73a62be952e7146a045d7a72b3221509; INDEX commit: f2aaa0d8b17b5563598947c3465317d1928e573a (INDEX 1,196 words). No source, test, contract, decision-register, T1–T9, D-status, canonical ID or PR changes. Tests/CI/device/host execution NOT RUN.
+
+D-INT-01..05 remain OPEN. T1–T7 remain BLOCKED on recorded prerequisites; T8 golden assertions BLOCKED; T9 existing coverage preserved and extensions BLOCKED. Issue #1 OPEN; seven acceptance criteria unchecked; C0 BLOCKED / INCOMPLETE.
+
+## Next unit — Unit 33
+
+Update the existing conformance-gap inventory's T2/T3/T4/T6 **existing-test map only** using Unit 32's exact findings. Distinguish lower-level store authorization from coordinator composition, tested EffectId-only receiver behavior from unresolved cross-attempt policy, and direct receipt-store digest coverage from missing coordinator forwarding/reservation comparison. Preserve all blocked statuses and owner-decision prerequisites. Do not edit code/tests, the normative T1–T9 specification, decision register, IDs or PRs; do not run tests. Verify the inventory remains under 1,500 words, index references and continuity.
