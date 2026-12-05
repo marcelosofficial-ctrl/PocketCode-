@@ -77,12 +77,14 @@ Verified all five A/B/C prompts, subquestions, grouped dependencies, authorizati
 Audit D-INT-05's authenticated event-producer versus artifact-byte provenance boundary across source, tests and indexed evidence. Verify exactly which identities are authenticated at the model boundary, whether any test binds them to staged bytes, and what remains host-only. Preserve D-INT-01..05 and T9 scope; no implementation or execution.
 
 
-## Completed — Unit 48: D-INT-05 event-to-artifact provenance boundary
+## Completed — Unit 49: D-INT-05 cross-document consistency audit
 
-Traced active journal, artifact, receipt, grant and focused-test paths. EventJournal trusts an adapter-supplied AuthenticatedProducer value and validates fields/audience/source; it does not verify credentials. ArtifactInput has bytes and EffectId/AttemptId but no ExecutionId or producer. Receipt journal snapshots carry watermarks/conflict sequences, not a producer-to-byte link. Existing tests cover separate identity/replay and artifact integrity/association invariants, not their composition. T9 provenance remains BLOCKED; real host authentication, process binding and durable read-back UNKNOWN / NOT RUN. No code/tests or execution.
+Cross-checked contract, register, inventory, T1–T9 spec, owner packet, matrix and both provenance audits. Reconciled the release boundary: ResultReceiptStore returns an exact-key grant before rechecking freshness; the separate CAS model authenticates before idempotency lookup. Neither proves live authorization. Preserved the prior audit's receipt-head/digest tuple delta, D-INT-03 currentness separation, D-INT-05 provenance gate and all owner options. Updated six core documents, the Unit 48 audit, new cross-audit and INDEX. No code/tests or execution; NOT RUN.
 
-Audit: `ISSUE1_DINT05_EVENT_TO_ARTIFACT_PROVENANCE_AUDIT_20261205.md`.
+Audit: `ISSUE1_DINT05_CROSS_DOCUMENT_CONSISTENCY_AUDIT_20261205.md`.
 
-## Next unit — Unit 49
+Commits: `e027d03`, `6a16974`, `f57fb85`.
 
-Cross-audit D-INT-05 wording and T9/host-proof prerequisites across core docs; correct traceability drift only.
+## Next unit — Unit 50
+
+Audit T9 source/test overlap and provenance gaps; no implementation or execution.
