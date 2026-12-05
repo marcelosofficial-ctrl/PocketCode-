@@ -1,12 +1,12 @@
-DONE: Unit 50 — T9 source/test overlap and provenance audit.
+DONE: Unit 51 — D-INT-05 T9 evidence traceability reconciliation.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: `pocketcode-ai-workflow-director-research-2026-10-28`
-Unit start HEAD: `4a2531e0f1107c3e2ba08b31ed8305809b8ae4cd`
-Final HEAD: this atomic Unit 50 continuity commit; verify the live branch ref on resume.
+Unit start HEAD: `06497fcfdd5d70339c8f43e9834b1930d8d37571`
+Final HEAD: this atomic Unit 51 commit; verify live branch ref on resume.
 
-Audited artifact, receipt, journal and release-grant source/test paths and exact test methods. Existing integrity, membership, quarantine, object-version, release, fencing, outbox and transfer coverage is retained. No test binds authenticated producer identity to exact staged artifact bytes. AuthenticatedProducer is caller-supplied model data; ArtifactInput lacks ExecutionId/producer identity; receipt journal watermarks do not establish producer-to-byte provenance. No additional model assertion is justified before D-INT-05 owner decisions. Exact-attempt release mismatch is not D-INT-03 cross-attempt currentness.
+Rechecked active source/test blob pins for EventJournal, ResultReceiptStore and ReleaseGrantContractModel. Updated D-INT-05 matrix row with exact method-level evidence; owner packet facts 9–10 name artifact/receipt and producer-event test methods. Added/indexed Unit 51 evidence audit. Existing model coverage retained; no producer identity-to-exact-staged-bytes test exists. No new assertion justified before D-INT-05 owner choices. D-INT-03 cross-attempt currentness remains separate.
 
-Added `ISSUE1_DINT05_T9_SOURCE_TEST_OVERLAP_AUDIT_20261205.md`; updated T9 inventory method map and INDEX. No code/test/workflow/issue/PR changes. No tests, CI, device, host or live release actions; NOT RUN. Issue #1 OPEN; seven criteria unchecked; zero comments. D-INT-01..05 OPEN; C0 BLOCKED / INCOMPLETE. PRs #2/#3/#4 untouched. LOOP/CASE/D/OD identifiers preserved.
+Inspected `06497fc`: request-manifest digest display and two tests are a D-INT-04 follow-up, not T9. No policy inferred. No code/test/workflow/issue/PR edits. Tests, CI, device and host NOT RUN. Issue #1 OPEN; seven criteria unchecked; zero comments. D-INT-01..05 OPEN; C0 BLOCKED / INCOMPLETE. PRs #2/#3/#4 untouched.
 
-Next: Unit 51 — reconcile Unit 50 method-level T9 evidence into the D-INT decision/evidence matrix and owner response packet.
+Next: Unit 52 — reconcile D-INT-04 report source/test mapping and format-1 compatibility evidence.

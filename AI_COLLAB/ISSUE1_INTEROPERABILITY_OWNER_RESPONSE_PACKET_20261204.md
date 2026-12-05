@@ -88,18 +88,18 @@ Also decide read-back, partial-write/quarantine/version behavior and release fre
 
 ## C. Source-verifiable facts — no owner choice needed
 
-Current-source descriptions, not future rules:
+Current source only; not future rules:
 
-1. RequestManifest hashes source bytes and ordered named inputs; it has no schema/canonicalization version, entrypoint, runtime or policy revision, and retains no source bytes.
-2. FakeOutboxStore.reserve receives caller-supplied EffectId, AttemptId, fingerprint and request bytes; exact tuple replay returns the original reservation. Fingerprint is not recomputed from bytes or bound to a manifest.
-3. `FakeOutboxStore.reserve` requires a terminal predecessor and literal `True` for a new attempt (`test_effect_id_new_attempt_requires_terminal_and_explicit_authorization`). `FakeCoordinator.reserve` cannot accept/forward it; coordinator tests cover initial reserve/replay/repair only. The boolean is not authenticated user authorization.
-4. `decide_ambiguous_dispatch` reconciles an existing attempt; transport retry preserves that attempt. Same-attempt retry coverage is not an explicit rerun/new-attempt test.
-5. `FakeOutboxStore.consume` accepts EffectId, fingerprint and provider reference, not AttemptId. `test_duplicate_delivery_is_deduplicated` and `test_same_effect_with_changed_fingerprint_is_conflict` cover same-EffectId duplicate/conflict behavior.
-6. Receipt `request_manifest_sha256` is optional; `test_omitted_digest_keeps_the_old_receipt_shape`, `test_manifest_digest_is_bound_and_source_text_is_absent`, `test_changed_source_changes_the_receipt` and `test_bad_digest_is_rejected` cover direct-store behavior. `FakeCoordinator.create_result_receipt` cannot forward it; no reservation-to-receipt comparison exists.
-7. Receipt predecessor/fork tests (`test_revision_predecessor_must_match_effect_and_attempt`, `test_receipt_versions_must_extend_latest_without_forking`) enforce same-effect/same-attempt revision chains, not cross-attempt correction parentage. Projection helpers reject stale attempts/fences; no global currentness rule exists.
-8. `format_report` emits format 1 from a caller mapping. `publish_report` records caller-supplied outcome/time; exact bytes and receiver acknowledgement are not bound.
-9. `ArtifactInput` has bytes + EffectId/AttemptId but no ExecutionId/producer; `stage_artifact` hashes those supplied bytes. `EventJournal` separately accepts adapter-asserted `AuthenticatedProducer`; receipt journal snapshots carry only watermarks/conflict sequences. No source/test binds that producer to artifact bytes.
-10. `_validate_producer` checks dataclass fields/audience/source, not credentials; `credential_fingerprint` is not persisted in `JournalEvent`. Models are in-memory; real host authentication, process binding and durable read-back remain unproved.
+1. `RequestManifest` hashes source bytes and ordered named inputs; no schema version, entrypoint, runtime/policy identity or retained source bytes.
+2. `FakeOutboxStore.reserve` accepts caller IDs, fingerprint and request bytes; exact replay returns the reservation. It does not recompute a byte fingerprint or bind a manifest.
+3. Store new-attempt reservation requires terminal predecessor and literal `True` (`test_effect_id_new_attempt_requires_terminal_and_explicit_authorization`); coordinator cannot forward the flag. It is not authenticated user authorization.
+4. Dispatch reconciliation preserves an existing attempt; same-attempt transport retry is not an explicit new execution.
+5. Receiver consumption uses EffectId + fingerprint, not AttemptId; tests cover same-effect duplicate/conflict only.
+6. Receipt manifest digest is optional. Direct-store tests cover binding, changed source, legacy omission and invalid digest; coordinator cannot forward it or compare it with reservation.
+7. Receipt revisions are same-effect/same-attempt, not cross-attempt correction links. Projection rejects stale attempts/fences but defines no global current attempt.
+8. `format_report` emits format 1 from a caller mapping; publication records supplied outcome/time, not exact report bytes or acknowledgement.
+9. `ArtifactInput` has supplied bytes + EffectId/AttemptId, not ExecutionId/producer. `test_result_receipts.py` covers `test_stage_records_exact_digest_size_and_attempt`, `test_partial_write_is_quarantined`, `test_digest_mismatch_is_quarantined`, `test_receipt_binds_attempt_evidence_and_artifact_manifest`, `test_receipt_rejects_artifact_from_different_effect_with_same_attempt_id` and `test_receipt_rejects_mismatched_artifact_attempt`. No test joins producer identity to staged bytes.
+10. `EventJournal` accepts caller-supplied `AuthenticatedProducer`; `test_event_journal.py` covers `test_accepts_verified_authorized_producer`, `test_same_source_event_id_from_different_authenticated_producer_is_quarantined`, `test_same_source_event_id_cannot_be_replayed_across_attempt_scope` and `test_unverified_object_rejected`. `_validate_producer` does not verify credentials; fingerprint is not persisted. Release/CAS tests cover separate membership/version/replay/fence/outbox paths, not provenance.
 
 Correct factual statements by pointing to contrary source/evidence; they are not product-policy choices.
 

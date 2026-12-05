@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–49 DONE. Unit 50 next.
+Updated 2026-12-05; Units 21–51 DONE. Unit 52 next.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -82,17 +82,15 @@ See BOOT/STATE/CHECKPOINT for live repository and gate facts. Issue #1 open; PRs
 39. [DONE] Normalized all seven abbreviated D-01..D-05 references in the decision/evidence matrix to D-INT-01..05 after checking each mapping. Labels only; dependencies, semantics, OPEN/BLOCKED states and owner choices unchanged. Matrix 1,429 words; commit `17e54af1`; NOT RUN.
 40. [DONE] Cross-audited D-INT scope, dependencies and OPEN/BLOCKED status across register, contract, T1–T9 spec, owner packet and matrix. Corrected register-only T5/T6 sequencing, T4/T6 lineage attribution, D-INT-05 provenance scope and T8 baseline/golden distinction. No gate/owner choice changed; register 1,442 words; NOT RUN (commit `6a4a7b93`).
 41. [DONE] Audited T1–T9 inventory status/coverage against register, spec and matrix. T5=D-INT-03; T6=D-INT-01/02+T2; T4/T6 not D-INT-03. T8 baseline independent/not captured, golden acceptance D-INT-04 blocked. T9 integrity retained; currentness D-INT-03 and provenance D-INT-05 remain gated. Inventory 1,438 words; NOT RUN (`54b226e3`).
-42. [DONE] Packet audit reconciled T4/T5/T6/T8/T9 gates; no owner choices changed; NOT RUN (`c8deae96`).
-43. [DONE] Contract T1–T9 gate audit; D-INT-02/03, T6, T8/T9 boundaries clarified; NOT RUN (`83712ad5`).
-44. [DONE] Contract source mapping: 13 paths/blob prefixes verified; blob-SHA labels clarified; model/host boundary preserved; NOT RUN (`54813501`).
-45. [DONE] T1–T9 spec crosswalk: exact active test coverage and model/coordinator/host gaps; 1,465 words; NOT RUN (`7273c6a9`).
-46. [DONE] Audited D-INT matrix source/test references against active blobs and Unit 45 crosswalk; exact `scripts/` paths, test evidence and T1–T9 gates reconciled; matrix 1,429→1,438 words; NOT RUN.
-47. [DONE] Owner packet prompt/source audit; gates unchanged; NOT RUN.
+42. [DONE] Owner packet T4/T5/T6/T8/T9 gates reconciled; choices unchanged.
+43. [DONE] Contract T1–T9 gates/dependencies reconciled.
+44. [DONE] Verified 13 contract source paths/blob pins.
+45. [DONE] T1–T9 source/test crosswalk; host gaps preserved.
+46. [DONE] Matrix active source/test paths and gates audited.
+47. [DONE] Owner packet source/prompt audit; gates unchanged.
 
-48. [DONE] Event identity is not artifact-byte provenance; T9 provenance BLOCKED (audit).
-
-49. [DONE] Reconciled release replay, receipt-head digest gaps and T9/host-proof wording; no policy choice (audit).
-
-50. [DONE] T9 overlap audit retained integrity/release coverage; producer-to-bytes link absent. No new test before D-INT-05 owner choices; D-INT-03 and host proof remain separate. NOT RUN.
-
-51. [TODO] Reconcile Unit 50 T9 method-level evidence into the D-INT decision/evidence matrix and owner packet; preserve D-INT-03/05 boundaries, no owner choice or test execution.
+48. [DONE] Event producer identity is not artifact-byte provenance; T9 D-INT-05 gate.
+49. [DONE] Grant replay ordering and receipt-head/digest delta reconciled; owner policy unchanged.
+50. [DONE] T9 overlap retained model integrity/release coverage; producer-to-bytes link absent; NOT RUN.
+51. [DONE] Unit 51 added exact T9 method evidence to matrix/packet; gates unchanged (baseline 06497fc).
+52. [TODO] Audit D-INT-04 matrix/packet after 06497fc added the format-1 request-manifest line and report tests; infer no compatibility policy.
