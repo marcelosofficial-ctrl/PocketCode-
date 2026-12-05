@@ -18,4 +18,6 @@ No owner choice, format, migration, acknowledgement policy, verdict precedence o
 
 Commits in Unit 60: register and INDEX cross-document wording; then START_HERE/NEXT_TASK continuity; final CHECKPOINT commit records exact final HEAD.
 
+Final continuity reconciliation: NEXT_TASK records the intervening 7d8a2da source/test commit separately from Unit 60; the queue and checkpoint agree on Unit 61.
+
 Next: Unit 61 — cross-check T8 historical-source versus rendered-byte wording in the conformance inventory and decision/evidence matrix. Source-only; no byte capture or execution.

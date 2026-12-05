@@ -30,9 +30,17 @@ Source-only cross-check found stale/ambiguous references in the baseline, confor
 
 Reconciled D-INT-04/T8 wording in the owner response packet and decision register. Removed stale language implying the historical source inventory remained to be recorded or documented current formatter output. Both now distinguish historical source/blob pins from exact rendered bytes, which remain NOT CAPTURED. Golden acceptance remains BLOCKED pending owner approval. Audit: `ISSUE1_T8_OWNER_PACKET_REGISTER_WORDING_AUDIT_20261205.md`. A/B/C options, acknowledgement choice, T7/T8 gates, verdict precedence and CASE-04 unchanged. No formatter/tests or host/CI/device execution; NOT RUN.
 
-## Next unit — Unit 60
+## Recovered intervening commit before Unit 60
 
-Cross-check remaining D-INT-04/T8 references in the owner packet, decision register and INDEX for consistency with the historical source-only baseline and owner approval gate. Source-only; no rendered-byte capture, golden fixture, execution or owner-choice inference.
+After the Unit 59 checkpoint commit `bb22a55d34f9c1b55730cc561abb4139a5419bed`, branch HEAD advanced via `7d8a2da93c16b42104eacb9494d2145b9de3302a` (direct child). Its diff adds `report_fields(source, inputs)` in `scripts/request_manifest.py` and `scripts/test_report_fields.py` with two tests for digest forwarding/non-echo and changed-source digest. This is separate from Unit 59 and Unit 60; source/test execution and CI were NOT RUN in this review. The change is preserved, not rewritten or represented as validated.
+
+## Completed — Unit 60: D-INT-04/T8 owner-packet, register and INDEX cross-check
+
+Re-read every D-INT-04/T8 reference in the owner response packet, decision register and INDEX. The owner packet's A/B/C choices, consequences, unblocks, grouped evidence and source facts remain accurate: historical Git source pins are not rendered bytes; exact bytes remain NOT CAPTURED; golden acceptance is owner-gated. Corrected the register's remaining ambiguous phrase “A read-only format-1 baseline is independent” to say the historical source inventory is already recorded and is not rendered-byte evidence. Refreshed the INDEX owner-packet description to include Units 59–60. No owner packet edit was needed. D-INT-04 A/B/C remain unselected; T7/T8 gates unchanged; NOT RUN.
+
+## Next unit — Unit 61
+
+Cross-check the conformance inventory and decision/evidence matrix for T8 historical-source versus rendered-byte wording. Source-only; no byte capture, golden fixture, formatter/test execution or owner-choice inference.
 
 ## Resume constraints
 

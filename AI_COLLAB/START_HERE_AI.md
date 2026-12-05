@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–60 DONE; next Unit 61.
+Updated 2026-12-05; Units 21–60 DONE; next Unit 61. Recovered 7d8a2da.
 
 ## Rules
 0. This file is active queue authority. Retry fresh GitHub reads; old blockers are not evidence.
