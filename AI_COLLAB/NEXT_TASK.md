@@ -67,3 +67,13 @@ Compared five decision scopes, prerequisites, status vocabulary and T1–T9 depe
 ## Next unit — Unit 41
 
 Audit the conformance gap test inventory's T1–T9 status and existing-versus-missing coverage against the reconciled decision register and evidence matrix. Focus on T5/T6 dependency boundaries and T8 baseline-versus-golden distinction. Update only demonstrable traceability/status wording; preserve test findings, owner gates and canonical IDs. No code/test execution or PR changes.
+
+## Completed — Unit 41: T1–T9 conformance inventory status and coverage audit
+
+Reconciled the inventory against the D-INT register, deterministic test specification and decision/evidence matrix. Added an explicit T1–T9 disposition table and corrected dependency boundaries: T5 is D-INT-03; T6 is D-INT-01/02 plus T2 reservation; T4/T6 are not D-INT-03 currentness dependants. Separated T8's independent read-only format-1 baseline (not captured) from owner-gated golden acceptance. T9 existing integrity coverage remains intact; cross-attempt currentness and provenance extensions retain D-INT-03 and D-INT-05 gates respectively. Existing tests/findings and owner choices preserved. Inventory 1,438 words; no test/code execution. NOT RUN.
+
+Inventory commit: `54b226e32b1f250e39e21ee94d433f1609a494e9`; INDEX commit: `618346d9479d5ca51273267a2894697950736559`.
+
+## Next unit — Unit 42
+
+Audit the owner response packet's T1–T9 dependency/status wording against the updated inventory, decision register, deterministic test spec and evidence matrix. Preserve all D-INT-01..05 choices, grouped prompts, authorization limits and canonical IDs. Correct only demonstrable traceability wording; no owner choice inference, code/test execution or PR changes.
