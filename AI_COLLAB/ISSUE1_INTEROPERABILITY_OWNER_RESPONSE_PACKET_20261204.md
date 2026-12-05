@@ -2,11 +2,11 @@
 
 **Date:** 2026-12-04  
 **Status:** Prepared for owner review. D-INT-01..05 remain OPEN; no choice or authorization is inferred.  
-**Purpose:** Obtain semantic decisions needed to unblock the smallest safe model-test slice. No architecture selection or implementation, test execution, migration, host/provider/runtime/storage/transport work, live proof or spend is authorized.
+**Purpose:** Obtain owner semantics for the smallest safe model-test slice; no implementation, execution, migration, architecture selection, live proof or spend is authorized.
 
 ## How to answer
 
-Choose an option for each decision or write **UNKNOWN / defer**. Deferred answers leave dependent work BLOCKED. If none fits, state the intended rule. Silence is not consent.
+Choose an option or write **UNKNOWN / defer**; deferred answers leave dependent work BLOCKED. If none fits, state the rule. Silence is not consent.
 
 ## A. Decisions requiring owner judgment
 
@@ -20,7 +20,7 @@ Choose an option for each decision or write **UNKNOWN / defer**. Deferred answer
 
 Also confirm canonical encoding/serialization version; input-order significance; logical-name normalization, case and duplicate policy; empty source/input policy; and legacy-version interpretation. These cannot be inferred from current hashing.
 
-**Consequences:** A or B selects only the identity field scope; neither alone unblocks T1. T1 remains BLOCKED until every canonicalization item above, version behavior and legacy interpretation are answered and a versioned byte contract can be written. C likewise requires a complete field list. Preserve old receipt fingerprints unless migration is separately approved.
+**Consequences:** A/B selects only field scope; T1 remains BLOCKED until all canonicalization, version and legacy rules above form a versioned byte contract. C needs a complete field list. Preserve old receipt fingerprints absent separate migration approval.
 
 **Unblocks:** T1, then manifest identity portions of T2/T6 and changed-request comparisons in T3/T4.
 
@@ -34,7 +34,7 @@ Also confirm canonical encoding/serialization version; input-order significance;
 
 For every option, confirm transport redelivery after lost acknowledgement reuses the reserved attempt and exact immutable request; an explicitly user-authorized new execution gets a distinct attempt even for identical bytes. Specify command-to-effect cardinality (including whether one command can contain multiple effects), who records authorization and allocates each identity, and what durable reservation source is authoritative. A provider task ID is not that authority.
 
-**Consequences:** A preserves effect scope; B creates a new effect/idempotency boundary; C needs a transition table. decide_ambiguous_dispatch remains a same-attempt reconciliation helper, never an allocator. Receipt predecessors remain same-effect/same-attempt only.
+**Consequences:** A preserves effect scope; B creates a new idempotency boundary; C needs a transition table. Reconciliation remains same-attempt, never an allocator; receipt predecessors stay same-effect/same-attempt.
 
 **Unblocks:** only after all identity/authority sub-questions are answered: T2 reservation, T3 redelivery versus rerun, T4 correction lineage, then T6 receipt binding. Choosing A/B without those details leaves the affected tests BLOCKED.
 
@@ -90,22 +90,24 @@ Also decide who performs read-back verification, partial-write/quarantine/object
 
 Current-source descriptions, not future rules:
 
-1. RequestManifest hashes source bytes and ordered named inputs; it lacks schema/canonicalization version, entrypoint, runtime and policy revision, and does not retain source bytes.
-2. Receipt manifest digest is optional; omission preserves legacy fingerprints.
-3. decide_ambiguous_dispatch reconciles an existing attempt; it does not allocate a new authorized attempt.
-4. Receipt revisions are append-only in-memory; predecessors must belong to the same effect and attempt.
-5. Projection helpers reject stale/mismatched expected attempts/fences; no global cross-attempt current pointer/promotion rule exists.
-6. format_report emits format 1 from a caller mapping. publish_report records caller-supplied outcome/time; exact rendered bytes and receiver acknowledgement are not bound.
-7. Artifact model tests cover digest/length, object version, receipt membership, attempt association, quarantine and release constraints. Caller metadata/digest does not authenticate producer process.
-8. Models are in-memory; they do not prove durable atomic reservation, authenticated host identity, provider behavior or external containment.
+1. RequestManifest hashes source bytes and ordered named inputs; it has no schema/canonicalization version, entrypoint, runtime or policy revision, and retains no source bytes.
+2. FakeOutboxStore.reserve receives caller-supplied EffectId, AttemptId, fingerprint and request bytes. Exact tuple replay returns the original reservation; the fingerprint is not recomputed from bytes or bound to a manifest.
+3. The store's new-attempt path requires a terminal predecessor and literal `True`; FakeCoordinator.reserve does not expose/forward that flag. The boolean is a model input, not authenticated user authorization.
+4. decide_ambiguous_dispatch reconciles an existing attempt; safe transport retry preserves its identity and does not allocate or authorize a new attempt.
+5. FakeOutboxStore.consume accepts EffectId, fingerprint and provider reference, with no AttemptId. Its receiver receipt is keyed by EffectId: same fingerprint is duplicate; changed fingerprint conflicts.
+6. Receipt `request_manifest_sha256` is optional; omission preserves legacy fingerprints. FakeCoordinator.create_result_receipt does not accept or forward this field, and no reservation-to-receipt digest comparison occurs.
+7. Receipt revisions are append-only in-memory; predecessors must belong to the same effect and attempt. Projection helpers reject stale/mismatched expected attempts/fences; no global cross-attempt current pointer/promotion rule exists.
+8. format_report emits format 1 from a caller mapping. publish_report records caller-supplied outcome/time; exact rendered bytes and receiver acknowledgement are not bound.
+9. Artifact model tests cover digest/length, object version, receipt membership, attempt association, quarantine and release constraints. Caller metadata/digest does not authenticate the producer process.
+10. Models are in-memory; they do not prove durable atomic reservation, authenticated host identity, provider behavior or external containment.
 
 Correct factual statements by pointing to contrary source/evidence; they are not product-policy choices.
 
 ## D. What an answer authorizes — and what it does not
 
-After answers, the next desk step is to update the conceptual contract/register with selected semantics and compatibility implications, then refine minimal tests in dependency order. A choice alone does **not** authorize code/test edits or execution, schema freeze, migration, adapter/host work, device probes, provider/runtime/storage/transport selection, accounts, deployment or spend. Seek separate approval.
+After answers, update the conceptual contract/register and refine tests in dependency order. Choices do **not** authorize code/test edits or execution, schema freeze, migration, adapter/host/device work, stack selection, accounts, deployment or spend; seek separate approval.
 
-Until then preserve current behavior, mark dependent tests BLOCKED/UNKNOWN, retain format 1 and legacy receipt omission, and keep Issue #1 OPEN. Model tests cannot establish producer authentication, durable storage, actual process termination, external containment, clipboard behavior or receiver acknowledgement.
+Until then preserve behavior, BLOCKED/UNKNOWN tests, format 1, legacy receipt omission and open Issue #1. Model tests cannot prove producer authentication, durable storage, process termination, containment, clipboard behavior or receiver acknowledgement.
 
 ## E. Owner reply template
 
@@ -117,4 +119,4 @@ Until then preserve current behavior, mark dependent tests BLOCKED/UNKNOWN, reta
 - Grouped clarifications:
 - Separate authorization requested: none unless explicitly named.
 
-**Disposition:** decision aid only; no choices or permission granted. A selected A/B option is not sufficient by itself where the additional sub-questions above remain unanswered; dependent T-cases stay BLOCKED until their full prerequisites are explicit. D-INT-01..05 and Issue #1 remain OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
+**Disposition:** decision aid only; no choices or permission granted. A/B alone is insufficient while sub-questions remain unanswered; dependent T-cases stay BLOCKED. D-INT-01..05 and Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
