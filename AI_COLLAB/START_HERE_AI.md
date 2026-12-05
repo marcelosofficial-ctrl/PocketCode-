@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–48 DONE. Unit 49 next.
+Updated 2026-12-05; Units 21–49 DONE. Unit 50 next.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -90,6 +90,8 @@ Updated 2026-12-05; Units 21–48 DONE. Unit 49 next.
 46. [DONE] Audited D-INT matrix source/test references against active blobs and Unit 45 crosswalk; exact `scripts/` paths, test evidence and T1–T9 gates reconciled; matrix 1,429→1,438 words; NOT RUN.
 47. [DONE] Owner packet prompt/source audit; gates unchanged; NOT RUN.
 
-48. [DONE] Audited event identity, artifact staging and receipt linkage; no producer-to-byte proof. T9 provenance BLOCKED; NOT RUN (audit file).
+48. [DONE] Event identity is not artifact-byte provenance; T9 provenance BLOCKED (audit).
 
-49. [TODO] Cross-audit D-INT-05 trust-boundary wording and T9/host-proof prerequisites across core docs. No owner choice or implementation.
+49. [DONE] Reconciled release replay, receipt-head digest gaps and T9/host-proof wording; no policy choice (audit).
+
+50. [TODO] Audit T9 source/test overlap and provenance gaps; no implementation or execution.
