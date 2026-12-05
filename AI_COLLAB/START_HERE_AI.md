@@ -94,5 +94,5 @@ Updated 2026-12-05; Units 21–57 DONE. Unit 58 next.
 54. [DONE] Publication audit: only store definition + test callers; attempt idempotency exists, payload bytes/revision and receiver acknowledgement do not. T7 BLOCKED; NOT RUN (`661e058e`).
 55. [DONE] Reconciled Unit 54 findings across D-INT-04 owner packet, matrix and T7/T8 inventory; gates preserved (`83c2d1ec`). NOT RUN.
 56. [DONE] Cross-checked D-INT-04 contract/register against packet, matrix, inventory and T8 baseline; clarified proposal wording only. D-INT-04 OPEN; T7 BLOCKED; T8 exact bytes NOT CAPTURED/golden BLOCKED. NOT RUN.
-57. [DONE] Revalidated T8 historical pins: all three exact at baseline commit `1b0e8fa`; formatter/test drift introduced by `06497fc`, spec crosswalk drift by `7273c6a`. Historical baseline remains a snapshot, not current-branch compatibility proof. No execution/golden capture/gate change; NOT RUN.
-58. [TODO] Source-only review T8 baseline and active inventory/decision docs for claims conflating historical format-1 snapshot with current output or normative compatibility approval. Record exact stale/misaligned claims only; preserve historical pins and owner gates.
+57. [DONE] T8 pins match historical commit `1b0e8fa`; formatter/tests drift at `06497fc`, spec at `7273c6a`. Snapshot is not current compatibility proof; NOT RUN.
+58. [TODO] Audit T8 references for conflation of historical snapshot, current output and normative compatibility approval. Source-only; preserve pins and gates.
