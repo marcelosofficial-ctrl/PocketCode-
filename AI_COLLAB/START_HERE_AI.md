@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–60 DONE; next Unit 61. Recovered 7d8a2da.
+Updated 2026-12-05; Units 21–61 DONE; next Unit 62.
 
 ## Rules
 0. This file is active queue authority. Retry fresh GitHub reads; old blockers are not evidence.
@@ -95,7 +95,8 @@ Updated 2026-12-05; Units 21–60 DONE; next Unit 61. Recovered 7d8a2da.
 55. [DONE] Reconciled Unit 54 findings across D-INT-04 owner packet, matrix and T7/T8 inventory; gates preserved (`83c2d1ec`). NOT RUN.
 56. [DONE] D-INT-04 contract/register cross-check; proposal wording only. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. NOT RUN.
 57. [DONE] T8 pins match historical commit `1b0e8fa`; formatter/tests drift at `06497fc`, spec at `7273c6a`. Snapshot is not current compatibility proof; NOT RUN.
-58. [DONE] Corrected T8 historical/current wording across baseline, spec, inventory, matrix and contract; rendered bytes NOT CAPTURED; golden BLOCKED. NOT RUN.
-59. [DONE] Reconciled owner packet/register: historical source inventory recorded; rendered bytes NOT CAPTURED; golden BLOCKED. D-INT-04 choices/gates unchanged; NOT RUN.
-60. [DONE] Cross-checked D-INT-04/T8 packet/register/INDEX: historical inventory recorded; rendered bytes NOT CAPTURED; gate unchanged; NOT RUN.
-61. [TODO] Audit T8 source/rendered-byte wording in conformance inventory/matrix; source-only; owner gate preserved.
+58. [DONE] T8 historical/current wording aligned across baseline/spec/inventory/matrix/contract; bytes NOT CAPTURED; golden BLOCKED.
+59. [DONE] Owner packet/register reconciled; source recorded, bytes NOT CAPTURED; choices/gates unchanged.
+60. [DONE] D-INT-04/T8 packet/register/INDEX cross-check; source/bytes distinction and gate preserved.
+61. [DONE] T8 conformance inventory/matrix audited; dependency wording corrected; source/bytes distinction and gate preserved; NOT RUN.
+62. [TODO] Cross-check T8 historical baseline and deterministic test specification; preserve pins and owner gate; source-only.
