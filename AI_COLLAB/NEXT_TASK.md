@@ -42,9 +42,13 @@ Re-read every D-INT-04/T8 reference in the owner response packet, decision regis
 
 Cross-checked all T8 references in the conformance inventory and decision/evidence matrix against the historical pins, Units 57–60 audits, owner packet and register. Corrected the inventory dependency boundary so D-INT-04 is explicitly not a gate on recording the already-established historical source inventory; it continues to gate T7 and T8 golden compatibility assertions. The T8 row and matrix D-INT-04/dependency/disposition passages already distinguish historical source pins/current source delta from exact rendered bytes, and retain the owner approval gate; no other edits required. Audit: `ISSUE1_T8_CONFORMANCE_MATRIX_WORDING_AUDIT_20261205.md`. D-INT-04 A/B/C unselected; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED; NOT RUN.
 
-## Next unit — Unit 62
+## Completed — Unit 62: T8 historical baseline and deterministic test-spec cross-check
 
-Cross-check T8 wording in the historical source baseline and deterministic test specification. Preserve historical pins and owner approval gate; source-only, no rendered-byte capture, golden fixture or formatter/test execution.
+Clarified that the formatter/test descriptions in the baseline refer to the pinned historical revision. Corrected the deterministic spec's active T8 formatter/test blob prefixes to the blobs fetched at branch HEAD; historical pins remain unchanged. The spec's owner-approval and separate-authorization gates already align; no further wording change needed. Exact rendered bytes NOT CAPTURED; golden acceptance BLOCKED; D-INT-04 choices unchanged. No formatter/tests, CI, device or host execution; NOT RUN.
+
+## Next unit — Unit 63
+
+Audit the active formatter/test source delta against the historical T8 pins and deterministic T8 assertions; source-only, no execution or golden capture.
 
 ## Resume constraints
 

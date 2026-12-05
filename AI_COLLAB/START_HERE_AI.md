@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–61 DONE; next Unit 62.
+Updated 2026-12-05; Units 21–62 DONE; next Unit 63.
 
 ## Rules
 0. This file is active queue authority. Retry fresh GitHub reads; old blockers are not evidence.
@@ -7,7 +7,7 @@ Updated 2026-12-05; Units 21–61 DONE; next Unit 62.
 2. One unit per continue; max 6 commits, 3 files/~400 lines and 25 calls. Read dependencies. Docs/tests only unless specified.
 3. No preliminary checkpoint. Finish work, then final commit updates CHECKPOINT and this file (DONE + run ID/SHA). Next continue starts the next TODO.
 4. Never claim CI passed without a run id. Tags: VERIFIED / INFERRED / UNKNOWN / NOT RUN.
-5. Not handing off is not failure. Never use a coding workspace; empty sources/ and .codex/.chatgpt-projects are not this repo. Use GitHub. Retry failed writes once, then Contents API and verify branch. Missing-file 404 is not a stop. Never message another chat.
+5. Use GitHub only; never hand off or message another chat. Empty sources/ and .codex/.chatgpt-projects are not the repo. Retry failed writes once, then Contents API; verify branch. Missing-file 404 is not a stop.
 6. No threading, locks or re-entrancy. Do not modify draft PRs #2, #3 or #4. Never rewrite a file over 1,500 words. This repo is public: no private data.
 7. Finish before replying; up to 40 lines after commit.
 8. Finish the first unfinished unit, including uncommitted DOING. Never message another chat or tell one to stop.
@@ -90,13 +90,14 @@ Updated 2026-12-05; Units 21–61 DONE; next Unit 62.
 50. [DONE] T9 overlap retained model integrity/release coverage; producer-to-bytes link absent; NOT RUN.
 51. [DONE] Exact T9 method evidence reconciled in matrix/packet; gates unchanged.
 52. [DONE] D-INT-04 manifest-line source/test delta reconciled across matrix, packet, inventory and T8 baseline; exact bytes NOT CAPTURED, T7/T8 golden gates unchanged; audit indexed (baseline b8198e370e1ce0bd55e27e3b0ff7bea17cbcde1f).
-53. [DONE] Manifest→receipt→report trace: coordinator omits optional digest; formatter accepts mapping, not receipt; tests are helper-only. No end-to-end path (Unit 53 audit; NOT RUN).
-54. [DONE] Publication audit: only store definition + test callers; attempt idempotency exists, payload bytes/revision and receiver acknowledgement do not. T7 BLOCKED; NOT RUN (`661e058e`).
-55. [DONE] Reconciled Unit 54 findings across D-INT-04 owner packet, matrix and T7/T8 inventory; gates preserved (`83c2d1ec`). NOT RUN.
-56. [DONE] D-INT-04 contract/register cross-check; proposal wording only. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. NOT RUN.
-57. [DONE] T8 pins match historical commit `1b0e8fa`; formatter/tests drift at `06497fc`, spec at `7273c6a`. Snapshot is not current compatibility proof; NOT RUN.
+53. [DONE] Manifest→receipt→report: coordinator omits optional digest; formatter accepts mappings, not receipts; tests helper-only. No end-to-end path; NOT RUN.
+54. [DONE] Publication audit: store definition + test callers only; attempt idempotency exists, payload identity/receiver acknowledgement do not. T7 BLOCKED; NOT RUN (`661e058e`).
+55. [DONE] Reconciled Unit 54 across owner packet, matrix and T7/T8 inventory; gates preserved (`83c2d1ec`). NOT RUN.
+56. [DONE] D-INT-04 contract/register cross-check; proposal wording only; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. NOT RUN.
+57. [DONE] T8 pins match `1b0e8fa`; formatter/tests drift at `06497fc`, spec at `7273c6a`; snapshot is not current compatibility proof; NOT RUN.
 58. [DONE] T8 historical/current wording aligned across baseline/spec/inventory/matrix/contract; bytes NOT CAPTURED; golden BLOCKED.
-59. [DONE] Owner packet/register reconciled; source recorded, bytes NOT CAPTURED; choices/gates unchanged.
-60. [DONE] D-INT-04/T8 packet/register/INDEX cross-check; source/bytes distinction and gate preserved.
-61. [DONE] T8 conformance inventory/matrix audited; dependency wording corrected; source/bytes distinction and gate preserved; NOT RUN.
-62. [TODO] Cross-check T8 historical baseline and deterministic test specification; preserve pins and owner gate; source-only.
+59. [DONE] Owner packet/register reconciled; source recorded, bytes NOT CAPTURED; gates unchanged.
+60. [DONE] D-INT-04/T8 packet/register/INDEX cross-check; source/bytes distinction preserved.
+61. [DONE] T8 inventory/matrix audited; D-INT-04 does not gate recording historical pins; T7/T8 golden gates preserved; NOT RUN.
+62. [DONE] T8 baseline/spec cross-checked. Corrected historical/current wording and stale active blob prefixes; historical pins unchanged; bytes NOT CAPTURED; golden BLOCKED; NOT RUN.
+63. [TODO] Audit active formatter/test source delta against historical T8 pins and deterministic assertions; source-only, no execution or golden capture.
