@@ -1,19 +1,21 @@
-DONE: Unit 59 — T8 owner packet and decision-register wording audit.
+DONE: Unit 60 — D-INT-04/T8 owner-packet, register and INDEX cross-check.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Starting HEAD: 62858c7861d142e94e993a9745abc14ae5d0709d
-Content/audit commit: 08796677176046b36213c0e547501166cf7a000c
-Historical T8 baseline commit: 1b0e8fa422a290a62989d60bfeb610ec8a788d4b
+Unit 59 checkpoint HEAD: bb22a55d34f9c1b55730cc561abb4139a5419bed
+Recovered intervening commit: 7d8a2da93c16b42104eacb9494d2145b9de3302a (direct child of Unit 59 checkpoint)
+Unit 60 starting HEAD: 7d8a2da93c16b42104eacb9494d2145b9de3302a
 
-Source-only cross-check corrected:
-- Decision register dependency item 4: historical T8 source inventory is recorded; rendered bytes remain NOT CAPTURED.
-- Owner response packet D-INT-04 consequences: historical source/blob pins and Unit 52's 06497fc source delta are not formatter execution, current output bytes or compatibility approval.
-- Owner response packet D-INT-04 unblocks: historical inventory is recorded; rendered bytes remain NOT CAPTURED; golden acceptance remains BLOCKED pending owner approval.
-- Owner response packet grouped evidence/report statement: D-INT-04 gates T7 and T8 golden assertions, not the already-recorded historical source inventory.
+Recovery: inspected the intervening source/test diff. It adds report_fields(source, inputs) to request_manifest.py and a new test_report_fields.py with two tests for digest forwarding/non-echo and changed-source digest. This is not part of Unit 59 or Unit 60. It was preserved without execution; tests/CI NOT RUN and no pass claim is made.
 
-Added/indexed ISSUE1_T8_OWNER_PACKET_REGISTER_WORDING_AUDIT_20261205.md (366 words). D-INT-04 A/B/C remain unselected. T7 remains BLOCKED on receipt projection/serialization/bounds/key scope. T8 exact rendered bytes NOT CAPTURED; golden acceptance BLOCKED pending owner-approved target. D-INT-01..05 OPEN; Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
+Unit 60 findings:
+- Owner response packet D-INT-04 A/B/C choices, consequences, unblocks, grouped evidence and source facts remain aligned. Historical Git source pins are not rendered bytes; exact rendered bytes remain NOT CAPTURED; golden acceptance remains BLOCKED pending owner approval. No owner-packet edit required.
+- Corrected the decision register's remaining ambiguous “A read-only format-1 baseline is independent” wording: the historical source inventory is already recorded independently and is not rendered-byte evidence.
+- Updated INDEX owner-packet description to include Units 59–60 and the historical-source/rendered-byte distinction.
+- D-INT-04 A/B/C remain unselected. D-INT-01..05 OPEN; T7 BLOCKED; T8 exact bytes NOT CAPTURED and golden acceptance BLOCKED; Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
 
-No owner choice, format, migration, acknowledgement policy, verdict precedence or acceptance gate changed. No source pins refreshed, rendered bytes captured, formatter/tests executed, or golden fixtures created. No code/tests/workflows/issues/PRs changed. CI/device/host NOT RUN. PR #2/#3/#4 untouched. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13.
+No owner choice, format, migration, acknowledgement policy, verdict precedence or gate changed. No source pins refreshed, rendered bytes captured, formatter/tests executed, golden fixtures created or runtime selected. No code/tests/workflows/issues/PRs changed by Unit 60. CI/device/host NOT RUN. PR #2/#3/#4 untouched. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13.
 
-Next: Unit 60 — cross-check remaining D-INT-04/T8 references in owner packet, decision register and INDEX. Source-only; preserve owner approval gates.
+Commits in Unit 60: register and INDEX cross-document wording; then START_HERE/NEXT_TASK continuity; final CHECKPOINT commit records exact final HEAD.
+
+Next: Unit 61 — cross-check T8 historical-source versus rendered-byte wording in the conformance inventory and decision/evidence matrix. Source-only; no byte capture or execution.
