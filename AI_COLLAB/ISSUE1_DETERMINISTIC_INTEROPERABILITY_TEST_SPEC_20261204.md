@@ -44,7 +44,7 @@ T1–T9 names above remain proposed. Current lower-level coverage and verified g
 - **T5:** `test_execution_projection.py` rejects stale attempt IDs; `test_fake_coordinator.py` checks stale-fence observations after same-attempt retry. Projection accepts one expected attempt; no cross-attempt current/history selector or reverse-completion policy.
 - **T6:** `test_request_manifest_receipt.py` covers optional digest binding, omission compatibility, changed-source binding and malformed digest rejection. `create_result_receipt` does not accept/forward that digest; coordinator reservation has no typed reserved-manifest binding. T2→T6 composition absent.
 - **T7:** `test_result_receipts.py` covers caller-supplied outcome, idempotency replay, changed-result conflict and destination-scoped keys. `publish_report` accepts receipt/destination/success/time/key, not exact rendered bytes, format, length or digest. `format_report` accepts an arbitrary mapping; exact payload-to-receipt binding absent.
-- **T8:** `test_report_contract.py` covers verdict precedence, simulated labeling, escaping and bounds. No exact format-1 golden-byte fixture; baseline capture and owner-gated golden assertions remain distinct.
+- **T8:** `test_report_contract.py` covers verdict precedence, simulated labeling, escaping and bounds. Historical source pins are recorded; exact rendered bytes are NOT CAPTURED and golden assertions remain owner-gated.
 - **T9:** `test_result_receipts.py`, `test_event_journal.py` and `test_release_grant_conformance.py` cover object digest/length, attempt/effect membership, quarantine, authorization, grant replay and event integrity. No authenticated producer-to-process provenance, durable host read-back or receiver proof.
 
 Active source/test pins (8-character Git blob-SHA prefixes): manifest `d4894137` / tests `e58becce`; outbox `bc31c2c2` / tests `a99bf569`; dispatch `165d141b` / tests `7bcfa95c`; coordinator `6d1b82b9` / tests `bbfb8461`; projection `f32237c8` / tests `cbd756cc`; receipts `fb35c47e` / manifest tests `e89733c2` / receipt tests `5ddf77b5`; report `2459137b` / tests `85109f05`; journal `e64d18be` / tests `d30d95e2`. Paths and prefixes match the active recursive tree. These are blob IDs, not commit IDs.
@@ -63,7 +63,7 @@ Each adapter/host claim needs separate authorization, target/build/environment, 
 2. Define minimal attempt/correction model for T2–T4; dispatch reconciliation remains a decision helper, not an identity allocator.
 3. Add T5 only after current-attempt semantics are explicit.
 4. Add T6 after reservation binding.
-5. Define payload/key contract before T7; capture T8 format-1 baseline before formatter changes.
+5. Define payload/key contract before T7; preserve historical T8 source pins. Exact rendered-byte fixtures require owner approval and separate authorization.
 6. Extend T9 only for verified gaps.
 7. Review traceability and adapter-only evidence separately.
 

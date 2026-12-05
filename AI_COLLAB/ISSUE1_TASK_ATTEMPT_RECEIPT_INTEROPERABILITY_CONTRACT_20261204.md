@@ -95,7 +95,7 @@ Publication is separate: report prepared → clipboard write requested → host-
 | CASE-16 | Reverse-order completions remain bound to own attempt | Host proof NOT RUN |
 | CASE-04 / OD-09..13 | Lifecycle, termination, policy, cleanup, artifact and client evidence stay distinct | Model/contract only; acceptance INCOMPLETE / NOT RUN |
 
-**T1–T9 disposition (design status, not execution):** T1 BLOCKED D-INT-01; T2 D-INT-01/02; T3/T4 D-INT-02; T5 D-INT-03; T6 D-INT-01/02 plus T2 (not D-INT-03); T7 D-INT-04; T8 read-only format-1 baseline independent/not captured, golden acceptance BLOCKED D-INT-04; T9 existing integrity coverage retained, cross-attempt currentness D-INT-03 and producer provenance D-INT-05. T1–T7 are BLOCKED; T9 extensions remain gated. No LOOP/CASE/OD meaning or report format 1 changes; format-2 migration remains separately gated.
+**T1–T9 disposition (design status, not execution):** T1 BLOCKED D-INT-01; T2 D-INT-01/02; T3/T4 D-INT-02; T5 D-INT-03; T6 D-INT-01/02 plus T2 (not D-INT-03); T7 D-INT-04; T8 historical source inventory recorded; exact rendered bytes NOT CAPTURED; golden acceptance BLOCKED D-INT-04; T9 existing integrity coverage retained, cross-attempt currentness D-INT-03 and producer provenance D-INT-05. T1–T7 are BLOCKED; T9 extensions remain gated. No LOOP/CASE/OD meaning or report format 1 changes; format-2 migration remains separately gated.
 
 ## 9. Source pins and disposition
 
