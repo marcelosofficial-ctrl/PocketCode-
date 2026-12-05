@@ -4,7 +4,7 @@ Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Completed — Units 26–35: source, composition and owner-packet evidence audits
 
-Units 26–30 audited D-INT-05 provenance, D-INT-03 currentness, D-INT-01 canonical manifest, D-INT-02 attempt authority and T1–T9 dependency/test duplication. Units 31/35/36 refined owner-packet source facts and prompts; Units 32–34 audited coordinator/receiver composition and T2/T3/T4/T6 evidence. Key verified gaps: coordinator reserve does not expose new-attempt authorization; receiver consume has no AttemptId; coordinator receipt creation cannot forward optional manifest digest; receipt predecessor tests remain same-effect/same-attempt. Lower-level coverage is not coordinator composition. Full source pins remain in the indexed audit documents. No owner decision, code/test edit or execution. D-INT-01..05 OPEN; tests/CI/device/host NOT RUN.
+Audits covered D-INT provenance/currentness/manifest/attempt authority, T1–T9 duplication, owner-packet facts/prompts, coordinator/receiver composition and T2/T3/T4/T6 evidence. Confirmed coordinator reserve lacks new-attempt authorization; receiver lacks AttemptId; coordinator receipt cannot forward manifest digest; receipt predecessors remain same-effect/same-attempt. Lower-level coverage is not coordinator composition. Source pins indexed; no owner choice, code/test change or execution. D-INT-01..05 OPEN; tests/CI/device/host NOT RUN.
 
 ## Completed — Unit 36–41: decision-prompt and dependency reconciliation
 
