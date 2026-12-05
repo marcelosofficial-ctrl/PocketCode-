@@ -65,6 +65,23 @@ Findings: effect/attempt IDs, fingerprint and request bytes are caller-supplied;
 
 D-INT-02 remains OPEN. T2/T3/T4/T6 remain BLOCKED pending identity ownership, manifest semantics, rerun/correction authorization and lineage. No allocator, auth policy, cardinality or correction relation inferred. No code/tests/workflows/IDs changed; tests/CI/device/host execution NOT RUN.
 
-## Next unit — Unit 30
+## Completed — Unit 30: Units 26–29 owner-decision delta and manifest-binding cross-audit
 
-Perform a source-only cross-audit of the receipt reservation-to-manifest seam and the existing D-INT-01/D-INT-02 dependency documents, then produce a concise owner decision delta map (not a new owner answer). Reconcile Units 26–29 findings against the interoperability contract, D-INT decision register, T1–T9 spec, traceability matrix and owner response packet. Verify that each proposed test remains blocked for the right prerequisite, no source behavior was overstated, and no duplicate T9 assertion is proposed. Identify exact owner answer fields required to unblock T2/T3/T4/T6 and whether the current packet captures the newly confirmed coordinator-wrapper limitation and EffectId-only consumer idempotency. Do not edit contract semantics, decision statuses, test specs, source/tests, PRs or canonical IDs; do not infer answers or execute tests. Source/document audit only.
+Audited exact branch HEAD 478e478488be4b71c2505ad177f0e9f2cbbc8c08. Reconciled contract, D-INT register, T1–T9 spec, traceability matrix, owner response packet and packet audit against Units 26–29. Rechecked source blobs:
+- request_manifest.py d489413; test_request_manifest_receipt.py e89733c
+- result_receipts.py fb35c47; test_result_receipts.py 5ddf77b
+- fake_outbox.py bc31c2c; test_fake_outbox.py a99bf56
+- fake_coordinator.py 6d1b82b; test_fake_coordinator.py bbfb846
+- dispatch_reconciliation.py 165d141; test_dispatch_reconciliation.py 7bcfa95
+
+Created AI_COLLAB/ISSUE1_UNITS26_29_OWNER_DECISION_DELTA_AUDIT_20261204.md (source commit c5004f776c169d2492465396791d5a118f6c3518); INDEX entry commit 364282fc6dec01961037dccb86075dda61e1ad22.
+
+Verified cross-cutting gates: T1 requires D-01 canonical fields/version/encoding/name/legacy rules. T2 needs both D-01 stable manifest identity and D-02 command/effect/attempt allocation, authorization and reservation authority. T3 needs exact redelivery vs user-rerun and same-byte rerun rules. T4 needs correction parent/cardinality and prior evidence preservation. T6 needs authoritative reservation-to-receipt manifest comparison plus explicit legacy/missing-digest policy. T5/cross-attempt T9 depend on D-03. T7 depends on D-04; T8 read-only source capture is separable from normative golden assertions. T9 integrity/release coverage is already substantial; no duplicate matrix is justified; cross-attempt and producer-provenance extensions remain separately blocked on D-03/D-05.
+
+Additional exact seam: outbox reservation stores caller fingerprint and bytes, but no manifest digest or recomputation. Receipt store accepts optional syntactically valid manifest digest and fingerprints it, but does not compare it with a reservation. FakeCoordinator.create_result_receipt neither accepts nor forwards that optional digest. Owner packet C-source facts also omit (a) coordinator wrapper's lack of new_attempt_authorized, (b) consumer receipt dictionary keyed only by EffectId with fingerprint duplicate/conflict check and no AttemptId input, and (c) coordinator receipt wrapper's missing manifest-digest forwarding. These are factual packet gaps, not owner decisions.
+
+D-INT-01..05 remain OPEN; T1–T7 blocked per dependencies; T8 golden assertions blocked; T9 existing coverage preserved and extensions blocked. No packet/contract/spec/status/source/test/ID/PR edits; no owner answer inferred. Tests/CI/device/host NOT RUN.
+
+## Next unit — Unit 31
+
+Update the owner response packet's source-verifiable facts section to include the three Unit 30 findings: (1) FakeCoordinator.reserve does not expose FakeOutboxStore's new-attempt authorization parameter, (2) FakeOutboxStore.consume deduplicates by EffectId plus fingerprint with no AttemptId input, and (3) FakeCoordinator.create_result_receipt does not accept/forward request_manifest_sha256. Keep them explicitly factual, not owner-selected policy. Preserve all A/B/C choices, dependencies, compatibility guards and authorization limits. Keep packet under 1,500 words; verify INDEX reference, startup state and exact branch head. Do not alter contract, decision register, T1–T9, D-statuses, code/tests, IDs or execute tests. No owner decisions or permissions inferred.
