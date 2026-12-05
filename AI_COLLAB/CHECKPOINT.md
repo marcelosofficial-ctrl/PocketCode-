@@ -12,4 +12,4 @@ Clarified contract wording only: exact-byte identity remains owner-undecided; ac
 
 D-INT-01..05 OPEN; T7 BLOCKED; T8 golden BLOCKED; Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. No code/tests/workflows/issues/PRs changed. Tests/CI/device/host NOT RUN. PR #2/#3/#4 untouched.
 
-Next: Unit 57 — inspect remaining owner-gated Issue #1 backlog and identify the first useful source-only task that does not assume D-INT decisions, implementation authority or live proof.
+Next: Unit 57 — revalidate T8 format-1 baseline's historical formatter, test and specification blob pins against current-branch paths; source-only, no execution or gate change.

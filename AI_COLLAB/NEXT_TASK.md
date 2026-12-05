@@ -20,7 +20,7 @@ Cross-checked contract and decision register against owner packet, matrix, T1–
 
 ## Next unit — Unit 57
 
-Inspect remaining owner-gated Issue #1 backlog and identify the first useful source-only task that does not assume D-INT decisions, implementation authority or live proof. Preserve queue order and all owner gates.
+Revalidate T8 format-1 baseline's historical formatter, test and specification blob pins against current-branch paths. Record exact matches/drift only; do not execute formatter/tests or change golden/compatibility gates.
 
 ## Resume constraints
 

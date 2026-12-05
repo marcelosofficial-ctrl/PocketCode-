@@ -1,6 +1,6 @@
 # INDEX (map of PocketCode docs; target under 1,200 words)
 
- History: named/date only; verify first.
+ History: verify first.
 
 | Path | Purpose / status |
 |---|---|
