@@ -91,5 +91,5 @@ Updated 2026-12-05; Units 21–54 DONE. Unit 55 next.
 51. [DONE] Exact T9 method evidence reconciled in matrix/packet; gates unchanged.
 52. [DONE] D-INT-04 manifest-line source/test delta reconciled across matrix, packet, inventory and T8 baseline; exact bytes NOT CAPTURED, T7/T8 golden gates unchanged; audit indexed (baseline b8198e370e1ce0bd55e27e3b0ff7bea17cbcde1f).
 53. [DONE] Manifest→receipt→report trace: coordinator omits optional digest; formatter accepts mapping, not receipt; tests are helper-only. No end-to-end path (Unit 53 audit; NOT RUN).
-54. [DONE] Publication audit: only store definition + test callers; attempt idempotency exists, payload bytes/revision and receiver acknowledgement do not. T7 BLOCKED; NOT RUN.
+54. [DONE] Publication audit: only store definition + test callers; attempt idempotency exists, payload bytes/revision and receiver acknowledgement do not. T7 BLOCKED; NOT RUN (`661e058e`).
 55. [TODO] Reconcile publication/acknowledgement findings across D-INT-04 owner packet, matrix and T7/T8 inventory; preserve owner gates. No code/tests/policy.

@@ -1,3 +1,17 @@
+DONE: Unit 54 — exact-branch publication call-site and acknowledgement audit.
+
+Repository: marcelosofficial-ctrl/PocketCode-
+Branch: pocketcode-ai-workflow-director-research-2026-10-28
+Audited HEAD: 3080265ef034d93d6b9e52dc9a293d5dbc92fb09
+Unit 54 documentation commit: 661e058e1da109ade313743f98a28301001825e1.
+Checkpoint follow-up commit: pending final checkpoint commit.
+
+Findings: all 21 scripts Python files inspected. Only production publish_report occurrence is the ResultReceiptStore method; tests call it directly, including one fake-coordinator integration test. Publication idempotency is receipt+destination+key and outcome/time fingerprint. No report bytes, format, length/hash, receipt revision/digest or receiver acknowledgement crosses the API. format_report remains a separate mapping-to-string seam. T7 BLOCKED; T8 exact format-1 bytes/golden NOT CAPTURED. Audit: ISSUE1_DINT04_REPORT_PUBLICATION_ACK_AUDIT_20261205.md. No code/test/workflow/issue/PR changes; tests/CI/device/host NOT RUN.
+
+Next: Unit 55 — reconcile publication/acknowledgement findings across D-INT-04 owner packet, decision/evidence matrix and T7/T8 inventory; preserve owner gates.
+
+---
+
 DONE: Unit 53 — exact-branch manifest-to-receipt-to-report composition audit.
 
 Repository: marcelosofficial-ctrl/PocketCode-
