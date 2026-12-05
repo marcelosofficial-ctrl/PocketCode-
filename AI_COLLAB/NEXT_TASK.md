@@ -26,9 +26,13 @@ Verified all three historical pins exactly match the recursive Git tree at basel
 
 Source-only cross-check found stale/ambiguous references in the baseline, conformance inventory, decision/evidence matrix, deterministic test spec and conceptual contract. Clarified that historical source pins/source inventory are recorded, while exact rendered bytes remain NOT CAPTURED and golden acceptance remains BLOCKED pending owner approval. Audit: `ISSUE1_T8_HISTORICAL_CURRENT_COMPATIBILITY_WORDING_AUDIT_20261205.md`. Decision register/owner packet remain to be checked in Unit 59. No owner choice, format, migration, verdict or gate changed; NOT RUN.
 
-## Next unit — Unit 59
+## Completed — Unit 59: T8 owner packet/register wording audit
 
-Reconcile T8 wording in the owner response packet and decision register. Distinguish the recorded historical source inventory from rendered bytes and owner-approved compatibility; preserve D-INT-04 choices and all gates. Source-only; no golden capture or execution.
+Reconciled D-INT-04/T8 wording in the owner response packet and decision register. Removed stale language implying the historical source inventory remained to be recorded or documented current formatter output. Both now distinguish historical source/blob pins from exact rendered bytes, which remain NOT CAPTURED. Golden acceptance remains BLOCKED pending owner approval. Audit: `ISSUE1_T8_OWNER_PACKET_REGISTER_WORDING_AUDIT_20261205.md`. A/B/C options, acknowledgement choice, T7/T8 gates, verdict precedence and CASE-04 unchanged. No formatter/tests or host/CI/device execution; NOT RUN.
+
+## Next unit — Unit 60
+
+Cross-check remaining D-INT-04/T8 references in the owner packet, decision register and INDEX for consistency with the historical source-only baseline and owner approval gate. Source-only; no rendered-byte capture, golden fixture, execution or owner-choice inference.
 
 ## Resume constraints
 
