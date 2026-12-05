@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05 by ChatGPT; Units 21–39 DONE, Unit 40 queued. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-05 by ChatGPT; Units 21–40 DONE, Unit 41 queued. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -66,12 +66,13 @@ Updated 2026-12-05 by ChatGPT; Units 21–39 DONE, Unit 40 queued. Mandatory res
 25. [DONE] D-INT-04 audit `ISSUE1_DINT04_PUBLICATION_RECEIPT_SOURCE_AUDIT_20261204.md` (`e306c0f`): immutable receipt ID, destination/key and outcome/time fingerprint; no exact report-byte binding, host copy proof or recipient acknowledgement. T7 BLOCKED; NOT RUN.
 26. [DONE] D-INT-05 audit mapped artifact/receipt/quarantine/grant tests; authenticated producer provenance, read-back and receiver proof remain absent. T9 provenance/adapter proof BLOCKED; NOT RUN (`7788fe30`; INDEX `58a05c00`).
 
-27. [DONE — D-INT-03 current-attempt projection/history audit] Added/indexed `ISSUE1_DINT03_CURRENT_ATTEMPT_PROJECTION_HISTORY_AUDIT_20261204.md` (source `406b21c`; INDEX `97d9293`). FakeOutboxStore has a private in-memory per-effect active-attempt selector, but no owner-defined durable/user-facing currentness or cross-attempt history policy. Per-attempt stale ID/fence checks exist; reverse-completion current view is unproven. D-INT-03 OPEN; T5 and cross-attempt T9 BLOCKED; NOT RUN.
-28. [DONE — D-INT-01 manifest canonicalization/versioning audit] Added/indexed `ISSUE1_DINT01_MANIFEST_CANONICALIZATION_VERSIONING_AUDIT_20261204.md` (source `608b118f`; INDEX `ddacd8e5`). Ordered source/input digest chain exists, but no schema/canonicalization version or full semantic identity; name edge policies and reservation-to-receipt binding remain unresolved. Optional receipt digest omission preserves legacy hashes. D-INT-01 OPEN; T1/T2/T6 BLOCKED; NOT RUN.
-29. [DONE — D-INT-02 attempt/redelivery/correction audit] Added/indexed `ISSUE1_DINT02_ATTEMPT_REDELIVERY_CORRECTION_AUTHORITY_AUDIT_20261204.md` (source `b8b8ac71`; INDEX `c4268358`). IDs are caller-supplied; coordinator wrapper lacks the store's new-attempt authorization seam; dispatch retries preserve the same attempt; consumer idempotency is EffectId+fingerprint; no correction parent or reservation-manifest binding. D-INT-02 OPEN; T2/T3/T4/T6 BLOCKED; NOT RUN.
-30. [DONE — Units 26–29 owner-decision delta audit] Added/indexed `ISSUE1_UNITS26_29_OWNER_DECISION_DELTA_AUDIT_20261204.md` (source `c5004f77`; INDEX `364282fc`). Confirmed T1–T9 prerequisites and no duplicate T9 integrity test. Receipt store's optional manifest digest is not checked against reservation; coordinator reserve/receipt wrappers omit manifest binding; owner packet lacks three source facts. D-INT-01..05 OPEN; tests BLOCKED; NOT RUN.
-31. [DONE — owner packet source facts] Recorded coordinator authorization, receiver AttemptId and receipt-digest forwarding gaps; choices preserved (`0dfeeb52`).
-32. [DONE — coordinator/receiver test-coverage audit] Indexed source audit: lower-level auth, receiver idempotency and direct digest tests exist; coordinator composition gaps remain. Cross-attempt assertions deferred; T2/T3/T4/T6 BLOCKED; NOT RUN (`e356027f`).
+27. [DONE] D-INT-03 currentness/history audit: per-attempt stale fences exist; global current/history policy absent; T5/cross-attempt T9 BLOCKED.
+28. [DONE] D-INT-01 manifest audit: source/input digest exists; schema/version/full semantic identity and reservation binding unresolved; T1/T2/T6 BLOCKED.
+29. [DONE] D-INT-02 attempt audit: caller-supplied IDs, no coordinator authorization seam, same-attempt retry, no correction parent; T2/T3/T4/T6 BLOCKED.
+30. [DONE] Units 26–29 delta audit: coordinator manifest/auth gaps and T9 duplicate guards; owner packet source facts reconciled.
+31. [DONE] Owner packet records coordinator authorization, receiver AttemptId and receipt-digest forwarding gaps; choices unchanged.
+32. [DONE] Coordinator/receiver coverage audit: lower-level auth, idempotency and digest tests exist; composition gaps remain. NOT RUN.
+
 33. [DONE] Reconciled T2/T3/T4/T6 inventory coverage; gates unchanged.
 34. [DONE] Reconciled decision/evidence matrix T2/T3/T4/T6 coverage; gates unchanged.
 35. [DONE] Added exact test names and coordinator composition gaps to owner packet; choices/gates preserved (`d5cac638`).
@@ -80,4 +81,5 @@ Updated 2026-12-05 by ChatGPT; Units 21–39 DONE, Unit 40 queued. Mandatory res
 37. [DONE] Matrix dependency audit separated D-INT-02/T2 lineage prerequisites from D-INT-03 currentness (T5/cross-attempt T9 only); T8/T9 boundaries preserved. Matrix 1,429 words; NOT RUN (`14cc8b1b`).
 38. [DONE] Verified all 124 INDEX paths against the complete 345-blob branch tree; zero missing. Refreshed matrix/owner-packet descriptions; queued matrix label cleanup.
 39. [DONE] Normalized all seven abbreviated D-01..D-05 references in the decision/evidence matrix to D-INT-01..05 after checking each mapping. Labels only; dependencies, semantics, OPEN/BLOCKED states and owner choices unchanged. Matrix 1,429 words; commit `17e54af1`; NOT RUN.
-40. [TODO] Cross-audit D-INT names, scopes, prerequisites and status wording across the decision register, contract, T1–T9 spec, owner packet and matrix. Record only source-supported discrepancies; no inferred owner decisions or gate changes.
+40. [DONE] Cross-audited D-INT scope, dependencies and OPEN/BLOCKED status across register, contract, T1–T9 spec, owner packet and matrix. Corrected register-only T5/T6 sequencing, T4/T6 lineage attribution, D-INT-05 provenance scope and T8 baseline/golden distinction. No gate/owner choice changed; register 1,442 words; NOT RUN (commit `6a4a7b93`).
+41. [TODO] Audit T1–T9 status and existing-versus-missing coverage in the conformance inventory against the reconciled register/matrix, focusing on T5/T6 and T8. Preserve findings, gates and IDs; no execution.
