@@ -40,26 +40,26 @@
 
 ## 3. Adjacent existing coverage (do not overclaim)
 
-- `test_fake_coordinator.py` exercises reservation, journal replay, crash repair, acknowledgement reconciliation, fencing, lifecycle projection and receipt construction in a deterministic in-memory composition. It is useful composition evidence, not a durable coordinator or provider adapter.
-- `test_execution_projection.py` checks typed evidence, producer classes, attempt match, sequence validity and contradictions. The helper explicitly delegates authentication, policy, deduplication and persistence to callers.
-- `test_result_receipts.py` additionally checks evidence/digest pairing, journal-derived watermarks, immutable journal snapshots, stale receipt release denial, release grant replay and transfer progress. The release model explicitly describes its authorization as caller-supplied and its successful synchronous return as the model's release point.
-- `test_report_contract.py` tests bounds, escaped user fields, simulated status and verdict classification. It does not prove that the formatter input is an authenticated receipt projection or that a platform clipboard accepted bytes.
+- `test_fake_coordinator.py` provides in-memory reservation/replay/repair/fencing/receipt composition, not durable or provider proof.
+- `test_execution_projection.py` checks typed evidence, attempt/sequence validity and contradictions; authentication, policy and persistence remain caller obligations.
+- `test_result_receipts.py` covers receipt, artifact, grant and transfer invariants in memory; authorization remains caller-supplied.
+- `test_report_contract.py` covers bounds, escaping and verdicts, not authenticated receipt input or platform clipboard acceptance.
 
 ## 4. Future deterministic model-test backlog (not authorized here)
 
-1. Freeze a versioned manifest canonicalization specification and golden vectors, including duplicate logical names, byte encodings, ordering, schema-version changes and every semantic field.
-2. Add a minimal attempt registry model: same attempt + identical manifest for transport retry; new attempt for explicit rerun; changed manifest requires new attempt and correction predecessor; reject cross-effect/cross-manifest receipt binding.
-3. Add deterministic A/B interleaving tests: dispatch A then B, complete B then A, and prove current view/receipt/artifact remain B while A is retained only under A.
-4. Add report payload value object tests: canonical UTF-8 rendering from immutable receipt revision, format version, exact length/digest, idempotent same-payload publication and changed-payload same-key conflict. Keep recipient acknowledgement separate.
-5. Add format-1 golden fixtures and compatibility assertions before any separately authorized migration.
-6. Add artifact-to-execution evidence binding tests only after a trustworthy model boundary is specified; do not make a caller-provided digest imply provenance.
+1. Specify versioned manifest canonicalization and golden vectors for names, encodings, ordering and semantic fields.
+2. Model same-attempt redelivery versus explicitly authorized rerun/correction; reject cross-effect or cross-manifest receipt binding.
+3. Test A/B reverse completion and replay so late A cannot replace B while A remains historically queryable.
+4. Bind deterministic UTF-8 report bytes, length and digest to an immutable receipt revision; separate copy from recipient acknowledgement.
+5. Capture format-1 golden fixtures before any separately authorized migration.
+6. Add provenance tests only after a trusted execution-to-bytes boundary is defined.
 
 ## 5. Adapter/host acceptance that pure tests cannot establish
 
-A real adapter must prove authenticated producer/channel and tenant/effect/attempt authorization; provider lookup authority, consistency and idempotency retention; atomic durable reservation/outbox/journal ordering and crash recovery; true child exit and externally enforced resource/network/filesystem limits; current policy/revocation and atomic artifact release; object-store read-back integrity and durability; real mobile clipboard/selectable fallback behavior; and exact receiver acknowledgement if claimed. Require exact build, environment, boundary, logs and repeatable evidence. None is established by this inventory.
+A real adapter must separately prove authenticated identity, authoritative provider reconciliation, durable atomic recovery, true child exit and enforced containment, fresh release authorization, durable object read-back, mobile copy/fallback and any claimed receiver acknowledgement. Require an authorized target/build, trust boundary, repeatable procedure and raw evidence; none is established here.
 
 ## 6. Compatibility and disposition
 
-Keep `Report format: 1`, LOOP-01..14, CASE-01..16, D-IDs and OD-01..13 unchanged. In particular, preserve the current format-1 verdict precedence and CASE-04 meaning until an owner-approved migration gate is satisfied. This inventory does not freeze a schema or select architecture.
+Preserve `Report format: 1`, LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. Keep verdict precedence and CASE-04 unchanged absent an owner-approved migration. This inventory freezes no schema or architecture.
 
-**Disposition:** Existing deterministic model coverage is meaningful but fragmented. Manifest→attempt→receipt and receipt→exact report bytes are the two clearest cross-layer model gaps; correction lineage and reverse-order current-view isolation also need explicit tests. T1–T7 remain BLOCKED on their stated decisions; T8 baseline is independently capturable but not captured here and golden acceptance remains blocked; T9 integrity coverage is preserved while currentness/provenance extensions retain their separate gates. Adapter/host proof remains separate and NOT RUN. No tests or CI executed. Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
+**Disposition:** Coverage remains model-only and fragmented. Main cross-layer gaps are manifest→attempt→receipt, correction lineage, reverse-order current projection and receipt→exact report bytes. T1–T7 remain BLOCKED on their stated decisions; T8 baseline is independent but not captured and golden acceptance is blocked; T9 integrity coverage is retained with separate currentness/provenance gates. Adapter/host proof is NOT RUN. No tests/CI executed. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. Preserve the Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
