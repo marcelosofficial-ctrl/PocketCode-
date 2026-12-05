@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-04 by ChatGPT; Units 21–35 DONE, Unit 36 queued. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-05 by ChatGPT; Units 21–37 DONE, Unit 38 queued. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -72,9 +72,10 @@ Updated 2026-12-04 by ChatGPT; Units 21–35 DONE, Unit 36 queued. Mandatory res
 30. [DONE — Units 26–29 owner-decision delta audit] Added/indexed `ISSUE1_UNITS26_29_OWNER_DECISION_DELTA_AUDIT_20261204.md` (source `c5004f77`; INDEX `364282fc`). Confirmed T1–T9 prerequisites and no duplicate T9 integrity test. Receipt store's optional manifest digest is not checked against reservation; coordinator reserve/receipt wrappers omit manifest binding; owner packet lacks three source facts. D-INT-01..05 OPEN; tests BLOCKED; NOT RUN.
 31. [DONE — owner packet source facts] Recorded coordinator authorization, receiver AttemptId and receipt-digest forwarding gaps; choices preserved (`0dfeeb52`).
 32. [DONE — coordinator/receiver test-coverage audit] Indexed source audit: lower-level auth, receiver idempotency and direct digest tests exist; coordinator composition gaps remain. Cross-attempt assertions deferred; T2/T3/T4/T6 BLOCKED; NOT RUN (`e356027f`).
-33. [DONE — conformance inventory test map] Reconciled T2/T3/T4/T6 existing tests against coordinator gaps, AttemptId scope and same-attempt revision limits. No status/policy changes; NOT RUN.
-34. [DONE — decision/evidence traceability test map] Reconciled D-INT-01/02 and T2/T3/T4/T6 coverage; retained lower-level/coordinator and same-/cross-attempt distinctions. Gates unchanged; NOT RUN.
-35. [DONE — owner response packet evidence audit] Named existing lower-level authorization, receiver duplicate/conflict, direct digest/legacy and same-attempt receipt revision tests; distinguished missing coordinator composition and cross-attempt correction coverage. Preserved A/B/C and all gates; packet 1,466 words; NOT RUN (`d5cac638`).
+33. [DONE] Reconciled T2/T3/T4/T6 inventory coverage; gates unchanged.
+34. [DONE] Reconciled decision/evidence matrix T2/T3/T4/T6 coverage; gates unchanged.
+35. [DONE] Added exact test names and coordinator composition gaps to owner packet; choices/gates preserved (`d5cac638`).
 
-36. [DONE — owner decision-prompt audit] Compared five prompts/grouped clarifications against register, contract and T1–T9 spec. Canonicalized D-INT IDs and separated D-INT-02 attempt authority from D-INT-03 currentness, preserving option A without selecting it. Packet 1,482 words; NOT RUN (`4c26c070`).
-37. [TODO — decision/evidence matrix audit] Check D-INT-01..05 to T1–T9 dependencies and blocked/independent statuses against register, contract, spec and corrected packet; fix only demonstrated traceability defects.
+36. [DONE] Audited five prompts/grouping; canonical D-INT IDs and attempt-authority/currentness separation preserved all options (`4c26c070`).
+37. [DONE] Matrix dependency audit separated D-INT-02/T2 lineage prerequisites from D-INT-03 currentness (T5/cross-attempt T9 only); T8/T9 boundaries preserved. Matrix 1,429 words; NOT RUN (`14cc8b1b`).
+38. [TODO] Audit INDEX inventory paths/descriptions/statuses for Units 32–37; update metadata only, no execution.
