@@ -50,6 +50,21 @@ Findings: manifest hashes raw source bytes and an ordered JSON list of input nam
 
 D-INT-01 remains OPEN. T1, T2 and T6 remain BLOCKED; dependent T3/T4 semantics remain blocked. No schema or compatibility rule inferred. No code/tests/workflows/IDs changed; tests/CI/device/host execution NOT RUN.
 
-## Next unit — Unit 29
+## Completed — Unit 29: D-INT-02 attempt creation, redelivery and correction-authority source audit
 
-Perform a source-only D-INT-02 attempt creation, reservation, redelivery and correction-authority audit at a freshly pinned HEAD. Inspect the actual attempt/effect reservation seams in scripts/fake_outbox.py and scripts/fake_coordinator.py, the dispatch reconciliation helper and their focused tests. Compare what is allocated versus supplied, how identical-request replay differs from a new attempt, how terminal predecessor and explicit authorization gates work, and whether correction lineage or manifest/effect binding is actually persisted. Map only concrete behavior/gaps to D-INT-02, T2/T3/T4/T6 and LOOP/CASE/OD. Do not create an identity allocator, infer user authorization from booleans, decide command/effect cardinality or correction semantics, edit code/tests, execute tests, or change D-INT-02. Preserve same-attempt receipt predecessor rules and keep dependent tests BLOCKED pending owner decision; no adapter/host proof.
+Audited exact source HEAD ca582347b799a69b728bd9fafcd76a56ad790e47. Pinned:
+- scripts/fake_outbox.py bc31c2c241ce898374cbb145963e9fd12150c194; test_fake_outbox.py a99bf56978931af92f8823b6301cdd1ca195cf00
+- scripts/fake_coordinator.py 6d1b82b911a46963d571f1b78d5e64eaa816df72; test_fake_coordinator.py bbfb8461855cb92360dbd3c3ee52e6b5c3aaa271
+- scripts/dispatch_reconciliation.py 165d141bc6ab47ad9d19d1ba537ab0e3e39aa16d; test_dispatch_reconciliation.py 7bcfa95c5a077b3a5d31825f0db73f593ac4d6a9
+- scripts/request_manifest.py d48941370cfce9d746fa74f0c41dde2b6d349e9b; scripts/result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e
+Compared D-INT-02 register, interoperability contract, T2/T3/T4/T6 and decision/evidence matrix.
+
+Created AI_COLLAB/ISSUE1_DINT02_ATTEMPT_REDELIVERY_CORRECTION_AUTHORITY_AUDIT_20261204.md (source commit b8b8ac712fa60d4a46fb8eab351e9f662ecad0bc); INDEX entry commit c42683580133f738f300ac5a829b5c1c1122e821.
+
+Findings: effect/attempt IDs, fingerprint and request bytes are caller-supplied; outbox keys reservations by (effect, attempt), exact pair+fingerprint+bytes replay returns prior reservation, changed request conflicts. Lower-level store permits a new attempt only after selected predecessor is terminal and literal True authorization is supplied, but this is an unauthenticated model flag. FakeCoordinator.reserve does not expose that flag, so coordinator composition has no authorized-new-attempt path. Dispatch reconciliation only retries the same attempt under exact final absence or matching active idempotency contract; terminal attempts are not replayed and no IDs are allocated. Fake consumer deduplication is keyed by EffectId+fingerprint, not attempt. No CommandId/cardinality, correction parent, reservation-to-manifest verification or cross-attempt correction lineage exists. Receipt predecessor chain is latest-only and same-effect/same-attempt.
+
+D-INT-02 remains OPEN. T2/T3/T4/T6 remain BLOCKED pending identity ownership, manifest semantics, rerun/correction authorization and lineage. No allocator, auth policy, cardinality or correction relation inferred. No code/tests/workflows/IDs changed; tests/CI/device/host execution NOT RUN.
+
+## Next unit — Unit 30
+
+Perform a source-only cross-audit of the receipt reservation-to-manifest seam and the existing D-INT-01/D-INT-02 dependency documents, then produce a concise owner decision delta map (not a new owner answer). Reconcile Units 26–29 findings against the interoperability contract, D-INT decision register, T1–T9 spec, traceability matrix and owner response packet. Verify that each proposed test remains blocked for the right prerequisite, no source behavior was overstated, and no duplicate T9 assertion is proposed. Identify exact owner answer fields required to unblock T2/T3/T4/T6 and whether the current packet captures the newly confirmed coordinator-wrapper limitation and EffectId-only consumer idempotency. Do not edit contract semantics, decision statuses, test specs, source/tests, PRs or canonical IDs; do not infer answers or execute tests. Source/document audit only.
