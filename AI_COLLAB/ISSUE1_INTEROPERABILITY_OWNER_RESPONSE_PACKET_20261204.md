@@ -82,9 +82,9 @@ Also decide who performs read-back verification, partial-write/quarantine/object
 
 ## B. Decisions that can be grouped
 
-- **Identity before execution — D-01 + D-02:** manifest defines the request reserved; attempt authority defines who reserves and when a new execution is allowed. T2 needs both.
-- **History and correction — D-02 + D-03:** answer together for coherent lineage/currentness. A new attempt does not automatically become current unless selected.
-- **Evidence and presentation — D-04 + D-05:** may be considered together, but report identity is not artifact provenance. A report can describe UNKNOWN provenance; it cannot manufacture it.
+- **Identity before execution — D-INT-01 + D-INT-02:** manifest semantics define the request reserved; attempt authority defines who reserves and when a new execution is allowed. T2 needs both.
+- **History and correction — D-INT-02 + D-INT-03:** answer together for coherent lineage/currentness. D-INT-02 defines attempt identity and correction authority; D-INT-03 independently decides whether and when an attempt becomes current. Creating an attempt does not itself settle currentness.
+- **Evidence and presentation — D-INT-04 + D-INT-05:** may be considered together, but report identity is not artifact provenance. A report can describe UNKNOWN provenance; it cannot manufacture it.
 
 ## C. Source-verifiable facts — no owner choice needed
 
