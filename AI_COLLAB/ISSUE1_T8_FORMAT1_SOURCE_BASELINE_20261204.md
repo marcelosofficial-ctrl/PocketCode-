@@ -20,7 +20,7 @@ These are Git tree/blob identities, not a claim that the formatter was executed.
 
 ## 2. Source-observed format-1 surface
 
-The current formatter is a pure helper over caller-supplied mappings; its module docstring explicitly says it does not execute submitted code or verify input trustworthiness.
+At the pinned historical revision, the formatter was a pure helper over caller-supplied mappings; its module docstring explicitly says it does not execute submitted code or verify input trustworthiness.
 
 - Header: `POCKETCODE RUN REPORT`, followed by `Report format: 1`.
 - Simulated inputs add `SIMULATED EXAMPLE — NOT AN EXECUTION` and force the displayed verdict to `INCOMPLETE`.
@@ -37,7 +37,7 @@ Verdict precedence observed in `classify_verdict`: nonzero integer exit or `prog
 
 ## 3. Existing test inventory (source inspection only)
 
-The current test file contains seven verdict tests and four report-rendering tests:
+The pinned historical test file contains seven verdict tests and four report-rendering tests:
 
 - PASS requires succeeded plus zero exit; nonzero exit and program_failed produce FAIL.
 - Missing exit, nonterminal/uncertain states and boolean exit codes remain INCOMPLETE.
