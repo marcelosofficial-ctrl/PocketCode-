@@ -82,6 +82,22 @@ Additional exact seam: outbox reservation stores caller fingerprint and bytes, b
 
 D-INT-01..05 remain OPEN; T1–T7 blocked per dependencies; T8 golden assertions blocked; T9 existing coverage preserved and extensions blocked. No packet/contract/spec/status/source/test/ID/PR edits; no owner answer inferred. Tests/CI/device/host NOT RUN.
 
-## Next unit — Unit 31
+## Completed — Unit 31: owner response packet source-fact update
 
-Update the owner response packet's source-verifiable facts section to include the three Unit 30 findings: (1) FakeCoordinator.reserve does not expose FakeOutboxStore's new-attempt authorization parameter, (2) FakeOutboxStore.consume deduplicates by EffectId plus fingerprint with no AttemptId input, and (3) FakeCoordinator.create_result_receipt does not accept/forward request_manifest_sha256. Keep them explicitly factual, not owner-selected policy. Preserve all A/B/C choices, dependencies, compatibility guards and authorization limits. Keep packet under 1,500 words; verify INDEX reference, startup state and exact branch head. Do not alter contract, decision register, T1–T9, D-statuses, code/tests, IDs or execute tests. No owner decisions or permissions inferred.
+Updated `AI_COLLAB/ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md` to add three source-verifiable composition facts while preserving all D-INT-01..05 A/B/C choices, grouped decisions, dependency gates, legacy compatibility and separate-authorization boundaries:
+1. `FakeCoordinator.reserve` does not expose/forward `FakeOutboxStore.reserve`'s `new_attempt_authorized`; the lower-level literal boolean is not authenticated user authorization.
+2. `FakeOutboxStore.consume` has no AttemptId input; receiver deduplication is keyed by EffectId, with same-fingerprint duplicate and changed-fingerprint conflict behavior.
+3. `FakeCoordinator.create_result_receipt` does not accept/forward optional `request_manifest_sha256`; no reservation-to-receipt digest comparison is performed.
+Also retained explicit facts that request fingerprint is caller-supplied/not recomputed from bytes and transport retry preserves existing attempt identity.
+
+Packet update commit: 0dfeeb52d226b6fff25a3c18710d287ecded2af9; INDEX description update commit: f03c6f12d51779dce6d32eeaeac2b89ef2b5896b. Packet re-fetched at final verification: 1,483 words (<1,500); no owner choices or permissions inferred. No contract/register/spec/source/test/ID/PR changes. Tests/CI/device/host execution NOT RUN.
+
+D-INT-01..05 remain OPEN. T1–T7 remain BLOCKED on recorded prerequisites; T8 golden assertions BLOCKED; T9 existing coverage preserved and extensions BLOCKED. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
+
+## Next unit — Unit 32
+
+Perform a narrowly scoped, source-only test-coverage delta audit for the three newly explicit coordinator/receiver seams:
+- Check whether focused tests exercise coordinator-level authorized new-attempt behavior (not just lower-level store authorization).
+- Check whether receiver tests establish EffectId-only idempotency and the implications for a later AttemptId/correction decision without assuming desired policy.
+- Check whether coordinator receipt creation can carry the optional manifest digest, versus direct receipt-store tests; distinguish tested optional digest behavior from untested reservation binding.
+Map each exact existing test to T2/T3/T4/T6 and D-INT-01/02; identify only genuinely missing composition assertions, avoid duplicate coverage, and state why each remains BLOCKED pending owner decisions. Do not edit tests, code, contract, decision register, T1–T9, D-statuses or canonical IDs; do not infer policy or execute tests. If a new test would encode an unanswered semantic choice, explicitly defer it. Create a compact source-only audit artifact, index it, and update continuity files; keep INDEX ≤1,200 words and START_HERE ≤1,500. Verify final branch and issue status.
