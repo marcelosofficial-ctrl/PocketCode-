@@ -38,9 +38,13 @@ After the Unit 59 checkpoint commit `bb22a55d34f9c1b55730cc561abb4139a5419bed`, 
 
 Re-read every D-INT-04/T8 reference in the owner response packet, decision register and INDEX. The owner packet's A/B/C choices, consequences, unblocks, grouped evidence and source facts remain accurate: historical Git source pins are not rendered bytes; exact bytes remain NOT CAPTURED; golden acceptance is owner-gated. Corrected the register's remaining ambiguous phrase “A read-only format-1 baseline is independent” to say the historical source inventory is already recorded and is not rendered-byte evidence. Refreshed the INDEX owner-packet description to include Units 59–60. No owner packet edit was needed. D-INT-04 A/B/C remain unselected; T7/T8 gates unchanged; NOT RUN.
 
-## Next unit — Unit 61
+## Completed — Unit 61: T8 conformance inventory and decision-matrix wording audit
 
-Cross-check the conformance inventory and decision/evidence matrix for T8 historical-source versus rendered-byte wording. Source-only; no byte capture, golden fixture, formatter/test execution or owner-choice inference.
+Cross-checked all T8 references in the conformance inventory and decision/evidence matrix against the historical pins, Units 57–60 audits, owner packet and register. Corrected the inventory dependency boundary so D-INT-04 is explicitly not a gate on recording the already-established historical source inventory; it continues to gate T7 and T8 golden compatibility assertions. The T8 row and matrix D-INT-04/dependency/disposition passages already distinguish historical source pins/current source delta from exact rendered bytes, and retain the owner approval gate; no other edits required. Audit: `ISSUE1_T8_CONFORMANCE_MATRIX_WORDING_AUDIT_20261205.md`. D-INT-04 A/B/C unselected; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED; NOT RUN.
+
+## Next unit — Unit 62
+
+Cross-check T8 wording in the historical source baseline and deterministic test specification. Preserve historical pins and owner approval gate; source-only, no rendered-byte capture, golden fixture or formatter/test execution.
 
 ## Resume constraints
 
