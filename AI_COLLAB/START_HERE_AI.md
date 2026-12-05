@@ -87,5 +87,5 @@ Updated 2026-12-05 by ChatGPT; Units 21–46 DONE. Unit 47 is next. Mandatory re
 43. [DONE] Contract T1–T9 gate audit; D-INT-02/03, T6, T8/T9 boundaries clarified; NOT RUN (`83712ad5`).
 44. [DONE] Contract source mapping: 13 paths/blob prefixes verified; blob-SHA labels clarified; model/host boundary preserved; NOT RUN (`54813501`).
 45. [DONE] T1–T9 spec crosswalk: exact active test coverage and model/coordinator/host gaps; 1,465 words; NOT RUN (`7273c6a9`).
-46. [DONE] Audited D-INT matrix source/test references against active blobs and Unit 45 crosswalk; exact `scripts/` paths, test evidence and T1–T9 gates reconciled; matrix 1,429→1 words; NOT RUN.
+46. [DONE] Audited D-INT matrix source/test references against active blobs and Unit 45 crosswalk; exact `scripts/` paths, test evidence and T1–T9 gates reconciled; matrix 1,429→1,438 words; NOT RUN.
 47. [TODO] Audit owner response packet source/test claims and T1–T9 decision prompts against Units 45–46; preserve all choices and authorization limits.

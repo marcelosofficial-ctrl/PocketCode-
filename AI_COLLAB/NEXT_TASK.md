@@ -70,7 +70,7 @@ Audit the D-INT decision/evidence traceability matrix against the source-pinned 
 
 ## Completed — Unit 46: D-INT decision/evidence matrix source and gate audit
 
-Rechecked all five matrix rows against active source/test blobs and the Unit 45 T1–T9 crosswalk. Corrected source paths to exact `scripts/` paths and made test evidence more precise, including manifest/receipt compatibility, outbox/reconciliation, stale-attempt fencing, report/publication idempotency, journal identity and release-grant authorization. Confirmed T1–T7 remain decision-blocked; T8 read-only format-1 baseline is independent/not captured while golden assertions are D-INT-04-gated; T9 integrity coverage is retained, with currentness D-INT-03 and producer provenance D-INT-05 separate. No dependency/status drift requiring owner choice was found. Matrix 1 words. No tests executed; NOT RUN.
+Rechecked all five matrix rows against active source/test blobs and the Unit 45 T1–T9 crosswalk. Corrected source paths to exact `scripts/` paths and made test evidence more precise, including manifest/receipt compatibility, outbox/reconciliation, stale-attempt fencing, report/publication idempotency, journal identity and release-grant authorization. Confirmed T1–T7 remain decision-blocked; T8 read-only format-1 baseline is independent/not captured while golden assertions are D-INT-04-gated; T9 integrity coverage is retained, with currentness D-INT-03 and producer provenance D-INT-05 separate. No dependency/status drift requiring owner choice was found. Matrix 1,438 words. No tests executed; NOT RUN.
 
 ## Next unit — Unit 47
 
