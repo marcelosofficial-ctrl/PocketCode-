@@ -79,7 +79,7 @@ Artifact lifecycle is separate from execution: staged → write-complete → rea
 
 Publication is separate: report prepared → clipboard write requested → host-reported success/failure. Selectable-text fallback is separately observable. Recipient acknowledgement exists only when a receiver returns evidence bound to exact report digest. Clipboard success does not prove paste, delivery, reading or AI consumption. Copy retry republishes; it never executes again.
 
-**Current mapping:** in-memory receipts bind artifact bytes/digests to effect/attempt; manifest digest is optional. Publication lacks explicit PublicationAttemptId, format and exact-byte binding; success is caller-supplied and formatting accepts mappings, not authenticated receipts. The two release models differ on replay authorization; neither proves live producer origin (D-INT-05).
+**Current mapping:** in-memory receipts bind artifact bytes/digests to effect/attempt; manifest digest is optional. Publication lacks explicit PublicationAttemptId, format and exact-byte binding; success is caller-supplied and formatting accepts mappings, not authenticated receipts. A digest does not prove producer origin (D-INT-05).
 
 ## 8. Compatibility crosswalk
 

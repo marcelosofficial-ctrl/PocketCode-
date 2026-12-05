@@ -74,9 +74,9 @@ For the chosen format specify reportable immutable receipt fields, deterministic
 - **B — Coordinator-observed stream:** coordinator binds bytes received over authenticated execution channel to execution/attempt and computes digest/length.
 - **C — Other / defer:** specify trust anchor/evidence chain. Without a trusted source, provenance stays UNKNOWN and release cannot claim producer attribution.
 
-Also decide who performs read-back verification, partial-write/quarantine/object-version behavior, and fresh authorization required at release.
+Also decide read-back, partial-write/quarantine/version behavior and release freshness; in-memory grant models differ on replay authorization and neither proves live policy authentication.
 
-**Consequences:** A requires authenticated runner identity and manifest integrity. B requires authenticated channel and coordinator measurement. Neither is proved by caller-supplied digest/model association. C/defer blocks provenance tests and host acceptance. Preserve existing integrity, membership, quarantine and release tests.
+**Consequences:** A requires authenticated runner manifest; B authenticated channel and coordinator-measured bytes. Caller digests/model association prove neither; C/defer blocks provenance tests and host acceptance. Preserve existing integrity, membership, quarantine and release tests.
 
 **Unblocks:** only T9 producer-provenance extension after trust boundary, measurement/read-back responsibility, partial-write/object-version behavior and release authorization are defined. Cross-attempt T9 currentness is separately gated by D-INT-03; real producer-origin and durable release proof remain adapter/host evidence.
 

@@ -41,6 +41,8 @@ Pinned source: `scripts/release_grant_conformance.py` blob `8d41c205`; tests: `s
 
 The separate grant conformance model covers receipt-head CAS, artifact/object-version/length intent, caller-supplied authorization identity, idempotency, worker fencing and transfer lifecycle. Its receipt-head and grant structures do not carry `AuthenticatedProducer`, ExecutionId or a producer-to-bytes attestation. Its tests (including `test_unauthenticated_replay_is_rejected_before_idempotency_lookup`) address release-intent authorization/replay, not execution-output provenance. Do not conflate release authorization with producer authentication.
 
+The prior source audit also identified a material model-parity distinction: `ResultReceiptStore.reserve_release` returns an exact-key prior grant before calling the release predicate again, whereas `ReleaseGrantContractModel.reserve` validates `auth_allowed` and principal/tenant before idempotency lookup. The first model's `start_release_transfer` takes only a grant ID and does not refresh authorization. These are different in-memory replay rules, not proof of real authorization freshness or a settled revocation/resume policy. Preserve the distinction; do not select a policy in this audit.
+
 ## 4. Verified facts, gaps and owner boundary
 
 | Area | Source-supported conclusion |
@@ -54,7 +56,7 @@ The separate grant conformance model covers receipt-head CAS, artifact/object-ve
 
 D-INT-05 must remain OPEN. The owner packet's A/B/C choices remain intact: trusted runner manifest, coordinator-observed authenticated stream, or other/defer. The owner must decide trust anchor, execution/attempt binding, who measures bytes and performs read-back, partial-write/quarantine/object-version semantics and fresh release authorization. No schema or test behavior is inferred here.
 
-**T9 disposition:** retain existing integrity, receipt-membership, quarantine, object-version and release-grant coverage. Provenance-specific T9 remains BLOCKED until D-INT-05 defines the evidence boundary. Real adapter/host process binding, durable object read-back and external authorization remain separate host proof.
+**T9 disposition:** retain existing integrity, receipt-membership, quarantine, object-version and release-grant coverage. Provenance-specific T9 remains BLOCKED until D-INT-05 defines the evidence boundary. Cross-attempt currentness remains D-INT-03. Real process binding, durable object read-back and external authorization/freshness remain separate host proof.
 
 ## 5. Preservation and non-actions
 
