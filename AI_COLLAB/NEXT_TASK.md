@@ -1,17 +1,15 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-05. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-05. Active branch: pocketcode-ai-workflow-director-research-2026-10-28. Fetch live HEAD before work.
 
-## Completed — Unit 52: D-INT-04 report/format-1 source delta
+## Completed — Unit 53: receipt-to-report manifest propagation trace
 
-At baseline HEAD `b8198e370e1ce0bd55e27e3b0ff7bea17cbcde1f`, reconciled `06497fc` against the D-INT-04 matrix, owner packet, T7/T8 inventory and pinned format-1 source baseline. Added/indexed `AI_COLLAB/ISSUE1_DINT04_REPORT_MANIFEST_LINE_AUDIT_20261205.md`. Active formatter/test blobs: `a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205` and `94769a987c4981e20f423b400e01b3eeae8dde78`; publication model: `fb35c47e5b423f2b56b6631095b24a595b0a8a18`.
+At audited HEAD 7a2724a72066cb80eccf829c1923becde9266bca, pinned request_manifest.py, result_receipts.py, fake_coordinator.py, report_contract.py and focused tests. build_request_manifest computes/exposes a digest; create_receipt can optionally bind it into the receipt fingerprint; the only non-test caller, FakeCoordinator.create_result_receipt, does not accept or forward it. format_report accepts a mapping, not a receipt; report tests pass hand-built mappings. These capabilities are disconnected. Exact report bytes, publication payload identity and receiver acknowledgement remain unestablished. Added/indexed ISSUE1_DINT04_RECEIPT_REPORT_COMPOSITION_AUDIT_20261205.md. No code/test changes or execution.
 
-The `Request manifest:` line remains under the format-1 marker. It displays a caller-supplied lowercase 64-hex string after lexical validation, or `unknown`/`invalid`; it does not recompute/authenticate the digest or bind it to a receipt. New tests cover display/placeholders and source-text non-echo, not exact bytes or compatibility. Publication remains outcome/time/key based and receives no rendered report bytes or digest. Historical T8 pins retained. Exact rendered bytes NOT CAPTURED; T7 BLOCKED; T8 golden acceptance BLOCKED; D-INT-04 OPEN. No owner policy inferred. Tests/CI/device/host NOT RUN.
+## Next unit — Unit 54
 
-## Next unit — Unit 53
-
-Trace active call sites/data path for `format_report` and `request_manifest_sha256`. Determine whether a composition/caller passes the receipt's optional digest into the formatter or whether the line is helper-level capability only. Map exact call sites and source/test methods. Keep display, receipt binding, report-payload identity and host/receiver proof distinct. No code/tests or policy inference.
+Audit every publish_report call site. Determine whether any caller renders a report, persists/reuses exact bytes, or passes a receipt revision/digest into publication. Map exact methods/tests and distinguish publication-attempt idempotency from payload identity and recipient acknowledgement. Do not implement or choose owner policy; preserve D-INT-04/T7 gates.
 
 ## Resume constraints
 
-GitHub connector only on `pocketcode-ai-workflow-director-research-2026-10-28`. Read BOOT, START_HERE, STATE, NEXT_TASK, CHECKPOINT and INBOX fresh; verify live HEAD, latest commits, Issue #1 and comments. One unit per continue; maximum six commits and 25 GitHub calls. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. No PR #2/#3/#4 edits, stack selections, paid service, live execution or Pyodios rerun. Tests/CI/device/host NOT RUN unless separately authorized and actually performed.
+GitHub connector only on pocketcode-ai-workflow-director-research-2026-10-28. Read BOOT, START_HERE, STATE, NEXT_TASK, CHECKPOINT and INBOX fresh; verify live HEAD, latest commits, Issue #1 and comments. One unit per continue; maximum six commits and 25 GitHub calls. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. No PR #2/#3/#4 edits, stack selections, paid service, live execution or Pyodios rerun. Tests/CI/device/host NOT RUN unless separately authorized and actually performed.
