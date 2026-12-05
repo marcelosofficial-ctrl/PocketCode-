@@ -5,7 +5,10 @@ a runner, provider adapter, API, or source of trusted execution metadata.
 """
 from __future__ import annotations
 
+import re
 from typing import Any, Mapping
+
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 KNOWN_STATUSES = {
     "accepted", "queued", "running", "succeeded", "program_failed",
@@ -63,11 +66,19 @@ def format_report(result: Mapping[str, Any]) -> str:
         exit_code = None
     verdict = "INCOMPLETE" if simulated else classify_verdict(status, exit_code)
 
+    digest = result.get("request_manifest_sha256")
+    if digest is None or digest == "":
+        manifest = "unknown"
+    elif isinstance(digest, str) and _SHA256.fullmatch(digest):
+        manifest = digest
+    else:
+        manifest = "invalid"
     lines = ["POCKETCODE RUN REPORT", "Report format: 1"]
     if simulated:
         lines.append("SIMULATED EXAMPLE — NOT AN EXECUTION")
     lines.extend([
         f"Run ID: {_safe_text(result.get('run_id', 'unknown'))}",
+        f"Request manifest: {manifest}",
         f"Verdict: {verdict}",
         f"Execution status: {status}",
         f"Runtime: {_safe_text(result.get('runtime', 'unknown'))}",

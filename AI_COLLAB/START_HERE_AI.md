@@ -34,6 +34,8 @@ Updated 2026-12-05; Units 21–49 DONE. Unit 50 next.
 
 11. [DONE] Receipt optionally binds request-manifest digest; omission preserves legacy hash, changed source changes receipt hash; source text absent. Local tests: 66 existing + 4 new passed; not phone validation.
 
+12. [DONE — report line only; Issue #1 stays OPEN] `format_report` prints `Request manifest:` as the 64-hex digest, `unknown`, or `invalid`. It never prints source text. Local report tests: 14 passed. Not a phone run.
+
 ## Facts
 See BOOT/STATE/CHECKPOINT for live repository and gate facts. Issue #1 open; PRs #2–#4 untouched.
 

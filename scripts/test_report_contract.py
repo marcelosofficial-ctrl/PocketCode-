@@ -66,6 +66,32 @@ class ReportTests(unittest.TestCase):
         self.assertIn("field truncated", report)
         self.assertIn("check list truncated", report)
 
+    def test_report_shows_manifest_digest_and_never_source_text(self):
+        source = "print('secret-source')\n"
+        report = format_report({
+            "run_id": "run-1",
+            "execution_status": "succeeded",
+            "exit_code": 0,
+            "request_manifest_sha256": "ab" * 32,
+            "source": source,
+            "script": source,
+        })
+        self.assertIn("Request manifest: " + "ab" * 32, report)
+        self.assertNotIn("secret-source", report)
+        self.assertNotIn(source, report)
+
+    def test_missing_manifest_is_unknown_and_bad_digest_is_not_echoed(self):
+        missing = format_report({"execution_status": "succeeded", "exit_code": 0})
+        self.assertIn("Request manifest: unknown", missing)
+        bad = format_report({
+            "execution_status": "succeeded",
+            "exit_code": 0,
+            "request_manifest_sha256": "print('secret-source')",
+        })
+        self.assertIn("Request manifest: invalid", bad)
+        self.assertNotIn("secret-source", bad)
+
 
 if __name__ == "__main__":
     unittest.main()
+
