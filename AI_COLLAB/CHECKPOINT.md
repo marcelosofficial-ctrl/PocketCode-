@@ -1,13 +1,16 @@
-DONE: Unit 31 — owner response packet source-fact update.
+DONE: Unit 32 — coordinator/receiver composition test-coverage audit.
 
-Repository: marcelosofficial-ctrl/PocketCode-; branch: pocketcode-ai-workflow-director-research-2026-10-28. Initial startup set freshly read; live HEAD at start was e12a628d33eec00be4c2cc09ad0e1c4865972be0. INBOX_chatgpt.md contained no new owner decision; Issue #1 remains OPEN with zero comments.
+Repository: marcelosofficial-ctrl/PocketCode-; branch: pocketcode-ai-workflow-director-research-2026-10-28. Startup files freshly read. Live branch HEAD at unit start: 1741590f50038492310ad75a337c9ff2447cc93f. Issue #1 is OPEN with seven unchecked acceptance criteria and zero comments. No owner answer in inbox.
 
-Updated AI_COLLAB/ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md (packet commit 0dfeeb52d226b6fff25a3c18710d287ecded2af9) and INDEX.md (commit f03c6f12d51779dce6d32eeaeac2b89ef2b5896b). Packet final verified size: 1,483 words (<1,500). It now states three verified facts: FakeCoordinator.reserve omits/does not forward new_attempt_authorized; FakeOutboxStore.consume accepts no AttemptId and deduplicates by EffectId plus fingerprint; FakeCoordinator.create_result_receipt omits/does not forward optional request_manifest_sha256. Also clarifies caller-supplied fingerprint is not recomputed from request bytes and transport retry preserves the existing attempt.
+Created `AI_COLLAB/ISSUE1_COORDINATOR_RECEIVER_COMPOSITION_TEST_COVERAGE_AUDIT_20261204.md` (983 words), commit `e356027f73a62be952e7146a045d7a72b3221509`; INDEX entry commit `f2aaa0d8b17b5563598947c3465317d1928e573a` (1,196 words). Exact source/test pins and test names are in the audit.
 
-All A/B/C owner choices, grouped decisions, prerequisites, legacy compatibility and separate-authorization boundaries were preserved. These are source facts, not policy choices. No owner answer/permission inferred.
+Verified coverage:
+- Lower-level outbox new-attempt authorization test exists; coordinator initial reserve/replay/repair tests exist, but coordinator reserve has no authorization parameter and no coordinator-level authorized-new-attempt test exists.
+- Receiver duplicate same EffectId/fingerprint and conflict on changed fingerprint are directly tested. Receiver API has no AttemptId; cross-attempt semantics await D-INT-02.
+- Direct receipt-store tests cover legacy digest omission, valid digest binding, changed-source digest and malformed digest. Coordinator receipt wrapper cannot accept/forward digest; no authoritative reservation-to-receipt comparison is tested or modeled.
 
-NEXT_TASK commit: 472e8ced194302bc81d18d23bb09cd8786a73d9f. INDEX 1,179 words. No code, tests, contract, decision register, test specification, D-status, canonical IDs or PR changes. Tests, CI, device and host execution NOT RUN.
+T2/T3/T4/T6 exact dispositions and dependencies are recorded. No new test assertion is safe before D-INT-01/02 decisions; duplicate lower-level coverage is avoided. No code, tests, contract, decision register, T1–T9, D-status, canonical ID or PR changes. Tests/CI/device/host execution NOT RUN.
 
-D-INT-01..05 remain OPEN. T1–T7 remain BLOCKED on recorded prerequisites; T8 golden assertions BLOCKED; T9 existing coverage preserved and extensions BLOCKED. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4 preserved.
+D-INT-01..05 remain OPEN. T1–T7 BLOCKED per prerequisites; T8 golden assertions BLOCKED; T9 existing coverage preserved and extensions BLOCKED. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
 
-Next: Unit 32 — source-only test-coverage delta audit of coordinator-level new-attempt authorization, EffectId-only receiver idempotency and coordinator receipt manifest-digest forwarding. Map exact tests to T2/T3/T4/T6, avoid duplicate coverage, and defer semantics-dependent assertions pending owner decisions.
+Next: Unit 33 — update only the existing-test map in the conformance-gap inventory for T2/T3/T4/T6 using this audit. Preserve blocked statuses and decision prerequisites; no code/test edits or execution.
