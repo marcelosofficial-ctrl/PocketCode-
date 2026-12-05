@@ -1,4 +1,4 @@
-# INDEX (map of PocketCode docs; target under 1,200 words)
+# INDEX
 
  History: verify first.
 
