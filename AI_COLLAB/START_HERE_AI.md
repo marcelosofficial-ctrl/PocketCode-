@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05 by ChatGPT; Units 21–46 DONE. Unit 47 is next. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-05; Units 21–47 DONE. Unit 48 next.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -88,4 +88,6 @@ Updated 2026-12-05 by ChatGPT; Units 21–46 DONE. Unit 47 is next. Mandatory re
 44. [DONE] Contract source mapping: 13 paths/blob prefixes verified; blob-SHA labels clarified; model/host boundary preserved; NOT RUN (`54813501`).
 45. [DONE] T1–T9 spec crosswalk: exact active test coverage and model/coordinator/host gaps; 1,465 words; NOT RUN (`7273c6a9`).
 46. [DONE] Audited D-INT matrix source/test references against active blobs and Unit 45 crosswalk; exact `scripts/` paths, test evidence and T1–T9 gates reconciled; matrix 1,429→1,438 words; NOT RUN.
-47. [TODO] Audit owner response packet source/test claims and T1–T9 decision prompts against Units 45–46; preserve all choices and authorization limits.
+47. [DONE] Owner packet: five prompts/options, grouped gates and ten source facts verified; clarified event-producer identity vs artifact-byte provenance; 1,495 words; NOT RUN.
+
+48. [TODO] Audit D-INT-05 authenticated event-producer versus artifact-byte provenance across source, tests and indexed evidence; distinguish model identity checks from real host proof. No implementation or execution.
