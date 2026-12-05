@@ -1,16 +1,16 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–54 DONE. Unit 55 next.
+Updated 2026-12-05; Units 21–55 DONE. Unit 56 next.
 
 ## Rules
-0. This file overrides recorded blockers in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. Owner approved this queue; always retry fresh GitHub reads. Old blockers are not evidence.
+0. This file is active queue authority. Retry fresh GitHub reads; old blockers are not evidence.
 1. Use the GitHub connector tools. Never use a coding-workspace or Codex handoff.
-2. One unit per continue; up to 6 commits, 3 files/~400 changed lines each, 25 tool calls. Read unit dependencies. Docs/tests only unless specified.
-3. No "IN PROGRESS" checkpoint first. Do the work, then ONE final commit that updates CHECKPOINT.md and this file's unit status (DONE plus run id or SHA). Then stop. That stop ends this reply only. The next continue starts the next TODO.
+2. One unit per continue; max 6 commits, 3 files/~400 lines and 25 calls. Read dependencies. Docs/tests only unless specified.
+3. No preliminary checkpoint. Finish work, then final commit updates CHECKPOINT and this file (DONE + run ID/SHA). Next continue starts the next TODO.
 4. Never claim CI passed without a run id. Tags: VERIFIED / INFERRED / UNKNOWN / NOT RUN.
-5. "The user chose not to hand off" is not a failure. Do not retry a coding workspace and do not stop. An empty sources/ folder, and the local file under .codex/.chatgpt-projects, is not this repo. Use the GitHub connector. If one GitHub write route fails, retry once, then use Contents API and verify branch. A 404 on a missing file is not a stop. Do not stop the unit. Never message another chat.
+5. Not handing off is not failure. Never use a coding workspace; empty sources/ and .codex/.chatgpt-projects are not this repo. Use GitHub. Retry failed writes once, then Contents API and verify branch. Missing-file 404 is not a stop. Never message another chat.
 6. No threading, locks or re-entrancy. Do not modify draft PRs #2, #3 or #4. Never rewrite a file over 1,500 words. This repo is public: no private data.
 7. Finish before replying; up to 40 lines after commit.
-8. Finish the first unit that is not DONE, including a DOING line whose work is not committed yet. Never message another chat. Never tell another chat to stop.
+8. Finish the first unfinished unit, including uncommitted DOING. Never message another chat or tell one to stop.
 
 ## APPROVED QUEUE (do the first unit not marked DONE). An empty list does not mean the project is finished. Never reply that the queue is empty, and never stop. If every line is DONE, do the first BACKLOG item in this same reply.
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
@@ -92,4 +92,5 @@ Updated 2026-12-05; Units 21–54 DONE. Unit 55 next.
 52. [DONE] D-INT-04 manifest-line source/test delta reconciled across matrix, packet, inventory and T8 baseline; exact bytes NOT CAPTURED, T7/T8 golden gates unchanged; audit indexed (baseline b8198e370e1ce0bd55e27e3b0ff7bea17cbcde1f).
 53. [DONE] Manifest→receipt→report trace: coordinator omits optional digest; formatter accepts mapping, not receipt; tests are helper-only. No end-to-end path (Unit 53 audit; NOT RUN).
 54. [DONE] Publication audit: only store definition + test callers; attempt idempotency exists, payload bytes/revision and receiver acknowledgement do not. T7 BLOCKED; NOT RUN (`661e058e`).
-55. [TODO] Reconcile publication/acknowledgement findings across D-INT-04 owner packet, matrix and T7/T8 inventory; preserve owner gates. No code/tests/policy.
+55. [DONE] Reconciled Unit 54 findings across D-INT-04 owner packet, matrix and T7/T8 inventory; gates preserved (`83c2d1ec`). NOT RUN.
+56. [TODO] Cross-check D-INT-04 contract and decision register against reconciled packet, matrix, inventory and T8 baseline; ensure no policy/gate inferred. Source-only.

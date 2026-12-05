@@ -10,9 +10,13 @@ At audited HEAD 7a2724a72066cb80eccf829c1923becde9266bca, pinned request_manifes
 
 At HEAD 3080265ef034d93d6b9e52dc9a293d5dbc92fb09, inspected all 21 scripts Python files. Only production occurrence is ResultReceiptStore.publish_report; callers are direct store tests and one fake-coordinator integration test. It records receipt ID/destination/outcome/time/key, but no report bytes, format, payload digest/length, receipt revision or receiver acknowledgement. Formatter remains a separate mapping→string seam; no caller publishes its output. Attempt idempotency exists; payload identity and recipient acknowledgement do not. T7 remains BLOCKED; exact format-1 bytes/golden remain NOT CAPTURED. Audit indexed. NOT RUN.
 
-## Next unit — Unit 55
+## Completed — Unit 55: D-INT-04 publication evidence reconciliation
 
-Reconcile Unit 54 publication/acknowledgement findings across the D-INT-04 owner packet, decision/evidence matrix and T7/T8 inventory. Preserve owner choices and gate boundaries; no code/tests/policy.
+Reconciled Unit 54 against the owner response packet, decision/evidence matrix and T1–T9 inventory. All now distinguish receipt+destination+key attempt replay (outcome/time fingerprint) from exact payload identity and recipient acknowledgement. Added the sole production API signature and coordinator integration test: it records caller-supplied clipboard failure/replay/success but never renders/passes report bytes. Reconciliation commit: 83c2d1ec32fdd93079d3a37698a932e9ecbecd1a. T7 remains BLOCKED; T8 exact bytes/golden remain NOT CAPTURED and golden acceptance remains owner-gated. No policy, code, test or gate changes; NOT RUN.
+
+## Next unit — Unit 56
+
+Cross-check D-INT-04 contract and decision register against the reconciled owner packet, matrix, inventory and T8 source baseline. Verify no report format, key scope, acknowledgement policy or gate has been silently inferred. Source-only; no code/tests/policy.
 
 ## Resume constraints
 
