@@ -108,7 +108,7 @@ ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — source-only audit of 
 
 ISSUE1_T8_FORMAT1_SOURCE_BASELINE_20261204.md — pinned source-only inventory of format-1 fields, verdict/escaping/bounds and existing tests; exact bytes NOT CAPTURED, normative T8 golden assertions BLOCKED (S).
 ISSUE1_DINT04_PUBLICATION_RECEIPT_SOURCE_AUDIT_20261204.md — pinned source audit of receipt revision, publication key/outcome fingerprint, report-byte binding and acknowledgement gaps; source-only, NOT RUN (S).
-ISSUE1_DINT05_ARTIFACT_PROVENANCE_RELEASE_AUDIT_20261204.md — pinned source audit of artifact bytes, receipt membership, quarantine, release grants, authorization replay parity and missing trusted producer/read-back proof; source-only, NOT RUN (S).
+ISSUE1_DINT05_ARTIFACT_PROVENANCE_RELEASE_AUDIT_20261204.md — artifact integrity/release model and host-proof gaps (S).
 ISSUE1_DINT03_CURRENT_ATTEMPT_PROJECTION_HISTORY_AUDIT_20261204.md — source-pinned audit of the internal active-attempt selector, per-attempt stale-ID/fence rejection, sequence-ordered projection and unresolved cross-attempt current/history policy; T5 BLOCKED (S).
 ISSUE1_DINT01_MANIFEST_CANONICALIZATION_VERSIONING_AUDIT_20261204.md — pinned audit of source/input digest serialization, ordering/name edge cases, optional receipt digest and missing reservation lineage; T1/T2/T6 BLOCKED (S).
 ISSUE1_DINT02_ATTEMPT_REDELIVERY_CORRECTION_AUTHORITY_AUDIT_20261204.md — pinned audit of supplied IDs, outbox/coordinator new-attempt seam, same-attempt transport retry, receiver idempotency and missing correction/manifest lineage; T2/T3/T4/T6 BLOCKED (S).
