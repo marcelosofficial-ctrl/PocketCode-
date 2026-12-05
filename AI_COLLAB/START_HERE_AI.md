@@ -4,7 +4,7 @@ Updated 2026-12-05; Units 21–54 DONE. Unit 55 next.
 ## Rules
 0. This file overrides recorded blockers in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. Owner approved this queue; always retry fresh GitHub reads. Old blockers are not evidence.
 1. Use the GitHub connector tools. Never use a coding-workspace or Codex handoff.
-2. One unit per continue; up to 6 commits, 3 files/~400 changed lines each, 25 tool calls. Read all unit dependencies. Docs/tests only unless specified.
+2. One unit per continue; up to 6 commits, 3 files/~400 changed lines each, 25 tool calls. Read unit dependencies. Docs/tests only unless specified.
 3. No "IN PROGRESS" checkpoint first. Do the work, then ONE final commit that updates CHECKPOINT.md and this file's unit status (DONE plus run id or SHA). Then stop. That stop ends this reply only. The next continue starts the next TODO.
 4. Never claim CI passed without a run id. Tags: VERIFIED / INFERRED / UNKNOWN / NOT RUN.
 5. "The user chose not to hand off" is not a failure. Do not retry a coding workspace and do not stop. An empty sources/ folder, and the local file under .codex/.chatgpt-projects, is not this repo. Use the GitHub connector. If one GitHub write route fails, retry once, then use Contents API and verify branch. A 404 on a missing file is not a stop. Do not stop the unit. Never message another chat.
