@@ -103,7 +103,7 @@ ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN own
 
 ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT source/test matrix; Unit 46 verifies exact active-branch `scripts/` paths, test methods and T1–T9 gates (S).
 
-ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — D-INT choices and source facts; explicit T1–T9 gates, T8 baseline/golden and T9 currentness/provenance split; no decisions (S).
+ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — D-INT choices and source facts; Unit 47 clarifies authenticated event-producer identity versus artifact-byte provenance; T1–T9 gates unchanged (S).
 ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — source-only audit of owner packet prerequisites; exact T1–T9 unblock gates and versioned contract/register delta procedure; no decisions inferred (S).
 
 ISSUE1_T8_FORMAT1_SOURCE_BASELINE_20261204.md — pinned source-only inventory of format-1 fields, verdict/escaping/bounds and existing tests; exact bytes NOT CAPTURED, normative T8 golden assertions BLOCKED (S).

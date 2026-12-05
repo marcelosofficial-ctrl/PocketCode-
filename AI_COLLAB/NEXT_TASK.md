@@ -72,6 +72,10 @@ Audit the D-INT decision/evidence traceability matrix against the source-pinned 
 
 Rechecked all five matrix rows against active source/test blobs and the Unit 45 T1–T9 crosswalk. Corrected source paths to exact `scripts/` paths and made test evidence more precise, including manifest/receipt compatibility, outbox/reconciliation, stale-attempt fencing, report/publication idempotency, journal identity and release-grant authorization. Confirmed T1–T7 remain decision-blocked; T8 read-only format-1 baseline is independent/not captured while golden assertions are D-INT-04-gated; T9 integrity coverage is retained, with currentness D-INT-03 and producer provenance D-INT-05 separate. No dependency/status drift requiring owner choice was found. Matrix 1,438 words. No tests executed; NOT RUN.
 
-## Next unit — Unit 47
+## Completed — Unit 47: owner response packet source/test and prompt audit
 
-Audit the owner response packet's source/test claims and T1–T9 decision prompts against the Unit 45 crosswalk and Unit 46 matrix. Verify every D-INT-01..05 option and authorization limit remains intact; correct only demonstrable reference drift. No owner-choice inference, test execution or PR changes.
+Verified all five A/B/C prompts, subquestions, grouped dependencies, authorization limits and T1–T9 gates against the register, contract, spec, matrix and Unit 45 crosswalk. Rechecked all ten source facts against live code/test signatures. Clarified that adapter-verified producer identity is modeled for journal events but is not linked to staged artifact bytes; an `AuthenticatedProducer` model input is not real host authentication. No options or gates changed. Packet 1,495 words; tests/CI/device/host NOT RUN.
+
+## Next unit — Unit 48
+
+Audit D-INT-05's authenticated event-producer versus artifact-byte provenance boundary across source, tests and indexed evidence. Verify exactly which identities are authenticated at the model boundary, whether any test binds them to staged bytes, and what remains host-only. Preserve D-INT-01..05 and T9 scope; no implementation or execution.

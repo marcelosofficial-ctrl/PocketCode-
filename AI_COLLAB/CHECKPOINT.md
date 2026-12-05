@@ -1,13 +1,11 @@
-DONE: Unit 46 — D-INT decision/evidence matrix source and gate audit.
+DONE: Unit 47 — owner response packet source/test and decision-prompt audit.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: `pocketcode-ai-workflow-director-research-2026-10-28`
-Unit start HEAD: `6262bc3ecc7b74ecce38fe92afbd8f6066e9c59e`.
+Unit start HEAD: `b98c196aadce02c6603b80e0fa243786f3bf727f`.
 
-Compared all five D-INT rows with the Unit 45 T1–T9 crosswalk and active source/test blobs. Corrected source references to exact `scripts/` paths and tightened test-method evidence for manifest/receipt binding, outbox/reconciliation, stale-attempt fencing, report/publication idempotency, journal identity and release-grant authorization. Full source blob pins remain in the T1–T9 specification.
+Verified all five D-INT A/B/C prompts, subquestions, grouped dependencies, authorization limits and T1–T9 gates against the register, contract, spec, matrix and Unit 45 crosswalk. Rechecked all ten source facts against live source/test signatures. Clarified that EventJournal accepts adapter-verified producer identity for events, but that identity is not linked to staged artifact bytes; an AuthenticatedProducer model input does not prove real host authentication. No owner choice, option, gate or authorization changed.
 
-Gate reconciliation: T1–T7 remain blocked on their existing owner decisions; T4/T6 lineage is D-INT-02 (T6 also T2), not D-INT-03; T5 and cross-attempt T9 currentness are D-INT-03; T8 read-only format-1 baseline is independent/not captured and golden assertions are D-INT-04-gated; T9 integrity coverage is retained and producer provenance remains D-INT-05-gated. No owner decision or authorization was inferred.
+Updated owner packet, INDEX, NEXT_TASK, START_HERE and this checkpoint. No code/test changes or execution; tests/CI/device/host NOT RUN. Issue #1 OPEN; seven criteria unchecked; zero comments. D-INT-01..05 OPEN; C0 BLOCKED / INCOMPLETE. PRs #2/#3/#4 untouched.
 
-Updated matrix, INDEX, NEXT_TASK, START_HERE and this checkpoint. No source/test implementation or execution; tests/CI/device/host NOT RUN. Issue #1 OPEN; seven criteria unchecked; zero comments. D-INT-01..05 OPEN; C0 BLOCKED / INCOMPLETE. PRs #2/#3/#4 untouched.
-
-Next: Unit 47 — audit owner response packet source/test claims and T1–T9 decision prompts against Units 45–46; preserve all options and authorization limits.
+Next: Unit 48 — audit D-INT-05 authenticated event-producer versus artifact-byte provenance across source, tests and indexed evidence; distinguish model identity checks from real host proof.
