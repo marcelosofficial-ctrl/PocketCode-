@@ -3,7 +3,7 @@ DONE: Unit 52 — D-INT-04 report manifest-line and format-1 source-delta reconc
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: `pocketcode-ai-workflow-director-research-2026-10-28`
 Unit start HEAD: `b8198e370e1ce0bd55e27e3b0ff7bea17cbcde1f`
-Final HEAD: see commit and live branch verification in the Unit 52 completion record.
+Unit 52 commit / verified live HEAD: `4b81b61261d6d8ebf4e9047dded38692e2bf2ea4`
 
 Reconciled active formatter/test/publication source pins and the 06497fc patch with the D-INT-04 matrix, owner packet, T7/T8 inventory and historical format-1 baseline. Added/indexed `AI_COLLAB/ISSUE1_DINT04_REPORT_MANIFEST_LINE_AUDIT_20261205.md`. The report adds `Request manifest:` under the unchanged format-1 marker. Lowercase 64-hex validation is lexical only; absent/empty values become unknown and malformed values invalid. The formatter does not recompute or authenticate the digest. The two new tests assert display/placeholders and source-text non-echo, not exact bytes, receipt binding or consumer compatibility.
 
