@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-04  
 **Status:** Read-only source inventory at a pinned branch revision. Exact rendered bytes NOT CAPTURED; normative golden assertions BLOCKED.  
-**Purpose:** Preserve the current formatter contract before any separately authorized change. This is not an owner-approved compatibility target, golden fixture, test authorization, or format migration.
+**Purpose:** Preserve the formatter behavior observed at the pinned historical source revision. This is not a current-branch output capture, owner-approved compatibility target, golden fixture, test authorization, or format migration.
 
 ## 1. Immutable source pins
 
@@ -31,7 +31,7 @@ The current formatter is a pure helper over caller-supplied mappings; its module
 - The report ends with truncation flags and uncertainty/notes.
 - The final report is joined with LF (`\n`) separators. A report exceeding the character limit is cut and receives `[REPORT TRUNCATED TO SIZE LIMIT]`.
 
-The implementation currently uses character-count bounds: field 2,000; stdout/stderr 4,000; checks 100; files 50; report 12,000. These are not UTF-8 byte limits. `_safe_text` escapes CR/LF/TAB, replaces other non-printable characters with `?`, and appends a field-truncation marker when needed. The report formatter accepts arbitrary caller mappings and does not bind rendered bytes, byte length or digest to a receipt/publication identity.
+At the pinned formatter revision, the implementation uses character-count bounds: field 2,000; stdout/stderr 4,000; checks 100; files 50; report 12,000. These are not UTF-8 byte limits. `_safe_text` escapes CR/LF/TAB, replaces other non-printable characters with `?`, and appends a field-truncation marker when needed. The report formatter accepts arbitrary caller mappings and does not bind rendered bytes, byte length or digest to a receipt/publication identity.
 
 Verdict precedence observed in `classify_verdict`: nonzero integer exit or `program_failed` yields FAIL; succeeded plus integer zero yields PASS; otherwise INCOMPLETE. Booleans are excluded from integer exit-code handling. The formatter normalizes unknown statuses to `unknown`; simulated reports override classification to INCOMPLETE.
 

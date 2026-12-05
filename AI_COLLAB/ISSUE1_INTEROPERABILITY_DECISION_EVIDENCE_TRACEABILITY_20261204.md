@@ -25,7 +25,7 @@
 1. **D-INT-01 before D-INT-02 binding tests:** define what the manifest means before reserving it. T1 is the prerequisite; T2/T6 cannot define their own fingerprint.
 2. **D-INT-02 before T3/T4; T2 before T6:** reserve exact request/attempt first; then distinguish redelivery, rerun and correction; then require receipt binding.
 3. **D-INT-03 before T5 and cross-attempt T9 assertions only:** stale-attempt rejection is not a current-view policy. T4 correction lineage and T6 receipt binding remain gated by D-INT-02/T2, not by D-INT-03 currentness. Define currentness before reverse-completion expected outcomes.
-4. **D-INT-04 before T7; preserve T8 baseline independently:** existing format-1 bytes can be captured as a read-only compatibility baseline now, but do not turn the fixture into a new payload contract or change verdict precedence. T7 must wait for payload/key semantics.
+4. **D-INT-04 before T7; preserve T8 baseline independently:** the historical source inventory is already recorded; exact rendered format-1 bytes remain NOT CAPTURED. Do not imply that source pins are output bytes or turn a read-only inventory into a payload contract. T7 waits for payload/key semantics.
 5. **D-INT-05 gates provenance-only T9:** retain integrity/release tests; model assertions cannot prove process origin or durable-adapter behavior.
 
 ## 3. Duplicate coverage and test-scope corrections
@@ -48,4 +48,4 @@
 
 ## 5. Disposition
 
-D-INT-01..05 remain OPEN. T1–T7 are blocked in the ways above; T8's read-only format-1 baseline can be captured without migration; T9's existing model coverage should be preserved and provenance extension waits for D-INT-05. No owner decision, implementation, test edit/run, migration, host/provider/runtime/storage/transport selection or live action occurred. Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
+D-INT-01..05 remain OPEN. T1–T7 are blocked in the ways above; T8's historical read-only source inventory is recorded; exact rendered bytes remain NOT CAPTURED and golden acceptance is BLOCKED; T9's existing model coverage should be preserved and provenance extension waits for D-INT-05. No owner decision, implementation, test edit/run, migration, host/provider/runtime/storage/transport selection or live action occurred. Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
