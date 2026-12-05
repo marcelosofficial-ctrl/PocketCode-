@@ -103,7 +103,7 @@ ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT sou
 
 ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — D-INT choices and source facts; Unit 47 clarifies authenticated event-producer identity versus artifact-byte provenance; T1–T9 gates unchanged (S).
 ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — source-only audit of owner packet prerequisites; exact T1–T9 unblock gates and versioned contract/register delta procedure; no decisions inferred (S).
-ISSUE1_DINT05_EVENT_TO_ARTIFACT_PROVENANCE_AUDIT_20261205.md — Unit 48: event identity is not bound to artifact bytes; T9 provenance BLOCKED (S).
+ISSUE1_DINT05_EVENT_TO_ARTIFACT_PROVENANCE_AUDIT_20261205.md — Unit 48 event/byte boundary; ISSUE1_DINT05_CROSS_DOCUMENT_CONSISTENCY_AUDIT_20261205.md — Unit 49 grant-model parity and T9/host-proof reconciliation (S).
 
 ISSUE1_T8_FORMAT1_SOURCE_BASELINE_20261204.md — pinned source-only inventory of format-1 fields, verdict/escaping/bounds and existing tests; exact bytes NOT CAPTURED, normative T8 golden assertions BLOCKED (S).
 ISSUE1_DINT04_PUBLICATION_RECEIPT_SOURCE_AUDIT_20261204.md — pinned source audit of receipt revision, publication key/outcome fingerprint, report-byte binding and acknowledgement gaps; source-only, NOT RUN (S).
