@@ -1,14 +1,12 @@
-DONE: Unit 49 — D-INT-05 cross-document consistency audit.
+DONE: Unit 50 — T9 source/test overlap and provenance audit.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: `pocketcode-ai-workflow-director-research-2026-10-28`
-Unit start HEAD: `be031ab97b275149544f0fafe7edc6ddae9496d9`
-Final HEAD: pending final continuity commit.
+Unit start HEAD: `4a2531e0f1107c3e2ba08b31ed8305809b8ae4cd`
+Final HEAD: this atomic Unit 50 continuity commit; verify the live branch ref on resume.
 
-Cross-audited contract, decision register, T1–T9 inventory/spec, owner packet, matrix, prior artifact/release audit and Unit 48 source audit. Corrected a material evidence nuance: ResultReceiptStore exact-key replay returns a prior grant before rechecking release freshness, while ReleaseGrantContractModel validates authorization before idempotency lookup. Neither model proves real policy authentication/freshness. Preserved the older audit's receipt-head/digest tuple delta; no owner policy, OD rule, D-INT gate or canonical ID changed.
+Audited artifact, receipt, journal and release-grant source/test paths and exact test methods. Existing integrity, membership, quarantine, object-version, release, fencing, outbox and transfer coverage is retained. No test binds authenticated producer identity to exact staged artifact bytes. AuthenticatedProducer is caller-supplied model data; ArtifactInput lacks ExecutionId/producer identity; receipt journal watermarks do not establish producer-to-byte provenance. No additional model assertion is justified before D-INT-05 owner decisions. Exact-attempt release mismatch is not D-INT-03 cross-attempt currentness.
 
-Updated contract, register, inventory, owner packet, evidence matrix, Unit 48 audit, new Unit 49 audit, INDEX and continuity files. All checked files remain within word budgets. No code/test changes or execution; tests/CI/device/host NOT RUN. Issue #1 OPEN; seven criteria unchecked; zero comments. D-INT-01..05 OPEN; C0 BLOCKED / INCOMPLETE. PRs #2/#3/#4 untouched.
+Added `ISSUE1_DINT05_T9_SOURCE_TEST_OVERLAP_AUDIT_20261205.md`; updated T9 inventory method map and INDEX. No code/test/workflow/issue/PR changes. No tests, CI, device, host or live release actions; NOT RUN. Issue #1 OPEN; seven criteria unchecked; zero comments. D-INT-01..05 OPEN; C0 BLOCKED / INCOMPLETE. PRs #2/#3/#4 untouched. LOOP/CASE/D/OD identifiers preserved.
 
-Unit 49 audit: `ISSUE1_DINT05_CROSS_DOCUMENT_CONSISTENCY_AUDIT_20261205.md`.
-
-Next: Unit 50 — audit T9 source/test overlap for duplicate coverage versus genuinely missing provenance assertions.
+Next: Unit 51 — reconcile Unit 50 method-level T9 evidence into the D-INT decision/evidence matrix and owner response packet.

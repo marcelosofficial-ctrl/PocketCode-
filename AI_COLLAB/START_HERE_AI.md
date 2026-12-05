@@ -35,10 +35,7 @@ Updated 2026-12-05; Units 21–49 DONE. Unit 50 next.
 11. [DONE] Receipt optionally binds request-manifest digest; omission preserves legacy hash, changed source changes receipt hash; source text absent. Local tests: 66 existing + 4 new passed; not phone validation.
 
 ## Facts
-- Repo marcelosofficial-ctrl/PocketCode- (public), branch pocketcode-ai-workflow-director-research-2026-10-28.
-- Last exact-head CI: run 82 (47030621343), 284 tests passed at 018be711580cbdaafd7d340a8b020fa86288014e; historical P40 job remains pinned.
-- Baseline: single-owner synchronous model; host-thread adapter supplies its own lock. Name PocketCode; Pyodide baseline; $0. PocketCode/RevDev remain separate.
-- Open: Issue #1. PRs #2–#4 owner-controlled/untouched. Issue #5 CI mirror closed.
+See BOOT/STATE/CHECKPOINT for live repository and gate facts. Issue #1 open; PRs #2–#4 untouched.
 
 11. [DONE — semantic provenance trace] Manifest binding gaps across attempts/corrections/reports mapped to LOOP/CASE; NOT IMPLEMENTED / NOT RUN (`f29ad7ac`).
 12. [DONE — report-copy truthfulness] Exact report-byte binding and copy-versus-ack gaps documented; proposal only, NOT RUN (`658db9e`).
@@ -94,4 +91,6 @@ Updated 2026-12-05; Units 21–49 DONE. Unit 50 next.
 
 49. [DONE] Reconciled release replay, receipt-head digest gaps and T9/host-proof wording; no policy choice (audit).
 
-50. [TODO] Audit T9 source/test overlap and provenance gaps; no implementation or execution.
+50. [DONE] T9 overlap audit retained integrity/release coverage; producer-to-bytes link absent. No new test before D-INT-05 owner choices; D-INT-03 and host proof remain separate. NOT RUN.
+
+51. [TODO] Reconcile Unit 50 T9 method-level evidence into the D-INT decision/evidence matrix and owner packet; preserve D-INT-03/05 boundaries, no owner choice or test execution.
