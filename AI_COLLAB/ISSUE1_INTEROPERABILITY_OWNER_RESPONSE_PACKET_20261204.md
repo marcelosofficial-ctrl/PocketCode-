@@ -98,8 +98,8 @@ Current-source descriptions, not future rules:
 6. Receipt `request_manifest_sha256` is optional; `test_omitted_digest_keeps_the_old_receipt_shape`, `test_manifest_digest_is_bound_and_source_text_is_absent`, `test_changed_source_changes_the_receipt` and `test_bad_digest_is_rejected` cover direct-store behavior. `FakeCoordinator.create_result_receipt` cannot forward it; no reservation-to-receipt comparison exists.
 7. Receipt predecessor/fork tests (`test_revision_predecessor_must_match_effect_and_attempt`, `test_receipt_versions_must_extend_latest_without_forking`) enforce same-effect/same-attempt revision chains, not cross-attempt correction parentage. Projection helpers reject stale attempts/fences; no global currentness rule exists.
 8. `format_report` emits format 1 from a caller mapping. `publish_report` records caller-supplied outcome/time; exact bytes and receiver acknowledgement are not bound.
-9. Artifact tests bind digest/length, object version, receipt membership, attempt, quarantine and release. `event_journal.py` separately accepts adapter-verified producer identity for events (`test_event_journal.py`); that identity is not bound to staged artifact bytes. Caller metadata/digest is not artifact producer proof.
-10. Models are in-memory; an `AuthenticatedProducer` input does not prove real host authentication, durable reservation, provider behavior or external containment.
+9. `ArtifactInput` has bytes + EffectId/AttemptId but no ExecutionId/producer; `stage_artifact` hashes those supplied bytes. `EventJournal` separately accepts adapter-asserted `AuthenticatedProducer`; receipt journal snapshots carry only watermarks/conflict sequences. No source/test binds that producer to artifact bytes.
+10. `_validate_producer` checks dataclass fields/audience/source, not credentials; `credential_fingerprint` is not persisted in `JournalEvent`. Models are in-memory; real host authentication, process binding and durable read-back remain unproved.
 
 Correct factual statements by pointing to contrary source/evidence; they are not product-policy choices.
 

@@ -2,13 +2,9 @@
 
 Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
 
-## Completed — Units 26–35: source, composition and owner-packet evidence audits
+## Completed — Units 36–41: prompt, dependency and inventory reconciliation
 
-Audits covered D-INT provenance/currentness/manifest/attempt authority, T1–T9 duplication, owner-packet facts/prompts, coordinator/receiver composition and T2/T3/T4/T6 evidence. Confirmed coordinator reserve lacks new-attempt authorization; receiver lacks AttemptId; coordinator receipt cannot forward manifest digest; receipt predecessors remain same-effect/same-attempt. Lower-level coverage is not coordinator composition. Source pins indexed; no owner choice, code/test change or execution. D-INT-01..05 OPEN; tests/CI/device/host NOT RUN.
-
-## Completed — Unit 36–41: decision-prompt and dependency reconciliation
-
-Unit 36 corrected grouped prompt IDs and separated attempt authority from currentness. Unit 37 clarified D-INT-02 correction lineage versus D-INT-03 T5/cross-attempt T9 currentness. Unit 38 verified all 124 INDEX Markdown paths against a complete 345-blob tree. Unit 39 normalized seven abbreviated decision IDs. Unit 40 corrected register sequencing and T5/T6/T8/T9 boundaries. Unit 41 added explicit T1–T9 inventory dispositions and existing-versus-missing coverage. Detailed audit records and commit SHAs remain below.
+Corrected prompt grouping, D-INT-02/03 lineage/currentness, register sequencing and T1–T9 inventory status. Unit 38 verified all 124 INDEX paths; detailed audit records and SHAs remain below.
 
 ## Completed — Unit 36: owner decision-prompt and grouped-dependency audit
 
@@ -79,3 +75,14 @@ Verified all five A/B/C prompts, subquestions, grouped dependencies, authorizati
 ## Next unit — Unit 48
 
 Audit D-INT-05's authenticated event-producer versus artifact-byte provenance boundary across source, tests and indexed evidence. Verify exactly which identities are authenticated at the model boundary, whether any test binds them to staged bytes, and what remains host-only. Preserve D-INT-01..05 and T9 scope; no implementation or execution.
+
+
+## Completed — Unit 48: D-INT-05 event-to-artifact provenance boundary
+
+Traced active journal, artifact, receipt, grant and focused-test paths. EventJournal trusts an adapter-supplied AuthenticatedProducer value and validates fields/audience/source; it does not verify credentials. ArtifactInput has bytes and EffectId/AttemptId but no ExecutionId or producer. Receipt journal snapshots carry watermarks/conflict sequences, not a producer-to-byte link. Existing tests cover separate identity/replay and artifact integrity/association invariants, not their composition. T9 provenance remains BLOCKED; real host authentication, process binding and durable read-back UNKNOWN / NOT RUN. No code/tests or execution.
+
+Audit: `ISSUE1_DINT05_EVENT_TO_ARTIFACT_PROVENANCE_AUDIT_20261205.md`.
+
+## Next unit — Unit 49
+
+Cross-audit D-INT-05 wording and T9/host-proof prerequisites across core docs; correct traceability drift only.
