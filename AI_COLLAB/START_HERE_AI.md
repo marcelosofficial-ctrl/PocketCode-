@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05 by ChatGPT; Units 21–43 DONE, Unit 44 queued. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-05 by ChatGPT; Units 21–44 DONE, Unit 45 queued. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -14,7 +14,7 @@ Updated 2026-12-05 by ChatGPT; Units 21–43 DONE, Unit 44 queued. Mandatory res
 
 ## APPROVED QUEUE (do the first unit not marked DONE). An empty list does not mean the project is finished. Never reply that the queue is empty, and never stop. If every line is DONE, do the first BACKLOG item in this same reply.
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
-2. [DONE — Issue #5 closed] Exact-head CI mirror verified SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs passed and mirror skipped on success. Run 47030621343 (#82); Issue #5 closed with comment 7398098705. Workflow unchanged; later docs-only commits are not covered by that run.
+2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs passed and mirror skipped. Later docs-only commits are not covered.
 
 ## BACKLOG (the project continues here when the list above is all DONE)
 1. [DONE] Pyodide/WASM vs embedded CPython desk comparison against the frozen first-run matrix; both NOT RUN and not Issue #1 live acceptance. No runtime/vendor selection or live action.
@@ -32,7 +32,7 @@ Updated 2026-12-05 by ChatGPT; Units 21–43 DONE, Unit 44 queued. Mandatory res
 
 8. [DONE — request digest] `scripts/request_manifest.py` binds source/input/order into a digest, not source text; later receipt work adds optional digest binding. Model only; no host acceptance.
 
-11. [DONE — receipt binds the digest when supplied] `create_receipt` accepts `request_manifest_sha256`. Omitting it leaves existing receipt hashes unchanged. A changed source digest changes the receipt hash. Source text is not stored. Local: existing receipt tests 66 passed, plus 4 new tests. Issue #1 stays OPEN. Not a phone run.
+11. [DONE] Receipt optionally binds request-manifest digest; omission preserves legacy hash, changed source changes receipt hash; source text absent. Local tests: 66 existing + 4 new passed; not phone validation.
 
 ## Facts
 - Repo marcelosofficial-ctrl/PocketCode- (public), branch pocketcode-ai-workflow-director-research-2026-10-28.
@@ -85,4 +85,5 @@ Updated 2026-12-05 by ChatGPT; Units 21–43 DONE, Unit 44 queued. Mandatory res
 41. [DONE] Audited T1–T9 inventory status/coverage against register, spec and matrix. T5=D-INT-03; T6=D-INT-01/02+T2; T4/T6 not D-INT-03. T8 baseline independent/not captured, golden acceptance D-INT-04 blocked. T9 integrity retained; currentness D-INT-03 and provenance D-INT-05 remain gated. Inventory 1,438 words; NOT RUN (`54b226e3`).
 42. [DONE] Audited packet against inventory/register/spec/matrix. T4/T6 not D-INT-03; T6=D-INT-01/02+T2; D-INT-03 gates T5/cross-attempt T9 currentness; D-INT-05 gates T9 provenance only. D-INT-04 gates T7/T8 golden, not read-only T8 baseline. Choices/authority unchanged; packet 1,477 words; NOT RUN (`c8deae96`); INDEX `00c404c4`; NEXT_TASK `845c88e9`.
 43. [DONE] Contract T1–T9 gate audit; D-INT-02/03, T6, T8 and T9 boundaries clarified; 1,474 words; NOT RUN (`83712ad5`); INDEX `7539eb6a`; NEXT_TASK `a5fc1b06`.
-44. [TODO] Audit contract current-mapping/source pins against branch source and test files; verify paths, commit prefixes and model-versus-host claims. Correct traceability only; no execution.
+44. [DONE] Audited contract mapping against source/tests; all 13 paths/blob prefixes verified. Clarified blob-SHA (not commit) prefixes and exact document paths. Model/host boundary and owner gates preserved; contract 1,489 words; NOT RUN (`54813501`); NEXT_TASK `c25a8ebf`.
+45. [TODO] Audit deterministic T1–T9 test specification against active test files/source seams; verify exact test names, model-versus-host coverage and owner gates. Traceability only; no execution.
