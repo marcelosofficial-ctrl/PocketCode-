@@ -1,18 +1,12 @@
-DONE: Unit 42 — owner response packet T1–T9 dependency/status audit.
+DONE: Unit 43 — conceptual interoperability contract T1–T9 dependency/status audit.
 
 Repository: marcelosofficial-ctrl/PocketCode-; branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
-Unit start HEAD: `5ac153ed91d8be5619109a81b4ebf0232aa6d2a3`.
+Unit start HEAD: `96f6e0ae762ed5fff3f85020f2b5390e80e662da`.
 
-Compared the five owner packet prompts, grouped clarifications and source-verifiable facts against the T1–T9 inventory, decision register, deterministic test specification and decision/evidence matrix. No owner choice, A/B/C option, source fact or authorization boundary required changing. Clarified the grouped dependency summary and D-INT-03/D-INT-05 unblock statements:
-- T4/T6 are not D-INT-03 currentness dependants.
-- T6 requires D-INT-01/02 plus T2 reservation.
-- D-INT-03 gates T5 and cross-attempt T9 currentness.
-- D-INT-05 gates only T9 producer-provenance extension.
-- D-INT-04 gates T7 and T8 golden assertions, not read-only format-1 baseline capture.
-Packet final length: 1,477 words.
+Compared the conceptual contract against the D-INT register, owner packet, deterministic test spec, decision/evidence matrix and conformance inventory. Clarified owner-gated attempt/correction authority versus currentness; T4=D-INT-02; T5=D-INT-03; T6=D-INT-01/02 plus T2 (not D-INT-03); T8 read-only format-1 baseline is independent/not captured while golden acceptance is D-INT-04-gated; T9 existing integrity coverage is retained, with currentness D-INT-03 and provenance D-INT-05 separate. Proposed behavior and unresolved decisions are explicitly labeled; no owner choice inferred.
 
-Commits: packet `c8deae96e2e4611fab8587c281b6cf03ebbb2126`; INDEX `00c404c4559d4776d0cdce3d4d1ccfc32127fd06`; NEXT_TASK `845c88e951c9787aef25153875b7ed943cbe1f7a`; START_HERE + final checkpoint follow in the final continuity commit.
+Contract: 1,474 words. Commits: `cedc8b693e8ee4c8ff4f12ec364b30f8d09a5abe`, `83712ad5b5ca0626674407efa6f2fd3a45dd0c39`. INDEX: `7539eb6add8a6984fc46078a6ddf173e58d64ee9`. NEXT_TASK: `a5fc1b06d840546ff9cb4590e1c90379d663da24`.
 
-Issue #1 remains OPEN; seven acceptance criteria unchecked; zero comments. D-INT-01..05 remain OPEN; C0 BLOCKED / INCOMPLETE. Tests/CI/device/host NOT RUN. No code, tests, owner policy, implementation, PR or live action changed.
+Issue #1 OPEN; seven acceptance criteria unchecked; zero comments. D-INT-01..05 OPEN; C0 BLOCKED / INCOMPLETE. Tests/CI/device/host NOT RUN. No code, tests, workflow, owner policy, PR or live action changed.
 
-Next: Unit 43 — audit conceptual contract T1–T9 dependency/status wording against register, packet, spec, matrix and inventory.
+Next: Unit 44 — audit contract current-mapping and source-pin statements against active-branch source/test files.

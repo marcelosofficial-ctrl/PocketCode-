@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05 by ChatGPT; Units 21–42 DONE, Unit 43 queued. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-05 by ChatGPT; Units 21–43 DONE, Unit 44 queued. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -84,4 +84,5 @@ Updated 2026-12-05 by ChatGPT; Units 21–42 DONE, Unit 43 queued. Mandatory res
 40. [DONE] Cross-audited D-INT scope, dependencies and OPEN/BLOCKED status across register, contract, T1–T9 spec, owner packet and matrix. Corrected register-only T5/T6 sequencing, T4/T6 lineage attribution, D-INT-05 provenance scope and T8 baseline/golden distinction. No gate/owner choice changed; register 1,442 words; NOT RUN (commit `6a4a7b93`).
 41. [DONE] Audited T1–T9 inventory status/coverage against register, spec and matrix. T5=D-INT-03; T6=D-INT-01/02+T2; T4/T6 not D-INT-03. T8 baseline independent/not captured, golden acceptance D-INT-04 blocked. T9 integrity retained; currentness D-INT-03 and provenance D-INT-05 remain gated. Inventory 1,438 words; NOT RUN (`54b226e3`).
 42. [DONE] Audited packet against inventory/register/spec/matrix. T4/T6 not D-INT-03; T6=D-INT-01/02+T2; D-INT-03 gates T5/cross-attempt T9 currentness; D-INT-05 gates T9 provenance only. D-INT-04 gates T7/T8 golden, not read-only T8 baseline. Choices/authority unchanged; packet 1,477 words; NOT RUN (`c8deae96`); INDEX `00c404c4`; NEXT_TASK `845c88e9`.
-43. [TODO] Audit conceptual contract T1–T9 dependencies/status against register, packet, spec, matrix and inventory. Preserve semantics, owner gates and IDs; no execution.
+43. [DONE] Contract T1–T9 gate audit; D-INT-02/03, T6, T8 and T9 boundaries clarified; 1,474 words; NOT RUN (`83712ad5`); INDEX `7539eb6a`; NEXT_TASK `a5fc1b06`.
+44. [TODO] Audit contract current-mapping/source pins against branch source and test files; verify paths, commit prefixes and model-versus-host claims. Correct traceability only; no execution.
