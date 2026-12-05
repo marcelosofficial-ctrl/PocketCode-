@@ -36,6 +36,10 @@ D-INT-01..05 remain OPEN. T1–T7 remain BLOCKED on recorded prerequisites; T8 g
 
 Updated only the existing-test map in `ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md` using Unit 32's exact audit. T2/T6 distinguish lower-level outbox authorization and direct receipt-store digest/legacy tests from missing coordinator authorization, digest forwarding and reservation comparison. T3 records same-attempt retry and EffectId+fingerprint receiver duplicate/conflict tests; AttemptId/cross-attempt scope remains unresolved. T4 records same-effect/same-attempt receipt revision guards, not correction-parent lineage. Inventory is 1173 words. No status/policy changed; no code/tests/spec/register/ID/PR edits. Tests/CI/device/host NOT RUN.
 
-## Next unit — Unit 34
+## Completed — Unit 34: decision/evidence traceability T2/T3/T4/T6 test map
 
-Reconcile only the T2/T3/T4/T6 factual test-map descriptions in `ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md` with Units 32–33. Preserve D-INT-01..05 OPEN, all T-case BLOCKED statuses and owner-decision prerequisites. Do not change the contract, decision register, normative T1–T9 spec, code/tests, IDs or PRs. No execution. Verify the traceability matrix and continuity files at exact branch HEAD.
+Updated only existing-test and blocked-test descriptions in `ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md`. D-INT-01/T2/T6 distinguish direct optional digest/legacy tests from missing coordinator digest forwarding and reservation comparison. D-INT-02 records the lower-level outbox authorization test, coordinator initial reserve/replay/repair, EffectId+fingerprint receiver tests and missing AttemptId/coordinator composition. T2/T6 remain blocked on manifest/reservation semantics; T3 on rerun/receiver identity; T4 on correction-parent semantics. Receipt revision guards remain same-effect/same-attempt only. Matrix 1394 words. No policy/status changed; no contract/register/spec/code/tests/IDs/PR changes. Tests/CI/device/host NOT RUN.
+
+## Next unit — Unit 35
+
+Audit the owner response packet's T2/T3/T4/T6 evidence wording against Units 32–34. Update only source-verifiable test/composition facts; preserve A/B/C options, D-INT-01..05 OPEN, T-case BLOCKED gates and authorization boundaries. Do not edit contract, decision register, normative T1–T9 spec, code/tests, IDs or PRs. No execution. Verify packet word cap and continuity at live branch HEAD.
