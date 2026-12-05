@@ -14,6 +14,7 @@ The source inventory records historical source behavior and Git blob identities.
 2. **Conformance inventory, T8 row and disposition:** “READ-ONLY BASELINE ... NOT CAPTURED” / “baseline ... not captured” conflated the already-recorded historical source inventory with the still-uncaptured rendered bytes. Reworded to say the historical source inventory is recorded and exact rendered bytes remain NOT CAPTURED.
 3. **Decision/evidence matrix, recommendation 4 and disposition:** “existing format-1 bytes can be captured ... now” / “baseline can be captured” was imprecise after the source inventory was created and risked treating source pins as output bytes. Reworded to identify the recorded historical source inventory and keep rendered bytes explicitly NOT CAPTURED.
 4. **Conceptual contract, T8 disposition:** “read-only ... baseline ... not captured” was stale/ambiguous. Reworded to distinguish the recorded historical source inventory from uncaptured rendered bytes.
+5. **Deterministic test specification, T8 source guard:** “Capture baseline from current source before snapshot” no longer described the present state. Replaced it with the already-recorded historical source-pin status and the continuing rendered-byte/golden-approval gate.
 
 ## Cross-document checks that remain aligned
 
