@@ -66,6 +66,12 @@ Checked each current-mapping claim against the live source and tests. Confirmed 
 
 Contract commit: `54813501589cc7c253ff8b65a75a9773da62ebc0`.
 
-## Next unit — Unit 45
+## Completed — Unit 45: deterministic T1–T9 test-spec source audit
 
-Audit the deterministic T1–T9 interoperability test specification against the active-branch test files and source seams. Verify exact test names/paths, existing model coverage versus missing coordinator/host composition, and each owner-gated prerequisite. Correct only demonstrable traceability drift; preserve test scope, owner gates and canonical IDs. No test execution or PR changes.
+Cross-checked all nine proposed test cases against active-branch source and test methods. Added an exact-path/source-pin crosswalk while preserving proposed names as future identifiers. Confirmed model coverage for digest primitives, outbox reservation/retry, dispatch reconciliation, attempt-scoped projections, receipt revisions, artifact integrity, publication-result idempotency and report verdict/escaping/bounds. Explicitly recorded gaps: manifest schema/version and semantic reservation binding; correction parent across distinct attempts; cross-attempt current selector; coordinator forwarding of optional manifest digest; exact report-byte/format binding; format-1 golden bytes; and authenticated producer/host read-back/receiver proof. Corrected no implementation or decision. Spec 1,465 words; NOT RUN.
+
+Spec commit: `7273c6a9efbfc7daa5f288fe62b046b9f3f8122d`.
+
+## Next unit — Unit 46
+
+Audit the D-INT decision/evidence traceability matrix against the source-pinned T1–T9 test crosswalk. Verify each decision row's actual source/test references, exact model-versus-coordinator/host coverage, status and prerequisite boundaries; correct only demonstrable mapping drift. Preserve D-INT-01..05, owner choices, LOOP/CASE/OD IDs and acceptance gates. No test execution or PR changes.
