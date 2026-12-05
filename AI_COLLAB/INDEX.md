@@ -97,7 +97,7 @@ ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md — exploratory behavioral valida
 ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md — conceptual identity/evidence model with reconciled T1–T9 gates; unresolved D-INT choices explicitly remain owner-gated, NOT IMPLEMENTED / NOT RUN (S).
 ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned invariant coverage and reconciled T1–T9 status/dependency map; host-only proof separate, NOT RUN (S).
 
-ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — T1–T9 model-test plan, prerequisites, source seams and adapter/host boundary; NOT RUN (S).
+ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — T1–T9 proposed model-test plan plus active-branch exact test crosswalk; gaps in manifest/reservation, correction/currentness, report-byte binding and host proof; NOT RUN (S).
 
 ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, risks/safe defaults and reconciled T5/T6/T8 prerequisite boundaries (S).
 
