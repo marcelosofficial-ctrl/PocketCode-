@@ -4,7 +4,8 @@ Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
 Base HEAD: b60f87e3e6bb0c55562e84b913a2c06481d36b9c
 Unit 56 audit: see ISSUE1_DINT04_CONTRACT_DECISION_REGISTER_CROSSCHECK_20261205.md
-Contract clarification and audit commit: pending final commit verification.
+Contract clarification and audit commit: dca089c009d958baf93014f330cab24e3b4b3757.
+Continuity commit: 716784eaf2f7458197e851bb776862042f472dd7.
 
 Cross-checked the contract and decision register against the reconciled owner packet, decision/evidence matrix, T1–T9 inventory, T8 source baseline and Unit 53/54 audits. Current publication semantics align: formatter is mapping→format-1 string; publication records receipt/destination/caller outcome/time/key only; idempotency is not payload identity; caller-reported copy success is not recipient acknowledgement. T8 source baseline remains read-only and historical; exact rendered bytes NOT CAPTURED; golden acceptance BLOCKED pending owner-approved compatibility target.
 
