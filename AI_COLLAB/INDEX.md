@@ -101,7 +101,7 @@ ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN own
 
 ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT/T1–T9 matrix; Units 46/51/52/55 reconcile publication caller, idempotency, payload and acknowledgement gates (S).
 
-ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — D-INT choices/source facts; Units 47/52/55 reconcile provenance, format-1 and publication/acknowledgement seams; choices unchanged (S).
+ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — D-INT choices/source facts; Units 47/52/55/59/60 reconcile provenance, historical-source versus rendered-byte wording and publication/acknowledgement seams; choices unchanged (S).
 ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — owner-packet source audit; T1–T9 gates and delta procedure (S).
 ISSUE1_DINT05_EVENT_TO_ARTIFACT_PROVENANCE_AUDIT_20261205.md; ISSUE1_DINT05_CROSS_DOCUMENT_CONSISTENCY_AUDIT_20261205.md; ISSUE1_DINT05_T9_SOURCE_TEST_OVERLAP_AUDIT_20261205.md; ISSUE1_DINT05_T9_EVIDENCE_TRACEABILITY_AUDIT_20261205.md — Units 48–51 provenance, parity and T9 method crosswalk; NOT RUN (S).
 
