@@ -1,4 +1,3 @@
-34. [DONE — decision/evidence traceability test map] Reconciled D-INT-01/02 and T2/T3/T4/T6 existing-test descriptions with Units 32–33; lower-level vs coordinator gaps and same-attempt vs cross-attempt scope retained. Owner gates unchanged; NOT RUN.
 # START HERE (AI chats): PocketCode
 Updated 2026-12-04 by ChatGPT; Units 21–34 DONE, Unit 35 queued. Mandatory resume file; read other files only when the unit names them.
 
@@ -74,3 +73,4 @@ Updated 2026-12-04 by ChatGPT; Units 21–34 DONE, Unit 35 queued. Mandatory res
 31. [DONE — owner packet source-fact update] Added three verified facts: coordinator reserve omits new-attempt flag; receiver dedupes by EffectId+fingerprint without AttemptId; coordinator receipt wrapper omits manifest-digest forwarding. Preserved all choices and authorization boundaries. Packet 1,483 words; no owner decisions inferred (`0dfeeb52`; INDEX `f03c6f12`).
 32. [DONE — coordinator/receiver test-coverage audit] Added/indexed `ISSUE1_COORDINATOR_RECEIVER_COMPOSITION_TEST_COVERAGE_AUDIT_20261204.md` (983 words; source `e356027f`; INDEX `f2aaa0d8`). Lower-level auth and receiver idempotency/direct-store digest behavior are tested; coordinator auth/manifest forwarding and reservation comparison are absent. Cross-attempt assertions deferred pending D-INT-01/02; T2/T3/T4/T6 BLOCKED; NOT RUN.
 33. [DONE — conformance inventory test map] Updated only T2/T3/T4/T6 test rows from Unit 32: store authorization vs coordinator gap, EffectId receiver tests vs unresolved AttemptId scope, same-attempt receipt revisions vs correction lineage, and direct digest tests vs missing coordinator forwarding/reservation comparison. No status/policy changes; NOT RUN.
+34. [DONE — decision/evidence traceability test map] Reconciled D-INT-01/02 and T2/T3/T4/T6 existing-test descriptions with Units 32–33; lower-level vs coordinator gaps and same-attempt vs cross-attempt scope retained. Owner gates unchanged; NOT RUN.
