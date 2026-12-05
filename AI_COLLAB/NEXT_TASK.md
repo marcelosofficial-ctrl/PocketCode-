@@ -53,3 +53,13 @@ Packet commit: `c8deae96e2e4611fab8587c281b6cf03ebbb2126`; INDEX commit: `00c404
 ## Next unit — Unit 43
 
 Audit the conceptual interoperability contract's T1–T9 status and dependency wording against the current decision register, owner response packet, deterministic test spec, evidence matrix and conformance inventory. Check that D-INT-02 attempt/correction authority is not conflated with D-INT-03 currentness; T6 remains D-INT-01/02 plus T2; T8 baseline versus golden acceptance and T9 integrity/currentness/provenance remain distinct. Correct only demonstrable traceability wording. Preserve contract semantics, all owner gates and canonical IDs; no code/test execution or PR changes.
+
+## Completed — Unit 43: conceptual interoperability contract T1–T9 dependency/status audit
+
+Compared the 1,467-word conceptual contract with the D-INT register, owner packet, deterministic spec, evidence matrix and conformance inventory. Clarified that D-INT-02 attempt/correction authority remains owner-gated and distinct from D-INT-03 currentness; T4 lineage is D-INT-02; T5 is D-INT-03; T6 requires D-INT-01/02 plus T2, not D-INT-03; T8 read-only format-1 baseline is independent/not captured while golden acceptance is D-INT-04-gated; T9 existing integrity coverage is retained, with currentness D-INT-03 and provenance D-INT-05 separated. Marked proposed behavior and unresolved choices explicitly; no owner decision or authorization inferred. Contract 1,474 words. Tests/CI/device/host NOT RUN.
+
+Contract commits: `cedc8b693e8ee4c8ff4f12ec364b30f8d09a5abe`, `83712ad5b5ca0626674407efa6f2fd3a45dd0c39`; INDEX `7539eb6add8a6984fc46078a6ddf173e58d64ee9`.
+
+## Next unit — Unit 44
+
+Audit the conceptual contract's current-mapping and source-pin statements against the active branch's named source/test files and commit history. Verify paths, cited commit prefixes and the distinction between model capability and host proof; correct only demonstrable traceability drift. Preserve all owner gates and canonical IDs; no code/test execution or PR changes.
