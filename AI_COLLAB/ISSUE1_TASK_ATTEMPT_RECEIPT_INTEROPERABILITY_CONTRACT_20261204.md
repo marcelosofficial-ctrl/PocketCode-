@@ -99,11 +99,12 @@ Publication is separate: report prepared → clipboard write requested → host-
 
 ## 9. Source pins and disposition
 
-Active-branch sources reviewed:
-- `scripts/request_manifest.py` `d4894137`; tests `e58becce`.
-- `scripts/result_receipts.py` `fb35c47e`; manifest/receipt tests `e89733c2`.
-- `scripts/execution_projection.py` `f32237c8`; `scripts/report_contract.py` `2459137b`.
-- `ISSUE1_SEMANTIC_REQUEST_ATTEMPT_PROVENANCE_TRACE_20261204.md` `6ceb2bfc`; report-copy review `d35fb2e6`.
-- Lifecycle/receipt contract `b0554e9e`; report-v2 migration plan `7728aed0`.
+**Active-branch blob pins** (8-character Git blob-SHA prefixes, not commit IDs; paths verified in the branch tree):
+- `scripts/request_manifest.py` `d4894137`; `scripts/test_request_manifest.py` `e58becce`.
+- `scripts/result_receipts.py` `fb35c47e`; `scripts/test_request_manifest_receipt.py` `e89733c2`; `scripts/test_result_receipts.py` `5ddf77b5`.
+- `scripts/execution_projection.py` `f32237c8`; `scripts/test_execution_projection.py` `cbd756cc`.
+- `scripts/report_contract.py` `2459137b`; `scripts/test_report_contract.py` `85109f05`.
+- `AI_COLLAB/ISSUE1_SEMANTIC_REQUEST_ATTEMPT_PROVENANCE_TRACE_20261204.md` `6ceb2bfc`; `AI_COLLAB/ISSUE1_REPORT_COPY_TRUTHFULNESS_REVIEW_20261204.md` `d35fb2e6`.
+- `AI_COLLAB/LIFECYCLE_TERMINATION_RECEIPT_ACCEPTANCE_20261112.md` `b0554e9e`; `AI_COLLAB/REPORT_PROJECTION_V2_MIGRATION_AND_ACCEPTANCE_20261112.md` `7728aed0`.
 
 **Disposition:** conceptual proposal only; interoperability NOT IMPLEMENTED / NOT RUN. No source, tests, workflow, acceptance or PR changed; no live action or stack selection. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. Preserve Pyodios/no-rerun, PR #2/#3/#4 and all LOOP/CASE/D/OD IDs.
