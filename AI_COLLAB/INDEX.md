@@ -93,15 +93,15 @@ RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_2026
 
 ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md — exploratory behavioral validation protocol; NOT AUTHORIZED / NOT RUN (S).
 ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md — conceptual identity/evidence model with reconciled T1–T9 gates; unresolved D-INT choices explicitly remain owner-gated, NOT IMPLEMENTED / NOT RUN (S).
-ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned T1–T9 coverage/dependencies; exact T9 overlap updated in Unit 50; host proof separate (S).
+ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned T1–T9 coverage/dependencies; Units 50/55 preserve T9 and clarify T7 payload/ack gaps; host proof separate (S).
 
 ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — T1–T9 proposed model-test plan plus active-branch exact test crosswalk; gaps in manifest/reservation, correction/currentness, report-byte binding and host proof; NOT RUN (S).
 
 ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, risks/safe defaults and reconciled T5/T6/T8 prerequisite boundaries (S).
 
-ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT/T1–T9 source/test matrix; Units 46/51/52 audit exact paths, report delta and gates (S).
+ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT/T1–T9 matrix; Units 46/51/52/55 reconcile publication caller, idempotency, payload and acknowledgement gates (S).
 
-ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — D-INT choices and source facts; Units 47/52 reconcile producer provenance and format-1 manifest-line delta; gates unchanged (S).
+ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — D-INT choices/source facts; Units 47/52/55 reconcile provenance, format-1 and publication/acknowledgement seams; choices unchanged (S).
 ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — source-only audit of owner packet prerequisites; exact T1–T9 unblock gates and versioned contract/register delta procedure; no decisions inferred (S).
 ISSUE1_DINT05_EVENT_TO_ARTIFACT_PROVENANCE_AUDIT_20261205.md; ISSUE1_DINT05_CROSS_DOCUMENT_CONSISTENCY_AUDIT_20261205.md; ISSUE1_DINT05_T9_SOURCE_TEST_OVERLAP_AUDIT_20261205.md; ISSUE1_DINT05_T9_EVIDENCE_TRACEABILITY_AUDIT_20261205.md — Units 48–51 provenance, parity and T9 method crosswalk; NOT RUN (S).
 

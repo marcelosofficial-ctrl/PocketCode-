@@ -1,12 +1,12 @@
 # Issue #1 — owner response packet: interoperability decisions
 
 **Date:** 2026-12-04  
-**Status:** Prepared for owner review. D-INT-01..05 remain OPEN; no choice or authorization is inferred.  
-**Purpose:** Obtain owner semantics for the smallest safe model-test slice; no implementation, execution, migration, architecture selection, live proof or spend is authorized.
+**Status:** Owner review pending. D-INT-01..05 OPEN; no choice or authorization inferred.  
+**Purpose:** Gather owner semantics for model tests only; no implementation, migration, live proof or spend authorized.
 
 ## How to answer
 
-Choose an option or write **UNKNOWN / defer**; deferred answers leave dependent work BLOCKED. If none fits, state the rule. Silence is not consent.
+Choose an option or **UNKNOWN / defer**; dependencies stay BLOCKED. If none fits, state the rule; silence is not consent.
 
 ## A. Decisions requiring owner judgment
 
@@ -88,7 +88,7 @@ Also decide read-back, partial-write/quarantine/version behavior and release fre
 
 ## C. Source-verifiable facts — no owner choice needed
 
-Current source only; not future rules:
+Current source facts:
 
 1. `RequestManifest` hashes source bytes and ordered named inputs; no schema version, entrypoint, runtime/policy identity or retained source bytes.
 2. `FakeOutboxStore.reserve` accepts caller IDs, fingerprint and request bytes; exact replay returns the reservation. It does not recompute a byte fingerprint or bind a manifest.
@@ -97,15 +97,15 @@ Current source only; not future rules:
 5. Receiver consumption uses EffectId + fingerprint, not AttemptId; tests cover same-effect duplicate/conflict only.
 6. Receipt manifest digest is optional. Direct-store tests cover binding, changed source, legacy omission and invalid digest; coordinator cannot forward it or compare it with reservation.
 7. Receipt revisions are same-effect/same-attempt, not cross-attempt correction links. Projection rejects stale attempts/fences but defines no global current attempt.
-8. `format_report` emits format 1 from a caller mapping and prints a lexical-only manifest digest/unknown/invalid line; it does not recompute the digest. Publication records supplied outcome/time, not report bytes or acknowledgement.
+8. `format_report` emits format 1 from an arbitrary caller mapping; no production caller composes its output with `publish_report`. The only production definition accepts receipt ID, destination, boolean outcome, timestamp and optional key. A key scopes (receipt, destination, key) and fingerprints outcome/time only; attempts carry no format, bytes, length/hash, receipt revision or receiver evidence. `test_end_to_end_attempt_receipt_artifact_release_and_copy_retry` records failure/replay/success but never renders or passes report bytes; success is caller-supplied, not recipient acknowledgement.
 9. `ArtifactInput` has supplied bytes + EffectId/AttemptId, not ExecutionId/producer. `test_result_receipts.py` covers `test_stage_records_exact_digest_size_and_attempt`, `test_partial_write_is_quarantined`, `test_digest_mismatch_is_quarantined`, `test_receipt_binds_attempt_evidence_and_artifact_manifest`, `test_receipt_rejects_artifact_from_different_effect_with_same_attempt_id` and `test_receipt_rejects_mismatched_artifact_attempt`. No test joins producer identity to staged bytes.
 10. `EventJournal` accepts caller-supplied `AuthenticatedProducer`; `test_event_journal.py` covers `test_accepts_verified_authorized_producer`, `test_same_source_event_id_from_different_authenticated_producer_is_quarantined`, `test_same_source_event_id_cannot_be_replayed_across_attempt_scope` and `test_unverified_object_rejected`. `_validate_producer` does not verify credentials; fingerprint is not persisted. Release/CAS tests cover separate membership/version/replay/fence/outbox paths, not provenance.
 
-Correct factual statements by pointing to contrary source/evidence; they are not product-policy choices.
+Cite contrary source for factual corrections; these are not policy choices.
 
 ## D. What an answer authorizes — and what it does not
 
-After answers, update the conceptual contract/register and refine tests in dependency order. Choices do **not** authorize code/test edits or execution, schema freeze, migration, adapter/host/device work, stack selection, accounts, deployment or spend; seek separate approval.
+After answers, update contract/register and derive tests in dependency order. Choices do **not** authorize implementation/execution, migration, adapter/host/device work, stack selection, accounts, deployment or spend; seek separate approval.
 
 Until then preserve behavior, BLOCKED/UNKNOWN tests, format 1, legacy receipt omission and open Issue #1. Model tests cannot prove producer authentication, durable storage, process termination, containment, clipboard behavior or receiver acknowledgement.
 
