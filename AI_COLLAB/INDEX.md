@@ -99,7 +99,7 @@ ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pi
 
 ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — T1–T9 model-test plan, prerequisites, source seams and adapter/host boundary; NOT RUN (S).
 
-ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, blocked tests, risks and safe defaults (S).
+ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, risks/safe defaults and reconciled T5/T6/T8 prerequisite boundaries (S).
 
 ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT source/test matrix; Unit 37 separates D-INT-02 lineage from D-INT-03 currentness (S).
 
