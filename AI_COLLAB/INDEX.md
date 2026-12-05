@@ -78,9 +78,9 @@ ISSUE1_PRICING_ASSUMPTIONS_AND_RUN_COST_LEDGER_20261204.md — $0 assumptions an
 ISSUE1_MOBILE_UI_PROCEED_NO_PROCEED_SYNTHESIS_20261204.md — defer broad UI; prioritize interoperability; demand UNKNOWN (S).
 
 ## First-run backend comparison
-ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — no-install, $0 owner-run packet for the finite Pyodide/WASM vs native embedded CPython comparison; prepared only, not authorization or test evidence (S).
+ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — $0 finite Pyodide/WASM vs native CPython run packet; prepared, not authorization/evidence (S).
 ISSUE1_FINITE_ERROR_FIXTURE_EXTENSION_20261204.md — separate deterministic finite syntax-error and runtime-exception fixture definitions; desk spec only, NOT RUN and not authorization (S).
-ISSUE1_INTEGRATED_FINITE_SUITE_MATRIX_20261204.md — combines canonical success/malformed-input cases with separate syntax/runtime fixtures, candidate/workspace protocol and per-case evidence ledger; desk-only, NOT RUN (S).
+ISSUE1_INTEGRATED_FINITE_SUITE_MATRIX_20261204.md — finite four-case suite, separate workspaces and evidence ledger; desk-only, NOT RUN (S).
 FIRST_RUN_BACKEND_COMPARISON_20261203.md — bounded desk comparison of browser-local Pyodide/WASM and native embedded CPython against the same frozen task; NOT a hands-on backend pass (S).
 
 ## Device evidence
@@ -95,13 +95,13 @@ RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_2026
 
 ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md — exploratory behavioral validation protocol; NOT AUTHORIZED / NOT RUN (S).
 ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md — conceptual identities, manifests, attempts, observations, receipts, artifacts, publication, retry/recovery and LOOP/CASE crosswalk; NOT IMPLEMENTED / NOT RUN (S).
-ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned map of contract invariants to exact model tests, missing deterministic coverage, adapter/host-only proof and format-1 compatibility; source-only, NOT RUN (S).
+ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned invariants, model tests, gaps and host-only proof; NOT RUN (S).
 
 ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — T1–T9 model-test plan, prerequisites, source seams and adapter/host boundary; NOT RUN (S).
 
 ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, blocked tests, risks and safe defaults (S).
 
-ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT-01..05 source/test matrix, blocked T1–T9, LOOP/CASE/OD and owner unblock dependencies (S).
+ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT-01..05 source/test matrix, T1–T9 gates and LOOP/CASE/OD dependencies (S).
 
 ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — answer-ready D-INT-01..05 choices, consequences, grouped decisions, source-verifiable facts and authorization boundaries; PREPARED, no decisions (S).
 ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — source-only audit of owner packet prerequisites; exact T1–T9 unblock gates and versioned contract/register delta procedure; no decisions inferred (S).
@@ -112,3 +112,4 @@ ISSUE1_DINT05_ARTIFACT_PROVENANCE_RELEASE_AUDIT_20261204.md — pinned source au
 ISSUE1_DINT03_CURRENT_ATTEMPT_PROJECTION_HISTORY_AUDIT_20261204.md — source-pinned audit of the internal active-attempt selector, per-attempt stale-ID/fence rejection, sequence-ordered projection and unresolved cross-attempt current/history policy; T5 BLOCKED (S).
 ISSUE1_DINT01_MANIFEST_CANONICALIZATION_VERSIONING_AUDIT_20261204.md — pinned audit of source/input digest serialization, ordering/name edge cases, optional receipt digest and missing reservation lineage; T1/T2/T6 BLOCKED (S).
 ISSUE1_DINT02_ATTEMPT_REDELIVERY_CORRECTION_AUTHORITY_AUDIT_20261204.md — pinned audit of supplied IDs, outbox/coordinator new-attempt seam, same-attempt transport retry, receiver idempotency and missing correction/manifest lineage; T2/T3/T4/T6 BLOCKED (S).
+ISSUE1_UNITS26_29_OWNER_DECISION_DELTA_AUDIT_20261204.md — Units 26–29 D-INT/T1–T9 cross-audit; confirms coordinator/manifest gaps, packet fact omissions and T9 duplicate guards (S).
