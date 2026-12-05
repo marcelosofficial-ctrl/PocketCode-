@@ -27,7 +27,7 @@
 1. **D-INT-01 → T1 → T2/T6:** no attempt/receipt binding test can assert a stable manifest identity until canonical fields and version rules are settled.
 2. **D-INT-02 → T2 → T3/T4; T6 also requires D-INT-01:** establish reservation and rerun/correction authority before lineage tests; receipt binding also needs stable manifest identity.
 3. **D-INT-03 → T5 and cross-attempt T9:** decide currentness before winner assertions. T4/T6 are D-INT-02/T2 lineage/binding gates, not D-INT-03 gates.
-4. **D-INT-04 → T7/T8:** define receipt/publication identity; a read-only format-1 baseline is independent, but golden assertions await owner approval. Copy retry stays separate from execution retry.
+4. **D-INT-04 → T7/T8:** define receipt/publication identity; historical source inventory is recorded independently. Exact rendered bytes remain NOT CAPTURED; golden assertions await owner approval. Copy retry stays separate from execution retry.
 5. **D-INT-05 → provenance extension to T9 and adapter acceptance:** first specify trusted evidence boundary; pure tests cannot establish actual process origin, durable storage or atomic external authorization.
 
 **Parallel safe work:** preserve existing test coverage and source pins; map current fields and tests; prepare test fixtures that do not encode unresolved serialization/currentness; document UNKNOWN boundaries. Do not create provisional schemas, canonical vectors, current pointers, publication-key migrations or provenance attestations.

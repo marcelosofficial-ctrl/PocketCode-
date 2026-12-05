@@ -62,9 +62,9 @@ Also decide how failure, timeout, cancellation or incomplete evidence affect cur
 
 For the chosen format specify reportable immutable receipt fields, deterministic UTF-8/newline/escaping rules, bounds, whether digest/length cover exact rendered bytes, and publication-key scope (receipt revision, destination, format, payload). Separately choose recipient acknowledgement: **out of scope**, or **in scope with receiver evidence bound to exact report digest**.
 
-**Consequences:** A must name the source revision and exact golden vectors that define the frozen format-1 byte contract; the current formatter accepts arbitrary mappings, so “freeze current bytes” is not a complete fixture by itself. A read-only source capture may document the current output; Unit 52 records the 06497fc source delta, not rendered bytes or an approved compatibility assertion. B requires a migration/dual-version plan before implementation. Clipboard request, host-reported success, selectable fallback and receiver acknowledgement are distinct; copy does not prove delivery or AI consumption.
+**Consequences:** A must name the source revision and exact golden vectors that define the frozen format-1 byte contract; the current formatter accepts arbitrary mappings, so “freeze current bytes” is not a complete fixture by itself. The T8 inventory pins historical source blobs; Unit 52 records the 06497fc source delta. Neither is rendered-byte capture or compatibility approval. B requires a migration/dual-version plan before implementation. Clipboard request, host-reported success, selectable fallback and receiver acknowledgement are distinct; copy does not prove delivery or AI consumption.
 
-**Unblocks:** T7 only after receipt projection, serialization, bounds and key scope are all specified. A read-only format-1 source baseline can be recorded independently; T8 golden assertions require an owner-approved compatibility target and remain blocked until then. Verdict precedence and CASE-04 remain unchanged absent separate approval.
+**Unblocks:** T7 only after receipt projection, serialization, bounds and key scope are all specified. Historical source inventory is recorded; rendered bytes remain NOT CAPTURED. T8 golden assertions remain BLOCKED pending owner-approved compatibility target. Verdict precedence and CASE-04 remain unchanged absent separate approval.
 
 ### 5. D-INT-05 — What establishes artifact producer provenance?
 
@@ -84,7 +84,7 @@ Also decide read-back, partial-write/quarantine/version behavior and release fre
 
 - **Identity/reservation — D-INT-01 + D-INT-02:** T2 needs both; T6 additionally requires T2 reservation.
 - **Attempt history/currentness — D-INT-02 + D-INT-03:** D-INT-02 governs T2/T3/T4 authority and correction; D-INT-03 governs T5 and cross-attempt T9 currentness. T4/T6 do not depend on D-INT-03; T6 requires D-INT-01/02 plus T2.
-- **Evidence/report — D-INT-04 + D-INT-05:** distinct decisions. D-INT-04 gates T7 and T8 golden assertions, not T8's read-only baseline; D-INT-05 gates only T9 producer-provenance extension. A report may state UNKNOWN provenance but cannot manufacture it.
+- **Evidence/report — D-INT-04 + D-INT-05:** distinct decisions. D-INT-04 gates T7 and T8 golden assertions, not the recorded historical inventory; rendered bytes remain NOT CAPTURED; D-INT-05 gates only T9 producer-provenance extension. A report may state UNKNOWN provenance but cannot manufacture it.
 
 ## C. Source-verifiable facts — no owner choice needed
 
