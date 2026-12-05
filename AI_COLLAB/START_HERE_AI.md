@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–47 DONE. Unit 48 next.
+Updated 2026-12-05; Units 21–48 DONE. Unit 49 next.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -88,6 +88,8 @@ Updated 2026-12-05; Units 21–47 DONE. Unit 48 next.
 44. [DONE] Contract source mapping: 13 paths/blob prefixes verified; blob-SHA labels clarified; model/host boundary preserved; NOT RUN (`54813501`).
 45. [DONE] T1–T9 spec crosswalk: exact active test coverage and model/coordinator/host gaps; 1,465 words; NOT RUN (`7273c6a9`).
 46. [DONE] Audited D-INT matrix source/test references against active blobs and Unit 45 crosswalk; exact `scripts/` paths, test evidence and T1–T9 gates reconciled; matrix 1,429→1,438 words; NOT RUN.
-47. [DONE] Owner packet: five prompts/options, grouped gates and ten source facts verified; clarified event-producer identity vs artifact-byte provenance; 1,495 words; NOT RUN.
+47. [DONE] Owner packet prompt/source audit; gates unchanged; NOT RUN.
 
-48. [TODO] Audit D-INT-05 authenticated event-producer versus artifact-byte provenance across source, tests and indexed evidence; distinguish model identity checks from real host proof. No implementation or execution.
+48. [DONE] Audited event identity, artifact staging and receipt linkage; no producer-to-byte proof. T9 provenance BLOCKED; NOT RUN (audit file).
+
+49. [TODO] Cross-audit D-INT-05 trust-boundary wording and T9/host-proof prerequisites across core docs. No owner choice or implementation.
