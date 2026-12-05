@@ -60,6 +60,10 @@ Audited all 124 Markdown path references in `AI_COLLAB/INDEX.md` against the act
 
 Inspected every abbreviated D-01..D-05 occurrence in the decision/evidence matrix and confirmed each maps to the matching D-INT row. Normalized all seven occurrences, including dependency prose and the closing disposition, to D-INT-01..05; no dependency, semantics, status, owner choice or policy changed. Matrix remains 1,429 words. D-INT-01..05 remain OPEN; T1–T7 blocked as recorded, T8 baseline/golden boundary unchanged, T9 integrity/provenance boundary unchanged. Issue #1 OPEN; seven criteria unchecked; zero comments. Tests/CI/device/host NOT RUN. Matrix commit: `17e54af19c25728626be445deecd0a8064701968`.
 
-## Next unit — Unit 40
+## Completed — Unit 40: D-INT cross-artifact dependency reconciliation
 
-Perform a bounded cross-artifact D-INT reference consistency audit across the decision register, interoperability contract, deterministic T1–T9 spec and owner response packet. Compare decision names, decision scope, prerequisite/dependency wording and OPEN/BLOCKED status against the matrix; report only source-supported discrepancies. Do not infer owner choices or change gates. If a correction is clearly label/traceability-only and unambiguous, document the exact scope before editing; otherwise record findings and queue the smallest safe follow-up. No code/tests/PR changes or execution.
+Compared five decision scopes, prerequisites, status vocabulary and T1–T9 dependencies across the register, conceptual contract, test spec, owner packet and Unit 39 matrix. Found a register-only sequencing defect: its D-INT-02 chain incorrectly placed T5 and T6 after T3/T4, while T5 is gated by D-INT-03 currentness and T6 by D-INT-01/02 plus T2 reservation. T4/T6 lineage and D-INT-05 provenance scope also needed precision; T8 read-only baseline needed separation from owner-approved golden assertions. Corrected only register descriptions. No owner choice, status, test gate, contract semantics, canonical ID or implementation changed. Register 1,442 words. Tests/CI/device/host NOT RUN. Commit: `6a4a7b931bae0227bbe679c68235b339aecb089d`.
+
+## Next unit — Unit 41
+
+Audit the conformance gap test inventory's T1–T9 status and existing-versus-missing coverage against the reconciled decision register and evidence matrix. Focus on T5/T6 dependency boundaries and T8 baseline-versus-golden distinction. Update only demonstrable traceability/status wording; preserve test findings, owner gates and canonical IDs. No code/test execution or PR changes.
