@@ -113,4 +113,5 @@ ISSUE1_DINT02_ATTEMPT_REDELIVERY_CORRECTION_AUTHORITY_AUDIT_20261204.md — pinn
 ISSUE1_UNITS26_29_OWNER_DECISION_DELTA_AUDIT_20261204.md — Units 26–29 D-INT/T1–T9 dependency cross-audit; coordinator/manifest gaps and T9 duplicate guards (S).
 ISSUE1_COORDINATOR_RECEIVER_COMPOSITION_TEST_COVERAGE_AUDIT_20261204.md — coordinator/store authorization, EffectId receiver and receipt-digest test map; T2/T3/T4/T6 composition gaps (S).
 
-ISSUE1_DINT04_RECEIPT_REPORT_COMPOSITION_AUDIT_20261205.md — Unit 53 manifest→receipt→report composition trace; coordinator omits digest, formatter has no receipt input; exact payload/receiver proof absent (S).
+ISSUE1_DINT04_RECEIPT_REPORT_COMPOSITION_AUDIT_20261205.md — Unit 53 manifest→receipt→report trace; no end-to-end path (S).
+ISSUE1_DINT04_REPORT_PUBLICATION_ACK_AUDIT_20261205.md — Unit 54 call-site trace; idempotency exists, payload identity/receiver acknowledgement absent (S).

@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–53 DONE. Unit 54 next.
+Updated 2026-12-05; Units 21–54 DONE. Unit 55 next.
 
 ## Rules
 0. This file overrides recorded blockers in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. Owner approved this queue; always retry fresh GitHub reads. Old blockers are not evidence.
@@ -29,15 +29,11 @@ Updated 2026-12-05; Units 21–53 DONE. Unit 54 next.
 
 10. [DONE — C0 intake] Owner target/candidate/$0/proof inputs and action gates recorded (`94be5df9`); readiness is not authorization.
 
-
 8. [DONE — request digest] `scripts/request_manifest.py` binds source/input/order into a digest, not source text; later receipt work adds optional digest binding. Model only; no host acceptance.
 
 11. [DONE] Receipt optionally binds request-manifest digest; omission preserves legacy hash, changed source changes receipt hash; source text absent. Local tests: 66 existing + 4 new passed; not phone validation.
 
 12. [DONE — report line only; Issue #1 stays OPEN] `format_report` prints `Request manifest:` as the 64-hex digest, `unknown`, or `invalid`. It never prints source text. Local report tests: 14 passed. Not a phone run.
-
-## Facts
-See BOOT/STATE/CHECKPOINT for live repository and gate facts. Issue #1 open; PRs #2–#4 untouched.
 
 11. [DONE — semantic provenance trace] Manifest binding gaps across attempts/corrections/reports mapped to LOOP/CASE; NOT IMPLEMENTED / NOT RUN (`f29ad7ac`).
 12. [DONE — report-copy truthfulness] Exact report-byte binding and copy-versus-ack gaps documented; proposal only, NOT RUN (`658db9e`).
@@ -95,4 +91,5 @@ See BOOT/STATE/CHECKPOINT for live repository and gate facts. Issue #1 open; PRs
 51. [DONE] Exact T9 method evidence reconciled in matrix/packet; gates unchanged.
 52. [DONE] D-INT-04 manifest-line source/test delta reconciled across matrix, packet, inventory and T8 baseline; exact bytes NOT CAPTURED, T7/T8 golden gates unchanged; audit indexed (baseline b8198e370e1ce0bd55e27e3b0ff7bea17cbcde1f).
 53. [DONE] Manifest→receipt→report trace: coordinator omits optional digest; formatter accepts mapping, not receipt; tests are helper-only. No end-to-end path (Unit 53 audit; NOT RUN).
-54. [TODO] Trace every publish_report call site for exact report bytes, receipt revision/digest, idempotency and receiver acknowledgement. No code/tests/policy.
+54. [DONE] Publication audit: only store definition + test callers; attempt idempotency exists, payload bytes/revision and receiver acknowledgement do not. T7 BLOCKED; NOT RUN.
+55. [TODO] Reconcile publication/acknowledgement findings across D-INT-04 owner packet, matrix and T7/T8 inventory; preserve owner gates. No code/tests/policy.
