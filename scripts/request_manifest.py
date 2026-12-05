@@ -76,3 +76,12 @@ def build_request_manifest(source: bytes, inputs: tuple[tuple[str, bytes], ...] 
         input_manifest_sha256=body["input_manifest_sha256"],
         manifest_sha256=_sha256(encoded),
     )
+
+
+def report_fields(source: bytes, inputs: tuple[tuple[str, bytes], ...] = ()) -> dict[str, str]:
+    """Return the one report field a caller may pass to format_report.
+
+    This does not run the source. The returned dict has no source text.
+    """
+    manifest = build_request_manifest(source, inputs)
+    return {"request_manifest_sha256": manifest.manifest_sha256}
