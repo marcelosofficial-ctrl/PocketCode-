@@ -18,9 +18,13 @@ Reconciled Unit 54 against the owner response packet, decision/evidence matrix a
 
 Cross-checked contract and decision register against owner packet, matrix, T1–T9 inventory, T8 baseline and Units 53/54 source audits. Current publication behavior and all owner gates align. Clarified two proposal phrases in the contract: exact-byte identity remains owner-undecided; acknowledgement evidence semantics apply only if acknowledgement is in scope. No format, key scope, acknowledgement policy or gate selected. Audit: ISSUE1_DINT04_CONTRACT_DECISION_REGISTER_CROSSCHECK_20261205.md. T7 BLOCKED; T8 exact bytes NOT CAPTURED/golden BLOCKED; D-INT-04 OPEN. NOT RUN.
 
-## Next unit — Unit 57
+## Completed — Unit 57: T8 format-1 historical pin revalidation
 
-Revalidate T8 format-1 baseline's historical formatter, test and specification blob pins against current-branch paths. Record exact matches/drift only; do not execute formatter/tests or change golden/compatibility gates.
+Verified all three historical pins exactly match the recursive Git tree at baseline commit `1b0e8fa422a290a62989d60bfeb610ec8a788d4b`: formatter `2459137b6f8d4b6bfadd6218e5a9bd92e75b0817` (6,096 bytes), report tests `85109f056009d65a274e9306deb39b68e1fefbd2` (3,331 bytes), and T8 spec `c7be681385f542255b292805f6d080170c784b7d` (9,125 bytes). All three paths have since drifted on current HEAD `ccabe20e3d9bf978eb3608cf7226eeb6f4ce2297`: formatter `a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205` (6,436 bytes), tests `94769a987c4981e20f423b400e01b3eeae8dde78` (4,364 bytes), spec `8fc685e1762850c40cb824eae4f5b87d87ae9fcf` (12,771 bytes). Formatter/test drift is introduced by `06497fcfdd5d70339c8f43e9834b1930d8d37571` (2026-12-05): adds a caller-supplied lexical `Request manifest:` line and two display/non-echo tests. Spec drift is `7273c6a9efbfc7daa5f288fe62b046b9f3f8122d` (2026-12-05): adds the active-branch T1–T9 crosswalk. The historical baseline remains valid only as the pinned snapshot; it is not a current-branch baseline or compatibility proof. No source/test execution, golden capture or gate change. NOT RUN.
+
+## Next unit — Unit 58
+
+Source-only review the T8 baseline and active inventory/decision documents for statements that might treat the historical format-1 snapshot as current-branch output or normative compatibility approval. Record only exact stale/misaligned claims; do not refresh the historical baseline, capture bytes, or change owner gates.
 
 ## Resume constraints
 
