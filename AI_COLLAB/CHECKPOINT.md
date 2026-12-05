@@ -1,22 +1,19 @@
-DONE: Unit 58 — T8 historical/current compatibility wording audit.
+DONE: Unit 59 — T8 owner packet and decision-register wording audit.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Base HEAD before Unit 58: ff56b01cff15d74b2f2aadc765020caf28e9e606
-Historical baseline commit: 1b0e8fa422a290a62989d60bfeb610ec8a788d4b
+Starting HEAD: 62858c7861d142e94e993a9745abc14ae5d0709d
+Content/audit commit: 08796677176046b36213c0e547501166cf7a000c
+Historical T8 baseline commit: 1b0e8fa422a290a62989d60bfeb610ec8a788d4b
 
-Unit 57 verified all three baseline blob pins exactly at the historical commit; all three source paths have since drifted on the active branch (formatter/tests at 06497fc; specification crosswalk at 7273c6a).
+Source-only cross-check corrected:
+- Decision register dependency item 4: historical T8 source inventory is recorded; rendered bytes remain NOT CAPTURED.
+- Owner response packet D-INT-04 consequences: historical source/blob pins and Unit 52's 06497fc source delta are not formatter execution, current output bytes or compatibility approval.
+- Owner response packet D-INT-04 unblocks: historical inventory is recorded; rendered bytes remain NOT CAPTURED; golden acceptance remains BLOCKED pending owner approval.
+- Owner response packet grouped evidence/report statement: D-INT-04 gates T7 and T8 golden assertions, not the already-recorded historical source inventory.
 
-Unit 58 source-only review identified and corrected stale/ambiguous wording in:
-- ISSUE1_T8_FORMAT1_SOURCE_BASELINE_20261204.md: “current” now explicitly means behavior at the pinned historical revision.
-- ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md: historical source inventory is recorded; exact rendered bytes remain NOT CAPTURED.
-- ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md: removes implication that source pins are rendered bytes or a future capture remains unrecorded.
-- ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md: T8 disposition distinguishes recorded source inventory from uncaptured rendered output.
-- ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md: replaces stale “capture baseline from current source” instruction with historical pin and owner-gated output status.
-- Added ISSUE1_T8_HISTORICAL_CURRENT_COMPATIBILITY_WORDING_AUDIT_20261205.md (524 words).
+Added/indexed ISSUE1_T8_OWNER_PACKET_REGISTER_WORDING_AUDIT_20261205.md (366 words). D-INT-04 A/B/C remain unselected. T7 remains BLOCKED on receipt projection/serialization/bounds/key scope. T8 exact rendered bytes NOT CAPTURED; golden acceptance BLOCKED pending owner-approved target. D-INT-01..05 OPEN; Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
 
-Decision register and owner packet checked for alignment; their owner-decision boundaries remain unchanged. Unit 59 will reconcile their T8 wording explicitly.
+No owner choice, format, migration, acknowledgement policy, verdict precedence or acceptance gate changed. No source pins refreshed, rendered bytes captured, formatter/tests executed, or golden fixtures created. No code/tests/workflows/issues/PRs changed. CI/device/host NOT RUN. PR #2/#3/#4 untouched. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13.
 
-T8 exact rendered bytes NOT CAPTURED; golden acceptance BLOCKED pending owner-approved compatibility target. T7 BLOCKED. D-INT-01..05 OPEN; Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. No owner decision, format, migration, verdict precedence or gate changed. No code/tests/workflows/issues/PRs changed. Formatter/tests NOT RUN; CI/device/host NOT RUN. PR #2/#3/#4 untouched. Preserve LOOP-01..14, CASE-01..16 and OD-01..13.
-
-Next: Unit 59 — reconcile T8 wording in owner response packet and decision register, preserving D-INT-04 choices and gates.
+Next: Unit 60 — cross-check remaining D-INT-04/T8 references in owner packet, decision register and INDEX. Source-only; preserve owner approval gates.
