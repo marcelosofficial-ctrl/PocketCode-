@@ -1,8 +1,7 @@
 # INDEX (map of PocketCode docs; target under 1,200 words)
 
-Size: S <8 KB, M 8–25 KB, L 25–50 KB, XL >50 KB. History: named/date only; verify first.
+ History: named/date only; verify first.
 
-## Entry set
 | Path | Purpose / status |
 |---|---|
 | BOOT.md, STATE.md, NEXT_TASK.md, CHECKPOINT.md | Start, current state, next task, last unit (live) |
@@ -26,7 +25,6 @@ Size: S <8 KB, M 8–25 KB, L 25–50 KB, XL >50 KB. History: named/date only; v
 | GOVERNANCE_AUDIT_20261108.md | Governance review; proposed |
 | COMPETITOR_FLOW_HAPPY_20261122.md; COMPETITOR_FLOW_VIBE_KANBAN_20261123.md; COMPETITOR_FLOW_CLOUDCLI_20261123.md; COMPETITOR_FLOW_CLINE_AIDER_20261123.md | Five-tool flow comparison/roll-up; no PocketCode claims (S) |
 
-## Repo root (outside AI_COLLAB)
 ../AGENTS.md decision rights; ../ARCHITECTURE.md architecture; ../DECISIONS.md D-IDs; ../ROADMAP.md; ../PRODUCT_SPEC.md; ../SECURITY.md; ../PROJECT_STATUS.md (XL history); ../CLAUDE.md; ../GEMINI.md.
 
 ## Contracts and recovery
