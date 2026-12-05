@@ -2,47 +2,13 @@
 
 Updated 2026-12-04. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`.
 
-## Completed — Units 26–30: D-INT source audits and owner-decision delta reconciliation
+## Completed — Units 26–35: source, composition and owner-packet evidence audits
 
-Detailed source pins and findings are retained in the indexed Unit 26–30 audit documents. Unit 26 (D-INT-05): no authenticated producer-to-bytes provenance, independent object read-back, backend-issued version proof or recipient acknowledgement. Unit 27 (D-INT-03): private in-memory active-attempt selector only; no owner-defined durable/current-history policy. Unit 28 (D-INT-01): ordered digest construction but no canonicalization version/vectors or reservation binding. Unit 29 (D-INT-02): caller-supplied IDs, no coordinator new-attempt authorization path, EffectId-only receiver idempotency and no correction parent. Unit 30 reconciled T1–T9 dependencies and duplicate-test guards. D-INT-01..05 remain OPEN; relevant tests BLOCKED; NOT RUN.
+Units 26–30 audited D-INT-05 provenance, D-INT-03 currentness, D-INT-01 canonical manifest, D-INT-02 attempt authority and T1–T9 dependency/test duplication. Units 31/35/36 refined owner-packet source facts and prompts; Units 32–34 audited coordinator/receiver composition and T2/T3/T4/T6 evidence. Key verified gaps: coordinator reserve does not expose new-attempt authorization; receiver consume has no AttemptId; coordinator receipt creation cannot forward optional manifest digest; receipt predecessor tests remain same-effect/same-attempt. Lower-level coverage is not coordinator composition. Full source pins remain in the indexed audit documents. No owner decision, code/test edit or execution. D-INT-01..05 OPEN; tests/CI/device/host NOT RUN.
 
-## Completed — Unit 31: owner response packet source-fact update
+## Completed — Unit 36–41: decision-prompt and dependency reconciliation
 
-Updated `AI_COLLAB/ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md` to add three source-verifiable composition facts while preserving all D-INT-01..05 A/B/C choices, grouped decisions, dependency gates, legacy compatibility and separate-authorization boundaries:
-1. `FakeCoordinator.reserve` does not expose/forward `FakeOutboxStore.reserve`'s `new_attempt_authorized`; the lower-level literal boolean is not authenticated user authorization.
-2. `FakeOutboxStore.consume` has no AttemptId input; receiver deduplication is keyed by EffectId, with same-fingerprint duplicate and changed-fingerprint conflict behavior.
-3. `FakeCoordinator.create_result_receipt` does not accept/forward optional `request_manifest_sha256`; no reservation-to-receipt digest comparison is performed.
-Also retained explicit facts that request fingerprint is caller-supplied/not recomputed from bytes and transport retry preserves existing attempt identity.
-
-Packet update commit: 0dfeeb52d226b6fff25a3c18710d287ecded2af9; INDEX description update commit: f03c6f12d51779dce6d32eeaeac2b89ef2b5896b. Packet re-fetched at final verification: 1,483 words (<1,500); no owner choices or permissions inferred. No contract/register/spec/source/test/ID/PR changes. Tests/CI/device/host execution NOT RUN.
-
-D-INT-01..05 remain OPEN. T1–T7 remain BLOCKED on recorded prerequisites; T8 golden assertions BLOCKED; T9 existing coverage preserved and extensions BLOCKED. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
-
-## Completed — Unit 32: coordinator/receiver composition test-coverage audit
-
-Created and indexed `AI_COLLAB/ISSUE1_COORDINATOR_RECEIVER_COMPOSITION_TEST_COVERAGE_AUDIT_20261204.md` (983 words). Audited exact source/test blobs at HEAD `1741590f`: fake coordinator/outbox and tests, result receipt store/tests, request-manifest receipt tests and manifest builder.
-
-Findings:
-- Lower-level new-attempt authorization is tested in `test_effect_id_new_attempt_requires_terminal_and_explicit_authorization`; coordinator initial reservation/replay/repair is tested, but `FakeCoordinator.reserve` has no authorization parameter. No coordinator-level authorized-new-attempt composition test exists.
-- Receiver same-EffectId/same-fingerprint duplicate and changed-fingerprint conflict are already tested. `consume` has no AttemptId parameter, so cross-attempt behavior cannot be asserted without D-INT-02 identity-scope policy.
-- Direct receipt-store tests cover omitted-digest legacy shape, digest binding, changed-source digest and malformed digest. Coordinator receipt creation does not accept/forward the digest; no reservation-to-receipt manifest comparison exists.
-- T2/T3/T4/T6 coverage and dependencies are mapped precisely. No new assertion is safe before D-INT-01/02 decisions; duplicate lower-level tests are not proposed.
-
-Audit commit: e356027f73a62be952e7146a045d7a72b3221509; INDEX commit: f2aaa0d8b17b5563598947c3465317d1928e573a (INDEX 1,196 words). No source, test, contract, decision-register, T1–T9, D-status, canonical ID or PR changes. Tests/CI/device/host execution NOT RUN.
-
-D-INT-01..05 remain OPEN. T1–T7 remain BLOCKED on recorded prerequisites; T8 golden assertions BLOCKED; T9 existing coverage preserved and extensions BLOCKED. Issue #1 OPEN; seven acceptance criteria unchecked; C0 BLOCKED / INCOMPLETE.
-
-## Completed — Unit 33: conformance inventory T2/T3/T4/T6 existing-test map
-
-Updated only the existing-test map in `ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md` using Unit 32's exact audit. T2/T6 distinguish lower-level outbox authorization and direct receipt-store digest/legacy tests from missing coordinator authorization, digest forwarding and reservation comparison. T3 records same-attempt retry and EffectId+fingerprint receiver duplicate/conflict tests; AttemptId/cross-attempt scope remains unresolved. T4 records same-effect/same-attempt receipt revision guards, not correction-parent lineage. Inventory is 1173 words. No status/policy changed; no code/tests/spec/register/ID/PR edits. Tests/CI/device/host NOT RUN.
-
-## Completed — Unit 34: decision/evidence traceability T2/T3/T4/T6 test map
-
-Updated only existing-test and blocked-test descriptions in `ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md`. D-INT-01/T2/T6 distinguish direct optional digest/legacy tests from missing coordinator digest forwarding and reservation comparison. D-INT-02 records the lower-level outbox authorization test, coordinator initial reserve/replay/repair, EffectId+fingerprint receiver tests and missing AttemptId/coordinator composition. T2/T6 remain blocked on manifest/reservation semantics; T3 on rerun/receiver identity; T4 on correction-parent semantics. Receipt revision guards remain same-effect/same-attempt only. Matrix 1394 words. No policy/status changed; no contract/register/spec/code/tests/IDs/PR changes. Tests/CI/device/host NOT RUN.
-
-## Completed — Unit 35: owner response packet T2/T3/T4/T6 evidence audit
-
-Updated only Section C's source-verifiable facts in `ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md`. Named the lower-level new-attempt authorization test and distinguished it from coordinator initial reserve/replay/repair coverage; clarified same-attempt transport retry is not explicit rerun coverage; named the existing EffectId duplicate/conflict tests and direct receipt-store digest/legacy tests; named same-effect/same-attempt receipt predecessor/fork tests and explicitly excluded cross-attempt correction parentage. Preserved all A/B/C choices, grouped decisions, owner prompts, authorization limits and D-INT-01..05 OPEN / T2/T3/T4/T6 BLOCKED. Packet 1,466 words. No contract/register/spec/source/test/ID/PR changes. Tests/CI/device/host NOT RUN. Commit: `d5cac6381077c6f84065a8a6cf9414c720478a30`.
+Unit 36 corrected grouped prompt IDs and separated attempt authority from currentness. Unit 37 clarified D-INT-02 correction lineage versus D-INT-03 T5/cross-attempt T9 currentness. Unit 38 verified all 124 INDEX Markdown paths against a complete 345-blob tree. Unit 39 normalized seven abbreviated decision IDs. Unit 40 corrected register sequencing and T5/T6/T8/T9 boundaries. Unit 41 added explicit T1–T9 inventory dispositions and existing-versus-missing coverage. Detailed audit records and commit SHAs remain below.
 
 ## Completed — Unit 36: owner decision-prompt and grouped-dependency audit
 
@@ -77,3 +43,13 @@ Inventory commit: `54b226e32b1f250e39e21ee94d433f1609a494e9`; INDEX commit: `618
 ## Next unit — Unit 42
 
 Audit the owner response packet's T1–T9 dependency/status wording against the updated inventory, decision register, deterministic test spec and evidence matrix. Preserve all D-INT-01..05 choices, grouped prompts, authorization limits and canonical IDs. Correct only demonstrable traceability wording; no owner choice inference, code/test execution or PR changes.
+
+## Completed — Unit 42: owner response packet T1–T9 dependency/status audit
+
+Compared all five packet decision prompts, grouped clarifications and source-verifiable facts against the T1–T9 inventory, decision register, deterministic test specification and evidence matrix. No A/B/C option, owner prompt, source fact or authorization boundary required changing. Tightened the grouped dependency summary and D-INT-03/D-INT-05 unblock statements: T4/T6 are not D-INT-03 currentness dependants; T6 requires D-INT-01/02 plus T2; D-INT-03 gates T5 and cross-attempt T9 currentness; D-INT-05 gates only T9 producer-provenance extension. D-INT-04 gates T7 and T8 golden assertions, not read-only format-1 baseline capture. Packet is 1,477 words. No owner choice inferred; no implementation/test execution. NOT RUN.
+
+Packet commit: `c8deae96e2e4611fab8587c281b6cf03ebbb2126`; INDEX commit: `00c404c4559d4776d0cdce3d4d1ccfc32127fd06`.
+
+## Next unit — Unit 43
+
+Audit the conceptual interoperability contract's T1–T9 status and dependency wording against the current decision register, owner response packet, deterministic test spec, evidence matrix and conformance inventory. Check that D-INT-02 attempt/correction authority is not conflated with D-INT-03 currentness; T6 remains D-INT-01/02 plus T2; T8 baseline versus golden acceptance and T9 integrity/currentness/provenance remain distinct. Correct only demonstrable traceability wording. Preserve contract semantics, all owner gates and canonical IDs; no code/test execution or PR changes.
