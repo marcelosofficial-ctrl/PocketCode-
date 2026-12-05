@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05 by ChatGPT; Units 21–37 DONE, Unit 38 queued. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-05 by ChatGPT; Units 21–38 DONE, Unit 39 queued. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -78,4 +78,5 @@ Updated 2026-12-05 by ChatGPT; Units 21–37 DONE, Unit 38 queued. Mandatory res
 
 36. [DONE] Audited five prompts/grouping; canonical D-INT IDs and attempt-authority/currentness separation preserved all options (`4c26c070`).
 37. [DONE] Matrix dependency audit separated D-INT-02/T2 lineage prerequisites from D-INT-03 currentness (T5/cross-attempt T9 only); T8/T9 boundaries preserved. Matrix 1,429 words; NOT RUN (`14cc8b1b`).
-38. [TODO] Audit INDEX inventory paths/descriptions/statuses for Units 32–37; update metadata only, no execution.
+38. [DONE] Audited all 124 INDEX path references against the complete branch tree; zero missing. Updated matrix and owner-packet descriptions; identified legacy abbreviated D-01..D-05 matrix references for a separate label-only cleanup (INDEX metadata audit).
+39. [TODO] Normalize legacy D-01..D-05 labels in matrix grouped prerequisites/closing summary to canonical D-INT-01..05; verify every mapping and preserve all semantics/statuses.

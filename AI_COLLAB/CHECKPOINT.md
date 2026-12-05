@@ -1,9 +1,9 @@
-DONE: Unit 37 — decision/evidence traceability dependency audit.
+DONE: Unit 38 — INDEX inventory and metadata audit.
 
-Repository: marcelosofficial-ctrl/PocketCode-; branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Started from verified Unit 36 HEAD `79e1d39bc88998bc40098f2088b4b85cdbb3a6aa`. Matrix correction commit: `14cc8b1b667d527fba02289998fc311785a0aeee`.
+Repository: marcelosofficial-ctrl/PocketCode-; branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Start HEAD: `8311a4ad9324ab56e38739b32701825c3cc531a6`.
 
-Compared D-INT-01..05 rows and T1–T9 gates against the decision register, interoperability contract, deterministic test specification and corrected owner packet. Found and corrected a dependency ambiguity: D-INT-03 currentness gates T5 and cross-attempt T9 only; T4 correction lineage depends on D-INT-02, while T6 receipt binding depends on D-INT-02 and T2. These do not require the D-INT-03 currentness choice. Retained same-attempt stale-fence independence, T8 read-only baseline versus blocked golden assertions, and T9 existing integrity coverage versus D-INT-05-blocked provenance extension.
+Compared all 124 Markdown path references in `AI_COLLAB/INDEX.md` against the active branch's complete recursive Git tree (345 blobs; tree not truncated). Every reference resolves; zero missing indexed files. Confirmed Unit 32 coordinator/receiver audit, Unit 33 conformance inventory, Unit 34/37 decision/evidence matrix, Unit 35/36 owner packet and their current source files. Updated the matrix index description for the D-INT-02 lineage / D-INT-03 currentness separation, and the owner packet description for canonical prompt groups and authority boundaries.
 
-Matrix re-fetched: 1,429 words (<1,500). D-INT-01..05 OPEN; T1–T7 BLOCKED as specified; T8 baseline capture remains separable from owner-approved golden acceptance; T9 existing integrity suite preserved and provenance extension BLOCKED. Issue #1 OPEN; seven acceptance criteria unchecked; zero comments. No owner decisions or ID changes; no contract/register/spec/source/test/PR edits. Tests/CI/device/host execution NOT RUN.
+Additional finding queued, not changed in this metadata-only unit: matrix grouped prerequisites and closing summary retain abbreviated D-01..D-05 labels although decision rows use D-INT-01..05. Unit 39 will normalize only these labels after occurrence-by-occurrence verification. No source semantics, contracts, register, spec, IDs, decisions, code, tests, PRs or gates changed. Issue #1 OPEN; seven acceptance criteria unchecked; zero comments. Tests/CI/device/host NOT RUN.
 
-Next: Unit 38 — audit INDEX metadata/source inventory for the interoperability matrix and Units 32–37; verify referenced paths and current descriptions/statuses; update only index/continuity metadata, no execution.
+INDEX word count: 1190. Unit 39: canonical D-INT label consistency cleanup in the matrix only; no execution.
