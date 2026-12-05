@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05 by ChatGPT; Units 21–44 DONE, Unit 45 queued. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-05 by ChatGPT; Units 21–46 DONE. Unit 47 is next. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -85,6 +85,7 @@ Updated 2026-12-05 by ChatGPT; Units 21–44 DONE, Unit 45 queued. Mandatory res
 41. [DONE] Audited T1–T9 inventory status/coverage against register, spec and matrix. T5=D-INT-03; T6=D-INT-01/02+T2; T4/T6 not D-INT-03. T8 baseline independent/not captured, golden acceptance D-INT-04 blocked. T9 integrity retained; currentness D-INT-03 and provenance D-INT-05 remain gated. Inventory 1,438 words; NOT RUN (`54b226e3`).
 42. [DONE] Packet audit reconciled T4/T5/T6/T8/T9 gates; no owner choices changed; NOT RUN (`c8deae96`).
 43. [DONE] Contract T1–T9 gate audit; D-INT-02/03, T6, T8/T9 boundaries clarified; NOT RUN (`83712ad5`).
-44. [DONE] Contract source mapping audited; 13 paths/blob prefixes verified, blob-SHA labels clarified; model/host boundary preserved; NOT RUN (`54813501`).
-45. [DONE] T1–T9 spec crosswalk added with exact active test coverage and model/coordinator/host gaps; spec 1,465 words; NOT RUN (`7273c6a9`); INDEX `abb6f9ea`; NEXT_TASK `8652e954`.
-46. [TODO] Audit D-INT decision/evidence matrix source/test references and T1–T9 prerequisite/status boundaries against the active source crosswalk; traceability only, no execution.
+44. [DONE] Contract source mapping: 13 paths/blob prefixes verified; blob-SHA labels clarified; model/host boundary preserved; NOT RUN (`54813501`).
+45. [DONE] T1–T9 spec crosswalk: exact active test coverage and model/coordinator/host gaps; 1,465 words; NOT RUN (`7273c6a9`).
+46. [DONE] Audited D-INT matrix source/test references against active blobs and Unit 45 crosswalk; exact `scripts/` paths, test evidence and T1–T9 gates reconciled; matrix 1,429→1 words; NOT RUN.
+47. [TODO] Audit owner response packet source/test claims and T1–T9 decision prompts against Units 45–46; preserve all choices and authorization limits.

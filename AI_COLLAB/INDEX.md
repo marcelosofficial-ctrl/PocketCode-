@@ -101,7 +101,7 @@ ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — T1–T9 proposed
 
 ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, risks/safe defaults and reconciled T5/T6/T8 prerequisite boundaries (S).
 
-ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT source/test matrix; Unit 37 separates D-INT-02 lineage from D-INT-03 currentness (S).
+ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT source/test matrix; Unit 46 verifies exact active-branch `scripts/` paths, test methods and T1–T9 gates (S).
 
 ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — D-INT choices and source facts; explicit T1–T9 gates, T8 baseline/golden and T9 currentness/provenance split; no decisions (S).
 ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — source-only audit of owner packet prerequisites; exact T1–T9 unblock gates and versioned contract/register delta procedure; no decisions inferred (S).

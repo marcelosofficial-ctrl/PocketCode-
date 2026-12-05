@@ -30,9 +30,6 @@ Inspected every abbreviated D-01..D-05 occurrence in the decision/evidence matri
 
 Compared five decision scopes, prerequisites, status vocabulary and T1–T9 dependencies across the register, conceptual contract, test spec, owner packet and Unit 39 matrix. Found a register-only sequencing defect: its D-INT-02 chain incorrectly placed T5 and T6 after T3/T4, while T5 is gated by D-INT-03 currentness and T6 by D-INT-01/02 plus T2 reservation. T4/T6 lineage and D-INT-05 provenance scope also needed precision; T8 read-only baseline needed separation from owner-approved golden assertions. Corrected only register descriptions. No owner choice, status, test gate, contract semantics, canonical ID or implementation changed. Register 1,442 words. Tests/CI/device/host NOT RUN. Commit: `6a4a7b931bae0227bbe679c68235b339aecb089d`.
 
-## Next unit — Unit 41
-
-Audit the conformance gap test inventory's T1–T9 status and existing-versus-missing coverage against the reconciled decision register and evidence matrix. Focus on T5/T6 dependency boundaries and T8 baseline-versus-golden distinction. Update only demonstrable traceability/status wording; preserve test findings, owner gates and canonical IDs. No code/test execution or PR changes.
 
 ## Completed — Unit 41: T1–T9 conformance inventory status and coverage audit
 
@@ -40,9 +37,6 @@ Reconciled the inventory against the D-INT register, deterministic test specific
 
 Inventory commit: `54b226e32b1f250e39e21ee94d433f1609a494e9`; INDEX commit: `618346d9479d5ca51273267a2894697950736559`.
 
-## Next unit — Unit 42
-
-Audit the owner response packet's T1–T9 dependency/status wording against the updated inventory, decision register, deterministic test spec and evidence matrix. Preserve all D-INT-01..05 choices, grouped prompts, authorization limits and canonical IDs. Correct only demonstrable traceability wording; no owner choice inference, code/test execution or PR changes.
 
 ## Completed — Unit 42: owner response packet T1–T9 dependency/status audit
 
@@ -50,9 +44,6 @@ Compared all five packet decision prompts, grouped clarifications and source-ver
 
 Packet commit: `c8deae96e2e4611fab8587c281b6cf03ebbb2126`; INDEX commit: `00c404c4559d4776d0cdce3d4d1ccfc32127fd06`.
 
-## Next unit — Unit 43
-
-Audit the conceptual interoperability contract's T1–T9 status and dependency wording against the current decision register, owner response packet, deterministic test spec, evidence matrix and conformance inventory. Check that D-INT-02 attempt/correction authority is not conflated with D-INT-03 currentness; T6 remains D-INT-01/02 plus T2; T8 baseline versus golden acceptance and T9 integrity/currentness/provenance remain distinct. Correct only demonstrable traceability wording. Preserve contract semantics, all owner gates and canonical IDs; no code/test execution or PR changes.
 
 ## Completed — Unit 43: conceptual interoperability contract T1–T9 dependency/status audit
 
@@ -75,3 +66,12 @@ Spec commit: `7273c6a9efbfc7daa5f288fe62b046b9f3f8122d`.
 ## Next unit — Unit 46
 
 Audit the D-INT decision/evidence traceability matrix against the source-pinned T1–T9 test crosswalk. Verify each decision row's actual source/test references, exact model-versus-coordinator/host coverage, status and prerequisite boundaries; correct only demonstrable mapping drift. Preserve D-INT-01..05, owner choices, LOOP/CASE/OD IDs and acceptance gates. No test execution or PR changes.
+
+
+## Completed — Unit 46: D-INT decision/evidence matrix source and gate audit
+
+Rechecked all five matrix rows against active source/test blobs and the Unit 45 T1–T9 crosswalk. Corrected source paths to exact `scripts/` paths and made test evidence more precise, including manifest/receipt compatibility, outbox/reconciliation, stale-attempt fencing, report/publication idempotency, journal identity and release-grant authorization. Confirmed T1–T7 remain decision-blocked; T8 read-only format-1 baseline is independent/not captured while golden assertions are D-INT-04-gated; T9 integrity coverage is retained, with currentness D-INT-03 and producer provenance D-INT-05 separate. No dependency/status drift requiring owner choice was found. Matrix 1 words. No tests executed; NOT RUN.
+
+## Next unit — Unit 47
+
+Audit the owner response packet's source/test claims and T1–T9 decision prompts against the Unit 45 crosswalk and Unit 46 matrix. Verify every D-INT-01..05 option and authorization limit remains intact; correct only demonstrable reference drift. No owner-choice inference, test execution or PR changes.
