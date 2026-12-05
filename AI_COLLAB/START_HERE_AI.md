@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–51 DONE. Unit 52 next.
+Updated 2026-12-05; Units 21–52 DONE. Unit 53 next.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -92,5 +92,6 @@ See BOOT/STATE/CHECKPOINT for live repository and gate facts. Issue #1 open; PRs
 48. [DONE] Event producer identity is not artifact-byte provenance; T9 D-INT-05 gate.
 49. [DONE] Grant replay ordering and receipt-head/digest delta reconciled; owner policy unchanged.
 50. [DONE] T9 overlap retained model integrity/release coverage; producer-to-bytes link absent; NOT RUN.
-51. [DONE] Unit 51 added exact T9 method evidence to matrix/packet; gates unchanged (baseline 06497fc).
-52. [TODO] Audit D-INT-04 matrix/packet after 06497fc added the format-1 request-manifest line and report tests; infer no compatibility policy.
+51. [DONE] Exact T9 method evidence reconciled in matrix/packet; gates unchanged.
+52. [DONE] D-INT-04 manifest-line source/test delta reconciled across matrix, packet, inventory and T8 baseline; exact bytes NOT CAPTURED, T7/T8 golden gates unchanged; audit indexed (baseline b8198e370e1ce0bd55e27e3b0ff7bea17cbcde1f).
+53. [TODO] Trace active `format_report` call sites and `request_manifest_sha256` propagation from receipt to formatter; distinguish helper-only display from composition. No code/tests/policy.
