@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–59 DONE. Unit 60 next.
+Updated 2026-12-05; Units 21–60 DONE; next Unit 61.
 
 ## Rules
 0. This file is active queue authority. Retry fresh GitHub reads; old blockers are not evidence.
@@ -97,4 +97,5 @@ Updated 2026-12-05; Units 21–59 DONE. Unit 60 next.
 57. [DONE] T8 pins match historical commit `1b0e8fa`; formatter/tests drift at `06497fc`, spec at `7273c6a`. Snapshot is not current compatibility proof; NOT RUN.
 58. [DONE] Corrected T8 historical/current wording across baseline, spec, inventory, matrix and contract; rendered bytes NOT CAPTURED; golden BLOCKED. NOT RUN.
 59. [DONE] Reconciled owner packet/register: historical source inventory recorded; rendered bytes NOT CAPTURED; golden BLOCKED. D-INT-04 choices/gates unchanged; NOT RUN.
-60. [TODO] Cross-check remaining D-INT-04/T8 references in owner packet, register and INDEX for consistency with historical source-only baseline and owner approval gate. Source-only; no byte capture or execution.
+60. [DONE] Cross-checked D-INT-04/T8 packet/register/INDEX: historical inventory recorded; rendered bytes NOT CAPTURED; gate unchanged; NOT RUN.
+61. [TODO] Audit T8 source/rendered-byte wording in conformance inventory/matrix; source-only; owner gate preserved.
