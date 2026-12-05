@@ -60,6 +60,12 @@ Compared the 1,467-word conceptual contract with the D-INT register, owner packe
 
 Contract commits: `cedc8b693e8ee4c8ff4f12ec364b30f8d09a5abe`, `83712ad5b5ca0626674407efa6f2fd3a45dd0c39`; INDEX `7539eb6add8a6984fc46078a6ddf173e58d64ee9`.
 
-## Next unit — Unit 44
+## Completed — Unit 44: contract current-mapping and source-pin audit
 
-Audit the conceptual contract's current-mapping and source-pin statements against the active branch's named source/test files and commit history. Verify paths, cited commit prefixes and the distinction between model capability and host proof; correct only demonstrable traceability drift. Preserve all owner gates and canonical IDs; no code/test execution or PR changes.
+Checked each current-mapping claim against the live source and tests. Confirmed digest-only manifest fields; optional receipt manifest binding and unchanged legacy hash when omitted; in-memory artifact/receipt storage; caller-supplied publication outcome; mapping-based format-1 rendering; and pure projection versus unauthenticated host responsibilities. All 13 source/test/document paths and blob prefixes resolve against the live branch tree. Clarified that the eight-character references are Git blob-SHA prefixes, not commit IDs, and replaced three ambiguous document labels with exact paths. No code/test execution, owner choice, host claim or authorization changed. Contract 1,489 words; NOT RUN.
+
+Contract commit: `54813501589cc7c253ff8b65a75a9773da62ebc0`.
+
+## Next unit — Unit 45
+
+Audit the deterministic T1–T9 interoperability test specification against the active-branch test files and source seams. Verify exact test names/paths, existing model coverage versus missing coordinator/host composition, and each owner-gated prerequisite. Correct only demonstrable traceability drift; preserve test scope, owner gates and canonical IDs. No test execution or PR changes.
