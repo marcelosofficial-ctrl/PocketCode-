@@ -14,9 +14,13 @@ At HEAD 3080265ef034d93d6b9e52dc9a293d5dbc92fb09, inspected all 21 scripts Pytho
 
 Reconciled Unit 54 against the owner response packet, decision/evidence matrix and T1–T9 inventory. All now distinguish receipt+destination+key attempt replay (outcome/time fingerprint) from exact payload identity and recipient acknowledgement. Added the sole production API signature and coordinator integration test: it records caller-supplied clipboard failure/replay/success but never renders/passes report bytes. Reconciliation commit: 83c2d1ec32fdd93079d3a37698a932e9ecbecd1a. T7 remains BLOCKED; T8 exact bytes/golden remain NOT CAPTURED and golden acceptance remains owner-gated. No policy, code, test or gate changes; NOT RUN.
 
-## Next unit — Unit 56
+## Completed — Unit 56: D-INT-04 contract/register cross-check
 
-Cross-check D-INT-04 contract and decision register against the reconciled owner packet, matrix, inventory and T8 source baseline. Verify no report format, key scope, acknowledgement policy or gate has been silently inferred. Source-only; no code/tests/policy.
+Cross-checked contract and decision register against owner packet, matrix, T1–T9 inventory, T8 baseline and Units 53/54 source audits. Current publication behavior and all owner gates align. Clarified two proposal phrases in the contract: exact-byte identity remains owner-undecided; acknowledgement evidence semantics apply only if acknowledgement is in scope. No format, key scope, acknowledgement policy or gate selected. Audit: ISSUE1_DINT04_CONTRACT_DECISION_REGISTER_CROSSCHECK_20261205.md. T7 BLOCKED; T8 exact bytes NOT CAPTURED/golden BLOCKED; D-INT-04 OPEN. NOT RUN.
+
+## Next unit — Unit 57
+
+Inspect remaining owner-gated Issue #1 backlog and identify the first useful source-only task that does not assume D-INT decisions, implementation authority or live proof. Preserve queue order and all owner gates.
 
 ## Resume constraints
 

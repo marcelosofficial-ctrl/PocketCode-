@@ -1,17 +1,15 @@
-DONE: Unit 55 — D-INT-04 publication evidence reconciliation.
+DONE: Unit 56 — D-INT-04 contract and decision-register cross-check.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Base audited HEAD: 91098eaf917161ddec7e84e56188bdc437d4174b
-Unit 55 reconciliation commit: 83c2d1ec32fdd93079d3a37698a932e9ecbecd1a.
-Checkpoint and queue close in the following continuity commit.
+Base HEAD: b60f87e3e6bb0c55562e84b913a2c06481d36b9c
+Unit 56 audit: see ISSUE1_DINT04_CONTRACT_DECISION_REGISTER_CROSSCHECK_20261205.md
+Contract clarification and audit commit: pending final commit verification.
 
-Reconciled:
-- Owner response packet: records the only production publish_report signature, key scope (receipt, destination, key), outcome/time fingerprint, absence of production render→publish composition, and the integration test's caller-supplied clipboard failure/replay/success without report bytes.
-- Decision/evidence matrix: same call-site and test evidence added; attempt idempotency explicitly distinguished from payload identity and recipient acknowledgement.
-- T1–T9 inventory: T7 row and summary now state that attempt replay is covered but receipt-bound rendering, exact payload identity and receiver acknowledgement are not.
-- T8 boundary unchanged: read-only source baseline remains independent; exact rendered bytes NOT CAPTURED and golden acceptance remains blocked on owner-approved compatibility target.
+Cross-checked the contract and decision register against the reconciled owner packet, decision/evidence matrix, T1–T9 inventory, T8 source baseline and Unit 53/54 audits. Current publication semantics align: formatter is mapping→format-1 string; publication records receipt/destination/caller outcome/time/key only; idempotency is not payload identity; caller-reported copy success is not recipient acknowledgement. T8 source baseline remains read-only and historical; exact rendered bytes NOT CAPTURED; golden acceptance BLOCKED pending owner-approved compatibility target.
 
-D-INT-01..05 remain OPEN; T7 BLOCKED; T8 golden BLOCKED; Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. No owner choice, code/test/workflow/issue/PR change, or gate closure. Tests/CI/device/host NOT RUN. PR #2/#3/#4 untouched.
+Clarified contract wording only: exact-byte identity remains owner-undecided; acknowledgement evidence semantics apply only if acknowledgement is in scope. No format, serialization, key scope, outcome policy, acknowledgement scope, verdict precedence, owner decision or gate was selected or changed.
 
-Next: Unit 56 — cross-check D-INT-04 contract and decision register against reconciled packet, matrix, inventory and T8 source baseline. Verify no policy or gate was inferred; source-only.
+D-INT-01..05 OPEN; T7 BLOCKED; T8 golden BLOCKED; Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. No code/tests/workflows/issues/PRs changed. Tests/CI/device/host NOT RUN. PR #2/#3/#4 untouched.
+
+Next: Unit 57 — inspect remaining owner-gated Issue #1 backlog and identify the first useful source-only task that does not assume D-INT decisions, implementation authority or live proof.

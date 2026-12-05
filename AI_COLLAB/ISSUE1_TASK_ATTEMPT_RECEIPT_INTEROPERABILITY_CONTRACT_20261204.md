@@ -51,7 +51,7 @@ Do not place source/input contents in public reports by default. A digest alone 
 4. **Observe:** authenticate producer/channel; authorize tenant/effect/attempt; validate policy/fence; deduplicate source event identity; append immutable raw evidence and assign accepted sequence.
 5. **Project:** derive execution verdict, overall job/evidence disposition and artifact disposition separately. Preserve lifecycle, child/wrapper/interpreter facts, collection, cleanup and uncertainty.
 6. **Receipt:** snapshot accepted evidence high-water, manifest digest, projection, collection/cleanup, evidence references/digests, uncertainty and exact artifact manifest into immutable revision.
-7. **Publish (D-INT-04 gate):** proposed receipt-derived bounded report, exact-byte identity and separate PublicationAttemptId; format, serialization, key scope and outcome semantics remain undecided.
+7. **Publish (D-INT-04 gate):** proposed bounded receipt-derived report and separate PublicationAttemptId; exact-byte identity, format, serialization, key scope and outcomes remain owner-undecided.
 8. **Correct (D-INT-02 gate):** proposed explicit approval and new-attempt lineage for changed input; owner has not selected the authority or predecessor model. Preserve prior evidence/output.
 9. **Recover:** reconstruct from durable intent/events/receipts; reconcile the same attempt before retry. Lost acknowledgement, report copy or UI update is not a reason to rerun.
 
@@ -63,7 +63,7 @@ Do not place source/input contents in public reports by default. A digest alone 
 - **Out-of-order completion (D-INT-03 gate):** retain each observation/receipt/artifact's attempt binding. Desired T5 isolation is that late A cannot replace current B; cross-attempt currentness, display selection and ordering policy remain UNKNOWN pending owner decision.
 - **Ambiguous acknowledgement:** mark RECONCILING/UNKNOWN. Absence from delayed/expired lookup does not prove no execution.
 - **Receipt revision:** changed accepted evidence creates a successor for the same attempt; same key/content is idempotent, changed content conflicts. Never rewrite historical receipt bytes.
-- **Copy retry (D-INT-04 gate):** proposed retry reuses the same receipt/report payload and never reruns execution; exact digest/key replay rules remain undecided.
+- **Copy retry (D-INT-04 gate):** proposed retry republishes the same selected receipt/report, never execution; exact-payload and key-replay rules remain owner-undecided.
 
 ## 6. Evidence authority and uncertainty
 
@@ -77,7 +77,7 @@ Use VERIFIED, OWNER-REPORTED, DOCUMENTED, INFERRED, UNKNOWN, NOT RUN, NOT AUTHOR
 
 Artifact lifecycle is separate from execution: staged → write-complete → read-back integrity verified or quarantined → receipt-bound → freshly authorized → release reserved/transferring/completed/cancelled. Partial writes, digest mismatches, stale receipt versions, unknown required cleanup or missing authorization block release as required by OD-02..OD-08. Bind ArtifactId, immutable object version, safe name, media type, byte length, SHA-256 and producing attempt; revalidate bytes and current authorization at release.
 
-Publication is separate: report prepared → clipboard write requested → host-reported success/failure. Selectable-text fallback is separately observable. Recipient acknowledgement exists only when a receiver returns evidence bound to exact report digest. Clipboard success does not prove paste, delivery, reading or AI consumption. Copy retry republishes; it never executes again.
+Publication is separate: report prepared → clipboard write requested → host-reported success/failure. Selectable-text fallback is separately observable. **If in scope**, recipient acknowledgement requires receiver evidence bound to the exact report digest; its scope remains an owner decision. Clipboard success does not prove paste, delivery, reading or AI consumption. Copy retry never executes again.
 
 **Current mapping:** in-memory receipts bind artifact bytes/digests to effect/attempt; manifest digest is optional. Publication lacks explicit PublicationAttemptId, format and exact-byte binding; success is caller-supplied and formatting accepts mappings, not authenticated receipts. The two release models differ on replay authorization; neither proves live producer origin (D-INT-05).
 
