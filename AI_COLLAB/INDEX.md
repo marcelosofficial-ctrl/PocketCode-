@@ -95,7 +95,7 @@ RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_2026
 
 ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md — exploratory behavioral validation protocol; NOT AUTHORIZED / NOT RUN (S).
 ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md — conceptual identities, manifests, attempts, observations, receipts, artifacts, publication, retry/recovery and LOOP/CASE crosswalk; NOT IMPLEMENTED / NOT RUN (S).
-ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned invariants, model tests, gaps and host-only proof; NOT RUN (S).
+ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned invariant coverage and reconciled T1–T9 status/dependency map; host-only proof separate, NOT RUN (S).
 
 ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — T1–T9 model-test plan, prerequisites, source seams and adapter/host boundary; NOT RUN (S).
 
