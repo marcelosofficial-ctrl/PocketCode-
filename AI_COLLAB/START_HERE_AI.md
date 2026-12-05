@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05 by ChatGPT; Units 21–40 DONE, Unit 41 queued. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-05 by ChatGPT; Units 21–41 DONE, Unit 42 queued. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.

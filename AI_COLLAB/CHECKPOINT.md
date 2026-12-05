@@ -1,11 +1,11 @@
-DONE: Unit 40 — D-INT cross-artifact dependency reconciliation.
+DONE: Unit 41 — T1–T9 conformance inventory status and coverage audit.
 
-Repository: marcelosofficial-ctrl/PocketCode-; branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Start HEAD: `3ae729fcbd1a6e251ea03075720774090f072613`.
+Repository: marcelosofficial-ctrl/PocketCode-; branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Start HEAD: `fa41f71a724fff65f9a007cae95e9eaa880f316a`.
 
-Compared decision scope, dependencies and status across register, conceptual contract, T1–T9 spec, owner packet and evidence matrix. Corrected register-only inconsistencies: T5 belongs to D-INT-03 currentness; T6 requires D-INT-01/02 plus T2 reservation, not a T3/T4 sequence; T4/T6 lineage is D-INT-02, not D-INT-03; D-INT-05 gates T9 provenance extension; T8 read-only baseline is distinct from owner-approved golden assertions. No owner choice, status, gate, canonical ID or contract semantics changed. Register 1,442 words.
+Reconciled the conformance inventory against the D-INT register, deterministic test specification and decision/evidence matrix. Added an explicit T1–T9 status/coverage table. T5 is gated by D-INT-03; T6 by D-INT-01/02 plus T2 reservation; T4/T6 are not D-INT-03 currentness dependants. T8 read-only format-1 baseline is independent and remains NOT CAPTURED; golden acceptance remains blocked by D-INT-04. T9 integrity coverage is retained; cross-attempt currentness and provenance extensions remain gated by D-INT-03 and D-INT-05. Inventory is 1,438 words.
 
-Commits: register `6a4a7b931bae0227bbe679c68235b339aecb089d`; NEXT_TASK `8c8f614f5fb5c42a96c829c4ad4a29b7783a7881`; INDEX `7f375d28e6a0a8d9dc8aa6c81cf20e3a018f1d76`; START_HERE `8b730641f550f2fdbe3415f2202da1f66cce1c96`.
+Commits: inventory `54b226e32b1f250e39e21ee94d433f1609a494e9`; INDEX `618346d9479d5ca51273267a2894697950736559`; NEXT_TASK `f5f4611f2c212b8346ccbd1d279167b270898671`; START_HERE `921268d23bc71386b9d7883ec96b57e225f54030`.
 
-Issue #1 remains OPEN; seven criteria unchecked; zero comments. D-INT-01..05 OPEN. C0 BLOCKED / INCOMPLETE. Tests/CI/device/host NOT RUN. No code, test, workflow, PR, architecture, spend or live action.
+Issue #1 remains OPEN; seven acceptance criteria unchecked; zero comments. D-INT-01..05 OPEN. C0 BLOCKED / INCOMPLETE. Tests/CI/device/host NOT RUN. No code, test, workflow, PR, architecture, spend or live action.
 
-Next: Unit 41 — audit T1–T9 status and existing/missing coverage in the conformance inventory against the reconciled register and matrix, especially T5/T6 and T8.
+Next: Unit 42 — audit owner response packet T1–T9 dependency/status wording against the updated inventory, register, spec and matrix.
