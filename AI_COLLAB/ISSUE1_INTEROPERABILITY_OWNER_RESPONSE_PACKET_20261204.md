@@ -50,7 +50,7 @@ Also decide how failure, timeout, cancellation or incomplete evidence affect cur
 
 **Consequences:** A is deterministic but makes a pending attempt current immediately. B preserves prior currentness until promotion but requires promotion authority/event. C needs transition examples. Completion time, producer timestamps and last callback must not silently choose currentness.
 
-**Unblocks:** T5 and cross-attempt T9. Same-attempt stale-fence tests remain independent.
+**Unblocks:** T5 and cross-attempt T9 currentness only. T4/T6 remain D-INT-02/T2 dependencies; same-attempt stale-fence tests remain independent.
 
 ### 4. D-INT-04 — What exact report is published?
 
@@ -78,13 +78,13 @@ Also decide who performs read-back verification, partial-write/quarantine/object
 
 **Consequences:** A requires authenticated runner identity and manifest integrity. B requires authenticated channel and coordinator measurement. Neither is proved by caller-supplied digest/model association. C/defer blocks provenance tests and host acceptance. Preserve existing integrity, membership, quarantine and release tests.
 
-**Unblocks:** only a narrow T9 provenance extension after the trust boundary, measurement/read-back responsibility, partial-write/object-version behavior and release authorization are defined. Real producer-origin and durable release proof remain adapter/host evidence.
+**Unblocks:** only T9 producer-provenance extension after trust boundary, measurement/read-back responsibility, partial-write/object-version behavior and release authorization are defined. Cross-attempt T9 currentness is separately gated by D-INT-03; real producer-origin and durable release proof remain adapter/host evidence.
 
 ## B. Decisions that can be grouped
 
-- **Identity before execution — D-INT-01 + D-INT-02:** manifest semantics define the request reserved; attempt authority defines who reserves and when a new execution is allowed. T2 needs both.
-- **History and correction — D-INT-02 + D-INT-03:** answer together for coherent lineage/currentness. D-INT-02 defines attempt identity and correction authority; D-INT-03 independently decides whether and when an attempt becomes current. Creating an attempt does not itself settle currentness.
-- **Evidence and presentation — D-INT-04 + D-INT-05:** may be considered together, but report identity is not artifact provenance. A report can describe UNKNOWN provenance; it cannot manufacture it.
+- **Identity/reservation — D-INT-01 + D-INT-02:** T2 needs both; T6 additionally requires T2 reservation.
+- **Attempt history/currentness — D-INT-02 + D-INT-03:** D-INT-02 governs T2/T3/T4 authority and correction; D-INT-03 governs T5 and cross-attempt T9 currentness. T4/T6 do not depend on D-INT-03; T6 requires D-INT-01/02 plus T2.
+- **Evidence/report — D-INT-04 + D-INT-05:** distinct decisions. D-INT-04 gates T7 and T8 golden assertions, not T8's read-only baseline; D-INT-05 gates only T9 producer-provenance extension. A report may state UNKNOWN provenance but cannot manufacture it.
 
 ## C. Source-verifiable facts — no owner choice needed
 
