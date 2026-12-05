@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–57 DONE. Unit 58 next.
+Updated 2026-12-05; Units 21–58 DONE. Unit 59 next.
 
 ## Rules
 0. This file is active queue authority. Retry fresh GitHub reads; old blockers are not evidence.
@@ -77,7 +77,7 @@ Updated 2026-12-05; Units 21–57 DONE. Unit 58 next.
 38. [DONE] Verified all 124 INDEX paths against the complete 345-blob branch tree; zero missing. Refreshed matrix/owner-packet descriptions; queued matrix label cleanup.
 39. [DONE] Normalized all seven abbreviated D-01..D-05 references in the decision/evidence matrix to D-INT-01..05 after checking each mapping. Labels only; dependencies, semantics, OPEN/BLOCKED states and owner choices unchanged. Matrix 1,429 words; commit `17e54af1`; NOT RUN.
 40. [DONE] Cross-audited D-INT scope, dependencies and OPEN/BLOCKED status across register, contract, T1–T9 spec, owner packet and matrix. Corrected register-only T5/T6 sequencing, T4/T6 lineage attribution, D-INT-05 provenance scope and T8 baseline/golden distinction. No gate/owner choice changed; register 1,442 words; NOT RUN (commit `6a4a7b93`).
-41. [DONE] Audited T1–T9 inventory status/coverage against register, spec and matrix. T5=D-INT-03; T6=D-INT-01/02+T2; T4/T6 not D-INT-03. T8 baseline independent/not captured, golden acceptance D-INT-04 blocked. T9 integrity retained; currentness D-INT-03 and provenance D-INT-05 remain gated. Inventory 1,438 words; NOT RUN (`54b226e3`).
+41. [DONE] Audited T1–T9 gates: T5=D-INT-03; T6=D-INT-01/02+T2; T4/T6 independent of D-INT-03. T9 integrity retained; currentness/provenance gated. NOT RUN (`54b226e3`).
 42. [DONE] Owner packet T4/T5/T6/T8/T9 gates reconciled; choices unchanged.
 43. [DONE] Contract T1–T9 gates/dependencies reconciled.
 44. [DONE] Verified 13 contract source paths/blob pins.
@@ -95,4 +95,5 @@ Updated 2026-12-05; Units 21–57 DONE. Unit 58 next.
 55. [DONE] Reconciled Unit 54 findings across D-INT-04 owner packet, matrix and T7/T8 inventory; gates preserved (`83c2d1ec`). NOT RUN.
 56. [DONE] Cross-checked D-INT-04 contract/register against packet, matrix, inventory and T8 baseline; clarified proposal wording only. D-INT-04 OPEN; T7 BLOCKED; T8 exact bytes NOT CAPTURED/golden BLOCKED. NOT RUN.
 57. [DONE] T8 pins match historical commit `1b0e8fa`; formatter/tests drift at `06497fc`, spec at `7273c6a`. Snapshot is not current compatibility proof; NOT RUN.
-58. [TODO] Audit T8 references for conflation of historical snapshot, current output and normative compatibility approval. Source-only; preserve pins and gates.
+58. [DONE] Corrected T8 historical/current wording across baseline, spec, inventory, matrix and contract; rendered bytes NOT CAPTURED; golden BLOCKED. NOT RUN.
+59. [TODO] Reconcile T8 wording in owner packet and decision register; distinguish recorded source inventory from rendered bytes. Source-only; preserve D-INT-04 choices and gates.
