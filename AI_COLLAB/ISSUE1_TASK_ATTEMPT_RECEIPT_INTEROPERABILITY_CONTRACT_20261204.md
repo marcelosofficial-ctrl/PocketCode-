@@ -19,7 +19,7 @@ Keep identities distinct and opaque outside their owning boundary:
 | **CommandId** | Accepted logical user command; not a provider job or execution. |
 | **EffectId** | One intended externally observable effect; stable while reconciling that same effect. |
 | **RequestManifest** | Versioned immutable description/digests of exact semantic inputs; not a dispatch. |
-| **DispatchAttemptId** | One authorized execution attempt. Transport redelivery reuses it; a genuinely new execution gets a new one, even with identical bytes. |
+| **DispatchAttemptId** | Proposed identity for one authorized execution attempt. Redelivery reuses it; a genuinely new execution gets a new one, even with identical bytes (D-INT-02 remains OPEN). |
 | **ExecutionId** | Actual execution instance assigned by the boundary, when known; not interchangeable with provider task ID. |
 | **ObservationSequence** | Coordinator-assigned accepted evidence order; producer timestamps do not replace it. |
 | **ResultReceiptId + revision** | Immutable evidence projection for one effect/attempt; successor preserves predecessor/reason. |
@@ -27,7 +27,7 @@ Keep identities distinct and opaque outside their owning boundary:
 | **PublicationAttemptId** | One user-initiated report copy/share; not execution or artifact identity. |
 | **External reference** | Namespaced provider task, worker, process or clipboard reference; correlation only. |
 
-Correction lineage belongs at command/effect/attempt level: changed semantic request gets a new DispatchAttemptId linked to its prior attempt. Do not overload ResultReceipt.predecessor_receipt_id for cross-attempt correction: the current model requires a receipt successor to belong to the same effect and attempt. Receipt revisions and corrected attempts are different relationships.
+Correction lineage (D-INT-02) belongs at command/effect/attempt level: a changed semantic request is proposed to get a new DispatchAttemptId linked to its prior attempt; authority and linkage remain owner decisions. Do not overload ResultReceipt.predecessor_receipt_id for cross-attempt correction: the current model requires a receipt successor to belong to the same effect and attempt. Receipt revisions and corrected attempts are different relationships.
 
 ## 3. Semantic request manifest
 
