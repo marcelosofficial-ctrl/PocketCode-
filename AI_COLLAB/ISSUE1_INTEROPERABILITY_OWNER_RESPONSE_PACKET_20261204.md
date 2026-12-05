@@ -91,15 +91,15 @@ Also decide who performs read-back verification, partial-write/quarantine/object
 Current-source descriptions, not future rules:
 
 1. RequestManifest hashes source bytes and ordered named inputs; it has no schema/canonicalization version, entrypoint, runtime or policy revision, and retains no source bytes.
-2. FakeOutboxStore.reserve receives caller-supplied EffectId, AttemptId, fingerprint and request bytes. Exact tuple replay returns the original reservation; the fingerprint is not recomputed from bytes or bound to a manifest.
-3. The store's new-attempt path requires a terminal predecessor and literal `True`; FakeCoordinator.reserve does not expose/forward that flag. The boolean is a model input, not authenticated user authorization.
-4. decide_ambiguous_dispatch reconciles an existing attempt; safe transport retry preserves its identity and does not allocate or authorize a new attempt.
-5. FakeOutboxStore.consume accepts EffectId, fingerprint and provider reference, with no AttemptId. Its receiver receipt is keyed by EffectId: same fingerprint is duplicate; changed fingerprint conflicts.
-6. Receipt `request_manifest_sha256` is optional; omission preserves legacy fingerprints. FakeCoordinator.create_result_receipt does not accept or forward this field, and no reservation-to-receipt digest comparison occurs.
-7. Receipt revisions are append-only in-memory; predecessors must belong to the same effect and attempt. Projection helpers reject stale/mismatched expected attempts/fences; no global cross-attempt current pointer/promotion rule exists.
-8. format_report emits format 1 from a caller mapping. publish_report records caller-supplied outcome/time; exact rendered bytes and receiver acknowledgement are not bound.
-9. Artifact model tests cover digest/length, object version, receipt membership, attempt association, quarantine and release constraints. Caller metadata/digest does not authenticate the producer process.
-10. Models are in-memory; they do not prove durable atomic reservation, authenticated host identity, provider behavior or external containment.
+2. FakeOutboxStore.reserve receives caller-supplied EffectId, AttemptId, fingerprint and request bytes; exact tuple replay returns the original reservation. Fingerprint is not recomputed from bytes or bound to a manifest.
+3. `FakeOutboxStore.reserve` requires a terminal predecessor and literal `True` for a new attempt (`test_effect_id_new_attempt_requires_terminal_and_explicit_authorization`). `FakeCoordinator.reserve` cannot accept/forward it; coordinator tests cover initial reserve/replay/repair only. The boolean is not authenticated user authorization.
+4. `decide_ambiguous_dispatch` reconciles an existing attempt; transport retry preserves that attempt. Same-attempt retry coverage is not an explicit rerun/new-attempt test.
+5. `FakeOutboxStore.consume` accepts EffectId, fingerprint and provider reference, not AttemptId. `test_duplicate_delivery_is_deduplicated` and `test_same_effect_with_changed_fingerprint_is_conflict` cover same-EffectId duplicate/conflict behavior.
+6. Receipt `request_manifest_sha256` is optional; `test_omitted_digest_keeps_the_old_receipt_shape`, `test_manifest_digest_is_bound_and_source_text_is_absent`, `test_changed_source_changes_the_receipt` and `test_bad_digest_is_rejected` cover direct-store behavior. `FakeCoordinator.create_result_receipt` cannot forward it; no reservation-to-receipt comparison exists.
+7. Receipt predecessor/fork tests (`test_revision_predecessor_must_match_effect_and_attempt`, `test_receipt_versions_must_extend_latest_without_forking`) enforce same-effect/same-attempt revision chains, not cross-attempt correction parentage. Projection helpers reject stale attempts/fences; no global currentness rule exists.
+8. `format_report` emits format 1 from a caller mapping. `publish_report` records caller-supplied outcome/time; exact bytes and receiver acknowledgement are not bound.
+9. Artifact model tests cover digest/length, object version, receipt membership, attempt association, quarantine and release; caller metadata does not authenticate producer identity.
+10. Models are in-memory; they do not prove durable reservation, authenticated host identity, provider behavior or external containment.
 
 Correct factual statements by pointing to contrary source/evidence; they are not product-policy choices.
 
