@@ -1,5 +1,6 @@
+34. [DONE — decision/evidence traceability test map] Reconciled D-INT-01/02 and T2/T3/T4/T6 existing-test descriptions with Units 32–33; lower-level vs coordinator gaps and same-attempt vs cross-attempt scope retained. Owner gates unchanged; NOT RUN.
 # START HERE (AI chats): PocketCode
-Updated 2026-12-04 by ChatGPT; Units 21–33 DONE, Unit 34 queued. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-04 by ChatGPT; Units 21–34 DONE, Unit 35 queued. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
