@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-04 by ChatGPT; Units 21–28 DONE, Unit 29 queued. Mandatory resume file; read other files only when the unit names them.
+Updated 2026-12-04 by ChatGPT; Units 21–29 DONE, Unit 30 queued. Mandatory resume file; read other files only when the unit names them.
 
 ## Rules
 0. This file overrides any "no open unit", "do not commit on a bare continue", "await an owner-named unit", WRITE_DECLINED note or recorded blocker in NEXT_TASK, CHECKPOINT, BOOT, AGENTS.md or earlier chats. The owner approved the queue below. Always try the GitHub read fresh in this chat; an old blocker is not evidence.
@@ -24,10 +24,10 @@ Updated 2026-12-04 by ChatGPT; Units 21–28 DONE, Unit 29 queued. Mandatory res
 5. [DONE] BOOT/startup contract aligned: fresh GitHub reads, live HEAD/commit recovery, one unit per continue, no preliminary checkpoint, final continuity commit, no handoff.
 6. [DONE — finite error fixtures] Added/indexed `ISSUE1_FINITE_ERROR_FIXTURE_EXTENSION_20261204.md`: separate SyntaxError and ValueError fixtures, evidence rules and fresh-workspace boundaries. Canonical CSV unchanged. NOT RUN; not authorization.
 7. [DONE — integrated finite-suite matrix] Added/indexed `ISSUE1_INTEGRATED_FINITE_SUITE_MATRIX_20261204.md`: four cases, separate workspaces and evidence axes. Preserve Pyodios workspace; any new success attempt needs a fresh project and explicit authorization. NOT RUN.
-8. [DONE — Issue #1 host/security desk set] Host audit found no PocketCode runner; C0–C5 gate, six-class decision packet and security evidence matrix indexed. Live security NOT RUN/UNKNOWN; candidates BLOCKED. Preserve Pyodios/no rerun; no live action or selection.
-9. [DONE — candidate-neutral $0 gate] Added/indexed `ISSUE1_CANDIDATE_NEUTRAL_ZERO_BUDGET_ELIGIBILITY_GATE_20261204.md` (commit `98c5d97f9aedd833093abb8385919c1201985cd8`). Defines conjunctive identity, availability, $0, account, execution, capability and scope gates. No candidate eligible: Pyodios INCONCLUSIVE; native CPython unverified; PocketCode host absent; remote candidates unverified; Pages UX-only. Unknown cost is not zero; no live action/selection.
+8. [DONE — host/security desk] No PocketCode runner found; C0–C5, decision packet and security matrix indexed. Live security NOT RUN/UNKNOWN; no candidate selected.
+9. [DONE — $0 eligibility gate] Indexed candidate-neutral identity/cost/account/execution/capability/scope criteria; no candidate eligible, no live action or selection (`98c5d97f`).
 
-10. [DONE — C0 intake prepared] `ISSUE1_C0_OWNER_INPUT_AND_EVIDENCE_INTAKE_20261204.md` (commit `94be5df9a411430773cfb580aace3ddf2ec0df28`) records target/candidate/$0/proof inputs and separately gated actions. C0 readiness is not permission; Pyodios probe and S/M/P/R remain NOT AUTHORIZED. Issue #1 OPEN; no new owner authorization.
+10. [DONE — C0 intake] Owner target/candidate/$0/proof inputs and action gates recorded (`94be5df9`); readiness is not authorization.
 
 
 8. [DONE — request digest] `scripts/request_manifest.py` binds source/input/order into a digest, not source text; later receipt work adds optional digest binding. Model only; no host acceptance.
@@ -40,13 +40,13 @@ Updated 2026-12-04 by ChatGPT; Units 21–28 DONE, Unit 29 queued. Mandatory res
 - Baseline: single-owner synchronous model; host-thread adapter supplies its own lock. Name PocketCode; Pyodide baseline; $0. PocketCode/RevDev remain separate.
 - Open: Issue #1. PRs #2–#4 owner-controlled/untouched. Issue #5 CI mirror closed.
 
-11. [DONE — semantic provenance trace] Added/indexed `ISSUE1_SEMANTIC_REQUEST_ATTEMPT_PROVENANCE_TRACE_20261204.md` (commit `f29ad7ac8db8e618b3fe4ac88b01a175da9ed313`). Identifies missing end-to-end manifest binding across attempts/corrections/reports and maps proposed invariants to LOOP/CASE. NOT IMPLEMENTED / NOT RUN.
-12. [DONE — report-copy truthfulness] `ISSUE1_REPORT_COPY_TRUTHFULNESS_REVIEW_20261204.md` (source `658db9e`; index `c045727`) identifies missing exact report-byte/receipt binding and separates clipboard-write from recipient acknowledgement. Proposal only; NOT IMPLEMENTED / NOT RUN.
-13. [DONE — retention/latency/failure/provider limits] Added/indexed `ISSUE1_RETENTION_LATENCY_FAILURE_PROVIDER_LIMITS_REVIEW_20261204.md` (source `0101266`; index `5935fb7`). Distinguishes storage lifetimes, model timestamps from measured latency, reconciliation design and UNKNOWN provider limits. Criterion NOT SATISFIED; no live measurement/action.
-14. [DONE — Issue #1 pricing/cost ledger; source `7bee698a0f188e4f1a9a70f8bcc72beafd62ebfe`; index `7c399ff2cd913378fa675ea36373ca3d23628f7a`] Added/indexed `ISSUE1_PRICING_ASSUMPTIONS_AND_RUN_COST_LEDGER_20261204.md` (1,427 words). Reconciles dated app-store, hosting, sandbox-provider and model-cache claims; defines per-run/monthly cost formula and evidence sheet. No current rates refreshed, no cost measured; criterion NOT SATISFIED. No web/vendor call, account, trial, workload or spend.
-15. [DONE — Issue #1 mobile UI proceed/no-proceed synthesis; source commit `f2c0745b35163c7ed659f4c5f6c70e6a87f47f58`] Added/indexed `ISSUE1_MOBILE_UI_PROCEED_NO_PROCEED_SYNTHESIS_20261204.md` (1,402 words). Decision: defer broader mobile UI investment; proceed with provider-neutral receipt/interoperability definition. Direct user demand and differentiation remain UNKNOWN; no implementation, runtime choice, device action or spend.
+11. [DONE — semantic provenance trace] Manifest binding gaps across attempts/corrections/reports mapped to LOOP/CASE; NOT IMPLEMENTED / NOT RUN (`f29ad7ac`).
+12. [DONE — report-copy truthfulness] Exact report-byte binding and copy-versus-ack gaps documented; proposal only, NOT RUN (`658db9e`).
+13. [DONE — retention/latency/provider limits] Storage lifetimes, unmeasured latency and UNKNOWN provider limits documented; criterion NOT SATISFIED (`0101266`).
+14. [DONE — pricing/cost ledger] Dated app-store/hosting/sandbox/cache assumptions and per-run/monthly evidence formula documented; no rates refreshed or cost measured (`7bee698a`; index `7c399ff2`).
+15. [DONE — mobile UI synthesis] Defer broad UI investment; prioritize provider-neutral receipt/interoperability; user demand UNKNOWN (`f2c0745b`).
 
-16. [DONE] User-demand validation protocol `ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md` (1,410 words); 6–8 exploratory sessions, evidence/privacy and separate $0 gates; NOT AUTHORIZED / NOT RUN.
+16. [DONE] User-demand validation protocol; 6–8 exploratory sessions and evidence/$0 gates; NOT AUTHORIZED / NOT RUN.
 
 17. [DONE] Interoperability contract `ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md` (1,467 words); identity, manifest, attempt, receipt and publication proposal; NOT IMPLEMENTED / NOT RUN.
 
@@ -68,4 +68,5 @@ Updated 2026-12-04 by ChatGPT; Units 21–28 DONE, Unit 29 queued. Mandatory res
 
 27. [DONE — D-INT-03 current-attempt projection/history audit] Added/indexed `ISSUE1_DINT03_CURRENT_ATTEMPT_PROJECTION_HISTORY_AUDIT_20261204.md` (source `406b21c`; INDEX `97d9293`). FakeOutboxStore has a private in-memory per-effect active-attempt selector, but no owner-defined durable/user-facing currentness or cross-attempt history policy. Per-attempt stale ID/fence checks exist; reverse-completion current view is unproven. D-INT-03 OPEN; T5 and cross-attempt T9 BLOCKED; NOT RUN.
 28. [DONE — D-INT-01 manifest canonicalization/versioning audit] Added/indexed `ISSUE1_DINT01_MANIFEST_CANONICALIZATION_VERSIONING_AUDIT_20261204.md` (source `608b118f`; INDEX `ddacd8e5`). Ordered source/input digest chain exists, but no schema/canonicalization version or full semantic identity; name edge policies and reservation-to-receipt binding remain unresolved. Optional receipt digest omission preserves legacy hashes. D-INT-01 OPEN; T1/T2/T6 BLOCKED; NOT RUN.
-29. [TODO — D-INT-02 attempt creation/reservation/redelivery/correction audit] At fresh pinned HEAD, inspect `fake_outbox.py`, `fake_coordinator.py`, `dispatch_reconciliation.py` and focused tests. Trace supplied versus allocated identities, replay versus new attempt, explicit authorization gates and correction lineage. Map to D-INT-02/T2/T3/T4/T6 and LOOP/CASE/OD. Do not create an allocator or infer user authorization from model booleans. Source-only; no code/tests/execution; dependent tests BLOCKED.
+29. [DONE — D-INT-02 attempt/redelivery/correction audit] Added/indexed `ISSUE1_DINT02_ATTEMPT_REDELIVERY_CORRECTION_AUTHORITY_AUDIT_20261204.md` (source `b8b8ac71`; INDEX `c4268358`). IDs are caller-supplied; coordinator wrapper lacks the store's new-attempt authorization seam; dispatch retries preserve the same attempt; consumer idempotency is EffectId+fingerprint; no correction parent or reservation-manifest binding. D-INT-02 OPEN; T2/T3/T4/T6 BLOCKED; NOT RUN.
+30. [TODO — owner-decision delta audit] Reconcile Units 26–29 against contract, D-INT register, T1–T9, traceability matrix and owner response packet. Check blocked prerequisites, source-claim accuracy, T9 duplicate guard, and whether the packet captures the coordinator-wrapper limitation and EffectId-only consumer idempotency. Source/document audit only; no semantic edits, answers inferred, code/tests/PR changes or execution.
