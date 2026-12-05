@@ -101,7 +101,7 @@ ISSUE1_DETERMINISTIC_INTEROPERABILITY_TEST_SPEC_20261204.md — T1–T9 model-te
 
 ISSUE1_INTEROPERABILITY_CONTRACT_DECISION_REGISTER_20261204.md — five OPEN owner decisions, blocked tests, risks and safe defaults (S).
 
-ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT-01..05 crosswalk to contract/source/tests, blocked T-cases, LOOP/CASE/OD, owner answers, dependency order and duplicate-coverage guards; source-only (S).
+ISSUE1_INTEROPERABILITY_DECISION_EVIDENCE_TRACEABILITY_20261204.md — D-INT-01..05 source/test matrix, blocked T1–T9, LOOP/CASE/OD and owner unblock dependencies (S).
 
 ISSUE1_INTEROPERABILITY_OWNER_RESPONSE_PACKET_20261204.md — answer-ready D-INT-01..05 choices, consequences, grouped decisions, source-verifiable facts and authorization boundaries; PREPARED, no decisions (S).
 ISSUE1_INTEROPERABILITY_OWNER_PACKET_AUDIT_20261204.md — source-only audit of owner packet prerequisites; exact T1–T9 unblock gates and versioned contract/register delta procedure; no decisions inferred (S).
@@ -111,3 +111,4 @@ ISSUE1_DINT04_PUBLICATION_RECEIPT_SOURCE_AUDIT_20261204.md — pinned source aud
 ISSUE1_DINT05_ARTIFACT_PROVENANCE_RELEASE_AUDIT_20261204.md — pinned source audit of artifact bytes, receipt membership, quarantine, release grants, authorization replay parity and missing trusted producer/read-back proof; source-only, NOT RUN (S).
 ISSUE1_DINT03_CURRENT_ATTEMPT_PROJECTION_HISTORY_AUDIT_20261204.md — source-pinned audit of the internal active-attempt selector, per-attempt stale-ID/fence rejection, sequence-ordered projection and unresolved cross-attempt current/history policy; T5 BLOCKED (S).
 ISSUE1_DINT01_MANIFEST_CANONICALIZATION_VERSIONING_AUDIT_20261204.md — pinned audit of source/input digest serialization, ordering/name edge cases, optional receipt digest and missing reservation lineage; T1/T2/T6 BLOCKED (S).
+ISSUE1_DINT02_ATTEMPT_REDELIVERY_CORRECTION_AUTHORITY_AUDIT_20261204.md — pinned audit of supplied IDs, outbox/coordinator new-attempt seam, same-attempt transport retry, receiver idempotency and missing correction/manifest lineage; T2/T3/T4/T6 BLOCKED (S).
