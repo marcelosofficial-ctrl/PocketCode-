@@ -121,6 +121,6 @@ Changes:
 Validation: static checker and tests NOT RUN. No browser, screen-reader, keyboard, device, CI/Actions, deployment or host validation. Issue #1 OPEN; seven criteria unchecked. Slice 1 only; no execution/runtime/provider/host choice.
 
 Implementation commits: 4ccaa4f0a4661d221be5fc18aaf32a73b8422ce7; e23fa6b7d12502bba9080fa734f0048c41bab29a; 26cecd45dde7c1fc16e254dd1631802c180eceb2; 07f70585d3f9ce8ff149deb499eb6d9fae2e46ab.
-Compare from starting HEAD 236ed4e3e5c79198072a280ee252c646ba0ecd4a: 4 commits ahead, 0 behind; 4 files changed. Continuity documentation commit is recorded in the following checkpoint pin.
+Continuity documentation commit: 9a96460f129a3a20cd894db17a9e91c3f5faad40. Compare from starting HEAD 236ed4e3e5c79198072a280ee252c646ba0ecd4a: 5 commits ahead, 0 behind; 8 files changed (4 implementation and 4 continuity files).
 
 Next: Unit 90 — audit file-size limit feedback and batch rejection precedence; source-only, no browser/device/CI.
