@@ -4,8 +4,9 @@ Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
 Starting HEAD: d15400443cc01c248f42e3e19bfd2a0487c05aa9
 Implementation commit: bd1b4deb290c6613fe5ee7c7b73e8be39b558098
+Continuity correction: f0fa6b33bc387bad9212b6299a85291a0fe64dc8
 
-Changed files:
+Changed:
 - prototypes/mobile-runner/index.html: editable source draft; explicit .txt/.csv selection; filename/byte-size inventory; 256 KiB per file, five files and 1 MiB combined; clear/reject feedback; disabled Run; visible execution-unavailable boundary; illustrative selectable/copyable handoff.
 - prototypes/mobile-runner/README.md: behavior, limits and non-goals.
 - scripts/check_mobile_prototype.py: source-only checks for controls, limits, disabled Run, network/persistence/worker/dynamic-code absence and copy fallback.

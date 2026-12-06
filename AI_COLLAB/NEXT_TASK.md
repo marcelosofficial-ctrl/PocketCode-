@@ -2,21 +2,33 @@
 
 Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
-## Completed — Unit 75: Slice 1 mobile task intake
+## Continuity summary — Units 53–72
 
-Owner explicitly approved Slice 1 in chat. Replaced the fixed-fixture simulation with a dependency-free, phone-first task-intake preview. Source is editable by typing/paste (65,536-character cap); user-selected .txt/.csv files are inventoried by filename and byte size only (256 KiB/file, five files, 1 MiB total). Invalid selections are rejected with visible status. Run remains disabled and execution unavailable. The illustrative handoff is explicitly not tied to the draft and has a selectable fallback. No Python execution, file-content reads, uploads, network, persistence, IDs, artifacts, runtime/provider/framework/API/storage/host selection, deployment, Actions run, device action, account or spend.
+The T7/T8 pass reconciled manifest→receipt→report propagation, publication payload identity, report acknowledgement, historical versus active format-1 source, digest validation claims, golden-byte wording and owner-decision dependencies. Active formatter adds `Request manifest:` under format 1; this is source evidence, not owner approval or captured output. D-INT-04 now asks separately for exact baseline/output target, format-version policy and bounded golden-byte capture permission. T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. No code/tests changed or run. Issue #1 OPEN.
 
-Static checker and focused regression tests were rewritten for the new boundary. Static checks are source inspection only; browser, device, assistive-technology and Python execution validation remain NOT RUN. Issue #1 remains OPEN with seven criteria unchecked. Slice 1 does not prove Issue #1 acceptance or authorize later slices.
+## Completed — Unit 73: first product slice plan
 
-## Next unit
+At starting HEAD `4714820a`, rechecked Issue #1, first-run workflow, $0 rules, security, execution acceptance, host audit, gate map and prototype. Recommended ending broad research and building a dependency-free mobile task-intake UI: editable explicit-paste source, selected-file review, disabled Run boundary, visibly simulated examples and selectable/copyable sample report. No runtime, host, framework, storage, API or provider selected. Not a real runner; Issue #1 remains open. Added `ISSUE1_FIRST_PRODUCT_SLICE_PLAN_20261206.md`. No code/tests changed or run; bounded source/test approval remains required.
 
-Unit 76: review Slice 1 implementation against the approved scope and its security/accessibility boundary; inspect exact commit and source/test deltas, refine only defects within Slice 1, and update continuity. Do not trigger Actions, deploy, execute Python, or perform device testing. Any later slice or architecture/runtime/storage/host choice requires separate owner approval.
+## Completed — Unit 74: implementation preflight and approval-boundary refresh
+
+Refetched startup files, live branch, latest five commits, Issue #1 and comments. HEAD at start: `a37c438e1475501d3785706924ea88cfcad3fa26`; no newer commits; Issue #1 OPEN, seven criteria unchecked, no comments. Inspected the prototype HTML, README, focused checker/tests and both workflows. Slice 1 can stay within the documented static files. Preview deployment workflow triggers only on `main` prototype-path pushes or manual dispatch; the branch Python workflow watches `scripts/**` and manual dispatch. No Actions run or deployment was triggered. The latest generic continuation request did not explicitly approve source edits. No source/test files changed and no tests run.
+
+## Completed — Unit 75: owner-approved Slice 1 mobile task intake
+
+Owner explicitly approved the bounded source/test edits. Replaced the fixed-fixture simulation with a dependency-free, phone-first intake workspace. Source is editable by typing/paste (65,536-character cap); user-selected .txt/.csv files are inventoried by filename and size only (256 KiB/file, five files, 1 MiB total). Invalid selections receive visible feedback. Run remains disabled and execution unavailable. The illustrative handoff is not tied to the draft and has a selectable/copyable fallback.
+
+No Python execution, file-content reads, uploads, network, persistence, job/execution IDs, artifacts, runtime/provider/framework/API/storage/host selection, deployment, Actions run, device action, account or spend. Static checker and focused regression tests were authored, but NOT RUN. Browser behavior, mobile devices and assistive-technology validation remain NOT RUN. Issue #1 remains OPEN with seven criteria unchecked; Slice 1 is not Issue #1 acceptance.
+
+## Next unit — Unit 76: exact Slice 1 review
+
+Review the exact commit and changed source/test files, inspect the static checker and regression coverage, and fix only in-scope defects. Keep browser/device/assistive-technology/Python execution NOT RUN unless separately authorized. No Actions, deployment, architecture/runtime/storage/host choice or later-slice work without separate approval.
 
 ## Durable gates
 
-- Issue #1 OPEN; seven acceptance criteria unchecked. No executable PocketCode host/runtime adapter established.
+- Issue #1 OPEN; seven acceptance criteria unchecked. No executable PocketCode host/runtime adapter in audited branch.
 - $0 only; no paid accounts, trials, billing, provider workloads or public execution endpoint.
 - Preserve Pyodios artifact; do not rerun. Native comparator and actual PocketCode host remain unestablished.
 - D-INT-04 OPEN; T7 BLOCKED; T8 rendered bytes NOT CAPTURED/golden BLOCKED.
 - Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
-- No CI, device, browser, host or deployment claims without exact evidence.
+- No tests, CI, device, host or deployment claims without exact evidence.
