@@ -995,9 +995,11 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("reset the picker exactly once" in error for error in module.check_html(html)))
 
     def test_picker_lifecycle_requires_one_reset_per_terminal_outcome(self):
-        html = VALID.replace('picker.value = "";\n  });\n  editor.addEventListener("input"',
-                             '/* picker reset omitted */\n  });\n  editor.addEventListener("input"')
+        html = VALID.replace('selected.splice(0, selected.length);\n    picker.value = "";',
+                             'selected.splice(0, selected.length); /* picker reset omitted */')
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("reset exactly once for empty, accepted, rejected, cancelled and cleared outcomes" in error
+                            or "Clear must reset the picker exactly once" in error
                             for error in module.check_html(html)))
 
 
