@@ -120,3 +120,14 @@ Unit 91 final branch pin: f31b9286a7af45a7cf200b505711f7ca530b9679. Compare from
 - AI_COLLAB/NEXT_TASK.md — 9bbe9113cbf9f64e3b4c826a3a5cdb05043c5953
 - AI_COLLAB/CHECKPOINT.md — bd113d6fb901d22fca811665b439883a1cff8102 (before this final pin)
 - AI_COLLAB/INBOX_chatgpt.md — 7d873c590208e35f6b8df5917692631468e1d1cd
+
+
+DONE: Unit 92 — selection metadata/status edge cases and static-checker fidelity.
+Starting HEAD: 576ca281fe553599ffad12d9ebff529ab5905ad5
+- Removed a stale cancellation assertion that required the old “Existing inventory is unchanged” phrase; the live UI instead reports the exact unchanged count. The later exact-count and no-mutation guards remain authoritative.
+- Moved selection-handler extraction before its first use in accepted-status assertions, eliminating a checker ordering defect.
+- Added a checker guard that every populated row renders the selected File's exact byte size alongside its safely rendered filename.
+- Added one regression for a row that substitutes a constant size. Focused suite now has 92 methods (static count only).
+NOT RUN: checker/tests/browser/keyboard/screen-reader/device/CI/host/deployment. Issue #1 OPEN; seven criteria unchecked. Slice 1 only.
+Implementation commit: a2f38a8a9978842a9d51bd020e5ad049c045bdc5.
+Next: Unit 93 — audit empty-selection no-op and repeated-selection lifecycle invariants; source-only.

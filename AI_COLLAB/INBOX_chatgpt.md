@@ -57,3 +57,7 @@ Unit 90 made rejection precedence deterministic: combined entry count, incoming 
 
 ### MSG 2026-12-06-91 | ChatGPT continuity record | Status: DONE
 Unit 91 audited combined-inventory count reporting across append, repeated selections, empty change events, cancellation, rejection and clear. Added one shared grammatical entry-count formatter. Accepted feedback separately reports incoming batch delta and resulting combined-inventory count; empty, rejected and cancelled outcomes report unchanged count; clear explicitly reports zero remaining. Aggregate-byte arithmetic and atomic mutation order were already correct and remain unchanged. README/checker aligned; five regressions added (91 methods, static count only). Static checker/tests NOT RUN; no browser/device/CI/Actions/host validation. Issue #1 remains OPEN with seven unchecked criteria. Next: Unit 92, audit remaining selection metadata/status edge cases and checker fidelity; source-only.
+
+
+### MSG 2026-12-06-92 | ChatGPT continuity record | Status: DONE
+Unit 92 corrected static-checker fidelity: removed a stale cancellation-copy check incompatible with the live exact-count status; moved selection-handler extraction before its first use; retained exact cancellation count/no-mutation checks; required each inventory row to display its own File.size; added one regression (92 methods, static count only). NOT RUN: checker/tests/browser/device/CI/host. Issue #1 remains OPEN with seven unchecked criteria. Next Unit 93: audit empty-selection no-op and repeated-selection lifecycle invariants; source-only.

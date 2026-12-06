@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 91; next 92.
+Updated 2026-12-06; through Unit 92; next 93.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -37,4 +37,4 @@ Updated 2026-12-06; through Unit 91; next 92.
 89. [DONE] Selection/inventory status now reports exact accepted counts, zero rejected additions and the metadata-only content boundary; checker guards rejection/clear ordering and four regressions added (80 methods), NOT RUN.
 90. [DONE] Deterministic rejection precedence (combined count → incoming extension → incoming per-file size → combined-inventory aggregate) and accurate 5-entry/256 KiB/1 MiB messages; six regressions (86 methods), NOT RUN.
 91. [DONE] Audited append/repeat/empty/cancel/reject/clear status arithmetic. Accepted status separates batch additions from resulting inventory count; empty/rejected/cancelled outcomes report unchanged count; clear reports zero remaining. Five regressions added (91 methods, static count only); NOT RUN.
-92. [NEXT] Audit remaining selection metadata/status edge cases and source-verifiable checker fidelity; source-only, no browser/device/CI.
+92. [DONE] Corrected checker fidelity: removed stale cancellation-copy assertion that contradicted exact-count feedback; initialized selection-handler source before delta assertions; retained exact cancellation count/no-mutation guards; added exact per-entry File.size rendering guard and regression (92 methods, static count only); NOT RUN.\n93. [NEXT] Audit empty-selection no-op and repeated-selection lifecycle invariants against source/checker/tests; source-only, no browser/device/CI.
