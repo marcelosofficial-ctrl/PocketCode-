@@ -1,16 +1,15 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–62 DONE; next Unit 63.
+Updated 2026-12-05; Units 21–63 DONE; next Unit 64.
 
 ## Rules
-0. This file is active queue authority. Retry fresh GitHub reads; old blockers are not evidence.
-1. Use the GitHub connector tools. Never use a coding-workspace or Codex handoff.
-2. One unit per continue; max 6 commits, 3 files/~400 lines and 25 calls. Read dependencies. Docs/tests only unless specified.
-3. No preliminary checkpoint. Finish work, then final commit updates CHECKPOINT and this file (DONE + run ID/SHA). Next continue starts the next TODO.
-4. Never claim CI passed without a run id. Tags: VERIFIED / INFERRED / UNKNOWN / NOT RUN.
-5. Use GitHub only; never hand off or message another chat. Empty sources/ and .codex/.chatgpt-projects are not the repo. Retry failed writes once, then Contents API; verify branch. Missing-file 404 is not a stop.
-6. No threading, locks or re-entrancy. Do not modify draft PRs #2, #3 or #4. Never rewrite a file over 1,500 words. This repo is public: no private data.
-7. Finish before replying; up to 40 lines after commit.
-8. Finish the first unfinished unit, including uncommitted DOING. Never message another chat or tell one to stop.
+0. Active queue authority: refresh reads; stale blockers are not evidence.
+1. GitHub connector only; no coding workspace/Codex handoff or other-chat messages.
+2. One unit per continue; max 6 commits/25 calls. Read dependencies; docs/tests only unless specified.
+3. No preliminary checkpoint. Finish, then commit CHECKPOINT and queue with DONE + SHAs + next step.
+4. CI claims require run ID. Use VERIFIED / INFERRED / UNKNOWN / NOT RUN.
+5. Empty sources/ and .codex/.chatgpt-projects are not the repo. Retry failed writes once, then Contents API; verify branch. Missing-file 404 is not a stop.
+6. No locks/threading/re-entrancy; do not edit PR #2/#3/#4 or exceed 1,500 words/file. Public repo: no private data.
+7. Finish before reply; first unfinished unit wins, including DOING. Never tell another chat to stop.
 
 ## APPROVED QUEUE (do the first unit not marked DONE). An empty list does not mean the project is finished. Never reply that the queue is empty, and never stop. If every line is DONE, do the first BACKLOG item in this same reply.
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
@@ -99,5 +98,6 @@ Updated 2026-12-05; Units 21–62 DONE; next Unit 63.
 59. [DONE] Owner packet/register reconciled; source recorded, bytes NOT CAPTURED; gates unchanged.
 60. [DONE] D-INT-04/T8 packet/register/INDEX cross-check; source/bytes distinction preserved.
 61. [DONE] T8 inventory/matrix audited; D-INT-04 does not gate recording historical pins; T7/T8 golden gates preserved; NOT RUN.
-62. [DONE] T8 baseline/spec cross-checked. Corrected historical/current wording and stale active blob prefixes; historical pins unchanged; bytes NOT CAPTURED; golden BLOCKED; NOT RUN.
-63. [TODO] Audit active formatter/test source delta against historical T8 pins and deterministic assertions; source-only, no execution or golden capture.
+62. [DONE] T8 baseline/spec cross-checked; historical wording and active blob prefixes corrected; pins unchanged; bytes NOT CAPTURED; golden BLOCKED; NOT RUN.
+63. [DONE] Active T8 formatter/test delta audited. Optional manifest line changes format-1 bytes; compatibility unresolved pending owner target; no execution/golden capture.
+64. [TODO] Cross-check additive format-1 field against owner packet, decision register and conformance inventory; preserve owner gate; source-only.
