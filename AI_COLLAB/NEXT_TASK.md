@@ -58,7 +58,7 @@ Source commits: `b3282b1f3412aad07e5c2f4606fbe758379387c0`, `ff45361107b98caf165
 
 ## Completed — Unit 80: file-selection state and source/copy edge cases
 
-Chooser cancellation reports cancellation without changing inventory. Zero-byte .txt/.csv files remain valid metadata entries; upper size bounds remain inclusive. Source wording/counter match the 65,536 UTF-16 code-unit textarea maxlength (some emoji count as two). Static checks guard cancellation, zero-byte policy, source-limit wording, clipboard completion before success feedback, and focus/select fallback. Five regression tests added (37 methods total). README updated. Tests NOT RUN; no browser, device, CI, Actions or deployment validation.
+Chooser cancellation reports cancellation without changing inventory. Zero-byte .txt/.csv files remain valid metadata entries; upper size bounds remain inclusive. Source wording/counter match the 65,536 UTF-16 code-unit textarea maxlength (some emoji count as two). Static checks guard cancellation, zero-byte policy, source-limit wording, clipboard completion before success feedback, and focus/select fallback. Five regression tests added (37 methods total; source commit `9326fbab`). README updated. Tests NOT RUN; no browser, device, CI, Actions or deployment validation.
 
 ## Next — Unit 81
 

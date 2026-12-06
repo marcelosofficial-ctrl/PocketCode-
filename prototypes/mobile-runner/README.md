@@ -9,7 +9,7 @@ A dependency-free, static, phone-first draft workspace. It demonstrates explicit
 - Visible limits: 256 KiB per file, five files maximum, 1 MiB combined.
 - Filename and byte-size inventory; `.txt`/`.csv` extensions are checked, but MIME labels and file contents are not inspected.
 - Clear-selection action and visible validation/rejection feedback; cancelling the chooser leaves the existing inventory unchanged and reports cancellation; the selected-file inventory is a labelled list with polite update announcements.
-- Source typing updates its character count without announcing every keystroke through the shared status message; discrete selection, clear and copy outcomes use status feedback.
+- Source typing updates its code-unit count without announcing every keystroke through the shared status message; discrete selection, clear and copy outcomes use status feedback.
 - Rejected batches are atomic: the prior inventory stays intact, the picker resets, and status says existing entries are unchanged. Zero-byte `.txt`/`.csv` files are valid metadata entries; only values above the per-file or aggregate upper bounds are rejected. Exact upper size limits are inclusive.
 - Run is permanently disabled and labelled unavailable.
 - Selectable/copyable illustrative handoff, explicitly not tied to the current draft.

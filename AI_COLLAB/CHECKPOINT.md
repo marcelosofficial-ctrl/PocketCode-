@@ -3,6 +3,8 @@ DONE: Unit 80 — file-selection state and source/copy edge cases.
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
 Starting HEAD: cf4fc03cdaef729ce5d682210daad53f10ab159c
+Source commit: 9326fbab11756da1267b1ec1a00343c29484486e
+Final continuity update is this commit.
 
 Changed files: mobile-runner index/README, static checker/tests, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md and INBOX_chatgpt.md.
 
@@ -18,3 +20,6 @@ Validation: static checker/tests authored but NOT RUN. No Python execution, brow
 Slice 1 only. No execution, persistence, network, upload, runtime, provider, framework, storage, transport, host or API behavior selected or added. Issue #1 OPEN with seven criteria unchecked. $0 only. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
 
 Next: Unit 81 — audit accessible status announcements across selection and copy outcomes; source-only, no browser/device/CI.
+
+
+Previous completed unit: Unit 79 — checker fixture fidelity and static safety coverage. Source commits: b3282b1f, ff453611, 0f08943a, 918e694f and 29950fb9. Tests were authored but NOT RUN; see NEXT_TASK.md for scope and details.

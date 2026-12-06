@@ -131,7 +131,7 @@ def check_html(html: str) -> list[str]:
         errors.append("Clipboard failure must focus and select the sample for manual copying")
     editor_input = re.search(r'editor.addEventListener\("input",\s*\(\)\s*=>\s*\{(.*?)\}\);', inline_script, re.S)
     if not editor_input or "updateSourceCount()" not in editor_input.group(1) or "status.textContent" in editor_input.group(1):
-        errors.append("Typing must update the character counter without spamming the shared live status region")
+        errors.append("Typing must update the source counter without spamming the shared live status region")
 
     rejection = re.search(r"function rejectSelection\(message\)\s*\{(.*?)\}", inline_script, re.S)
     if not rejection or 'picker.value = "";' not in rejection.group(1) or "Existing inventory is unchanged" not in rejection.group(1):

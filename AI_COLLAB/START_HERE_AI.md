@@ -118,5 +118,5 @@ Updated 2026-12-06; through Unit 80; next 81.
 78. [DONE] Accessibility: named polite list, source help, focus/mobile layout, quieter typing; four regressions.
 79. [DONE] Checker audit: tests use prototype HTML; enforce five-file count, disabled Run, accessibility references and no external/dynamic scripts, clipboard reads or drop capture. Added eight regressions (32 total); NOT RUN.
 
-80. [DONE] Selection/copy edge audit: cancellation, zero-byte, UTF-16 and clipboard fallback; tests NOT RUN.
+80. [DONE] Selection/copy audit: cancel, zero-byte, UTF-16, clipboard fallback (`9326fbab`); tests NOT RUN.
 81. [NEXT] Audit accessible status feedback across selection and copy outcomes; source-only, no browser/device/CI.
