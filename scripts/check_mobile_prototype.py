@@ -233,13 +233,13 @@ def check_html(html: str) -> list[str]:
         live_region_ids.append(match.group(1) if match else "")
     if sorted(live_region_ids) != ["copyStatus", "status"]:
         errors.append("Only the task-status and separate copy-status regions may be live announcement channels")
-    if inline_script.count("status.textContent =") != 5:
+    if len(re.findall(r'\\bstatus\\.textContent\\s*(?:\\+=|=)', inline_script)) != 5:
         errors.append("All five chooser outcomes must announce once through the single task-status channel")
-    if selection_code.count("status.textContent =") != 2 or "copyStatus" in selection_code:
+    if len(re.findall(r'\\bstatus\\.textContent\\s*(?:\\+=|=)', selection_code)) != 2 or "copyStatus" in selection_code:
         errors.append("Accepted and empty selection feedback must use the task-status channel exactly once per outcome")
-    if reject_selection and reject_selection.group(1).count("status.textContent =") != 1:
+    if reject_selection and len(re.findall(r'\\bstatus\\.textContent\\s*(?:\\+=|=)', reject_selection.group(1))) != 1:
         errors.append("Rejected selection must update the task-status channel exactly once")
-    if cancel_handler and cancel_handler.group(1).count("status.textContent =") != 1:
+    if cancel_handler and len(re.findall(r'\\bstatus\\.textContent\\s*(?:\\+=|=)', cancel_handler.group(1))) != 1:
         errors.append("Chooser cancellation must update the task-status channel exactly once")
     success_mutation = selection_code.find("selected.splice(0, selected.length, ...candidates);")
     success_render = selection_code.find("renderFiles();", success_mutation)
