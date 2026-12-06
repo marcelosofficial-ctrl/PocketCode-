@@ -323,6 +323,32 @@ def check_html(html: str) -> list[str]:
     if not editor_input or "updateSourceCount()" not in editor_input.group(1) or "status.textContent" in editor_input.group(1):
         errors.append("Typing must update the source counter without spamming the shared live status region")
 
+    editor_input_handlers = re.findall(
+        r'editor.addEventListener\("input",\s*\(\)\s*=>\s*\{(.*?)\}\);',
+        inline_script, re.S,
+    )
+    if len(editor_input_handlers) != 1 or re.sub(r"\s+", "", editor_input_handlers[0]) != "updateSourceCount();":
+        errors.append("Draft input handler must call only the source-counter updater; it must not touch inventory, sample, picker or task state")
+    source_counter = re.search(r"function updateSourceCount\(\)\s*\{(.*?)\n  \}", inline_script, re.S)
+    if not source_counter:
+        errors.append("Source counter updater is missing")
+    else:
+        counter_code = source_counter.group(1)
+        if not re.search(
+            r'document\.getElementById\("sourceCount"\)\.textContent\s*=\s*editor\.value\.length\.toLocaleString\("en-US"\)\s*\+\s*" / 65,536 code units";',
+            counter_code,
+        ):
+            errors.append("Source counter must display the editor's UTF-16 code-unit length and must not derive from another value")
+        if re.search(r"\b(?:selected|picker|sample|status|fileList|clearButton)\b|\b(?:fetch|sendBeacon|localStorage|sessionStorage|indexedDB)\b", counter_code):
+            errors.append("Source counter updater must not read or mutate file, sample, task, persistence or network state")
+    editor_value_reads = list(re.finditer(r"\beditor\.value\b", inline_script))
+    if len(editor_value_reads) != 1 or not source_counter or not (
+        source_counter.start(1) <= editor_value_reads[0].start() <= source_counter.end(1)
+    ):
+        errors.append("Draft source may be read only by the source counter; it must not feed handoff or inventory")
+    if re.search(r'(?:\beditor|document\.getElementById\(["\']sourceEditor["\']\))\.value\s*=', inline_script):
+        errors.append("Draft editor contents must not be programmatically replaced during the page session")
+
     # The inventory is a stable named list whose children are replaced as one state snapshot.
     render_match = re.search(r"function renderFiles\(\)\s*\{(.*?)\n  \}", inline_script, re.S)
     if not render_match:

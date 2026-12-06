@@ -716,5 +716,41 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
 
 
+    def test_draft_input_handler_cannot_mutate_selected_inventory(self):
+        html = VALID.replace("    updateSourceCount();\n  });", "    updateSourceCount();\n    selected.splice(0, selected.length);\n  });")
+        self.assertTrue(any("Draft input handler must call only" in error for error in module.check_html(html)))
+
+    def test_draft_input_handler_cannot_mutate_generic_sample(self):
+        html = VALID.replace("    updateSourceCount();\n  });", '    updateSourceCount();\n    document.getElementById("sampleReport").value = editor.value;\n  });')
+        self.assertTrue(any("Draft input handler must call only" in error for error in module.check_html(html)))
+
+    def test_draft_input_handler_cannot_reset_file_picker(self):
+        html = VALID.replace("    updateSourceCount();\n  });", '    updateSourceCount();\n    picker.value = "";\n  });')
+        self.assertTrue(any("Draft input handler must call only" in error for error in module.check_html(html)))
+
+    def test_source_counter_cannot_write_task_status(self):
+        html = VALID.replace('document.getElementById("sourceCount").textContent =',
+                             'document.getElementById("status").textContent =', 1)
+        self.assertTrue(any("Source counter must display" in error for error in module.check_html(html)))
+
+    def test_source_counter_cannot_mutate_inventory(self):
+        html = VALID.replace('editor.value.length.toLocaleString("en-US")',
+                             'editor.value.length.toLocaleString("en-US"); selected.splice(0, selected.length)', 1)
+        self.assertTrue(any("Source counter updater must not read or mutate" in error for error in module.check_html(html)))
+
+    def test_source_counter_must_use_utf16_code_unit_length(self):
+        html = VALID.replace("editor.value.length.toLocaleString", "Array.from(editor.value).length.toLocaleString", 1)
+        self.assertTrue(any("UTF-16 code-unit length" in error for error in module.check_html(html)))
+
+    def test_draft_must_not_be_programmatically_replaced(self):
+        html = VALID.replace("editor.addEventListener(\"input\"", 'editor.value = "";\n  editor.addEventListener("input"', 1)
+        self.assertTrue(any("programmatically replaced" in error for error in module.check_html(html)))
+
+    def test_source_counter_must_be_the_only_draft_reader(self):
+        html = VALID.replace("navigator.clipboard.writeText(sample.value);",
+                             "navigator.clipboard.writeText(editor.value);", 1)
+        self.assertTrue(any("Draft source may be read only" in error for error in module.check_html(html)))
+
+
 if __name__ == "__main__":
     unittest.main()
