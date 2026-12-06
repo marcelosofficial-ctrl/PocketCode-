@@ -208,7 +208,7 @@ def check_html(html: str) -> list[str]:
         errors.append("Explicit repeated selections must remain separate inventory entries")
     if "Re-selecting a file adds another entry" not in inline_script:
         errors.append("Repeated-selection behavior must be disclosed to the user")
-    if "function describeEntryCount(count)" not in inline_script or 'count === 1 ? " entry" : " entries"' not in inline_script or "describeEntryCount(additions.length)" not in inline_script or "describeEntryCount(selected.length)" not in inline_script or "Added " not in inline_script or "inventory now contains " not in inline_script or "to the metadata-only inventory;" not in inline_script or "file contents were not read or uploaded." not in inline_script:
+    if "function describeEntryCount(count)" not in inline_script or 'count === 1 ? " entry" : " entries"' not in inline_script or "describeEntryCount(additions.length)" not in selection_code or 'inventory now contains " + describeEntryCount(selected.length)' not in selection_code or "Added " not in inline_script or "to the metadata-only inventory;" not in inline_script or "file contents were not read or uploaded." not in inline_script:
         errors.append("Accepted batches must report the batch delta and resulting inventory count with grammatical wording and preserve the metadata-only boundary")
     clear_start = inline_script.find('clearButton.addEventListener("click"')
     clear_end = inline_script.find("});", clear_start)
@@ -254,8 +254,8 @@ def check_html(html: str) -> list[str]:
     success_order = [
         selection_code.find("selected.splice(0, selected.length, ...candidates);"),
         selection_code.find("renderFiles();", selection_code.find("selected.splice(0, selected.length, ...candidates);")),
-        selection_code.find("to the metadata-only inventory."),
-        selection_code.find('picker.value = "";', selection_code.find("to the metadata-only inventory.")),
+        selection_code.find("inventory now contains "),
+        selection_code.find('picker.value = "";', selection_code.find("inventory now contains ")),
     ]
     if any(position < 0 for position in success_order) or success_order != sorted(success_order):
         errors.append("Accepted selections must render, report addition, then reset the chooser")

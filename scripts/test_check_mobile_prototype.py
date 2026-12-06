@@ -392,7 +392,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("exact, unrounded byte counts" in error for error in module.check_html(html)))
 
     def test_accepted_status_distinguishes_batch_delta_from_resulting_inventory_count(self):
-        html = VALID.replace('describeEntryCount(selected.length)', 'describeEntryCount(additions.length)', 1)
+        html = VALID.replace('inventory now contains " + describeEntryCount(selected.length)', 'inventory now contains " + describeEntryCount(additions.length)', 1)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("batch delta and resulting inventory count" in error for error in module.check_html(html)))
 
