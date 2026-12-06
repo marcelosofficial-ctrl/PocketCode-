@@ -57,6 +57,10 @@ The test diff adds exactly two methods (historical 12; active 14); all 12 histor
 
 D-INT-04 A/B/C remain unselected; T7 BLOCKED; exact T8 bytes NOT CAPTURED and golden acceptance BLOCKED pending owner-approved target. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
 
-## Next unit — Unit 70
+## Completed — Unit 70: owner-facing T8 compatibility wording reconciliation
 
-Reconcile the active T8 formatter/report-shape delta with owner-facing compatibility wording; ensure no document implies that retaining the format-1 label establishes compatibility or approval.
+Cross-checked the active always-emitted `Request manifest:` line against the owner packet, decision register, contract, conformance inventory, decision/evidence matrix and deterministic T8 spec. Those owner-facing materials already identified the additive line and left compatibility unapproved; the conceptual contract's closing “No ... report format 1 changes” could obscure the implementation-level delta. Clarified that no owner-approved format-1 contract change is made here while the active formatter source does add the line under the existing label. Audit: `ISSUE1_T8_OWNER_COMPATIBILITY_RECONCILIATION_20261205.md`. D-INT-04 A/B/C remain unselected; T7 BLOCKED; exact bytes NOT CAPTURED and golden acceptance BLOCKED. No code/tests or execution; NOT RUN.
+
+## Next unit — Unit 71
+
+Refresh the remaining T8 compatibility evidence and identify the next source-only reconciliation gap without capturing output bytes or inferring owner approval.

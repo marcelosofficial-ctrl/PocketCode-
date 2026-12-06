@@ -1,18 +1,14 @@
-DONE: Unit 69 — compared the complete historical and active T8 formatter/test sources; classified the exact source delta.
+DONE: Unit 70 — reconciled active T8 report-shape evidence with owner-facing compatibility wording.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Starting HEAD: d6266adcc09344ef349dd94b6af10d6ff89dd67d
-Content commit: 5ba740019733bfda272720125c2e0b80b677a504
-Final checkpoint: committed with this continuity update.
+Starting HEAD: c528d6a8d739bda878ec079b661a981063323941
+Content commit: pending
+Final checkpoint: pending
 
-Verified source pins:
-- Historical formatter 2459137b6f8d4b6bfadd6218e5a9bd92e75b0817; tests 85109f056009d65a274e9306deb39b68e1fefbd2 at 1b0e8fa422a290a62989d60bfeb610ec8a788d4b.
-- Active formatter a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205; tests 94769a987c4981e20f423b400e01b3eeae8dde78.
-- Formatter diff: only manifest regex/lookup/classification and an always-emitted Request manifest line were added. All historical formatter lines remain unchanged.
-- Test diff: two methods added; historical 12 remain unchanged (active count 14).
-- New audit: ISSUE1_T8_HISTORICAL_ACTIVE_FORMATTER_FULL_DIFF_AUDIT_20261205.md. INDEX/NEXT_TASK updated.
+Verified: active formatter emits an additive Request manifest line on every format-1 report, including unknown when omitted. Owner packet, decision register, inventory, matrix and deterministic spec already distinguish this source delta from compatibility approval. Corrected the conceptual contract's ambiguous closing phrase to distinguish active implementation state from owner-approved format-1 contract policy.
+Audit: ISSUE1_T8_OWNER_COMPATIBILITY_RECONCILIATION_20261205.md. INDEX/NEXT_TASK/START_HERE updated.
 
-No output rendering, golden capture, code/test edits or execution. Exact T8 bytes NOT CAPTURED; golden acceptance BLOCKED. D-INT-04 A/B/C unselected; T7 BLOCKED. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. CI/device/host NOT RUN; PR #2/#3/#4 untouched.
+D-INT-04 A/B/C remain unselected; T7 BLOCKED; exact T8 bytes NOT CAPTURED; golden acceptance BLOCKED. No code/tests/workflows or execution; formatter/tests, CI, device and host NOT RUN. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. PR #2/#3/#4 untouched.
 
-Next: Unit 70 — reconcile active T8 report-shape delta with owner-facing compatibility wording; do not imply approval from the format-1 label.
+Next: Unit 71 — refresh remaining T8 compatibility evidence and identify the next source-only reconciliation gap; do not capture bytes or infer approval.

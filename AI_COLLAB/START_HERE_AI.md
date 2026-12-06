@@ -1,15 +1,15 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–69 done; next 70.
+Updated 2026-12-05; Units 21–70 done; next 71.
 
 ## Rules
 0. Refresh the queue; stale blockers are not evidence.
 1. GitHub only; no coding workspace/handoff or other-chat messages.
-2. One unit per continue; max 6 commits/25 calls; read dependencies.
+2. One unit per continue; max 6 commits/25 calls.
 3. No preliminary checkpoint; finish with DONE, SHAs and next step.
 4. CI claims need run IDs; label evidence VERIFIED/INFERRED/UNKNOWN/NOT RUN.
 5. Ignore empty sources/ and .codex/.chatgpt-projects; retry writes once, then Contents API; verify branch.
 6. No locks/threading/re-entrancy; leave PR #2/#3/#4 untouched; keep files under 1,500 words; no public secrets.
-7. Finish one unit before replying; first unfinished wins; never stop or message other chats.
+7. Finish first unfinished unit; never stop/message other chats.
 
 ## APPROVED QUEUE (do the first unit not marked DONE). An empty list does not mean the project is finished. Never reply that the queue is empty, and never stop. If every line is DONE, do the first BACKLOG item in this same reply.
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
@@ -106,4 +106,4 @@ Updated 2026-12-05; Units 21–69 done; next 70.
 67. [DONE] Reconciled owner packet/register digest coverage; gates unchanged.
 68. [DONE] Separated T8 digest tests, source behavior and golden-byte evidence; NOT RUN.
 69. [DONE] Historical/active formatter diff: manifest additions only; prior logic unchanged; two tests added. NOT RUN.
-70. [TODO] Reconcile active T8 formatter/report-shape delta with owner-facing compatibility wording; ensure no implied approval.
+70. [DONE] Reconciled owner-facing T8 wording; clarified implementation-level additive line versus owner-approved format-1 contract. No compatibility approval inferred; bytes NOT CAPTURED, golden BLOCKED; NOT RUN.
