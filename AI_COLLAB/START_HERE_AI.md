@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–63 DONE; next Unit 64.
+Updated 2026-12-05; Units 21–64 DONE; next Unit 65.
 
 ## Rules
 0. Active queue authority: refresh reads; stale blockers are not evidence.
@@ -100,4 +100,5 @@ Updated 2026-12-05; Units 21–63 DONE; next Unit 64.
 61. [DONE] T8 inventory/matrix audited; D-INT-04 does not gate recording historical pins; T7/T8 golden gates preserved; NOT RUN.
 62. [DONE] T8 baseline/spec cross-checked; historical wording and active blob prefixes corrected; pins unchanged; bytes NOT CAPTURED; golden BLOCKED; NOT RUN.
 63. [DONE] Active T8 formatter/test delta audited. Optional manifest line changes format-1 bytes; compatibility unresolved pending owner target; no execution/golden capture.
-64. [TODO] Cross-check additive format-1 field against owner packet, decision register and conformance inventory; preserve owner gate; source-only.
+64. [DONE] Cross-checked additive format-1 field across owner packet, decision register and conformance inventory; clarified active line, preserving D-INT-04/T7/T8 gates; source-only, NOT RUN.
+65. [TODO] Audit active formatter digest-validation edge cases against tests and deterministic T8 spec; source-only, no test execution.

@@ -46,9 +46,13 @@ Cross-checked all T8 references in the conformance inventory and decision/eviden
 
 Compared active formatter/test blobs with historical pins and the deterministic T8 specification. Active formatter adds caller-supplied SHA-256 validation and a `Request manifest:` line while retaining `Report format: 1`; two tests cover digest display/source non-disclosure and missing/malformed values. Historical formatter has no such line, so active output has an additive byte-shape delta. Compatibility remains unresolved pending owner target; this is not a compatibility verdict. Updated T8 spec to state this unresolved additive-field question. Historical pins unchanged; exact bytes NOT CAPTURED; golden BLOCKED. No formatter/tests, CI, device or host execution; NOT RUN.
 
-## Next unit — Unit 64
+## Completed — Unit 64: additive format-1 field owner/inventory cross-check
 
-Cross-check the additive format-1 field against the owner response packet, decision register and conformance inventory. Preserve the owner approval gate; source-only, no rendered-byte capture, golden fixture or formatter/test execution.
+Cross-checked the active formatter delta against the owner response packet, decision register and conformance inventory. The owner packet and register now explicitly state that the active formatter adds a caller-supplied `Request manifest:` line while retaining the `Report format: 1` label. The conformance inventory already stated this accurately. Historical source pins remain distinct from current source and rendered output; exact rendered bytes remain NOT CAPTURED. D-INT-04 A/B/C remain OPEN/unselected; T7 BLOCKED; T8 golden acceptance BLOCKED pending owner-approved compatibility target. No owner choice, migration, payload/acknowledgement policy, verdict precedence or acceptance gate changed. No code/tests/workflows/issues/PRs changed; formatter/tests, CI, device and host NOT RUN.
+
+## Next unit — Unit 65
+
+Audit active formatter digest-validation edge cases against the active report tests and deterministic T8 specification. Source-only; identify tested versus untested input classes without changing tests, capturing rendered bytes, creating a golden fixture or executing formatter/tests.
 
 ## Resume constraints
 

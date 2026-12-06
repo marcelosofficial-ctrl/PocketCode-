@@ -1,27 +1,20 @@
-DONE: Unit 63 — active T8 formatter/test delta audited against historical pins and deterministic spec.
+DONE: Unit 64 — additive format-1 field reconciled across owner response packet, decision register and conformance inventory.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Unit 63 starting HEAD: 3a443ed071b3cd3bad67700eac473a0807691ead
+Unit 64 starting HEAD: 887a05b38ef13ae3f5016eb3c75a5497c563dd9a
 
-Verified source pins:
-- Historical commit: 1b0e8fa422a290a62989d60bfeb610ec8a788d4b.
-- Historical formatter/test blobs: 2459137b6f8d4b6bfadd6218e5a9bd92e75b0817 / 85109f056009d65a274e9306deb39b68e1fefbd2.
-- Active formatter/test blobs: a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205 / 94769a987c4981e20f423b400e01b3eeae8dde78.
+Cross-check:
+- Owner response packet D-INT-04 now explicitly records that active format 1 adds a caller-mapping `Request manifest:` line while retaining the `Report format: 1` label.
+- Decision register D-INT-04 and its existing-semantics summary now explicitly describe the additive field.
+- Conformance inventory already accurately records the field, lexical validation, placeholders and limits of the two added tests; no edit was needed there.
+- The field is caller-supplied mapping data, not proof of receipt, publication payload, copied-byte or receiver binding.
+- Historical source pins are not active rendered bytes. Exact rendered bytes remain NOT CAPTURED; no golden fixture exists.
 
-Findings:
-- Active formatter adds lowercase 64-hex request-manifest validation and inserts a Request manifest line after Run ID, retaining Report format: 1. Historical formatter has no such line.
-- Active test file adds two tests for valid digest display/source non-disclosure and missing/malformed values. Existing verdict, simulated, escaping and bounds coverage is unchanged. Static method inventory: 14 active vs 12 historical; NOT an execution result.
-- This is an additive format-1 byte-shape delta. Compatibility is unresolved, not declared accepted or rejected; owner-approved compatibility target remains required.
-- Digest is caller-mapping input; tests do not establish receipt/publication/payload/receiver binding. T7/T8 gates remain.
-- Deterministic spec T8 row clarified; audit added/indexed as ISSUE1_T8_ACTIVE_FORMATTER_TEST_DELTA_AUDIT_20261205.md.
+Status: D-INT-01..05 remain OPEN; D-INT-04 A/B/C unselected; T7 BLOCKED; T8 golden acceptance BLOCKED pending owner-approved compatibility target and separate authorization for capture/fixture/test action. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
 
-Status: historical pins unchanged; active pins separately verified; exact rendered bytes NOT CAPTURED; golden fixture NOT CREATED; T8 golden BLOCKED pending owner target and separate authorization. D-INT-04 A/B/C unselected; T7 BLOCKED; Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
+No compatibility policy, format/migration, payload/key contract, acknowledgement policy, verdict precedence or acceptance gate changed. No code, tests, workflows, issues or PRs changed. Formatter/tests, CI, device and host NOT RUN. PR #2/#3/#4 untouched. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13.
 
-No code/tests/workflows/issues/PRs changed. Formatter/tests, CI, device and host NOT RUN. No compatibility decision, format/migration, payload/key contract, acknowledgement policy, verdict precedence or acceptance gate changed. PR #2/#3/#4 untouched. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13.
+Commit: pending final verification.
 
-Commits:
-- 558ce42a8c0336b0e9e99c34f3ac86315d67a825 — T8 source/test delta audit and spec clarification.
-- a84c48856cd33cad1429c5265c00e67dec15131f — INDEX, START_HERE and NEXT_TASK continuity.
-
-Next: Unit 64 — cross-check additive format-1 field against owner response packet, decision register and conformance inventory; source-only, preserve owner gate, no rendered-byte capture or execution.
+Next: Unit 65 — audit active formatter digest-validation edge cases against report tests and deterministic T8 spec; source-only, no test execution.
