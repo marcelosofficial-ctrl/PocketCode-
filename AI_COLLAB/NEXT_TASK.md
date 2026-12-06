@@ -63,3 +63,12 @@ Chooser cancellation reports cancellation without changing inventory. Zero-byte 
 ## Next — Unit 81
 
 Audit accessible status announcements for chooser cancellation/rejection, empty selection, clear and copy fallback. Source-only; no browser/device/CI.
+
+
+## Completed — Unit 81: accessible status announcement audit
+
+The inventory list previously had its own polite live region while selection also updated task status, risking duplicate announcements. Kept its named list semantics but removed live-region behavior; concise task-status messages are now the single feedback channel for inventory changes. Task and copy status regions explicitly use polite, atomic status semantics. Audited empty selection, cancellation, rejection, clear, successful copy, clipboard fallback and select-text feedback. Corrected the live source counter runtime string from “characters” to “code units” so it matches UTF-16 maxlength semantics. Checker now guards these contracts; seven regressions added (44 test methods). README updated. Tests/checker NOT RUN; no browser, screen reader, device, CI, Actions or deployment validation.
+
+## Next — Unit 82
+
+Audit source editor and file-picker accessible naming, instructions and keyboard flow for label/help associations and focus outcomes; source-only, no browser/device/CI.

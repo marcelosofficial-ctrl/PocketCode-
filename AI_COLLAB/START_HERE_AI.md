@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 80; next 81.
+Updated 2026-12-06; through Unit 81; next 82.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -115,8 +115,9 @@ Updated 2026-12-06; through Unit 80; next 81.
 75. [DONE] Owner-approved intake: editable draft, file metadata, disabled Run, sample handoff; no execution.
 76. [DONE] Fixed extension/collision/sample defects; static regressions NOT RUN.
 77. [DONE] Atomic rejection, repeats, picker reset, inclusive limits; NOT RUN.
-78. [DONE] Accessibility: named polite list, source help, focus/mobile layout, quieter typing; four regressions.
-79. [DONE] Checker audit: tests use prototype HTML; enforce five-file count, disabled Run, accessibility references and no external/dynamic scripts, clipboard reads or drop capture. Added eight regressions (32 total); NOT RUN.
+78. [DONE] Accessibility: labels/help, focus, responsive layout, quiet typing; four regressions.
+79. [DONE] Checker audit: real HTML fixture; bounds, disabled Run, accessibility, no external scripts, clipboard reads/drop. Eight regressions (32); NOT RUN.
 
 80. [DONE] Selection/copy audit: cancel, zero-byte, UTF-16, clipboard fallback (`9326fbab`); tests NOT RUN.
+81. [DONE] Status: one channel, atomic feedback; seven tests (44), NOT RUN.
 81. [NEXT] Audit accessible status feedback across selection and copy outcomes; source-only, no browser/device/CI.

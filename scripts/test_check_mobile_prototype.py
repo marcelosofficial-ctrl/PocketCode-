@@ -166,6 +166,34 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace('aria-describedby="fileRules"', "")
         self.assertTrue(any("format/size instructions" in error for error in module.check_html(html)))
 
+    def test_rejects_duplicate_inventory_live_announcements(self):
+        html = VALID.replace('id="fileList" role="list" aria-labelledby="filesHeading"', 'id="fileList" role="list" aria-labelledby="filesHeading" aria-live="polite"')
+        self.assertTrue(any("duplicate announcements" in error for error in module.check_html(html)))
+
+    def test_requires_polite_atomic_task_and_copy_status_regions(self):
+        html = VALID.replace('id="copyStatus" role="status" aria-live="polite" aria-atomic="true"', 'id="copyStatus" role="status" aria-live="assertive" aria-atomic="false"')
+        self.assertTrue(any("polite, atomic status regions" in error for error in module.check_html(html)))
+
+    def test_rejects_character_counter_unit_mismatch(self):
+        html = VALID.replace('" / 65,536 code units";', '" / 65,536 characters";')
+        self.assertTrue(any("UTF-16 code-unit limit" in error for error in module.check_html(html)))
+
+    def test_requires_empty_selection_feedback(self):
+        html = VALID.replace(': "No new files added. Existing inventory is unchanged."; ', ': ""; ')
+        self.assertTrue(any("Empty selection" in error for error in module.check_html(html)))
+
+    def test_requires_clear_feedback(self):
+        html = VALID.replace('status.textContent = "Selected-file inventory cleared.";', 'status.textContent = "";')
+        self.assertTrue(any("Clear action must announce" in error for error in module.check_html(html)))
+
+    def test_requires_clipboard_fallback_feedback(self):
+        html = VALID.replace('Clipboard unavailable. The sample text is selected for manual copying.', 'Clipboard failed.')
+        self.assertTrue(any("Clipboard failure must announce" in error for error in module.check_html(html)))
+
+    def test_requires_select_text_feedback(self):
+        html = VALID.replace('Select and copy the illustrative sample text.', 'Text selected.')
+        self.assertTrue(any("Select-text action must announce" in error for error in module.check_html(html)))
+
 
 if __name__ == "__main__":
     unittest.main()

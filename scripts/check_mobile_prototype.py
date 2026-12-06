@@ -41,10 +41,15 @@ def check_html(html: str) -> list[str]:
         errors.append("Responsive viewport metadata is missing")
     if not re.search(r'<p\b(?=[^>]*\bid=["\']sourceHelp["\'])', html, re.I) or not re.search(r'<textarea\b(?=[^>]*\bid=["\']sourceEditor["\'])(?=[^>]*\baria-describedby=["\']sourceHelp["\'])', html, re.I):
         errors.append("Source editor must expose concise input and session-limit instructions")
-    if not re.search(r'<div\b(?=[^>]*\bid=["\']fileList["\'])(?=[^>]*\brole=["\']list["\'])(?=[^>]*\baria-labelledby=["\']filesHeading["\'])(?=[^>]*\baria-live=["\']polite["\'])', html, re.I):
-        errors.append("Selected-file inventory must be a named, politely announced list")
-    if not re.search(r'<div\b(?=[^>]*\bid=["\']status["\'])(?=[^>]*\brole=["\']status["\'])', html, re.I) or not re.search(r'<div\b(?=[^>]*\bid=["\']copyStatus["\'])(?=[^>]*\brole=["\']status["\'])', html, re.I):
-        errors.append("Task and sample-copy feedback must use accessible status regions")
+    file_list = re.search(r'<div\b(?=[^>]*\bid=["\']fileList["\'])([^>]*)>', html, re.I)
+    if not file_list or not re.search(r'\brole=["\']list["\']', file_list.group(1)) or not re.search(r'\baria-labelledby=["\']filesHeading["\']', file_list.group(1)):
+        errors.append("Selected-file inventory must remain a named semantic list")
+    elif re.search(r'\baria-live\s*=', file_list.group(1), re.I):
+        errors.append("Inventory must not duplicate announcements; concise task status is the single selection feedback channel")
+    for status_id in ("status", "copyStatus"):
+        status_region = re.search(r'<div\b(?=[^>]*\bid=["\']' + status_id + r'["\'])([^>]*)>', html, re.I)
+        if not status_region or not re.search(r'\brole=["\']status["\']', status_region.group(1)) or not re.search(r'\baria-live=["\']polite["\']', status_region.group(1)) or not re.search(r'\baria-atomic=["\']true["\']', status_region.group(1)):
+            errors.append("Task and sample-copy feedback must use polite, atomic status regions: " + status_id)
     if not re.search(r'empty.setAttribute\("role", "listitem"\)', html) or not re.search(r'row.setAttribute\("role", "listitem"\)', html):
         errors.append("Empty and populated inventory entries must retain list-item semantics")
     if not re.search(r'@media\(max-width:560px\)', html) or not re.search(r'\.file-actions\{[^}]*flex-wrap:wrap', html) or not re.search(r'\.lower\{grid-template-columns:1fr\}', html):
@@ -120,7 +125,7 @@ def check_html(html: str) -> list[str]:
         errors.append("Zero-byte text/CSV files must remain valid metadata entries")
     if re.search(r"file\.size\s*(?:===?|<=)\s*0|!\s*file\.size", inline_script):
         errors.append("Zero-byte files must not be rejected as empty")
-    if "UTF-16 code units" not in html or "0 / 65,536 code units" not in html:
+    if "UTF-16 code units" not in html or "0 / 65,536 code units" not in html or '" / 65,536 code units"' not in inline_script:
         errors.append("Source limit text and counter must describe the browser UTF-16 code-unit limit")
     copy_handler = re.search(r'document.getElementById\("copySample"\)\.addEventListener\("click", async \(\) => \{(.*?)\n  \}\);', inline_script, re.S)
     if not copy_handler or "await navigator.clipboard.writeText(sample.value);" not in copy_handler.group(1):
@@ -129,6 +134,15 @@ def check_html(html: str) -> list[str]:
         errors.append("Copy success must not be announced before the clipboard write completes")
     if not copy_handler or not re.search(r'catch \{\s*sample.focus\(\);\s*sample.select\(\);', copy_handler.group(1), re.S):
         errors.append("Clipboard failure must focus and select the sample for manual copying")
+    selection_handler = re.search(r'picker.addEventListener\("change",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
+    if not selection_handler or "No new files added. Existing inventory is unchanged." not in selection_handler.group(1):
+        errors.append("Empty selection must produce concise unchanged-inventory status feedback")
+    if "Selected-file inventory cleared." not in inline_script:
+        errors.append("Clear action must announce that the selected-file inventory was cleared")
+    if "Clipboard unavailable. The sample text is selected for manual copying." not in inline_script:
+        errors.append("Clipboard failure must announce the manual-copy fallback")
+    if "Select and copy the illustrative sample text." not in inline_script:
+        errors.append("Select-text action must announce the sample-selection outcome")
     editor_input = re.search(r'editor.addEventListener\("input",\s*\(\)\s*=>\s*\{(.*?)\}\);', inline_script, re.S)
     if not editor_input or "updateSourceCount()" not in editor_input.group(1) or "status.textContent" in editor_input.group(1):
         errors.append("Typing must update the source counter without spamming the shared live status region")
