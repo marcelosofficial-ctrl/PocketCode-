@@ -148,7 +148,7 @@ def check_html(html: str) -> list[str]:
     ):
         if phrase not in html:
             errors.append(message)
-    if "extensionOK = /\\.(txt|csv)$/i.test(file.name)" not in inline_script:
+    if "additions.some(file => !/\\.(txt|csv)$/i.test(file.name))" not in inline_script:
         errors.append("File extension allowlist is missing")
     if 'name.dir = "auto";' not in inline_script:
         errors.append("Filename direction must follow its own text, not surrounding UI")

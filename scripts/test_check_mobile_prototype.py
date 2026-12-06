@@ -50,7 +50,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Illustrative handoff" in error for error in module.check_html(html)))
 
     def test_rejects_missing_extension_validation(self):
-        html = VALID.replace(r"const extensionOK = /\.(txt|csv)$/i.test(file.name);", "")
+        html = VALID.replace(r"additions.some(file => !/\.(txt|csv)$/i.test(file.name))", "true")
         self.assertTrue(any("extension allowlist" in error for error in module.check_html(html)))
 
     def test_rejects_missing_file_limits(self):
