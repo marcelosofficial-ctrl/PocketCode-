@@ -15,6 +15,6 @@ Status: D-INT-01..05 remain OPEN; D-INT-04 A/B/C unselected; T7 BLOCKED; T8 gold
 
 No compatibility policy, format/migration, payload/key contract, acknowledgement policy, verdict precedence or acceptance gate changed. No code, tests, workflows, issues or PRs changed. Formatter/tests, CI, device and host NOT RUN. PR #2/#3/#4 untouched. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13.
 
-Commit: pending final verification.
+Unit 64 audit/continuity commit: 0bdd7ca3646ab2f1ecd05508de1e231c2744090a.
 
 Next: Unit 65 — audit active formatter digest-validation edge cases against report tests and deterministic T8 spec; source-only, no test execution.
