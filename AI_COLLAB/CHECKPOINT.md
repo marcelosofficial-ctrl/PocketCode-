@@ -85,10 +85,10 @@ DONE: Unit 95 — keyboard focus continuity.
 
 Unit 95 final source pin (implementation commit 649a2e3eb486d4c14899cb1e28afb48bf0ab81f8; docs commit 52802b3c1793e995f5d48bd1502cc43a888e10da; starting HEAD 399b97d646ae0262ccea2f7b218e5ae75d184e04):
 - prototypes/mobile-runner/index.html — bff39397e9cac53f93a3b7535659d2366d6781d3
-- scripts/check_mobile_prototype.py — checker SHA to be pinned after redundant legacy guard cleanup
+- scripts/check_mobile_prototype.py — 40778bdf016345265a64f50541870a50870142d1
 - scripts/test_check_mobile_prototype.py — 3c6ee2b25c3ce72a1beb671fa7d7bd3a92c8f71b
 - prototypes/mobile-runner/README.md — 0f6bf37d7c8cfc004711b339dd5ec9f5b6410d58
 - AI_COLLAB/START_HERE_AI.md — 5ca4c3df4fcff5702c50e67bd705e5610f76765b
 - AI_COLLAB/NEXT_TASK.md — 38619c8feec92ac65b8386382e519039d4f20257
 - AI_COLLAB/INBOX_chatgpt.md — 42499719341c9abba75f5b40fa329b541f04e3d1
-- Checker cleanup and final checkpoint hash are pinned in the following final verification.
+- Checker cleanup SHA and this final checkpoint SHA are confirmed by refetch after commit.
