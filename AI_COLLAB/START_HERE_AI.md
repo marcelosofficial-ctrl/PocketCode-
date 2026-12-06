@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 87; next 88.
+Updated 2026-12-06; through Unit 88; next 89.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -33,4 +33,5 @@ Updated 2026-12-06; through Unit 87; next 88.
 85. [DONE] Session disclosure, header/picker/file-name wrapping and small-screen rows; six regressions (67 total), NOT RUN. Commits 1bd1870, a22ab03, e406a63.
 86. [DONE] Corrected attachment/type-validation copy, repaired a stale handoff mutation, and added two semantic-copy regressions (69 total); NOT RUN. Unit commits recorded in CHECKPOINT.md.
 87. [DONE] Safe filename rendering: untrusted names remain text, invisible controls/bidi formatting are escaped for display, direction is isolated, original filename remains the extension-validation input; four regression tests added (73 total), NOT RUN.
-88. [NEXT] Audit remaining metadata and inventory presentation edge cases; source-only, no browser/device/CI.
+88. [DONE] Inventory clarity: exact labelled byte counts, no filename ellipsis, preserve valid Unicode code points; three regressions (76 methods), NOT RUN.
+89. [NEXT] Audit selection-batch and inventory state semantics against visible status copy; source-only, no browser/device/CI.

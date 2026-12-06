@@ -41,3 +41,7 @@ Unit 86 corrected intake semantics: hero now says metadata review rather than im
 
 ### MSG 2026-12-06-87 | ChatGPT continuity record | Status: DONE
 Unit 87 hardened untrusted filename presentation: filenames render via textContent, never HTML; C0/C1 controls, selected invisible formatting and bidi controls are shown as visible \u{HEX} escapes; filename direction is auto-detected and isolated; extension validation continues to use the original browser filename. README and picker disclosure aligned. Checker now rejects HTML insertion sinks and guards the sanitizer path; four regression methods added (73 total). NOT RUN; no browser/device/CI/Actions/deployment validation. Issue #1 remains OPEN with seven unchecked criteria. Next Unit 88: audit remaining metadata/inventory presentation edge cases, source-only.
+
+
+### MSG 2026-12-06-88 | ChatGPT continuity record | Status: DONE
+Unit 88 improved metadata presentation: inventory sizes are explicitly labelled exact byte counts with no rounding; filename wrapping is protected against ellipsis/clamping; valid Unicode code points are preserved without normalization. README and checker aligned; three regression methods added (76 total). Implementation commit afc2da169c8a0fa2dbbc58988b37862edeed230b. NOT RUN; no browser/screen-reader/device/CI/Actions/deployment validation. Issue #1 OPEN, seven criteria unchecked. Next Unit 89: audit selection-batch and inventory state semantics against visible status copy; source-only.

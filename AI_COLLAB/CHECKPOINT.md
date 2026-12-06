@@ -24,48 +24,9 @@ Next: Unit 82 — audit source editor/file-picker accessible naming, instruction
 Correction after final source re-fetch: removed the remaining aria-live attribute from fileList (the initial attribute-order replacement had not matched the actual markup). The checker now enforces its absence, and the empty-selection regression mutation now targets the actual status phrase. The final queue entry is Unit 82; Unit 81 is DONE.
 
 
-Unit 82 changes:
-- Checker accepts a valid explicit label association as a textarea accessible name; it no longer incorrectly requires aria-label on every textarea.
-- Editor associates both input instructions and the non-live UTF-16 code-unit counter. File picker associates its metadata-only explanation and selection rules.
-- Copy clarifies that accept is a chooser filter, not validation; only filename extensions are checked after selection, while MIME labels/content are not inspected.
-- Clear moves focus to the file picker before render disables the empty Clear button. Natural DOM tab order is retained; checker rejects autofocus/positive tabindex.
-- Corrected stale Unit 78 regression mutation to assert the actual named semantic list contract. Added seven regressions; suite has 51 test methods.
+Units 82–85 compact history: Unit 82 corrected editor/picker accessible-name and help associations, chooser-filter versus validation wording, and clear-focus order (seven regressions; 51 methods). Unit 83 clarified starter code, metadata-only files and generic handoff (five; 56). Unit 84 documented selection/rejection/cancellation/clear/reload lifecycle and guarded state ordering (five; 61). Unit 85 added session-only disclosure and responsive header, picker, filename wrapping and stacked rows (six; 67). All source/checker/tests NOT RUN; no browser, keyboard, screen-reader, device, CI, deployment or host validation. Static checks do not prove rendering or accessibility.
 
-Validation: static checker/tests authored but NOT RUN. No browser, keyboard automation, screen reader, mobile device, CI/Actions, deployment or host validation. Source-only focus-order checks do not establish actual browser focus behavior.
-
-Next: Unit 83 — audit preview copy/report text for claims, omissions and handoff clarity; source-only, no browser/device/CI.
-
-
-Unit 83 changes:
-- Starter code is explicitly editable example text, not executed or connected to selected files.
-- The file area is a metadata-only inventory; selected files are not attached to source or made available to Python.
-- The copied example handoff says it contains no draft source or file metadata, is generic rather than draft-specific, and requests future real-report evidence requirements.
-- Checker enforces six disclosures; five regression tests added (56 test methods). README updated.
-
-Validation: source/checker/tests authored but NOT RUN. No browser, device, CI/Actions, deployment or host validation. This remains Slice 1 intake only; Issue #1 OPEN, seven acceptance criteria unchecked; no runtime/provider/host choice.
-
-Next: Unit 84 — audit source and file selection lifecycle copy/edge-state consistency; source-only, no browser/device/CI.
-
-
-Unit 84 changes:
-- Source/inventory lifecycle traced from initialization through edit/select/reject/cancel/clear/reload/copy. Session-only memory and reload discard are explicit; source edits update only the UTF-16 counter.
-- Accepted selections append entries, render and report success, then reset the chooser. Empty selection adds nothing; cancellation leaves state unchanged; rejected batches preserve prior entries; clear resets inventory/picker and returns focus.
-- README documents source clearing by selecting/deleting text and clarifies the generic sample is not a state snapshot.
-- Checker guards lifecycle disclosures, initialization, selection ordering/reset, cancellation immutability and handoff independence. Five regressions added; suite has 61 methods.
-
-Validation: source/checker/tests authored but NOT RUN. No browser, keyboard, screen-reader, device, CI/Actions, deployment or host validation. Slice 1 only; Issue #1 OPEN with seven unchecked criteria; no runtime/provider/host choice.
-
-Next: Unit 85 — audit remaining mobile intake status, keyboard and small-screen consistency; source-only, no browser/device/CI.
-
-
-Unit 85 changes:
-- Fixed a checker/UI mismatch: explicitly disclosed in the page that source draft and selected-file metadata both exist only in the current page session.
-- Header wraps; native file picker can shrink and wrap; long filenames wrap; inventory rows stack on narrow screens. Existing lower-panel and file-action responsive behavior retained.
-- Static checker guards these responsive rules and session disclosure. Six regression tests added; suite has 67 methods.
-
-Validation: checker/tests authored but NOT RUN. No browser, keyboard, screen-reader, device, CI/Actions, deployment or host validation. Static source assertions do not prove viewport rendering or assistive-technology behavior. Slice 1 only; Issue #1 OPEN with seven unchecked criteria; no runtime/provider/host choice.
-
-Next: Unit 86 — audit remaining task-intake semantics and copy clarity; source-only, no browser/device/CI.
+Next: Unit 86 — audit intake semantics and copy; source-only.
 
 
 Unit 85 commit record:
@@ -124,3 +85,23 @@ Validation: checker/tests authored but NOT RUN. No Python execution, browser, sc
 
 Implementation commit: 11cc09f5a1297a70e13e12bb24e1cd200ba089f4 (https://github.com/marcelosofficial-ctrl/PocketCode-/commit/11cc09f5a1297a70e13e12bb24e1cd200ba089f4). Compare from starting HEAD: 1 ahead, 0 behind; 8 files changed. All eight changed files were re-fetched from the live branch after the commit and their blob SHAs verified.
 Next: Unit 88 — audit remaining metadata and inventory presentation edge cases; source-only, no browser/device/CI.
+
+
+DONE: Unit 88 — metadata and inventory presentation fidelity.
+Repository: marcelosofficial-ctrl/PocketCode-
+Branch: pocketcode-ai-workflow-director-research-2026-10-28
+Starting HEAD: 7d71aad7172adeb3d13e1f1d4b09e31ba97f6aa7
+
+Changes:
+- Inventory sizes now read “Size: N bytes”, using the exact browser File.size integer and locale grouping; no rounded KiB/MB conversion.
+- Filename CSS explicitly preserves normal whitespace and wrapping; checker rejects ellipsis, line clamping and nowrap truncation.
+- Display formatting preserves valid Unicode code points without normalization; original filename remains the extension-validation input.
+- README explains exact byte display, wrapping and Unicode preservation. Three regression methods added; focused suite now has 76 methods (static count only).
+
+Validation: checker/tests NOT RUN. No browser, screen-reader, keyboard, device, CI/Actions, deployment or host validation. Issue #1 OPEN; seven criteria unchecked. Slice 1 only; no execution/runtime/provider/host choice.
+
+Implementation commit: afc2da169c8a0fa2dbbc58988b37862edeed230b
+Continuity documentation commit: this record's commit is pinned in the following checkpoint update.
+Compare from starting HEAD: pending final comparison
+
+Next: Unit 89 — audit selection-batch and inventory state semantics against visible status copy; source-only, no browser/device/CI.
