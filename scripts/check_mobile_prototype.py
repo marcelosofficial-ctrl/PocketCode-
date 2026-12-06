@@ -12,6 +12,7 @@ HTML_PATH = Path("prototypes/mobile-runner/index.html")
 REQUIRED_IDS = {
     "sourceEditor", "filePicker", "fileList", "clearFiles", "runButton",
     "runExplanation", "status", "sampleReport", "copySample", "selectSample",
+    "sourceHelp", "filesHeading", "fileRules", "copyStatus",
 }
 FORBIDDEN_SCRIPT = (
     r"\bfetch\s*\(", r"\bXMLHttpRequest\b", r"\bWebSocket\b",
@@ -19,6 +20,8 @@ FORBIDDEN_SCRIPT = (
     r"\bsessionStorage\b", r"serviceWorker", r"\beval\s*\(",
     r"\bnew\s+Function\b", r"\bimportScripts\s*\(",
     r"\bWorker\s*\(", r"\bSharedWorker\s*\(",
+    r"\bimport\s*\(", r"createElement\s*\(\s*[\"']script[\"']\s*\)",
+    r"navigator\.clipboard\.read(?:Text)?\s*\(", r"addEventListener\s*\(\s*[\"']drop[\"']");
     r"\bsendBeacon\s*\(", r"\bWebTransport\b", r"\bRTCPeerConnection\b",
     r"\bFileReader\b", r"\.arrayBuffer\s*\(", r"\.stream\s*\(", r"\.text\s*\(",
 )
@@ -53,8 +56,17 @@ def check_html(html: str) -> list[str]:
     if not re.search(r'<input\b(?=[^>]*\bid=["\']filePicker["\'])(?=[^>]*\btype=["\']file["\'])(?=[^>]*\bmultiple\b)(?=[^>]*\baccept=["\'][^"\']*\.txt[^"\']*\.csv)', html, re.I):
         errors.append("Explicit multi-file .txt/.csv picker is missing")
     for control_id in ("sourceEditor", "filePicker"):
-        if f'for="{control_id}"' not in html:
+        if not re.search(r'<label\b(?=[^>]*\bfor=["\']' + re.escape(control_id) + r'["\'])', html, re.I):
             errors.append("Control is missing an associated label: " + control_id)
+    for target_id in ("sourceHelp", "filesHeading", "fileRules", "runExplanation", "copyStatus"):
+        if target_id not in ids:
+            errors.append("Missing referenced accessibility/help target: " + target_id)
+    if not re.search(r'<input\b(?=[^>]*\bid=["\']filePicker["\'])(?=[^>]*\baria-describedby=["\']fileRules["\'])', html, re.I):
+        errors.append("File picker must reference its format/size instructions")
+    if not re.search(r'<button\b(?=[^>]*\bid=["\']runButton["\'])(?=[^>]*\baria-describedby=["\']runExplanation["\'])', html, re.I):
+        errors.append("Disabled Run control must reference its unavailable explanation")
+    if not re.search(r'<textarea\b(?=[^>]*\bid=["\']sampleReport["\'])(?=[^>]*\breadonly\b)', html, re.I):
+        errors.append("Illustrative sample must remain read-only")
     if not re.search(r'<button\b(?=[^>]*\bid=["\']runButton["\'])(?=[^>]*\bdisabled\b)', html, re.I):
         errors.append("Run must remain disabled")
     for phrase in (
@@ -65,17 +77,25 @@ def check_html(html: str) -> list[str]:
         if phrase.lower() not in html.lower():
             errors.append("Missing explicit boundary/limit text: " + phrase)
 
-    for required in ("MAX_FILE = 256 * 1024", "MAX_TOTAL = 1024 * 1024", "MAX_FILES = 5", "file.size > MAX_FILE", "total > MAX_TOTAL"):
+    for required in (
+        "MAX_FILE = 256 * 1024", "MAX_TOTAL = 1024 * 1024",
+        "MAX_FILES = 5", "file.size > MAX_FILE", "total > MAX_TOTAL",
+        "candidates.length > MAX_FILES",
+    ):
         if required not in html:
             errors.append("Missing enforced file-selection bound: " + required)
 
     script_blocks = re.findall(r"<script\b[^>]*>(.*?)</script\s*>", html, re.I | re.S)
     inline_script = "\n".join(script_blocks)
+    if "runButton" in inline_script:
+        errors.append("Inline script must not enable or attach execution behavior to Run")
     for pattern in FORBIDDEN_SCRIPT:
         if re.search(pattern, inline_script, re.I):
             errors.append("Forbidden persistence, network, worker or dynamic-code API: " + pattern)
-    if re.search(r"<(?:script|link|img|iframe)\b[^>]*(?:src|href)=['\"]https?://", html, re.I):
-        errors.append("External network-loaded asset is not allowed")
+    if re.search(r"<script\b(?=[^>]*\bsrc\s*=)[^>]*>", html, re.I):
+        errors.append("External script loading is not allowed")
+    if re.search(r"<(?:link|img|iframe)\b(?=[^>]*(?:src|href)\s*=)[^>]*>", html, re.I):
+        errors.append("Externally loaded asset references are not allowed")
     if re.search(r'\bdownload\s*=', html, re.I):
         errors.append("Downloadable output artifact control is not allowed")
     if re.search(r'<button\b[^>]*>\s*Run\s*</button>', html, re.I):

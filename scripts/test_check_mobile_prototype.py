@@ -1,5 +1,6 @@
 """Regression tests for the mobile intake preview's static safety checker."""
 import importlib.util
+import re
 from pathlib import Path
 import unittest
 
@@ -9,47 +10,8 @@ module = importlib.util.module_from_spec(spec)
 assert spec and spec.loader
 spec.loader.exec_module(module)
 
-VALID = """<!doctype html>
-<meta name="viewport" content="width=device-width">
-<label for="sourceEditor">Python source</label><p id="sourceHelp">Maximum 65,536 characters. Current page only.</p><textarea id="sourceEditor" maxlength="65536" aria-label="Python source" aria-describedby="sourceHelp"></textarea>
-<label for="filePicker">Choose files</label><input id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple>
-<div id="fileList" role="list" aria-labelledby="filesHeading" aria-live="polite"><div role="listitem">No files selected.</div></div><button id="clearFiles" disabled>Clear</button>
-<button id="runButton" disabled>Run task</button><span id="runExplanation">Execution unavailable in this preview</span>
-<div id="status" role="status">NOT SUBMITTED NOT RUN NONE</div><div id="copyStatus" role="status">Sample not copied.</div>
-<textarea id="sampleReport" readonly aria-label="Selectable illustrative AI handoff report">file contents are not read; not uploaded; 256 KiB; 1 MiB; Source: Not included in this illustrative sample</textarea>
-<button id="copySample">Copy</button><button id="selectSample">Select</button>
-<script>
-const MAX_FILE = 256 * 1024;
-const MAX_TOTAL = 1024 * 1024;
-const MAX_FILES = 5;
-const extensionOK = /\.(txt|csv)$/i.test(file.name);
-navigator.clipboard.writeText(text);
-sample.select();
-editor.addEventListener("input", () => { updateSourceCount(); });
-function rejectSelection(message) {
-    picker.value = "";
-    status.textContent = message + " Existing inventory is unchanged.";
-  }
-const additions = incoming;
-selected.splice(0, selected.length, ...candidates);
-Re-selecting a file adds another entry
-empty.setAttribute("role", "listitem");
-row.setAttribute("role", "listitem");
-clearButton.addEventListener("click", () => {
-    selected.splice(0, selected.length);
-    picker.value = "";
-    renderFiles();
-  });
-if (file.size > MAX_FILE) {}
-if (total > MAX_TOTAL) {}
-@media(max-width:560px) .file-actions{display:flex;flex-wrap:wrap;} .lower{grid-template-columns:1fr;}
-button:focus-visible,textarea:focus-visible,input:focus-visible{}
-rejectSelection("Selection rejected: choose no more than 5 files.");
-rejectSelection("Selection rejected: only .txt and .csv filename extensions are accepted.");
-rejectSelection("Selection rejected: each file must be 256 KiB or smaller.");
-rejectSelection("Selection rejected: the combined selection must not exceed 1 MiB.");
-</script>
-"""
+HTML_FIXTURE = Path(__file__).resolve().parents[1] / "prototypes/mobile-runner/index.html"
+VALID = HTML_FIXTURE.read_text(encoding="utf-8")
 
 
 class MobilePrototypeCheckerTests(unittest.TestCase):
@@ -141,12 +103,32 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("without spamming" in error for error in module.check_html(html)))
 
     def test_rejects_missing_narrow_screen_layout(self):
-        html = VALID.replace('@media(max-width:560px) .file-actions{display:flex;flex-wrap:wrap;} .lower{grid-template-columns:1fr;}', '')
+        html = VALID.replace(".lower{grid-template-columns:1fr}", "")
         self.assertTrue(any("Narrow-screen layout" in error for error in module.check_html(html)))
 
     def test_rejects_missing_source_instructions(self):
-        html = VALID.replace('<p id="sourceHelp">Maximum 65,536 characters. Current page only.</p>', '')
+        html = re.sub(r'<p class="hint" id="sourceHelp">.*?</p>', '', VALID, count=1, flags=re.S)
         self.assertTrue(any("input and session-limit instructions" in error for error in module.check_html(html)))
+
+    def test_rejects_missing_five_file_count_enforcement(self):
+        html = VALID.replace("if (candidates.length > MAX_FILES) {", "if (false) {")
+        self.assertTrue(any("candidates.length > MAX_FILES" in error for error in module.check_html(html)))
+
+    def test_rejects_dynamically_loaded_script(self):
+        html = VALID.replace("<script>", '<script src="/unexpected.js">')
+        self.assertTrue(any("External script loading" in error for error in module.check_html(html)))
+
+    def test_rejects_clipboard_read_access(self):
+        html = VALID.replace("sample.select();", "navigator.clipboard.readText();")
+        self.assertTrue(any("Forbidden" in error for error in module.check_html(html)))
+
+    def test_rejects_run_script_reference(self):
+        html = VALID.replace("updateSourceCount();", 'document.getElementById("runButton").disabled = false; updateSourceCount();', 1)
+        self.assertTrue(any("must not enable or attach execution behavior" in error for error in module.check_html(html)))
+
+    def test_rejects_missing_file_picker_help_reference(self):
+        html = VALID.replace('aria-describedby="fileRules"', "")
+        self.assertTrue(any("format/size instructions" in error for error in module.check_html(html)))
 
 
 if __name__ == "__main__":
