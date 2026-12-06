@@ -59,6 +59,16 @@ class SampleHandoffProvenanceTests(unittest.TestCase):
                                "sample.select();\n    document.getElementById(\"sourceEditor\").form.requestSubmit();\n    copyStatus.textContent", 1)
         self.assertTrue(any("must not submit" in e for e in CHECKER.check_sample_handoff(mutated)))
 
+    def test_rejects_dynamic_assignment_through_direct_dom_lookup(self):
+        mutated = HTML.replace('sample.focus();', 'document.getElementById("sampleReport").value = document.getElementById("sourceEditor").value;\n    sample.focus();', 1)
+        self.assertTrue(any("assign or dynamically populate" in e for e in CHECKER.check_sample_handoff(mutated)))
+
+    def test_rejects_select_action_mutating_sample_content(self):
+        mutated = HTML.replace("sample.select();\n    copyStatus.textContent",
+                               "sample.select();\n    sample.value = editor.value;\n    copyStatus.textContent", 1)
+        self.assertTrue(any("must not mutate" in e or "must not read draft" in e
+                            for e in CHECKER.check_sample_handoff(mutated)))
+
 
 if __name__ == "__main__":
     unittest.main()

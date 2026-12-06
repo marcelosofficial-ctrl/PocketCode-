@@ -17,6 +17,8 @@ Evidence: No process or runtime facts observed.
 
 Review this intake-only example. Suggest what evidence a real execution report should include. Do not infer code has run."""
 
+SAMPLE_ELEMENT = r'document\.getElementById\(["\']sampleReport["\']\)'
+
 
 def check_sample_handoff(html: str) -> list[str]:
     errors: list[str] = []
@@ -42,13 +44,13 @@ def check_sample_handoff(html: str) -> list[str]:
         r'document\.getElementById\(["\']selectSample["\']\)\.addEventListener\(["\']click["\'],\s*\(\)\s*=>\s*\{(.*?)\n  \}\);',
         script, re.S,
     ))
-    if len(re.findall(r'document\.getElementById\(["\']sampleReport["\']\)', script)) != 2:
+    if len(re.findall(SAMPLE_ELEMENT, script)) != 2:
         errors.append("Only the Copy and Select handlers may obtain the fixed sample textarea")
     if len(copy_matches) != 1:
         errors.append("Copy action must have exactly one auditable click handler")
     else:
         code = copy_matches[0].group(1)
-        if 'const sample = document.getElementById("sampleReport");' not in code:
+        if not re.search(r'const sample = document\.getElementById\(["\']sampleReport["\']\);', code):
             errors.append("Copy action must bind its source directly to the fixed sample textarea")
         if code.count("navigator.clipboard.writeText(") != 1 or "navigator.clipboard.writeText(sample.value);" not in code:
             errors.append("Clipboard payload must be exactly the fixed sample textarea value")
@@ -62,7 +64,7 @@ def check_sample_handoff(html: str) -> list[str]:
         errors.append("Select action must have exactly one auditable click handler")
     else:
         code = select_matches[0].group(1)
-        if 'const sample = document.getElementById("sampleReport");' not in code:
+        if not re.search(r'const sample = document\.getElementById\(["\']sampleReport["\']\);', code):
             errors.append("Select action must bind directly to the fixed sample textarea")
         if not all(token in code for token in ("sample.focus();", "sample.select();")):
             errors.append("Select action may focus and select only the fixed sample textarea")
@@ -73,8 +75,13 @@ def check_sample_handoff(html: str) -> list[str]:
         if re.search(r"\bsample\.(?:value|textContent|innerHTML)\s*=", code):
             errors.append("Select action must not mutate the fixed sample content")
 
-    if re.search(r"\b(?:sample|document\.getElementById\(["\']sampleReport["\']\))\.(?:value|textContent|innerHTML)\s*=", script):
+    # Catch assignments through either a local sample alias or a direct DOM lookup.
+    dynamic_assignment = re.compile(
+        r'''\b(?:sample|document\.getElementById\(["']sampleReport["']\))\.(?:value|textContent|innerHTML)\s*='''
+    )
+    if dynamic_assignment.search(script):
         errors.append("No script path may assign or dynamically populate the fixed sample content")
-    if re.search(r"\bsampleReport\b", script.replace('document.getElementById("sampleReport")', "")):
+    script_without_expected_refs = re.sub(SAMPLE_ELEMENT, "", script)
+    if re.search(r"\bsampleReport\b", script_without_expected_refs):
         errors.append("Sample textarea reference must remain confined to its two explicit action handlers")
     return errors
