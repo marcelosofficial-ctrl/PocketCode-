@@ -110,12 +110,12 @@ Updated 2026-12-06; Units 21–78 done; next 79.
 71. [DONE] T8 byte-baseline wording; no capture.
 72. [DONE] D-INT-04 split into baseline, version and capture gates; no choices inferred.
 
-73. [DONE] Planned intake slice; no runtime/host choice.
-74. [DONE] Verified bounded files/workflows; no Actions/deployment.
-75. [DONE] Owner-approved intake: editable draft, bounded file metadata, disabled Run, illustrative handoff; no execution.
-76. [DONE] Fixed extension, metadata-collision and sample-provenance defects; static regressions NOT RUN.
-77. [DONE] Atomic rejection, repeat entries, picker reset and inclusive size limits; NOT RUN.
-78. [DONE] Accessibility review: named polite list, source help, focus/mobile layout and quieter typing feedback; four regressions.
+73. [DONE] Planned intake; no runtime/host choice.
+74. [DONE] Verified files/workflows; no Actions/deployment.
+75. [DONE] Owner-approved intake: editable draft, file metadata, disabled Run, sample handoff; no execution.
+76. [DONE] Fixed extension/collision/sample defects; static regressions NOT RUN.
+77. [DONE] Atomic rejection, repeats, picker reset, inclusive limits; NOT RUN.
+78. [DONE] Accessibility: named polite list, source help, focus/mobile layout, quieter typing; four regressions.
 79. [DONE] Checker audit: tests use prototype HTML; enforce five-file count, disabled Run, accessibility references and no external/dynamic scripts, clipboard reads or drop capture. Added eight regressions (32 total); NOT RUN.
 
 80. [NEXT] Audit file-selection state and source/copy edge cases from the real page; source-only, no browser/device/CI.

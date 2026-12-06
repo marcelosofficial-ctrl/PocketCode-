@@ -9,7 +9,7 @@ Source commits:
 - 0f08943af6d0a243d3bd0465e61ba6f4499ff25b — align source label and extension mutations.
 - 918e694fafa16c75ab172ed1bf263613713843af — align disabled-Run mutation.
 - 29950fb94290b8c7c3355f20ef11f33446373bd4 — cover import, drop and linked-asset paths.
-Final continuity commit follows these source commits.
+Final continuity update is this commit.
 
 Changed:
 - prototypes/mobile-runner/index.html: removed shared live-status writes on each editor keystroke; character counter still updates. Added concise source/session instructions, named polite file-list semantics and list-item roles for empty and populated states.
