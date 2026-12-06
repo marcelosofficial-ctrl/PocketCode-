@@ -70,5 +70,11 @@ class SampleHandoffProvenanceTests(unittest.TestCase):
                             for e in CHECKER.check_sample_handoff(mutated)))
 
 
+    def test_rejects_sample_mutation_through_local_alias(self):
+        mutated = HTML.replace('const sample = document.getElementById("sampleReport");',
+                               'const sample = document.getElementById("sampleReport"); const alias = sample; alias.value = "changed";', 1)
+        self.assertTrue(any("No alias may assign" in e for e in CHECKER.check_sample_handoff(mutated)))
+
+
 if __name__ == "__main__":
     unittest.main()
