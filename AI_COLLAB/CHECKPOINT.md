@@ -109,3 +109,14 @@ Implementation commit: 6f6257be37f0c5699b1ad11f9c40dfd9de158266.
 Checker/test precision correction: 5f3f6c74c87dd74f9886d528d64ad01d69484629 (guards the exact resulting selected.length value and successful status/reset order).
 Compare from starting HEAD 9df16c25458edb2d85a7daae1b6742c167d22da9: 2 commits ahead, 0 behind; 8 files changed. All eight final file blobs were re-fetched from the branch; hashes are listed in the latest continuity pin.
 Next: Unit 92 — audit remaining selection metadata/status edge cases and static-checker fidelity; source-only.
+
+
+Unit 91 final branch pin: f31b9286a7af45a7cf200b505711f7ca530b9679. Compare from Unit 91 starting HEAD: 3 commits ahead, 0 behind; 8 files changed. Final refetch blob SHAs:
+- prototypes/mobile-runner/index.html — 4ba8e3320f14bd187c2646df2713974ad5613598
+- prototypes/mobile-runner/README.md — 982c07528b9cdb5d215088c58d988da410023552
+- scripts/check_mobile_prototype.py — e35371ece47345eb31069b9dde1b15cb660a2607
+- scripts/test_check_mobile_prototype.py — ef4e7cec012481d0a3ee2ce016cf712bec1ccc10
+- AI_COLLAB/START_HERE_AI.md — 495e3daa61d46fb2e9d5c08e9812acabc23d348c
+- AI_COLLAB/NEXT_TASK.md — 9bbe9113cbf9f64e3b4c826a3a5cdb05043c5953
+- AI_COLLAB/CHECKPOINT.md — bd113d6fb901d22fca811665b439883a1cff8102 (before this final pin)
+- AI_COLLAB/INBOX_chatgpt.md — 7d873c590208e35f6b8df5917692631468e1d1cd
