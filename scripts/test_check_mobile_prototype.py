@@ -276,6 +276,33 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace('picker.focus();\n    renderFiles();', 'renderFiles();\n    picker.focus();')
         self.assertTrue(any("move focus to the file picker" in error for error in module.check_html(html)))
 
+    def test_rejects_picker_focus_steal_after_selection(self):
+        old = '    picker.value = "";\n  });\n  picker.addEventListener("cancel"'
+        replacement = '    picker.value = "";\n    picker.focus();\n  });\n  picker.addEventListener("cancel"'
+        html = VALID.replace(old, replacement)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Selection outcomes must not forcibly redirect" in error for error in module.check_html(html)))
+
+    def test_rejects_focus_steal_from_rejection_handler(self):
+        html = VALID.replace('  function rejectSelection(message) {\n    picker.value = "";', '  function rejectSelection(message) {\n    picker.value = "";\n    editor.focus();')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Rejection outcomes must not forcibly redirect" in error for error in module.check_html(html)))
+
+    def test_rejects_focus_steal_from_cancellation_handler(self):
+        html = VALID.replace('  picker.addEventListener("cancel", () => {\n    picker.value = "";', '  picker.addEventListener("cancel", () => {\n    picker.value = "";\n    editor.focus();')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Cancellation outcomes must not forcibly redirect" in error for error in module.check_html(html)))
+
+    def test_rejects_clear_focus_after_rerender(self):
+        html = VALID.replace('    picker.focus();\n    renderFiles();', '    renderFiles();\n    picker.focus();')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Clear must empty inventory" in error for error in module.check_html(html)))
+
+    def test_rejects_negative_tabindex_focus_override(self):
+        html = VALID.replace('<textarea class="editor"', '<textarea tabindex="-1" class="editor"')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("natural DOM keyboard order" in error for error in module.check_html(html)))
+
     def test_rejects_positive_tabindex_or_autofocus(self):
         html = VALID.replace('<textarea class="editor"', '<textarea autofocus tabindex="2" class="editor"')
         self.assertTrue(any("natural DOM keyboard order" in error for error in module.check_html(html)))

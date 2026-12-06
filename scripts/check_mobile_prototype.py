@@ -123,9 +123,18 @@ def check_html(html: str) -> list[str]:
         errors.append("Downloadable output artifact control is not allowed")
     if re.search(r'<button\b[^>]*>\s*Run\s*</button>', html, re.I):
         errors.append("An enabled-looking Run control is not allowed")
-    if re.search(r'\b(?:autofocus|tabindex=["\'][1-9])', html, re.I):
-        errors.append("Controls must retain natural DOM keyboard order without autofocus or positive tabindex")
+    if re.search(r"\bautofocus\b|\btabindex\s*=", html, re.I):
+        errors.append("Controls must retain natural DOM keyboard order without autofocus or tabindex overrides")
     clear_handler = re.search(r'clearButton.addEventListener\("click",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
+    clear_code = clear_handler.group(1) if clear_handler else ""
+    clear_order = [
+        clear_code.find("selected.splice(0, selected.length);"),
+        clear_code.find('picker.value = "";'),
+        clear_code.find("picker.focus();"),
+        clear_code.find("renderFiles();"),
+    ]
+    if not clear_handler or any(position < 0 for position in clear_order) or clear_order != sorted(clear_order) or clear_code.count("picker.focus();") != 1:
+        errors.append("Clear must empty inventory, reset and focus the enabled picker exactly once, then rerender and disable Clear")
     if not clear_handler or clear_handler.group(1).find("picker.focus();") < 0 or clear_handler.group(1).find("picker.focus();") > clear_handler.group(1).find("renderFiles();"):
         errors.append("Clear action must move focus to the file picker before disabling the Clear control")
     if "Chooser filter:" not in html or "not content validation" not in html or "Filename extensions are checked after selection" not in html:
@@ -185,6 +194,17 @@ def check_html(html: str) -> list[str]:
     if not copy_handler or not re.search(r'catch \{\s*sample.focus\(\);\s*sample.select\(\);', copy_handler.group(1), re.S):
         errors.append("Clipboard failure must focus and select the sample for manual copying")
     selection_handler = re.search(r'picker.addEventListener\("change",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
+    reject_selection = re.search(r'function rejectSelection\(message\)\s*\{(.*?)\n  \}', inline_script, re.S)
+    focus_sensitive_handlers = (
+        ("Selection", selection_handler.group(1) if selection_handler else ""),
+        ("Rejection", reject_selection.group(1) if reject_selection else ""),
+        ("Cancellation", cancel_handler.group(1) if cancel_handler else ""),
+    )
+    for handler_name, handler_code in focus_sensitive_handlers:
+        if not handler_code:
+            errors.append(handler_name + " handler is missing; keyboard focus continuity cannot be checked")
+        elif re.search(r'\b(?:picker|clearButton|editor)\.(?:focus|blur)\s*\(', handler_code):
+            errors.append(handler_name + " outcomes must not forcibly redirect keyboard focus from the file picker")
     selection_code = selection_handler.group(1) if selection_handler else ""
     empty_start = selection_code.find("if (incoming.length === 0) {")
     empty_end = selection_code.find("\n    }", empty_start) if empty_start >= 0 else -1
