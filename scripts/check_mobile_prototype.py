@@ -535,6 +535,58 @@ def check_html(html: str) -> list[str]:
     if not all(token in selection_code for token in ("file.name", "file.size")):
         errors.append("File-selection validation must use the original filename and exact byte-size metadata")
 
+    # The selected array is the sole inventory authority. Only a fully validated
+    # picker change may append a batch; only Clear may empty it. Rendering and
+    # feedback are projections and must never mutate or retain a writable alias.
+    selected_aliases = re.findall(
+        r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*selected\s*;",
+        inline_script,
+    )
+    selected_aliases += re.findall(
+        r"(?<![.$\w])([A-Za-z_$][\w$]*)\s*=\s*selected\s*(?:;|,|\))",
+        inline_script,
+    )
+    selected_aliases = sorted(set(alias for alias in selected_aliases if alias != "selected"))
+    selected_targets = ["selected"] + selected_aliases
+    selected_target_pattern = r"(?:\b" + "|".join(re.escape(name) for name in selected_targets) + r"\b)"
+    selected_mutator = re.compile(
+        selected_target_pattern + r"\s*\.\s*(?:push|pop|shift|unshift|splice|sort|reverse|copyWithin|fill)\s*\("
+    )
+    selected_index_write = re.compile(selected_target_pattern + r"\s*\[[^\]]+\]\s*(?:=(?!=)|\+\+|--)")
+    selected_length_write = re.compile(selected_target_pattern + r"\s*\.\s*length\s*(?:=(?!=)|\+\+|--)")
+    selected_reassignment = re.compile(r"\bselected\s*(?:=(?!=)|\+=|-=)")
+    selection_mutations = list(selected_mutator.finditer(selection_code))
+    clear_mutations = list(selected_mutator.finditer(clear_code))
+    all_mutations = list(selected_mutator.finditer(inline_script))
+    expected_selection_mutation = "selected.splice(0, selected.length, ...candidates);"
+    expected_clear_mutation = "selected.splice(0, selected.length);"
+    if selected_aliases:
+        errors.append("Inventory array must not be retained through writable local aliases")
+    if selected_reassignment.search(inline_script) or selected_index_write.search(inline_script) or selected_length_write.search(inline_script):
+        errors.append("Inventory state must not be reassigned or mutated through indexed/length writes")
+    if len(all_mutations) != 2 or len(selection_mutations) != 1 or len(clear_mutations) != 1:
+        errors.append("Only accepted picker selection and Clear may mutate the inventory array")
+    if selection_code.count(expected_selection_mutation) != 1 or clear_code.count(expected_clear_mutation) != 1:
+        errors.append("Picker selection must append the validated candidate snapshot and Clear must empty the inventory")
+    selection_start = inline_script.find(selection_code)
+    clear_start = inline_script.find(clear_code, selection_start + len(selection_code))
+    for match in all_mutations:
+        in_selection = bool(selection_start >= 0 and selection_start <= match.start() and match.end() <= selection_start + len(selection_code))
+        in_clear = bool(clear_start >= 0 and clear_start <= match.start() and match.end() <= clear_start + len(clear_code))
+        if not (in_selection or in_clear):
+            errors.append("Inventory mutation is forbidden outside accepted picker selection and Clear")
+            break
+    if render_code and (selected_mutator.search(render_code) or selected_index_write.search(render_code) or selected_length_write.search(render_code)):
+        errors.append("Inventory renderer must be a read-only projection of committed inventory")
+    if reject_code and (selected_mutator.search(reject_code) or selected_index_write.search(reject_code) or selected_length_write.search(reject_code)):
+        errors.append("Selection rejection must not mutate committed inventory")
+    if cancel_code and (selected_mutator.search(cancel_code) or selected_index_write.search(cancel_code) or selected_length_write.search(cancel_code)):
+        errors.append("Selection cancellation must not mutate committed inventory")
+    if len(re.findall(r"\bconst\s+selected\s*=\s*\[\s*\]\s*;", inline_script)) != 1:
+        errors.append("Inventory authority must be initialized exactly once as the page-session selected array")
+    if "const candidates = [...selected, ...additions];" not in selection_code:
+        errors.append("Candidate inventory must be a snapshot of committed entries plus the explicit incoming batch")
+
     # Source and inventory lifecycle must match the session-only UI claims.
     if "Your draft stays in this page session." not in html or "Reloading this page discards the draft." not in html:
         errors.append("Source lifecycle must disclose session-only handling and reload discard")

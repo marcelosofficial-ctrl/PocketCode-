@@ -819,6 +819,77 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("may inspect only selected-file name and size metadata" in error
                             for error in module.check_html(html)))
 
+    def test_inventory_renderer_cannot_mutate_selected_array(self):
+        html = VALID.replace("fileList.replaceChildren();",
+                             "fileList.replaceChildren(); selected.push({name: 'x.txt', size: 1});", 1)
+        self.assertTrue(any("Only accepted picker selection and Clear may mutate" in error
+                            or "renderer must be a read-only projection" in error
+                            for error in module.check_html(html)))
+
+    def test_inventory_cannot_be_mutated_through_alias(self):
+        html = VALID.replace("const selected = [];",
+                             "const selected = []; const inventoryAlias = selected;")
+        html = html.replace("fileList.replaceChildren();",
+                            "fileList.replaceChildren(); inventoryAlias.push({name: 'x.txt', size: 1});", 1)
+        self.assertTrue(any("writable local aliases" in error or "Only accepted picker selection" in error
+                            for error in module.check_html(html)))
+
+    def test_inventory_alias_cannot_be_created_for_later_mutation(self):
+        html = VALID.replace("const selected = [];",
+                             "const selected = []; let staleInventory; staleInventory = selected;")
+        self.assertTrue(any("writable local aliases" in error or "Inventory array" in error
+                            for error in module.check_html(html)))
+
+    def test_rejection_handler_cannot_mutate_committed_inventory(self):
+        html = VALID.replace('status.textContent = message + " No entries',
+                             'selected.splice(0, selected.length); status.textContent = message + " No entries', 1)
+        self.assertTrue(any("Only accepted picker selection and Clear may mutate" in error
+                            or "rejection must not mutate" in error for error in module.check_html(html)))
+
+    def test_cancellation_handler_cannot_mutate_committed_inventory(self):
+        html = VALID.replace('status.textContent = "File selection cancelled;',
+                             'selected.splice(0, selected.length); status.textContent = "File selection cancelled;', 1)
+        self.assertTrue(any("Only accepted picker selection and Clear may mutate" in error
+                            for error in module.check_html(html)))
+
+    def test_picker_selection_cannot_bypass_snapshot_append_with_push(self):
+        html = VALID.replace("selected.splice(0, selected.length, ...candidates);",
+                             "selected.push(...additions);")
+        self.assertTrue(any("Picker selection must append the validated candidate snapshot" in error
+                            or "validation precedence" in error for error in module.check_html(html)))
+
+    def test_inventory_indexed_write_is_rejected(self):
+        html = VALID.replace("selected.splice(0, selected.length);",
+                             "selected[0] = incoming[0]; selected.splice(0, selected.length);", 1)
+        self.assertTrue(any("indexed/length writes" in error for error in module.check_html(html)))
+
+    def test_inventory_length_write_is_rejected(self):
+        html = VALID.replace("selected.splice(0, selected.length);",
+                             "selected.length = 0; selected.splice(0, selected.length);", 1)
+        self.assertTrue(any("indexed/length writes" in error for error in module.check_html(html)))
+
+    def test_inventory_feedback_must_not_derive_from_uncommitted_candidates(self):
+        html = VALID.replace('describeEntryCount(selected.length) + ". Re-selecting',
+                             'describeEntryCount(candidates.length) + ". Re-selecting', 1)
+        self.assertTrue(any("Accepted batches must report" in error
+                            for error in module.check_html(html)))
+
+    def test_inventory_renderer_cannot_write_indexed_entry(self):
+        html = VALID.replace("fileList.replaceChildren();",
+                             "fileList.replaceChildren(); selected[0] = file;", 1)
+        self.assertTrue(any("indexed/length writes" in error for error in module.check_html(html)))
+
+    def test_inventory_cannot_be_reassigned(self):
+        html = VALID.replace("const selected = [];",
+                             "const selected = []; selected = [];")
+        self.assertTrue(any("indexed/length writes" in error for error in module.check_html(html)))
+
+    def test_sample_action_cannot_mutate_inventory(self):
+        html = VALID.replace('const sample = document.getElementById("sampleReport");',
+                             'const sample = document.getElementById("sampleReport"); selected.push({name: "x.txt", size: 1});', 1)
+        self.assertTrue(any("Only accepted picker selection and Clear may mutate" in error
+                            for error in module.check_html(html)))
+
 
 if __name__ == "__main__":
     unittest.main()
