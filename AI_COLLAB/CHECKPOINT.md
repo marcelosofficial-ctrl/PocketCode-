@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-06 after Unit 103.
+Updated: 2026-12-06 after Unit 104.
 
 ## Current resume point
 
-- Unit 103 DONE. Next: Unit 104 — audit draft editor/source-counter provenance and session lifecycle; edits must affect only draft/counter, never sample or selected-file inventory, while preserving the 65,536 UTF-16 code-unit boundary. Source-only; no browser/device/CI.
-- Unit 102 checker defect found during Unit 103: malformed quoted regex prevented module import; fixed in source/test commits 70f70d997ad60406e6b7b8f3cfc5835a31afbfaa, c440bad0e221dcf361248511b5076ad57161c7b6 and e34d1454b29b4e980df5d9061fd48f8db82790da. Unit 103 added three mutation regressions, including local-alias mutation (162 test methods by static count only). Checker/tests/browser/device/CI NOT RUN; sample HTML unchanged.
+- Unit 104 DONE. Next Unit 105: audit file-picker/inventory handler provenance; actions must remain metadata-only and must not read or mutate source draft or generic sample. Source-only; no browser/device/CI.
+- Unit 104 checker/test commits: 8f304d1cbe7b82b3f63f9e69112d3ed663f8d7ea and 09abfaa1df1d1f66498c55edb6e08b884725811b. Ten new mutation regressions; combined static method count 172. Checker/tests/browser/device/CI NOT RUN; HTML unchanged. Unit 103 repair and history remain in START_HERE/NEXT_TASK/INBOX.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 
