@@ -10,9 +10,19 @@ The T7/T8 pass reconciled manifest→receipt→report propagation, publication p
 
 At starting HEAD `4714820a`, rechecked Issue #1, first-run workflow, $0 rules, security, execution acceptance, host audit, gate map and prototype. Recommended ending broad research and building a dependency-free mobile task-intake UI: editable explicit-paste source, selected-file review, disabled Run boundary, visibly simulated examples and selectable/copyable sample report. No runtime, host, framework, storage, API or provider selected. Not a real runner; Issue #1 remains open. Added `ISSUE1_FIRST_PRODUCT_SLICE_PLAN_20261206.md`. No code/tests changed or run; bounded source/test approval remains required.
 
-## Next unit — Unit 74
+## Completed — Unit 74: implementation preflight and approval-boundary refresh
 
-Obtain/record approval for Slice 1 only: static dependency-free task-intake UI and source checks, no network, storage, execution, runtime/provider/API/framework selection, deployment, Actions run, device action, account or spend. If approved, implement only that scope; otherwise no source edits. Do not restart broad competitor/T8 research absent new evidence.
+Refetched startup files, live branch, latest five commits, Issue #1 and comments. HEAD at start: `a37c438e1475501d3785706924ea88cfcad3fa26`; no newer commits; Issue #1 OPEN, seven criteria unchecked, no comments. Inspected the prototype HTML, README, focused checker/tests and both workflows. Slice 1 can stay within the documented static files. Preview deployment workflow triggers only on `main` prototype-path pushes or manual dispatch; the branch Python workflow watches `scripts/**` and manual dispatch. No Actions run or deployment was triggered. The latest generic continuation request did not explicitly approve source edits. No source/test files changed and no tests run.
+
+## Next unit — Unit 75: implement Slice 1 only after explicit approval
+
+Approval required for edits limited to:
+- `prototypes/mobile-runner/index.html`
+- `prototypes/mobile-runner/README.md`
+- `scripts/check_mobile_prototype.py`
+- focused tests as needed
+
+Scope: dependency-free, static, mobile task-intake UI; explicit paste and user-selected file review; visible size/type limits; Run disabled and execution unavailable; no fake IDs/results/artifacts. No network, persistence, Python execution, runtime/provider/API/framework selection, deployment, Actions run, device action, account or spend. If approval is absent, do not edit source/tests; continue only with safe documentation/preflight work. Later slices require separate authorization.
 
 ## Durable gates
 
