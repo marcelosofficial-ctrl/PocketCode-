@@ -183,6 +183,32 @@ def check_html(html: str) -> list[str]:
         errors.append("Exact per-file and aggregate size boundaries must be inclusive")
     if inline_script.find("selected.splice(0, selected.length, ...candidates);") < inline_script.find("if (total > MAX_TOTAL)"):
         errors.append("Selection inventory must not mutate before all batch validations pass")
+    # Source and inventory lifecycle must match the session-only UI claims.
+    if "Your draft stays in this page session." not in html or "Reloading this page discards the draft." not in html:
+        errors.append("Source lifecycle must disclose session-only handling and reload discard")
+    if "Draft source and selected-file metadata exist only in the current page session." not in html:
+        errors.append("Source and inventory session lifetime must be explicit")
+    if not editor_input or "updateSourceCount()" not in editor_input.group(1) or "editor.value =" in editor_input.group(1):
+        errors.append("Source edits must update only the counter; no hidden source reset or persistence")
+    if '  updateSourceCount();\n  renderFiles();' not in inline_script:
+        errors.append("Initial source counter must be populated after listener setup")
+    if 'const selected = [];' not in inline_script or 'empty.textContent = "No files selected.";'.replace(";", ";") not in inline_script or '  renderFiles();' not in inline_script:
+        errors.append("Initial inventory must render its truthful empty state")
+    selection_code = selection_handler.group(1) if selection_handler else ""
+    success_order = [
+        selection_code.find("selected.splice(0, selected.length, ...candidates);"),
+        selection_code.find("renderFiles();", selection_code.find("selected.splice(0, selected.length, ...candidates);")),
+        selection_code.find("selection entry/entries added to the draft inventory."),
+        selection_code.find('picker.value = "";', selection_code.find("selection entry/entries added to the draft inventory.")),
+    ]
+    if any(position < 0 for position in success_order) or success_order != sorted(success_order):
+        errors.append("Accepted selections must render, report addition, then reset the chooser")
+    if cancel_handler and any(token in cancel_handler.group(1) for token in ("selected.splice", "renderFiles()", 'picker.value =')):
+        errors.append("Chooser cancellation must report only; it must not mutate inventory state")
+    if "No new files added. Existing inventory is unchanged." not in inline_script:
+        errors.append("An empty change event must not claim that files were added")
+    if copy_handler and any(token in copy_handler.group(1) for token in ("sourceEditor", "filePicker", "fileList", "selected", "editor.value")):
+        errors.append("Generic sample handoff must remain independent of current draft and inventory")
     return errors
 
 

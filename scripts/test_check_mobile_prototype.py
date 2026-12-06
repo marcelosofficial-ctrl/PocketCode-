@@ -244,5 +244,25 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace("Suggest what evidence a real execution report should include.", "Review my task and fix it.")
         self.assertTrue(any("future evidence requirements" in error for error in module.check_html(html)))
 
+    def test_rejects_missing_session_and_reload_lifecycle_disclosure(self):
+        html = VALID.replace("Reloading this page discards the draft.", "Drafts remain available.")
+        self.assertTrue(any("reload discard" in error for error in module.check_html(html)))
+
+    def test_rejects_source_counter_without_initialization(self):
+        html = VALID.replace("  updateSourceCount();\n  renderFiles();", "  renderFiles();")
+        self.assertTrue(any("Initial source counter" in error for error in module.check_html(html)))
+
+    def test_rejects_file_picker_not_reset_after_success(self):
+        html = VALID.replace('picker.value = "";\n  });\n  picker.addEventListener("cancel"', '/* picker retained */\n  });\n  picker.addEventListener("cancel"')
+        self.assertTrue(any("Accepted selections must render" in error for error in module.check_html(html)))
+
+    def test_rejects_cancellation_that_mutates_inventory(self):
+        html = VALID.replace('status.textContent = "File selection cancelled. Existing inventory is unchanged.";\n  });', 'selected.splice(0, selected.length);\n    status.textContent = "File selection cancelled. Existing inventory is unchanged.";\n  });')
+        self.assertTrue(any("must report only" in error for error in module.check_html(html)))
+
+    def test_rejects_draft_coupled_generic_handoff(self):
+        html = VALID.replace('const sample = document.getElementById("sampleReport");', 'const sample = document.getElementById("sampleReport"); const draft = editor.value;')
+        self.assertTrue(any("remain independent" in error for error in module.check_html(html)))
+
 if __name__ == "__main__":
     unittest.main()

@@ -22,6 +22,14 @@ The file chooser is an explicit user action. There is no clipboard polling, drag
 
 No runtime, provider, framework, API, storage engine, host, or execution transport is selected. No deployment or Actions run is part of this slice.
 
+## Session lifecycle
+
+The source editor starts with editable example text. Typing, pasting or deleting text changes only the in-page draft and its code-unit counter; it does not submit the task or change inventory status. The counter is initialized on page load and updated on source input. There is no source-reset control: select and delete text in the editor to clear it.
+
+The file inventory starts empty. Accepted selections append distinct entries, including re-selections, then reset the chooser. An empty selection adds nothing. Rejected batches reset the chooser but preserve prior entries. Cancellation reports without changing inventory. Clear empties the inventory, resets the chooser and returns focus to the picker.
+
+Source and inventory metadata exist only in page memory. Reloading or leaving discards them; nothing is restored. The example handoff is fixed and generic, not a snapshot of either state.
+
 ## Preview
 
 Open `index.html` directly in a modern browser. No external assets or dependencies are required.
