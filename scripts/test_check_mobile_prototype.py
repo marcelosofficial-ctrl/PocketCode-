@@ -19,6 +19,10 @@ VALID = """<!doctype html>
 <textarea id="sampleReport" readonly aria-label="Selectable illustrative AI handoff report">file contents are not read; not uploaded; 256 KiB; 1 MiB; Source: Not included in this illustrative sample</textarea>
 <button id="copySample">Copy</button><button id="selectSample">Select</button>
 <script>
+const MAX_FILE = 256 * 1024;
+const MAX_TOTAL = 1024 * 1024;
+const MAX_FILES = 5;
+const extensionOK = /\.(txt|csv)$/i.test(file.name);
 navigator.clipboard.writeText(text);
 sample.select();
 editor.addEventListener("input", () => { updateSourceCount(); });
