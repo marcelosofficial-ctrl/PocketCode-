@@ -59,8 +59,10 @@ def check_html(html: str) -> list[str]:
         errors.append("Header must wrap its brand and preview tag on narrow screens")
     if not re.search(r"[.]file-input[{][^}]*min-width:0[^}]*flex:1 1 220px", html):
         errors.append("Native file picker must be shrinkable and wrap without forcing horizontal overflow")
-    if not re.search(r"[.]file-name[{][^}]*overflow-wrap:anywhere", html):
-        errors.append("Long selected filenames must wrap within the inventory row")
+    if not re.search(r"[.]file-name[{][^}]*overflow-wrap:anywhere", html) or not re.search(r"[.]file-name[{][^}]*white-space:normal", html):
+        errors.append("Long selected filenames must wrap without forced truncation")
+    if re.search(r"[.]file-name[{][^}]*(?:text-overflow:|line-clamp:|white-space:nowrap)", html):
+        errors.append("Filename presentation must not ellipsize, clamp or suppress wrapping")
     if not re.search(r"[.]file-name[{][^}]*unicode-bidi:isolate", html):
         errors.append("Filename direction must be isolated from surrounding inventory metadata")
     if not re.search(r"[.]file-row[{][^}]*flex-direction:column", html):
@@ -149,6 +151,11 @@ def check_html(html: str) -> list[str]:
         errors.append("File extension allowlist is missing")
     if 'name.dir = "auto";' not in inline_script:
         errors.append("Filename direction must follow its own text, not surrounding UI")
+    formatter = re.search(r"function displayFileName\(name\)\s*\{(.*?)\n  \}", inline_script, re.S)
+    if not formatter or ".normalize(" in formatter.group(1):
+        errors.append("Filename display must preserve original valid Unicode code points without normalization")
+    if 'const formatBytes = bytes => "Size: " + bytes.toLocaleString("en-US") + " bytes";' not in inline_script:
+        errors.append("Inventory sizes must be labelled and shown as exact, unrounded byte counts")
     if "name.textContent = displayFileName(file.name);" not in inline_script or "name.innerHTML" in inline_script:
         errors.append("Untrusted filenames must use the sanitized textContent rendering path")
     for required in ("function displayFileName(name)", "return name.replace(/", r"\u0000-\u001F", r"\u007F-\u009F", r"\u202A-\u202E", r"\u2060-\u206F", "character.codePointAt(0)", r"\\u{"):

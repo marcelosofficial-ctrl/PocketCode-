@@ -323,5 +323,21 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("extension allowlist" in error for error in module.check_html(html)))
 
+    def test_rejects_ellipsized_filename_presentation(self):
+        html = VALID.replace(".file-name{min-width:0;overflow-wrap:anywhere;white-space:normal;font-weight:700;unicode-bidi:isolate}", ".file-name{min-width:0;overflow-wrap:anywhere;white-space:nowrap;text-overflow:ellipsis;font-weight:700;unicode-bidi:isolate}")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("must wrap" in error or "must not ellipsize" in error for error in module.check_html(html)))
+
+    def test_rejects_filename_unicode_normalization(self):
+        html = VALID.replace("return name.replace(/", 'return name.normalize("NFC").replace(/')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("without normalization" in error for error in module.check_html(html)))
+
+    def test_requires_exact_labeled_byte_sizes(self):
+        html = VALID.replace('const formatBytes = bytes => "Size: " + bytes.toLocaleString("en-US") + " bytes";', 'const formatBytes = bytes => Math.round(bytes / 1024) + " KiB";')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exact, unrounded byte counts" in error for error in module.check_html(html)))
+
+
 if __name__ == "__main__":
     unittest.main()
