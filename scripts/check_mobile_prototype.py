@@ -82,7 +82,7 @@ def check_html(html: str) -> list[str]:
     if "navigator.clipboard.writeText" not in inline_script or "sample.select()" not in inline_script:
         errors.append("Copy action must retain a selectable-text fallback")
 
-    rejection = re.search(r"function rejectSelection\\(message\\)\\s*\\{(.*?)\\}", inline_script, re.S)
+    rejection = re.search(r"function rejectSelection\(message\)\s*\{(.*?)\}", inline_script, re.S)
     if not rejection or 'picker.value = "";' not in rejection.group(1) or "Existing inventory is unchanged" not in rejection.group(1):
         errors.append("Rejected file batches must reset the picker and preserve the existing inventory")
     if inline_script.count('rejectSelection("Selection rejected:') != 4:

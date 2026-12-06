@@ -96,7 +96,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("selectable-text fallback" in error for error in errors))
 
     def test_rejects_non_atomic_rejection_handler(self):
-        html = VALID.replace('picker.value = "";\\n    status.textContent', 'status.textContent')
+        html = VALID.replace('picker.value = "";\n    status.textContent', 'status.textContent')
         self.assertTrue(any("reset the picker and preserve" in error for error in module.check_html(html)))
 
     def test_rejects_a_rejection_path_that_bypasses_helper(self):
@@ -104,11 +104,11 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("atomic rejection helper" in error for error in module.check_html(html)))
 
     def test_rejects_early_inventory_mutation(self):
-        html = VALID.replace('if (total > MAX_TOTAL) {', 'selected.splice(0, selected.length, ...candidates);\\n    if (total > MAX_TOTAL) {')
+        html = VALID.replace('if (total > MAX_TOTAL) {', 'selected.splice(0, selected.length, ...candidates);\n    if (total > MAX_TOTAL) {')
         self.assertTrue(any("must not mutate before" in error for error in module.check_html(html)))
 
     def test_rejects_clear_without_picker_reset(self):
-        html = VALID.replace('selected.splice(0, selected.length);\\n    picker.value = "";', 'selected.splice(0, selected.length);')
+        html = VALID.replace('selected.splice(0, selected.length);\n    picker.value = "";', 'selected.splice(0, selected.length);')
         self.assertTrue(any("reset both inventory and picker" in error for error in module.check_html(html)))
 
     def test_rejects_exclusive_size_boundary(self):
