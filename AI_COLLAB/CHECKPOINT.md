@@ -2,11 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-06 after Unit 102.
+Updated: 2026-12-06 after Unit 103.
 
 ## Current resume point
 
-- Unit 102 DONE. Next: Unit 103 — inspect the active approved queue/backlog and take its first unfinished item.\n- Unit 102 added a source-only checker and nine mutation regressions. Exact fixed sample literal is pinned; Copy payload must be exactly sample.value; both actions are barred from draft/file/status reads, sample mutation and submission/dispatch side effects. Test method count 159 (static count only). Checker/tests/browser/device/CI NOT RUN; sample HTML unchanged. Implementation commit: 9ad81ee668e563d7bb94ce8e36c2d3e6395d4bd0; queue line-break correction: 947874c616a7364fedab0d79189294706d6be48f.
+- Unit 103 DONE. Next: Unit 104 — audit draft editor/source-counter provenance and session lifecycle; edits must affect only draft/counter, never sample or selected-file inventory, while preserving the 65,536 UTF-16 code-unit boundary. Source-only; no browser/device/CI.
+- Unit 102 checker defect found during Unit 103: malformed quoted regex prevented module import; fixed in source/test commit 70f70d997ad60406e6b7b8f3cfc5835a31afbfaa. Unit 103 added two mutation regressions (161 test methods by static count only). Checker/tests/browser/device/CI NOT RUN; sample HTML unchanged.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 
