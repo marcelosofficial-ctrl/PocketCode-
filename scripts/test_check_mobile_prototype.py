@@ -264,5 +264,29 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace('const sample = document.getElementById("sampleReport");', 'const sample = document.getElementById("sampleReport"); const draft = editor.value;')
         self.assertTrue(any("remain independent" in error for error in module.check_html(html)))
 
+    def test_rejects_missing_file_metadata_session_disclosure(self):
+        html = VALID.replace("Draft source and selected-file metadata exist only in the current page session.", "File details are temporary.")
+        self.assertTrue(any("session lifetime must be explicit" in error for error in module.check_html(html)))
+
+    def test_rejects_header_that_cannot_wrap_on_narrow_screens(self):
+        html = VALID.replace(".top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:10px;padding:22px 0}", ".top{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;padding:22px 0}")
+        self.assertTrue(any("Header must wrap" in error for error in module.check_html(html)))
+
+    def test_rejects_unshrinkable_native_file_picker(self):
+        html = VALID.replace(".file-input{min-width:0;flex:1 1 220px;max-width:100%;font-size:12px;color:var(--muted)}", ".file-input{min-width:auto;flex:0 0 auto;max-width:100%;font-size:12px;color:var(--muted)}")
+        self.assertTrue(any("Native file picker must be shrinkable" in error for error in module.check_html(html)))
+
+    def test_rejects_filename_that_cannot_wrap(self):
+        html = VALID.replace(".file-name{min-width:0;overflow-wrap:anywhere;font-weight:700}", ".file-name{min-width:0;overflow-wrap:normal;font-weight:700}")
+        self.assertTrue(any("Long selected filenames must wrap" in error for error in module.check_html(html)))
+
+    def test_rejects_missing_file_input_focus_indicator(self):
+        html = VALID.replace("button:focus-visible,textarea:focus-visible,input:focus-visible", "button:focus-visible,textarea:focus-visible")
+        self.assertTrue(any("Keyboard focus indicators" in error for error in module.check_html(html)))
+
+    def test_rejects_file_rows_that_do_not_stack_on_small_screens(self):
+        html = VALID.replace(".file-row{align-items:flex-start;flex-direction:column;gap:3px}", ".file-row{align-items:flex-start;gap:3px}")
+        self.assertTrue(any("Narrow-screen layout" in error for error in module.check_html(html)))
+
 if __name__ == "__main__":
     unittest.main()

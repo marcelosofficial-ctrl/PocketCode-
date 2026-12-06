@@ -53,7 +53,13 @@ def check_html(html: str) -> list[str]:
     if not re.search(r'empty.setAttribute\("role", "listitem"\)', html) or not re.search(r'row.setAttribute\("role", "listitem"\)', html):
         errors.append("Empty and populated inventory entries must retain list-item semantics")
     if not re.search(r'@media\(max-width:560px\)', html) or not re.search(r'\.file-actions\{[^}]*flex-wrap:wrap', html) or not re.search(r'\.lower\{grid-template-columns:1fr\}', html):
-        errors.append("Narrow-screen layout must wrap file actions and stack lower panels")
+        errors.append("Narrow-screen layout must wrap file actions, stack file rows and lower panels")
+    if not re.search(r"\\.top\\{[^}]*flex-wrap:wrap[^}]*row-gap:10px", html):
+        errors.append("Header must wrap its brand and preview tag on narrow screens")
+    if not re.search(r"\\.file-input\\{[^}]*min-width:0[^}]*flex:1 1 220px", html):
+        errors.append("Native file picker must be shrinkable and wrap without forcing horizontal overflow")
+    if not re.search(r"\\.file-name\\{[^}]*overflow-wrap:anywhere", html):
+        errors.append("Long selected filenames must wrap within the inventory row")
     if not re.search(r'button:focus-visible,textarea:focus-visible,input:focus-visible', html):
         errors.append("Keyboard focus indicators are missing from interactive controls")
     if not re.search(r'<textarea\b[^>]*\bid=["\']sourceEditor["\'][^>]*\bmaxlength=["\']65536["\']', html, re.I):

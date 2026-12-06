@@ -7,6 +7,7 @@ A dependency-free, static, phone-first draft workspace. It demonstrates explicit
 - Editable Python source (type or paste only; maximum 65,536 UTF-16 code units, matching the browser textarea limit; some emoji count as two code units). The prefilled example is starter text only, not executed or connected to selected files.
 - Explicit multi-file selection for `.txt` and `.csv` files; selected files enter a metadata-only inventory and are not attached to the source or available to Python.
 - Visible limits: 256 KiB per file, five files maximum, 1 MiB combined.
+- Narrow layouts wrap the header and file controls, allow the native picker to shrink, stack file rows and lower panels, and wrap long filenames without relying on horizontal page scrolling.
 - Filename and byte-size inventory; the chooser `accept` filter is a convenience, not validation. `.txt`/`.csv` filename extensions are checked after selection; MIME labels and file contents are not inspected.
 - Clear-selection action returns keyboard focus to the file picker before disabling the now-empty Clear button; visible validation/rejection feedback; cancelling the chooser leaves the existing inventory unchanged and reports cancellation; the selected-file inventory is a named list; concise polite status messages announce selection, cancellation, rejection and clearing once, avoiding a second full-list announcement.
 - Source typing updates its UTF-16 code-unit count without announcing every keystroke; task and copy outcomes use separate polite, atomic status regions. The inventory itself is not a live region, avoiding duplicate announcements when its contents change.
@@ -28,7 +29,7 @@ The source editor starts with editable example text. Typing, pasting or deleting
 
 The file inventory starts empty. Accepted selections append distinct entries, including re-selections, then reset the chooser. An empty selection adds nothing. Rejected batches reset the chooser but preserve prior entries. Cancellation reports without changing inventory. Clear empties the inventory, resets the chooser and returns focus to the picker.
 
-Source and inventory metadata exist only in page memory. Reloading or leaving discards them; nothing is restored. The example handoff is fixed and generic, not a snapshot of either state.
+Source and inventory metadata exist only in page memory; the on-page file-picker explanation states this explicitly. Reloading or leaving discards them; nothing is restored. The example handoff is fixed and generic, not a snapshot of either state.
 
 ## Preview
 
