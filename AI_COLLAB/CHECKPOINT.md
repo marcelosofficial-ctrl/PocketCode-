@@ -58,3 +58,9 @@ Final Unit 93 pin (starting HEAD 58b8feb244d7fa6bd9c1cf6cad5fc08ad2fc6a85): two 
 - AI_COLLAB/NEXT_TASK.md — 76be2b4a6b2a0a27ddfd66b028a2e687356063ac
 - AI_COLLAB/INBOX_chatgpt.md — 3565161b4bb359dd5c141ee43af170c12e6c02a2
 CHECKPOINT.md is re-fetched after this final pin commit; see final response for its verified blob SHA.
+
+
+DONE: Unit 94 — picker reset/reselection and empty-selection transitions.
+- Accepted: append → render → announce batch delta/resulting count → reset chooser. Rejected: reset chooser → announce zero additions and retained count; no inventory mutation/render. Empty change: report unchanged count → reset → return before candidate construction/mutation/render. Cancellation resets chooser before reporting unchanged count and performs no inventory mutation/render. Clear: empty inventory → reset chooser → focus picker → render empty state → announce zero. Explicit re-selection remains a distinct append (no deduplication).
+- Checker guards cancellation reset/order and rejection reset-before-feedback while preserving no-mutation rules. Four mutation regressions: cancellation reset missing/order and rejection reset missing/order. 100 test methods by static count only. Checker/tests NOT RUN.
+- Implementation commit: 81a07b19278177f3943731799b31f4f7c1574933. Next: Unit 95 — audit chooser focus restoration and keyboard continuity; source-only.

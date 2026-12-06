@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Unit 90 is DONE. Rejection precedence is deterministic: combined entry count, incoming filename extension, incoming per-file size, then aggregate size over existing plus incoming entries. Unit 91 is DONE: accepted status distinguishes batch additions from resulting combined-inventory count; empty, rejected and cancelled outcomes report unchanged count; clear reports zero remaining. Unit 92 is DONE: repaired checker fidelity by removing an obsolete cancellation-copy assertion, extracting selection-handler source before its first use, and requiring each rendered row to display its own exact File.size; added one regression (92 methods, static count only). Checker/tests NOT RUN. Next: Unit 93 — audit empty-selection no-op and repeated-selection lifecycle invariants against source/checker/tests; source-only, no browser/device/CI. Slice 1 remains intake-only.
+Unit 90 is DONE. Rejection precedence is deterministic: combined entry count, incoming filename extension, incoming per-file size, then aggregate size over existing plus incoming entries. Unit 91 is DONE: accepted status distinguishes batch additions from resulting combined-inventory count; empty, rejected and cancelled outcomes report unchanged count; clear reports zero remaining. Unit 92 is DONE: repaired checker fidelity by removing an obsolete cancellation-copy assertion, extracting selection-handler source before its first use, and requiring each rendered row to display its own exact File.size; added one regression (92 methods, static count only). Checker/tests NOT RUN. Unit 93 is DONE: empty change is a true no-op and accepted re-selections append distinct entries. Unit 94 is DONE: accepted, rejected, empty, cancelled and cleared paths now have explicit picker-reset order checks; cancellation resets before feedback while preserving inventory; four lifecycle mutation regressions added (100 methods, static count only). Checker/tests NOT RUN. Next: Unit 95 — audit chooser focus restoration and keyboard continuity across accepted, rejected, cancelled and clear paths; source-only, no browser/device/CI. Slice 1 remains intake-only.
 
 ## Continuity: earlier architecture and evidence (Units 53–72)
 
@@ -33,9 +33,13 @@ No Python execution, file-content reads, upload, network, persistence, fake IDs/
 
 Unit 87 and Unit 88 source/checker/test and continuity commit SHAs are in CHECKPOINT.md. Static checker/tests remain NOT RUN; there has been no browser, keyboard, screen-reader, device, CI/Actions, deployment, Python or host validation.
 
-## Next unit — Unit 94
+## Completed unit — Unit 94
 
-Audit picker reset/reselection and empty-selection state transitions against the current source, checker and regression mutations. Verify successful/rejected/empty/cancelled/cleared paths reset the chooser at the intended point, preserve inventory on no-op/rejection/cancellation, and permit explicit re-selection as a distinct append. Keep Slice 1 metadata-only; source-only, no browser/device/CI execution.
+Audited accepted, rejected, empty, cancelled and cleared chooser transitions. Accepted selection renders and reports the appended batch before resetting; rejected selection resets before unchanged-inventory feedback and remains mutation-free; empty change reports, resets and returns before candidate construction/mutation/render; cancellation resets before reporting and remains inventory/render mutation-free; clear empties, resets, focuses the picker, renders empty state and reports zero. Explicit re-selection remains a distinct append. Four regression mutations cover cancellation reset absence/order and rejection reset absence/order (100 methods, static count only). Checker/tests NOT RUN.
+
+## Next unit — Unit 95
+
+Audit chooser focus restoration and keyboard continuity across accepted, rejected, cancelled and clear paths. Ensure no path leaves focus on a removed/disabled control, avoid unexpected focus movement after ordinary selection/rejection/cancellation, and retain the existing clear-to-picker focus behavior. Source-only, no browser/device/CI execution.
 
 ## Durable gates and safety boundaries
 

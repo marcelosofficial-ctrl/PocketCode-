@@ -65,3 +65,9 @@ Unit 92 corrected static-checker fidelity: removed a stale cancellation-copy che
 
 ### MSG 2026-12-06-93 | ChatGPT continuity record | Status: DONE
 Unit 93 made empty picker change events a true no-op: exact zero-addition/unchanged-count status, chooser reset, early return before candidate construction or inventory mutation/rendering. Checker now guards branch order/no-render and requires append-with-duplicates candidate construction. Repaired stale empty/cancellation regression mutations and added four focused regressions (96 methods, static count only). README aligned. Fixed literal backslash-n queue separator in START_HERE. NOT RUN: checker/tests/browser/device/CI/host. Issue #1 OPEN; seven criteria unchecked. Next Unit 94: audit picker reset/reselection and empty-selection state transitions; source-only.
+
+
+DONE: Unit 94 — picker reset/reselection and empty-selection state transitions.
+- Accepted/rejected/empty/cancelled/cleared paths have explicit chooser-reset order guards; cancellation resets before feedback and leaves inventory untouched. Rejected paths reset before unchanged-count feedback; accepted explicit re-selection remains append-without-deduplication.
+- Four regression mutations added (100 methods, static count only). Static checker/tests NOT RUN; no browser/device/CI validation.
+- Implementation commit: 81a07b19278177f3943731799b31f4f7c1574933. Next: Unit 95 — audit chooser focus restoration and keyboard continuity; source-only.

@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 93; next 94.
+Updated 2026-12-06; through Unit 94; next 95.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -39,4 +39,5 @@ Updated 2026-12-06; through Unit 93; next 94.
 91. [DONE] Audited append/repeat/empty/cancel/reject/clear status arithmetic. Accepted status separates batch additions from resulting inventory count; empty/rejected/cancelled outcomes report unchanged count; clear reports zero remaining. Five regressions added (91 methods, static count only); NOT RUN.
 92. [DONE] Corrected checker fidelity: removed stale cancellation-copy assertion that contradicted exact-count feedback; initialized selection-handler source before delta assertions; retained exact cancellation count/no-mutation guards; added exact per-entry File.size rendering guard and regression (92 methods, static count only); NOT RUN.
 93. [DONE] Empty change events now report the exact unchanged count, reset the picker and return before inventory mutation/rendering; checker guards no-op ordering and append-with-duplicates semantics. Repaired stale empty/cancel mutation tests and added four regressions (96 methods, static count only); NOT RUN.
-94. [NEXT] Audit picker reset/reselection and empty-selection state transitions against source/checker/tests; source-only, no browser/device/CI.
+94. [DONE] Audited picker reset/reselection and empty-selection transitions: accepted, rejected, empty, cancelled and cleared paths reset the chooser in their defined order; cancellation resets before feedback without inventory mutation; four lifecycle mutation regressions (100 methods, static count only); NOT RUN.
+95. [NEXT] Audit chooser focus restoration and keyboard continuity across accepted, rejected, cancelled and clear paths; source-only, no browser/device/CI.
