@@ -101,7 +101,8 @@ Updated 2026-12-05; Units 21–67 done; next 68.
 62. [DONE] T8 baseline/spec cross-checked; historical wording and active blob prefixes corrected; pins unchanged; bytes NOT CAPTURED; golden BLOCKED; NOT RUN.
 63. [DONE] Active T8 formatter/test delta audited. Optional manifest line changes format-1 bytes; compatibility unresolved pending owner target; no execution/golden capture.
 64. [DONE] Cross-checked additive format-1 field across owner packet, decision register and conformance inventory; clarified active line, preserving D-INT-04/T7/T8 gates; source-only, NOT RUN.
-65. [DONE] Audited active formatter digest-validation branches against report tests and T8 spec; only valid lowercase, absent-key and one malformed-string examples are tested; other explicit edge classes remain untested. Source-only, NOT RUN.
-66. [DONE] Reconciled digest edge-class coverage across inventory and matrix; source-only, gates unchanged.
-67. [DONE] Owner packet/register digest coverage reconciled; gates unchanged.
-68. [TODO] Audit T8 digest claims; separate tests, source and golden-byte evidence.
+65. [DONE] Audited formatter digest branches vs tests/spec; three examples asserted, other edge classes untested. Source-only.
+66. [DONE] Reconciled digest edge coverage in inventory/matrix; gates unchanged.
+67. [DONE] Reconciled owner packet/register digest coverage; gates unchanged.
+68. [DONE] Separated T8 digest test assertions, formatter behavior and golden-byte evidence; source-only, NOT RUN.
+69. [TODO] Compare remaining active format-1 formatter behavior with historical pinned source; classify deltas without rendering bytes.
