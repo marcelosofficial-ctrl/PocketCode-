@@ -16,6 +16,6 @@ $0 only. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 
 
 Unit 77 implementation/documentation commit: 4751ad01b5f159e8c1b4c1a007f9326661596887
 Static-checker assertion correction commit: 79c49acfda9841c6c8b19da404fd532a933d6a93
-Verified final branch HEAD: pending final checkpoint commit.
+Final continuity update follows the two source commits above; fetch live branch HEAD on resume.
 
 Next: Unit 78 — source-level usability and accessibility review. No Python/browser/device/CI/deploy action or later-slice authorization.
