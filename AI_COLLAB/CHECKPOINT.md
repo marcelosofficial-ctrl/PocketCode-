@@ -79,7 +79,7 @@ Final Unit 94 verification pin (source commit 81a07b19278177f3943731799b31f4f7c1
 DONE: Unit 95 — keyboard focus continuity.
 - Selection, rejection and cancellation handlers do not forcibly focus/blur the picker, editor or Clear control; chooser outcomes retain native focus return behavior. This native behavior remains unverified without browser/device testing.
 - Clear: empty inventory → reset picker value → focus still-enabled picker exactly once → rerender (which disables Clear) → status feedback.
-- Checker rejects focus-stealing selection/rejection/cancellation handlers and any autofocus/tabindex override, preserving native DOM keyboard order. Five mutation regressions: focus-steal in selection, rejection, cancellation; Clear focus after rerender; negative tabindex. 105 methods by static count only. Checker/tests NOT RUN.
+- Checker rejects focus-stealing selection/rejection/cancellation handlers and any autofocus/tabindex override, preserving native DOM keyboard order. Six mutation regressions: focus-steal in selection, rejection, cancellation, unrelated-control focus; Clear focus after rerender; negative tabindex. 106 methods by static count only. Checker/tests NOT RUN.
 - Source implementation commit: 649a2e3eb486d4c14899cb1e28afb48bf0ab81f8. Next: Unit 96 — audit selection status announcements and focus behavior with live-region semantics; source-only.
 
 

@@ -283,6 +283,11 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("Selection outcomes must not forcibly redirect" in error for error in module.check_html(html)))
 
+    def test_rejects_focus_steal_to_unrelated_control(self):
+        html = VALID.replace('    picker.value = "";\n  });\n  picker.addEventListener("cancel"', '    picker.value = "";\n    document.getElementById("sampleReport").focus();\n  });\n  picker.addEventListener("cancel"')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Selection outcomes must not forcibly redirect" in error for error in module.check_html(html)))
+
     def test_rejects_focus_steal_from_rejection_handler(self):
         html = VALID.replace('  function rejectSelection(message) {\n    picker.value = "";', '  function rejectSelection(message) {\n    picker.value = "";\n    editor.focus();')
         self.assertNotEqual(html, VALID)

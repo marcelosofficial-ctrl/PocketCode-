@@ -53,7 +53,7 @@ Audit chooser focus restoration and keyboard continuity across accepted, rejecte
 
 ## Completed unit — Unit 95
 
-Audited keyboard focus continuity. Accepted/empty selection, rejection and cancellation paths do not call focus/blur on the picker, editor or Clear control; they rely on native chooser focus return, which is not verified by static inspection. Clear empties inventory, resets picker value, focuses the enabled picker exactly once, then rerenders and disables Clear. Checker rejects focus-stealing handlers and all autofocus/tabindex overrides, preserving natural DOM order. Five mutation regressions added: focus-steal in selection, rejection, cancellation, Clear focus after rerender, and negative tabindex override. 105 test methods by static count only. Checker/tests NOT RUN; browser/device/keyboard/screen-reader validation NOT RUN.
+Audited keyboard focus continuity. Accepted/empty selection, rejection and cancellation paths do not call focus/blur on the picker, editor or Clear control; they rely on native chooser focus return, which is not verified by static inspection. Clear empties inventory, resets picker value, focuses the enabled picker exactly once, then rerenders and disables Clear. Checker rejects focus-stealing handlers and all autofocus/tabindex overrides, preserving natural DOM order. Six mutation regressions added: focus-steal in selection, rejection, cancellation, Clear focus after rerender, and negative tabindex override; unrelated-control focus-steal mutation also covered. 106 test methods by static count only. Checker/tests NOT RUN; browser/device/keyboard/screen-reader validation NOT RUN.
 
 ## Next unit — Unit 96
 

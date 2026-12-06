@@ -201,7 +201,7 @@ def check_html(html: str) -> list[str]:
     for handler_name, handler_code in focus_sensitive_handlers:
         if not handler_code:
             errors.append(handler_name + " handler is missing; keyboard focus continuity cannot be checked")
-        elif re.search(r'\b(?:picker|clearButton|editor)\.(?:focus|blur)\s*\(', handler_code):
+        elif re.search(r'\b(?:focus|blur)\s*\(', handler_code):
             errors.append(handler_name + " outcomes must not forcibly redirect keyboard focus from the file picker")
     selection_code = selection_handler.group(1) if selection_handler else ""
     empty_start = selection_code.find("if (incoming.length === 0) {")
