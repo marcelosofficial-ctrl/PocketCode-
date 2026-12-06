@@ -35,4 +35,4 @@ python scripts/check_mobile_prototype.py
 python -m unittest scripts.test_check_mobile_prototype -v
 ```
 
-These checks inspect HTML/source structure only. They do not execute JavaScript, validate browser behavior, prove accessibility with assistive technology, or execute submitted Python. iOS/Android and screen-reader validation remain **NOT RUN**.
+The regression suite reads the actual `prototypes/mobile-runner/index.html` as its fixture and mutates source snippets to test checker failures. Checks inspect HTML/source text only; they do not parse the DOM, execute JavaScript, validate browser behavior, prove accessibility with assistive technology, or execute submitted Python. The checker is a regression guard, not a security boundary. iOS/Android and screen-reader validation remain **NOT RUN**.

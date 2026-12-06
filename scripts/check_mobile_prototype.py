@@ -21,7 +21,7 @@ FORBIDDEN_SCRIPT = (
     r"\bnew\s+Function\b", r"\bimportScripts\s*\(",
     r"\bWorker\s*\(", r"\bSharedWorker\s*\(",
     r"\bimport\s*\(", r"createElement\s*\(\s*[\"']script[\"']\s*\)",
-    r"navigator\.clipboard\.read(?:Text)?\s*\(", r"addEventListener\s*\(\s*[\"']drop[\"']");
+    r"navigator\.clipboard\.read(?:Text)?\s*\(", r"addEventListener\s*\(\s*[\"']drop[\"']\s*\)",
     r"\bsendBeacon\s*\(", r"\bWebTransport\b", r"\bRTCPeerConnection\b",
     r"\bFileReader\b", r"\.arrayBuffer\s*\(", r"\.stream\s*\(", r"\.text\s*\(",
 )

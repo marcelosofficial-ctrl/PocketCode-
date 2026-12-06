@@ -60,7 +60,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_rejects_external_assets(self):
         errors = module.check_html(VALID.replace("<script>", '<script src="https://example.invalid/app.js">'))
-        self.assertTrue(any("External network" in error for error in errors))
+        self.assertTrue(any("External script loading" in error for error in errors))
 
     def test_rejects_missing_copy_fallback(self):
         errors = module.check_html(VALID.replace("sample.select();", "console.log('copy');"))
@@ -99,7 +99,10 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("named, politely announced list" in error for error in module.check_html(html)))
 
     def test_rejects_typing_that_updates_shared_live_status(self):
-        html = VALID.replace('updateSourceCount(); });', 'updateSourceCount(); status.textContent = "Draft edited"; });')
+        html = VALID.replace('''    updateSourceCount();
+  });''', '''    updateSourceCount();
+    status.textContent = "Draft edited";
+  });''')
         self.assertTrue(any("without spamming" in error for error in module.check_html(html)))
 
     def test_rejects_missing_narrow_screen_layout(self):
