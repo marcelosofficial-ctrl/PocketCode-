@@ -6,6 +6,8 @@ Starting HEAD: bfb1156ae6efefcf77ca188bcd77a3f0e266ea32
 Implementation commit: c0d17bd412544d7a5e4a914f829de71a0adfaeba
 Fixture-contract correction: c4679b7e44e4cda0876d19ae086ac4bca61c1005
 Final continuity commit follows these source commits.
+Queue detail-preservation commit: ef3521d7055b8cab7511109beec8189708547a1d.
+This checkpoint update is the final Unit 78 continuity commit.
 
 Changed:
 - prototypes/mobile-runner/index.html: removed shared live-status writes on each editor keystroke; character counter still updates. Added concise source/session instructions, named polite file-list semantics and list-item roles for empty and populated states.
