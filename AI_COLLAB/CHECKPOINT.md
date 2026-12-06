@@ -43,7 +43,7 @@ Starting HEAD: 58b8feb244d7fa6bd9c1cf6cad5fc08ad2fc6a85
 - Checker requires status → picker reset → return order, forbids mutation/render in the empty branch, and pins candidates to [...selected, ...additions] so explicit re-selection remains a distinct entry.
 - Repaired stale empty-selection feedback/count and cancellation mutation tests; added four mutation regressions (96 methods, static count only). README updated.
 - Fixed literal backslash-n between Units 92/93 in START_HERE_AI.md.
-Implementation and docs commits: pending final branch pin.
+Implementation and docs commit: a4a51032d0f842f1328c999b3596679777ce91cf.
 
 NOT RUN for Units 86–93: static checker/tests, browser, keyboard, screen-reader, device, CI/Actions, deployment, Python execution and host validation. Test-method figures are static counts only.
 Issue #1 remains OPEN with seven unchecked criteria. Slice 1 remains metadata-only; Run disabled. No runtime/provider/storage/transport/host choice, spend, upload, persistence, network or execution. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden acceptance BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.

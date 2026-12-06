@@ -33,7 +33,7 @@ No Python execution, file-content reads, upload, network, persistence, fake IDs/
 
 Unit 87 and Unit 88 source/checker/test and continuity commit SHAs are in CHECKPOINT.md. Static checker/tests remain NOT RUN; there has been no browser, keyboard, screen-reader, device, CI/Actions, deployment, Python or host validation.
 
-## Next unit — Unit 93
+## Next unit — Unit 94
 
 Audit picker reset/reselection and empty-selection state transitions against the current source, checker and regression mutations. Verify successful/rejected/empty/cancelled/cleared paths reset the chooser at the intended point, preserve inventory on no-op/rejection/cancellation, and permit explicit re-selection as a distinct append. Keep Slice 1 metadata-only; source-only, no browser/device/CI execution.
 
