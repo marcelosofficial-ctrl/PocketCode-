@@ -14,7 +14,8 @@ Review found no need for runtime, host, provider, framework, API, storage or tra
 
 $0 only. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
 
-Unit 77 source/documentation commit: pending final commit.
-Verified final branch HEAD: pending final verification.
+Unit 77 implementation/documentation commit: 4751ad01b5f159e8c1b4c1a007f9326661596887
+Static-checker assertion correction commit: 79c49acfda9841c6c8b19da404fd532a933d6a93
+Verified final branch HEAD: pending final checkpoint commit.
 
 Next: Unit 78 — source-level usability and accessibility review. No Python/browser/device/CI/deploy action or later-slice authorization.
