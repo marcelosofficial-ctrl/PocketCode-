@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–105 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 105 constrained file-selection, inventory-render, Clear, rejection and cancellation scopes to metadata-only operation, isolated from draft/sample state and aliases. File objects are limited to name/size, including indexed collection entries and recognized local aliases; content reads, MIME inspection, uploads and persistence remain forbidden. Ten mutation regressions; 182 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e and bf899c3eb5a6c400db98ac74414611aef9098501. Next Unit 106: audit inventory state provenance and mutation authority.
+Units 90–105 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 105 constrained file-selection, inventory-render, Clear, rejection and cancellation scopes to metadata-only operation, isolated from draft/sample state and aliases. File objects are limited to name/size, including indexed collection entries and recognized local aliases; content reads, MIME inspection, uploads and persistence remain forbidden. Ten mutation regressions; 182 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e, bf899c3eb5a6c400db98ac74414611aef9098501 and 179dd4de0d3b29c068ef5e714c3cd44cf10259d3. Next Unit 106: audit inventory state provenance and mutation authority.
 
 ## Slice 1 — approved scope and behavior
 
@@ -32,21 +32,10 @@ T7/T8 reconciled manifest→receipt→report propagation, publication payload id
 - Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13 exactly. PR #2/#3/#4 remain untouched.
 - Static source assertions are not browser, runtime, accessibility or security proof. No CI/test/device/host/deployment/security-proof claim without exact evidence.
 
-## Unit 97 evidence
+## Units 97–98 evidence summary
 
-- Checker requires the inventory renderer to replace stale children before rendering either state; empty placeholder and populated rows are explicit list items; row filename and exact size remain exposed text; list heading remains visible; and Clear disabled state derives from the final inventory after either branch.
-- Six mutation regressions reject stale children, hidden/semantically incorrect empty and populated items, missing size text, incorrect Clear disabled state and loss of the visible list heading.
-- Test method count: 117 (static count only). Checker/tests NOT RUN. Browser/keyboard/screen-reader/device/CI NOT RUN.
-- Implementation commit: 43e721326a61195fef6390f3ec673101eba8f6bb. Next Unit 98 as above.
-
-
-## Unit 98 evidence
-
-- Checker requires exactly one clearButton.disabled assignment, inside renderFiles, derived from selected.length === 0 after either list branch. Direct writes from handlers or derivation from incoming/candidate data are rejected.
-- Accepted append/repeat feedback reports both the batch delta and resulting combined inventory count. Empty, rejection and cancellation feedback read the unchanged count from the preserved selected inventory; no rejected candidate count or hardcoded count may substitute.
-- Clear transition remains: empty inventory → reset picker → focus enabled picker → render empty list and disabled Clear → announce zero remaining.
-- Six mutation regressions added. Test method count: 123 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN.
-- Source implementation unchanged; checker/test commit records Unit 98. Next Unit 99 as above.
+- Inventory rendering replaces stale children and exposes empty/populated rows as named list items with sanitized filenames and exact byte sizes. Clear disabled state derives only from committed inventory.
+- Accepted feedback reports batch delta and resulting count; empty/rejected/cancelled outcomes report unchanged count; Clear renders zero before announcing. Six regressions per unit; counts are static only. Checker/tests/browser/device/CI NOT RUN. See START_HERE and CHECKPOINT for commit history.
 
 
 ## Unit 99 evidence
@@ -94,3 +83,11 @@ T7/T8 reconciled manifest→receipt→report propagation, publication payload id
 - Checker now rejects draft input mutations to selected inventory, generic sample or picker; counter writes to task status or inventory; code-point rather than code-unit length; programmatic editor replacement; additional draft reads via clipboard; direct DOM lookup and local editor alias access.
 - Ten mutation regressions added. Test method count: 160 in the main prototype suite + 12 handoff suite = 172 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Existing global no-persistence guard and session-discard disclosure remain; no HTML change.
 - Source/test commits: 8f304d1cbe7b82b3f63f9e69112d3ed663f8d7ea and 09abfaa1df1d1f66498c55edb6e08b884725811b.
+
+
+## Unit 105 evidence
+
+- HTML unchanged. Checker isolates file-selection, inventory-render, Clear, rejection and cancellation scopes from the editable draft and generic sample, including direct DOM lookups and recognized editor/sample aliases.
+- File objects are restricted to original `name` and exact `size` metadata. MIME-property inspection is rejected for direct File references, indexed incoming/inventory entries and recognized local file aliases. Existing global guards continue to reject FileReader, text/arrayBuffer/stream reads, network/upload paths and browser persistence. Page-session disclosure and selection bounds/atomicity/reselection behavior remain.
+- Ten mutation regressions added. Main test module: 170 methods; handoff module: 12; combined 182 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN.
+- Source/test commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e, bf899c3eb5a6c400db98ac74414611aef9098501 and 179dd4de0d3b29c068ef5e714c3cd44cf10259d3. Next Unit 106: audit inventory state provenance across rendering and selection transitions; only explicit picker selection may mutate selected metadata.
