@@ -95,8 +95,8 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("inclusive" in error for error in module.check_html(html)))
 
     def test_rejects_inventory_without_named_live_list_semantics(self):
-        html = VALID.replace('role="list" aria-labelledby="filesHeading" aria-live="polite"', 'aria-live="polite"')
-        self.assertTrue(any("named, politely announced list" in error for error in module.check_html(html)))
+        html = VALID.replace('role="list" aria-labelledby="filesHeading"', 'role="list"')
+        self.assertTrue(any("named semantic list" in error for error in module.check_html(html)))
 
     def test_rejects_typing_that_updates_shared_live_status(self):
         html = VALID.replace('''    updateSourceCount();
@@ -194,6 +194,34 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace('Select and copy the illustrative sample text.', 'Text selected.')
         self.assertTrue(any("Select-text action must announce" in error for error in module.check_html(html)))
 
+
+    def test_accepts_associated_label_as_editor_accessible_name(self):
+        self.assertEqual(module.check_html(VALID), [])
+
+    def test_rejects_textarea_without_label_or_aria_label(self):
+        html = re.sub(r'<label class="hint" for="sourceEditor">.*?</label>', '', VALID, count=1)
+        html = html.replace('id="sourceEditor" aria-describedby=', 'id="sourceEditor" aria-label="" aria-describedby=')
+        self.assertTrue(any("accessible name" in error for error in module.check_html(html)))
+
+    def test_requires_source_counter_to_be_associated_with_editor(self):
+        html = VALID.replace('aria-describedby="sourceHelp sourceCount"', 'aria-describedby="sourceHelp"')
+        self.assertTrue(any("session-limit instructions" in error for error in module.check_html(html)))
+
+    def test_requires_picker_selection_explanation_and_rules(self):
+        html = VALID.replace('aria-describedby="filePickerHelp fileRules"', 'aria-describedby="fileRules"')
+        self.assertTrue(any("selection explanation" in error for error in module.check_html(html)))
+
+    def test_distinguishes_accept_filter_from_validation(self):
+        html = VALID.replace("Chooser filter: .txt and .csv (not content validation).", "Allowed: .txt and .csv.")
+        self.assertTrue(any("filter must be distinguished" in error for error in module.check_html(html)))
+
+    def test_clear_returns_focus_before_disabling_itself(self):
+        html = VALID.replace('picker.focus();\n    renderFiles();', 'renderFiles();\n    picker.focus();')
+        self.assertTrue(any("move focus to the file picker" in error for error in module.check_html(html)))
+
+    def test_rejects_positive_tabindex_or_autofocus(self):
+        html = VALID.replace('<textarea class="editor"', '<textarea autofocus tabindex="2" class="editor"')
+        self.assertTrue(any("natural DOM keyboard order" in error for error in module.check_html(html)))
 
 if __name__ == "__main__":
     unittest.main()

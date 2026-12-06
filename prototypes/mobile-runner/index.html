@@ -21,7 +21,7 @@
 <div class="section-title"><h2 id="sourceHeading">1. Python source</h2><span class="hint">Type or paste explicitly</span></div>
 <label class="hint" for="sourceEditor">Task source code</label>
 <p class="hint" id="sourceHelp">Type or paste Python source. Maximum 65,536 UTF-16 code units (some emoji count as two). This draft stays in the current page session.</p>
-<textarea class="editor" id="sourceEditor" aria-describedby="sourceHelp" spellcheck="false" maxlength="65536" autocapitalize="off" autocomplete="off" autocorrect="off">from pathlib import Path
+<textarea class="editor" id="sourceEditor" aria-describedby="sourceHelp sourceCount" spellcheck="false" maxlength="65536" autocapitalize="off" autocomplete="off" autocorrect="off">from pathlib import Path
 import csv
 
 input_path = Path("items.csv")
@@ -33,9 +33,9 @@ print(f"Loaded {len(rows)} rows")
 <div class="counter"><span>Source draft · current page only</span><span id="sourceCount">0 / 65,536 code units</span></div>
 <section class="filebox" aria-labelledby="filesHeading">
 <div class="section-title"><h2 id="filesHeading">2. Input files</h2><span class="hint">Optional · selected by you</span></div>
-<p>Choose plain-text or CSV files for this draft’s inventory. Only the filename and size are shown; file contents are not read or uploaded.</p>
-<div class="file-actions"><label class="hint" for="filePicker">Choose text or CSV files</label><input class="file-input" id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple aria-describedby="fileRules"><button class="btn secondary" id="clearFiles" type="button" disabled>Clear selection</button></div>
-<p id="fileRules">Allowed: .txt and .csv · Maximum 256 KiB per file · Maximum 5 files · 1 MiB total</p>
+<p id="filePickerHelp">Choose plain-text or CSV files for this draft’s inventory. Only filenames and sizes are shown; contents are not read or uploaded.</p>
+<div class="file-actions"><label class="hint" for="filePicker">Choose text or CSV files</label><input class="file-input" id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple aria-describedby="filePickerHelp fileRules"><button class="btn secondary" id="clearFiles" type="button" disabled>Clear selection</button></div>
+<p id="fileRules">Chooser filter: .txt and .csv (not content validation). Filename extensions are checked after selection; MIME labels and file contents are not inspected. Maximum 256 KiB per file · Maximum 5 files · 1 MiB total.</p>
 <div class="file-list" id="fileList" role="list" aria-labelledby="filesHeading"><div class="empty">No files selected.</div></div>
 </section>
 <div class="runrow"><button class="btn primary" id="runButton" type="button" disabled aria-describedby="runExplanation">Run task</button><span class="run-note" id="runExplanation">Unavailable — no execution service is connected.</span></div>
@@ -146,6 +146,7 @@ Please review the task requirements and suggest improvements. Do not infer that 
   clearButton.addEventListener("click", () => {
     selected.splice(0, selected.length);
     picker.value = "";
+    picker.focus();
     renderFiles();
     status.textContent = "Selected-file inventory cleared.";
   });

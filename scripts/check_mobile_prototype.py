@@ -12,7 +12,7 @@ HTML_PATH = Path("prototypes/mobile-runner/index.html")
 REQUIRED_IDS = {
     "sourceEditor", "filePicker", "fileList", "clearFiles", "runButton",
     "runExplanation", "status", "sampleReport", "copySample", "selectSample",
-    "sourceHelp", "filesHeading", "fileRules", "copyStatus",
+    "sourceHelp", "sourceCount", "filePickerHelp", "filesHeading", "fileRules", "copyStatus",
 }
 FORBIDDEN_SCRIPT = (
     r"\bfetch\s*\(", r"\bXMLHttpRequest\b", r"\bWebSocket\b",
@@ -39,7 +39,7 @@ def check_html(html: str) -> list[str]:
 
     if not re.search(r'<meta\s+name=["\']viewport["\']', html, re.I):
         errors.append("Responsive viewport metadata is missing")
-    if not re.search(r'<p\b(?=[^>]*\bid=["\']sourceHelp["\'])', html, re.I) or not re.search(r'<textarea\b(?=[^>]*\bid=["\']sourceEditor["\'])(?=[^>]*\baria-describedby=["\']sourceHelp["\'])', html, re.I):
+    if not re.search(r'<p\b(?=[^>]*\bid=["\']sourceHelp["\'])', html, re.I) or not re.search(r'<textarea\b(?=[^>]*\bid=["\']sourceEditor["\'])(?=[^>]*\baria-describedby=["\'][^"\']*sourceHelp[^"\']*sourceCount[^"\']*["\'])', html, re.I):
         errors.append("Source editor must expose concise input and session-limit instructions")
     file_list = re.search(r'<div\b(?=[^>]*\bid=["\']fileList["\'])([^>]*)>', html, re.I)
     if not file_list or not re.search(r'\brole=["\']list["\']', file_list.group(1)) or not re.search(r'\baria-labelledby=["\']filesHeading["\']', file_list.group(1)):
@@ -66,8 +66,8 @@ def check_html(html: str) -> list[str]:
     for target_id in ("sourceHelp", "filesHeading", "fileRules", "runExplanation", "copyStatus"):
         if target_id not in ids:
             errors.append("Missing referenced accessibility/help target: " + target_id)
-    if not re.search(r'<input\b(?=[^>]*\bid=["\']filePicker["\'])(?=[^>]*\baria-describedby=["\']fileRules["\'])', html, re.I):
-        errors.append("File picker must reference its format/size instructions")
+    if not re.search(r'<input\b(?=[^>]*\bid=["\']filePicker["\'])(?=[^>]*\baria-describedby=["\'][^"\']*filePickerHelp[^"\']*fileRules[^"\']*["\'])', html, re.I) or not re.search(r'<p\b(?=[^>]*\bid=["\']filePickerHelp["\'])', html, re.I):
+        errors.append("File picker must reference both the selection explanation and format/size instructions")
     if not re.search(r'<button\b(?=[^>]*\bid=["\']runButton["\'])(?=[^>]*\baria-describedby=["\']runExplanation["\'])', html, re.I):
         errors.append("Disabled Run control must reference its unavailable explanation")
     if not re.search(r'<textarea\b(?=[^>]*\bid=["\']sampleReport["\'])(?=[^>]*\breadonly\b)', html, re.I):
@@ -105,11 +105,21 @@ def check_html(html: str) -> list[str]:
         errors.append("Downloadable output artifact control is not allowed")
     if re.search(r'<button\b[^>]*>\s*Run\s*</button>', html, re.I):
         errors.append("An enabled-looking Run control is not allowed")
+    if re.search(r'\b(?:autofocus|tabindex=["\'][1-9])', html, re.I):
+        errors.append("Controls must retain natural DOM keyboard order without autofocus or positive tabindex")
+    clear_handler = re.search(r'clearButton.addEventListener\("click",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
+    if not clear_handler or clear_handler.group(1).find("picker.focus();") < 0 or clear_handler.group(1).find("picker.focus();") > clear_handler.group(1).find("renderFiles();"):
+        errors.append("Clear action must move focus to the file picker before disabling the Clear control")
+    if "Chooser filter:" not in html or "not content validation" not in html or "Filename extensions are checked after selection" not in html:
+        errors.append("File chooser filter must be distinguished from post-selection extension validation")
     if not re.search(r'role=["\']status["\']', html, re.I):
         errors.append("Accessible status feedback is missing")
     for textarea in re.findall(r"<textarea\b([^>]*)>", html, re.I):
-        if not re.search(r'\baria-label=["\']', textarea, re.I):
-            errors.append("Textarea is missing an accessible label")
+        textarea_id = re.search(r'\bid=["\']([^"\']+)["\']', textarea, re.I)
+        has_aria_label = re.search(r'\baria-label=["\']\S[^"\']*["\']', textarea, re.I)
+        has_for_label = bool(textarea_id and re.search(r'<label\b(?=[^>]*\bfor=["\']' + re.escape(textarea_id.group(1)) + r'["\'])[^>]*>\s*\S.*?</label>', html, re.I | re.S))
+        if not has_aria_label and not has_for_label:
+            errors.append("Textarea is missing an accessible name from a label or aria-label")
     if "Source: Not included in this illustrative sample" not in html:
         errors.append("Illustrative handoff must not imply it includes the live draft")
     if "extensionOK = /\\.(txt|csv)$/i.test(file.name)" not in inline_script:
