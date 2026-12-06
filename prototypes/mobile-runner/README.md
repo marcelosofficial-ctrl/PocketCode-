@@ -1,19 +1,28 @@
-# Mobile Runner Prototype Preview
+# PocketCode mobile task-intake preview
 
-This is a static, interactive **simulation-only** prototype. It does not execute Python, import files, create artifacts, select a runtime, or call a provider.
+A dependency-free, static, phone-first draft workspace. It demonstrates explicit source entry and a user-selected input-file inventory while keeping the execution boundary honest.
 
-The example now represents the frozen CSV-to-JSON comparison task from [the fixed-task worksheet](../../AI_COLLAB/PRODUCT_FIXED_TASK_COMPARISON_WORKSHEET_20261028.md):
-- canonical `main.py` source shown unchanged;
-- success and malformed-header `items.csv` fixtures;
-- fixture expectations for `summary.json`, stdout and stderr;
-- explicit job, runtime, duration, cleanup, artifact-release and evidence-provenance states;
-- copyable example report and debugging prompt with selectable-text fallback.
+## Included
 
-The two scenario buttons switch between **expected examples**. They are not Run controls. No sample output is offered as a downloadable artifact.
+- Editable Python source (type or paste only; maximum 65,536 characters).
+- Explicit multi-file selection for `.txt` and `.csv` files.
+- Visible limits: 256 KiB per file, five files maximum, 1 MiB combined.
+- Filename and byte-size inventory; file contents are not read.
+- Clear-selection action and visible validation/rejection feedback.
+- Run is permanently disabled and labelled unavailable.
+- Selectable/copyable illustrative handoff, explicitly not tied to the current draft.
+
+## Deliberate boundaries
+
+This preview does not execute Python, inspect file contents, upload files, make network requests, persist drafts, create job or execution IDs, produce output artifacts, or claim a real run. Draft source and selected-file metadata exist only in the current page session. Reloading discards them.
+
+The file chooser is an explicit user action. There is no clipboard polling, drag/drop capture, background file access, or automatic import. The file list displays metadata only; it does not read file bytes.
+
+No runtime, provider, framework, API, storage engine, host, or execution transport is selected. No deployment or Actions run is part of this slice.
 
 ## Preview
 
-Open `index.html` directly in a browser. The page has no external dependencies.
+Open `index.html` directly in a modern browser. No external assets or dependencies are required.
 
 ## Static checks
 
@@ -24,11 +33,4 @@ python scripts/check_mobile_prototype.py
 python -m unittest scripts.test_check_mobile_prototype -v
 ```
 
-These checks inspect source structure only. They do not execute browser JavaScript, verify clipboard behavior, test screen readers, or execute the submitted Python fixture. Real iOS/Android interaction and accessibility remain NOT RUN.
-
-## Review questions
-
-1. Is it clear that the buttons switch examples rather than run code?
-2. Can a reader distinguish fixture expectations from observations?
-3. Are stdout, stderr, artifact, cleanup and release states understandable?
-4. Can the report be selected and copied when clipboard access is unavailable?
+These checks inspect HTML/source structure only. They do not execute JavaScript, validate browser behavior, prove accessibility with assistive technology, or execute submitted Python. iOS/Android and screen-reader validation remain **NOT RUN**.

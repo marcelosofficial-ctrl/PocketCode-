@@ -3,219 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101318">
-<title>PocketCode | Task receipt concept</title>
+<meta name="theme-color" content="#101827">
+<title>PocketCode — Task workspace preview</title>
 <style>
-:root{color-scheme:dark;--bg:#101318;--panel:#181d25;--panel2:#202733;--line:#303946;--text:#f3f5f7;--muted:#a0aaba;--green:#9be7bd;--blue:#9bc7ff;--red:#ffaaa8;--yellow:#f3d58a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.shell{max-width:780px;margin:auto;padding:0 16px 36px}.demo-banner{margin:0 -16px 18px;padding:11px 16px;background:#493b18;color:#ffe9a9;font-size:12px;font-weight:800;text-align:center}.topbar{display:flex;justify-content:space-between;align-items:center;padding:7px 0 20px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}.logo{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:var(--green);color:#102018}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);font-size:12px}.intro h1{font-size:clamp(27px,7vw,38px);line-height:1.12;letter-spacing:-.04em;margin:0 0 8px}.intro p{margin:0 0 18px;color:var(--muted)}.workspace{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}.workspace-head{padding:14px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.workspace-title{font-weight:750}.subtle{font-size:12px;color:var(--muted)}.state{font-size:11px;color:var(--yellow);font-weight:800;letter-spacing:.03em;text-align:right}.tabs{display:flex;gap:6px;padding:10px 12px 0}.tab{border:1px solid transparent;border-radius:9px;padding:8px 12px;background:transparent;color:var(--muted);font-size:13px}.tab[aria-selected=true]{background:var(--panel2);border-color:var(--line);color:var(--text)}.panel{padding:12px}.code,.csv,.json,.stream{margin:0;border:1px solid var(--line);border-radius:11px;background:#0c1015;color:#d9e5f6;padding:13px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:430px}.csv,.json{max-height:none}.panel[hidden]{display:none}.actions{display:flex;flex-wrap:wrap;gap:9px;padding:0 12px 14px}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--panel2);color:var(--text);font-weight:650}.btn.primary{border-color:var(--green);background:var(--green);color:#102018}.btn:active{transform:translateY(1px)}.section{padding:15px 14px;border-top:1px solid var(--line)}.section h2{font-size:14px;margin:0 0 10px}.badge{display:inline-block;border-radius:6px;padding:4px 8px;background:#493b18;color:var(--yellow);font-size:11px;font-weight:850;letter-spacing:.03em}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field{border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}.field span{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.field strong{font-size:13px;overflow-wrap:anywhere}.stream-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stream-card{min-width:0}.stream-card h3{font-size:12px;margin:0 0 5px}.stream-card .subtle{margin-bottom:6px}.stream{min-height:58px;max-height:190px}.artifact{border:1px solid var(--line);border-radius:10px;padding:11px;margin-top:10px}.artifact h3{font-size:13px;margin:0 0 5px}.artifact p{font-size:12px;color:var(--muted);margin:0 0 8px}.handoff{display:grid;gap:9px}.fallback{width:100%;min-height:170px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#0c1015;color:#d9e5f6;padding:12px;font:12px/1.55 ui-monospace,monospace}.notice{font-size:12px;color:var(--muted);margin:9px 0 0}.toast{min-height:20px;margin-top:8px;color:var(--yellow);font-size:12px}.below{margin:20px 2px 0;color:var(--muted);font-size:13px}.below h2{color:var(--text);font-size:15px}.below ul{padding-left:19px}.below li+li{margin-top:5px}@media(max-width:480px){.fields{grid-template-columns:1fr 1fr}.stream-grid{grid-template-columns:1fr}.workspace-head{align-items:flex-start}.state{max-width:125px}}
+:root{color-scheme:dark;--bg:#0b1220;--surface:#121d2d;--surface2:#19273a;--line:#2b3c52;--ink:#f3f7fc;--muted:#a7b6c9;--mint:#a6f0cf;--blue:#a9cfff;--amber:#f4d38a;--red:#ffaaa8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1c3551 0,transparent 48%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,textarea,input{font:inherit}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button{cursor:pointer}.wrap{max-width:860px;margin:auto;padding:0 18px 44px}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--mint);color:#10251e;font-weight:900}.tag{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-size:12px}.eyebrow{color:var(--mint);font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.06;letter-spacing:-.045em;margin:8px 0 12px;max-width:650px}.hero p{color:var(--muted);max-width:650px;margin:0 0 22px}.boundary{display:flex;gap:11px;align-items:flex-start;padding:13px 15px;border:1px solid #6a552b;background:#302719;border-radius:13px;margin:0 0 18px}.boundary strong{display:block;color:var(--amber);font-size:13px}.boundary p{margin:3px 0 0;color:#e6d6b5;font-size:12px}.card{border:1px solid var(--line);background:linear-gradient(160deg,#152235,var(--surface) 40%);border-radius:20px;overflow:hidden;box-shadow:0 20px 70px #0003}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 18px;border-bottom:1px solid var(--line)}.cardhead strong{display:block;font-size:15px}.muted{color:var(--muted);font-size:12px}.draft{padding:17px 18px 20px}.section-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:9px}.section-title h2,.subhead{font-size:14px;margin:0;font-weight:750}.hint{font-size:11px;color:var(--muted)}.editor{display:block;width:100%;min-height:230px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#09111d;color:#e1ecfa;padding:14px;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4}.counter{display:flex;justify-content:space-between;gap:10px;margin-top:7px;color:var(--muted);font-size:11px}.filebox{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#0e1928}.filebox p{margin:5px 0 12px;color:var(--muted);font-size:12px}.file-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.file-input{max-width:100%;font-size:12px;color:var(--muted)}.file-list{margin-top:12px}.file-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);font-size:12px}.file-name{min-width:0;overflow-wrap:anywhere;font-weight:700}.file-size{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}.empty{color:var(--muted);font-size:12px;padding:8px 2px}.btn{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--surface2);color:var(--ink);font-weight:700;font-size:13px}.btn.secondary{background:transparent}.btn:disabled{cursor:not-allowed;opacity:.48}.btn.primary{background:var(--mint);border-color:var(--mint);color:#10251e}.runrow{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}.runrow .btn{min-width:130px}.run-note{color:var(--amber);font-size:12px}.status{min-height:22px;margin-top:8px;color:var(--muted);font-size:12px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.mini{border:1px solid var(--line);border-radius:15px;padding:15px;background:#101b2a}.mini h2{font-size:13px;margin:0 0 7px}.mini p{font-size:12px;color:var(--muted);margin:0}.report{width:100%;min-height:190px;margin-top:10px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#08111d;color:#dce9f8;padding:12px;font:12px/1.6 ui-monospace,monospace}.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.foot{margin:20px 3px 0;color:var(--muted);font-size:12px}.foot strong{color:var(--ink)}@media(max-width:560px){.wrap{padding-left:13px;padding-right:13px}.top{padding:17px 0}.cardhead{align-items:flex-start}.draft{padding:15px 13px 17px}.lower{grid-template-columns:1fr}.editor{min-height:210px}.file-row{align-items:flex-start;flex-direction:column;gap:3px}}
 </style>
 </head>
 <body>
-<div class="shell">
-  <div class="demo-banner">SIMULATED EXAMPLE — NOT AN EXECUTION · YOUR CODE IS NOT EXECUTED</div>
-  <header class="topbar"><div class="brand"><span class="logo">›_</span><span>PocketCode</span></div><span class="pill">Workflow concept</span></header>
-  <section class="intro"><h1>From a task to a trustworthy result</h1><p>This screen shows the same frozen CSV-to-JSON task in two example scenarios. Nothing runs, no files are imported, and no output artifact is created.</p></section>
-  <main class="workspace">
-    <div class="workspace-head"><div><div class="workspace-title">Canonical CSV-to-JSON fixture</div><div class="subtle">Sample workspace · fixed source and input fixture</div></div><div class="state">SIMULATION ONLY</div></div>
-    <div class="tabs" role="tablist" aria-label="Fixture files">
-      <button class="tab" id="codeTab" role="tab" aria-selected="true" aria-controls="codePanel" tabindex="0">main.py</button>
-      <button class="tab" id="inputTab" role="tab" aria-selected="false" aria-controls="inputPanel" tabindex="-1">items.csv</button>
-    </div>
-    <section class="panel" id="codePanel" role="tabpanel" aria-labelledby="codeTab" tabindex="0">
-      <pre class="code"><code id="sourceCode">import csv
-import json
-import sys
-from collections import defaultdict
-from decimal import Decimal, InvalidOperation
-from pathlib import Path
+<div class="wrap">
+<header class="top"><div class="brand"><span class="mark">›_</span><span>PocketCode</span></div><span class="tag">Interactive preview</span></header>
+<section class="hero"><div class="eyebrow">A calmer way to hand off work</div><h1>Start with the task. Keep the evidence honest.</h1><p>Prepare a small Python task and review the files you choose to attach. This preview is an intake workspace only; execution is not available here.</p></section>
+<aside class="boundary" aria-label="Execution availability notice"><div aria-hidden="true">ⓘ</div><div><strong>Execution unavailable in this preview</strong><p>Your draft stays in this page session. Nothing is uploaded, saved for later, or executed. The Run action is intentionally disabled.</p></div></aside>
+<main class="card">
+<div class="cardhead"><div><strong>New task</strong><div class="muted">Draft workspace · not submitted</div></div><span class="tag">DRAFT ONLY</span></div>
+<section class="draft" aria-labelledby="sourceHeading">
+<div class="section-title"><h2 id="sourceHeading">1. Python source</h2><span class="hint">Type or paste explicitly</span></div>
+<label class="hint" for="sourceEditor">Task source code</label>
+<textarea class="editor" id="sourceEditor" spellcheck="false" maxlength="65536" autocapitalize="off" autocomplete="off" autocorrect="off">from pathlib import Path
+import csv
 
-INPUT = Path("items.csv")
-OUTPUT = Path("summary.json")
-REQUIRED = {"item", "quantity", "unit_price"}
+input_path = Path("items.csv")
+with input_path.open(newline="", encoding="utf-8") as source:
+    rows = list(csv.DictReader(source))
 
+print(f"Loaded {len(rows)} rows")
+</textarea>
+<div class="counter"><span>Source draft · current page only</span><span id="sourceCount">0 / 65,536 characters</span></div>
+<section class="filebox" aria-labelledby="filesHeading">
+<div class="section-title"><h2 id="filesHeading">2. Input files</h2><span class="hint">Optional · selected by you</span></div>
+<p>Choose plain-text or CSV files for this draft’s inventory. Only the filename and size are shown; file contents are not read or uploaded.</p>
+<div class="file-actions"><input class="file-input" id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple aria-describedby="fileRules"><button class="btn secondary" id="clearFiles" type="button" disabled>Clear selection</button></div>
+<p id="fileRules">Allowed: .txt and .csv · Maximum 256 KiB per file · Maximum 5 files · 1 MiB total</p>
+<div class="file-list" id="fileList" aria-live="polite"><div class="empty">No files selected.</div></div>
+</section>
+<div class="runrow"><button class="btn primary" id="runButton" type="button" disabled aria-describedby="runExplanation">Run task</button><span class="run-note" id="runExplanation">Unavailable — no execution service is connected.</span></div>
+<div class="status" id="status" role="status" aria-live="polite">Your draft has not been submitted.</div>
+</section>
+</main>
+<section class="lower" aria-label="Preview limitations and sample handoff">
+<article class="mini"><h2>What happens here</h2><p>You can edit source text, select supported files, inspect their names and sizes, and clear the selection. Reloading this page discards the draft.</p></article>
+<article class="mini"><h2>What does not happen</h2><p>No Python execution, file-content reading, upload, network request, persistence, job ID, output artifact, or real execution report is produced.</p></article>
+</section>
+<section class="mini" style="margin-top:14px" aria-labelledby="sampleHeading"><h2 id="sampleHeading">Example AI handoff · illustrative only</h2><p>This sample is not connected to your draft and does not describe an execution attempt.</p><textarea class="report" id="sampleReport" readonly aria-label="Selectable illustrative AI handoff report">POCKETCODE — ILLUSTRATIVE INTAKE SUMMARY
+Status: DRAFT ONLY — NOT SUBMITTED
+Execution: UNAVAILABLE IN THIS PREVIEW
+Source: User-editable text is present in this page session
+Inputs: User-selected filename and size metadata only
+Python execution: NOT RUN
+Files uploaded: NONE
+Output artifacts: NONE
+Execution ID: NONE
+Evidence: No process or runtime facts observed.
 
-def main():
-    try:
-        with INPUT.open("r", encoding="utf-8", newline="") as source:
-            reader = csv.DictReader(source)
-            headers = set(reader.fieldnames or [])
-            missing = sorted(REQUIRED - headers)
-            if missing:
-                raise ValueError("missing required CSV column(s): " + ", ".join(missing))
-
-            totals = defaultdict(Decimal)
-            line_items = 0
-            for row_number, row in enumerate(reader, start=2):
-                item = (row.get("item") or "").strip()
-                if not item:
-                    raise ValueError(f"row {row_number}: item is empty")
-                try:
-                    quantity = int(row["quantity"])
-                    unit_price = Decimal(row["unit_price"])
-                except (ValueError, InvalidOperation, TypeError):
-                    raise ValueError(f"row {row_number}: invalid quantity or unit_price")
-                totals[item] += Decimal(quantity) * unit_price
-                line_items += 1
-
-        grand_total = sum(totals.values(), Decimal("0"))
-        result = {
-            "grand_total": format(grand_total, ".2f"),
-            "line_items": line_items,
-            "totals_by_item": {
-                item: format(totals[item], ".2f") for item in sorted(totals)
-            },
-        }
-        OUTPUT.write_text(
-            json.dumps(result, indent=2, sort_keys=True) + "\n",
-            encoding="utf-8",
-        )
-        print(f"Wrote {OUTPUT.name}")
-        return 0
-    except (OSError, csv.Error, ValueError) as error:
-        print(f"ERROR: {error}", file=sys.stderr)
-        return 2
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
-</code></pre>
-    </section>
-    <section class="panel" id="inputPanel" role="tabpanel" aria-labelledby="inputTab" tabindex="0" hidden>
-      <p class="subtle" id="inputLabel">Success fixture · UTF-8/LF · fixed sample bytes</p>
-      <pre class="csv" id="inputData">item,quantity,unit_price
-notebook,2,3.50
-pen,3,1.25
-</pre>
-    </section>
-    <div class="actions"><button id="successExample" class="btn primary">Show success expectation</button><button id="failureExample" class="btn">Show malformed-header expectation</button></div>
-    <section class="section" id="report" aria-live="polite">
-      <h2>Example result <span class="badge" id="resultBadge">EXPECTED SUCCESS EXAMPLE</span></h2>
-      <div class="fields">
-        <div class="field"><span>Example outcome</span><strong id="outcome">succeeded · fixture expectation</strong></div>
-        <div class="field"><span>Job disposition</span><strong>NOT_APPLICABLE — NO JOB WAS DISPATCHED</strong></div>
-        <div class="field"><span>Exit code</span><strong id="exitExpectation">fixture expectation: 0 (not observed)</strong></div>
-        <div class="field"><span>Duration</span><strong>NOT MEASURED</strong></div>
-        <div class="field"><span>Runtime</span><strong>NOT SELECTED / NOT RUN</strong></div>
-        <div class="field"><span>Cleanup</span><strong>NOT OBSERVED</strong></div>
-      </div>
-      <div class="stream-grid" style="margin-top:12px">
-        <div class="stream-card"><h3>stdout</h3><div class="subtle" id="stdoutState">SAMPLE CONTENT · not captured</div><pre class="stream" id="stdout">Wrote summary.json</pre></div>
-        <div class="stream-card"><h3>stderr</h3><div class="subtle" id="stderrState">SAMPLE EXPECTATION: EMPTY · not captured</div><pre class="stream" id="stderr">(empty by fixture expectation)</pre></div>
-      </div>
-      <div class="artifact">
-        <h3>Output artifact</h3>
-        <p id="artifactState">EXPECTED_OUTPUT · not generated by this prototype</p>
-        <pre class="json" id="artifactContent">{
-  "grand_total": "10.75",
-  "line_items": 2,
-  "totals_by_item": {
-    "notebook": "7.00",
-    "pen": "3.75"
-  }
-}</pre>
-      </div>
-      <div class="fields" style="margin-top:9px">
-        <div class="field"><span>Artifact release</span><strong>NOT IMPLEMENTED / NOT AUTHORIZED</strong></div>
-        <div class="field"><span>Evidence provenance</span><strong>Fixture expectations only · no process facts observed</strong></div>
-      </div>
-    </section>
-    <section class="section">
-      <h2>Copyable AI handoff</h2>
-      <div class="handoff">
-        <div class="actions" style="padding:0"><button id="copyReport" class="btn primary">Copy example report</button><button id="copyPrompt" class="btn">Copy debugging prompt</button></div>
-        <p class="notice">Both actions copy simulated example text only. A selectable-text fallback is always available below.</p>
-        <textarea id="copyFallback" class="fallback" readonly aria-label="Selectable text fallback for the example report"></textarea>
-        <div id="toast" class="toast" role="status" aria-live="polite">Select the text above if clipboard access is unavailable.</div>
-      </div>
-    </section>
-  </main>
-  <section class="below"><h2>What this prototype does not claim</h2><ul><li>No submitted code is executed and no input file is imported.</li><li>Expected fixture values are not observed process results.</li><li>No runtime, cancellation, cleanup, isolation, artifact release or provider is selected.</li><li>The next real proof must run the exact same main.py and items.csv bytes on an approved path.</li></ul></section>
+Please review the task requirements and suggest improvements. Do not infer that code has run.</textarea><div class="report-actions"><button class="btn primary" id="copySample" type="button">Copy example handoff</button><button class="btn secondary" id="selectSample" type="button">Select text</button></div><div class="status" id="copyStatus" role="status" aria-live="polite">The sample remains selectable if clipboard access is unavailable.</div></section>
+<p class="foot"><strong>Preview boundary:</strong> this page demonstrates task intake only. A future execution capability requires separate architecture, security, cost, and owner decisions.</p>
 </div>
 <script>
 (() => {
-  const codeTab=document.getElementById('codeTab'), inputTab=document.getElementById('inputTab');
-  const codePanel=document.getElementById('codePanel'), inputPanel=document.getElementById('inputPanel');
-  const sourceCode=document.getElementById('sourceCode'), inputData=document.getElementById('inputData');
-  const modeFields={
-    success:{label:'EXPECTED SUCCESS EXAMPLE',outcome:'succeeded · fixture expectation',exit:'fixture expectation: 0 (not observed)',inputLabel:'Success fixture · UTF-8/LF · fixed sample bytes',input:'item,quantity,unit_price\nnotebook,2,3.50\npen,3,1.25',stdoutState:'SAMPLE CONTENT · not captured',stdout:'Wrote summary.json',stderrState:'SAMPLE EXPECTATION: EMPTY · not captured',stderr:'(empty by fixture expectation)',artifactState:'EXPECTED_OUTPUT · not generated by this prototype',artifact:'{\n  "grand_total": "10.75",\n  "line_items": 2,\n  "totals_by_item": {\n    "notebook": "7.00",\n    "pen": "3.75"\n  }\n}'},
-    failure:{label:'EXPECTED FAILURE EXAMPLE',outcome:'program_failed · fixture expectation',exit:'fixture expectation: 2 (not observed)',inputLabel:'Malformed-header fixture · fresh workspace expectation',input:'item,quantity\nnotebook,2\npen,3',stdoutState:'SAMPLE EXPECTATION: EMPTY · not captured',stdout:'(empty by fixture expectation)',stderrState:'SAMPLE CONTENT · not captured',stderr:'ERROR: missing required CSV column(s): unit_price',artifactState:'NOT_CREATED (fresh-workspace fixture expectation)',artifact:'No summary.json is expected in this fresh malformed-input workspace.'}
-  };
-  let mode='success';
-  function setTab(which){
-    const isCode=which==='code';
-    codeTab.setAttribute('aria-selected',String(isCode));inputTab.setAttribute('aria-selected',String(!isCode));
-    codeTab.setAttribute('tabindex',isCode?'0':'-1');inputTab.setAttribute('tabindex',isCode?'-1':'0');
-    codePanel.hidden=!isCode;inputPanel.hidden=isCode;
+  "use strict";
+  const MAX_FILE = 256 * 1024;
+  const MAX_TOTAL = 1024 * 1024;
+  const MAX_FILES = 5;
+  const editor = document.getElementById("sourceEditor");
+  const picker = document.getElementById("filePicker");
+  const fileList = document.getElementById("fileList");
+  const clearButton = document.getElementById("clearFiles");
+  const status = document.getElementById("status");
+  const selected = [];
+  const formatBytes = bytes => bytes.toLocaleString("en-US") + " bytes";
+  function updateSourceCount() {
+    document.getElementById("sourceCount").textContent =
+      editor.value.length.toLocaleString("en-US") + " / 65,536 characters";
   }
-  for(const [tab,which] of [[codeTab,'code'],[inputTab,'input']]){
-    tab.addEventListener('click',()=>setTab(which));
-    tab.addEventListener('keydown',event=>{
-      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-      event.preventDefault();
-      const next=event.key==='Home'?codeTab:event.key==='End'?inputTab:event.key==='ArrowRight'?inputTab:codeTab;
-      next.focus();setTab(next===codeTab?'code':'input');
-    });
-  }
-  function report(){
-    const x=modeFields[mode];
-    return [
-      'SIMULATED EXAMPLE — NOT AN EXECUTION',
-      'PocketCode fixed-task example report',
-      'Example outcome: '+x.outcome,
-      'Job disposition: NOT_APPLICABLE — NO JOB WAS DISPATCHED',
-      'Exit code: '+x.exit,
-      'Duration: NOT MEASURED',
-      'Runtime: NOT SELECTED / NOT RUN',
-      'stdout state: '+x.stdoutState,
-      'stdout:',
-      x.stdout,
-      'stderr state: '+x.stderrState,
-      'stderr:',
-      x.stderr,
-      'Artifact state: '+x.artifactState,
-      'Artifact content (fixture expectation only):',
-      x.artifact,
-      'Cleanup: NOT OBSERVED',
-      'Artifact release: NOT IMPLEMENTED / NOT AUTHORIZED',
-      'Evidence: fixture expectations only; no process, runtime or service facts were observed.',
-      'No code was executed and no output file was created by this prototype.'
-    ].join('\n');
-  }
-  function render(){
-    const x=modeFields[mode];
-    document.getElementById('resultBadge').textContent=x.label;
-    document.getElementById('resultBadge').style.color=mode==='success'?'var(--green)':'var(--red)';
-    document.getElementById('outcome').textContent=x.outcome;
-    document.getElementById('exitExpectation').textContent=x.exit;
-    document.getElementById('inputLabel').textContent=x.inputLabel;
-    inputData.textContent=x.input;
-    document.getElementById('stdoutState').textContent=x.stdoutState;
-    document.getElementById('stdout').textContent=x.stdout;
-    document.getElementById('stderrState').textContent=x.stderrState;
-    document.getElementById('stderr').textContent=x.stderr;
-    document.getElementById('artifactState').textContent=x.artifactState;
-    document.getElementById('artifactContent').textContent=x.artifact;
-    document.getElementById('copyFallback').value=report();
-    document.getElementById('toast').textContent='Selectable example report is ready. No code was executed.';
-  }
-  document.getElementById('successExample').addEventListener('click',()=>{mode='success';render();});
-  document.getElementById('failureExample').addEventListener('click',()=>{mode='failure';render();});
-  async function copyText(value){
-    document.getElementById('copyFallback').value=value;
-    try{
-      if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('Clipboard API unavailable');
-      await navigator.clipboard.writeText(value);
-      document.getElementById('toast').textContent='Example text copied. No code was executed.';
-    }catch(error){
-      document.getElementById('toast').textContent='Clipboard unavailable. Select and copy the text in the fallback box.';
+  function renderFiles() {
+    fileList.replaceChildren();
+    if (!selected.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "No files selected.";
+      fileList.append(empty);
+    } else {
+      for (const file of selected) {
+        const row = document.createElement("div");
+        row.className = "file-row";
+        const name = document.createElement("span");
+        name.className = "file-name";
+        name.textContent = file.name;
+        const size = document.createElement("span");
+        size.className = "file-size";
+        size.textContent = formatBytes(file.size);
+        row.append(name, size);
+        fileList.append(row);
+      }
     }
+    clearButton.disabled = selected.length === 0;
   }
-  document.getElementById('copyReport').addEventListener('click',()=>copyText(report()));
-  document.getElementById('copyPrompt').addEventListener('click',()=>{
-    const prompt='Review this exact PocketCode fixture example. This report is simulated and no code was executed. Do not claim a run occurred.\n\nCanonical main.py (displayed source, not executed):\n'+sourceCode.textContent+'\n\nCurrent items.csv fixture (displayed input, not imported):\n'+inputData.textContent+'\n\n'+report()+'\n\nExplain the expected behavior and identify what must be verified during a real run.';
-    copyText(prompt);
+  picker.addEventListener("change", () => {
+    const incoming = Array.from(picker.files || []);
+    const combined = [...selected, ...incoming];
+    if (combined.length > MAX_FILES) {
+      status.textContent = "Selection rejected: choose no more than 5 files.";
+      picker.value = "";
+      return;
+    }
+    const seen = new Set(selected.map(file => file.name + ":" + file.size + ":" + file.lastModified));
+    const additions = incoming.filter(file => !seen.has(file.name + ":" + file.size + ":" + file.lastModified));
+    const candidates = [...selected, ...additions];
+    let total = 0;
+    for (const file of candidates) {
+      const extensionOK = /\.(txt|csv)$/i.test(file.name);
+      const typeOK = !file.type || file.type === "text/plain" || file.type === "text/csv" || file.type === "application/vnd.ms-excel";
+      if (!extensionOK || !typeOK) {
+        status.textContent = "Selection rejected: only plain-text .txt and .csv files are accepted.";
+        picker.value = "";
+        return;
+      }
+      if (file.size > MAX_FILE) {
+        status.textContent = "Selection rejected: each file must be 256 KiB or smaller.";
+        picker.value = "";
+        return;
+      }
+      total += file.size;
+    }
+    if (total > MAX_TOTAL) {
+      status.textContent = "Selection rejected: the combined selection must not exceed 1 MiB.";
+      picker.value = "";
+      return;
+    }
+    selected.splice(0, selected.length, ...candidates);
+    renderFiles();
+    status.textContent = additions.length
+      ? additions.length + " file(s) added to the draft inventory. Contents were not read or uploaded."
+      : "No new files added. Existing inventory is unchanged.";
+    picker.value = "";
   });
-  render();
+  clearButton.addEventListener("click", () => {
+    selected.splice(0, selected.length);
+    renderFiles();
+    status.textContent = "Selected-file inventory cleared.";
+  });
+  editor.addEventListener("input", () => {
+    updateSourceCount();
+    status.textContent = "Draft edited in this page session. Nothing was submitted.";
+  });
+  document.getElementById("copySample").addEventListener("click", async () => {
+    const sample = document.getElementById("sampleReport");
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(sample.value);
+      document.getElementById("copyStatus").textContent = "Illustrative sample copied. No task was submitted.";
+    } catch {
+      sample.focus();
+      sample.select();
+      document.getElementById("copyStatus").textContent = "Clipboard unavailable. The sample text is selected for manual copying.";
+    }
+  });
+  document.getElementById("selectSample").addEventListener("click", () => {
+    const sample = document.getElementById("sampleReport");
+    sample.focus();
+    sample.select();
+    document.getElementById("copyStatus").textContent = "Select and copy the illustrative sample text.";
+  });
+  updateSourceCount();
+  renderFiles();
 })();
 </script>
 </body>
