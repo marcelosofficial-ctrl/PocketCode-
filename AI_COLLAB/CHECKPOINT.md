@@ -7,7 +7,7 @@ Updated: 2026-12-06 after Unit 105.
 ## Current resume point
 
 - Unit 105 DONE. Next Unit 106: audit inventory state provenance across rendering and selection transitions; only explicit picker selection may mutate selected metadata. Source-only; no browser/device/CI.
-- Unit 105 checker/test commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e and bf899c3eb5a6c400db98ac74414611aef9098501. Eight new mutation regressions; combined static method count 180. Checker/tests/browser/device/CI NOT RUN; HTML unchanged.
+- Unit 105 checker/test commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e, bf899c3eb5a6c400db98ac74414611aef9098501 and 179dd4de0d3b29c068ef5e714c3cd44cf10259d3. Ten new mutation regressions; combined static method count 182. Checker/tests/browser/device/CI NOT RUN; HTML unchanged.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 
@@ -45,4 +45,4 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Unit 101: copy/select actions now share one initialized monotonic sequence. Copy announces pending before clipboard access; after await, both success and failure ignore stale completions. Select invalidates pending copy before focus/selection, preventing stale results from overwriting feedback or stealing focus. Eleven mutation regressions; 150 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Sample handoff HTML changed; task intake/execution boundaries unchanged.
 
 
-- Unit 105: file-selection, inventory-render, Clear, rejection and cancellation scopes cannot access draft/generic sample or recognized aliases; file objects are limited to name/size metadata. Eight regressions; 180 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Next Unit 106: audit inventory state provenance and transition authority.
+- Unit 105: file-selection, inventory-render, Clear, rejection and cancellation scopes cannot access draft/generic sample or recognized aliases; file objects are limited to name/size metadata. Ten regressions; 182 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Next Unit 106: audit inventory state provenance and transition authority.

@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–105 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 105 constrained file-selection, inventory-render, Clear, rejection and cancellation scopes to metadata-only operation, isolated from draft/sample state and aliases. File objects are limited to name/size; content reads, MIME inspection, uploads and persistence remain forbidden. Eight mutation regressions; 180 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e and bf899c3eb5a6c400db98ac74414611aef9098501. Next Unit 106: audit inventory state provenance and mutation authority.
+Units 90–105 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 105 constrained file-selection, inventory-render, Clear, rejection and cancellation scopes to metadata-only operation, isolated from draft/sample state and aliases. File objects are limited to name/size, including indexed collection entries and recognized local aliases; content reads, MIME inspection, uploads and persistence remain forbidden. Ten mutation regressions; 182 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e and bf899c3eb5a6c400db98ac74414611aef9098501. Next Unit 106: audit inventory state provenance and mutation authority.
 
 ## Slice 1 — approved scope and behavior
 
