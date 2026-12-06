@@ -1,20 +1,25 @@
-DONE: Unit 64 — additive format-1 field reconciled across owner response packet, decision register and conformance inventory.
+DONE: Unit 65 — active report-manifest digest validation edge cases audited against formatter, tests and deterministic T8 spec.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Unit 64 starting HEAD: 887a05b38ef13ae3f5016eb3c75a5497c563dd9a
+Audited starting HEAD: 75cd8c87efcf67d1a0864ae6c53c7ebf20601ee0
 
-Cross-check:
-- Owner response packet D-INT-04 now explicitly records that active format 1 adds a caller-mapping `Request manifest:` line while retaining the `Report format: 1` label.
-- Decision register D-INT-04 and its existing-semantics summary now explicitly describe the additive field.
-- Conformance inventory already accurately records the field, lexical validation, placeholders and limits of the two added tests; no edit was needed there.
-- The field is caller-supplied mapping data, not proof of receipt, publication payload, copied-byte or receiver binding.
-- Historical source pins are not active rendered bytes. Exact rendered bytes remain NOT CAPTURED; no golden fixture exists.
+Source pins:
+- scripts/report_contract.py: a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205
+- scripts/test_report_contract.py: 94769a987c4981e20f423b400e01b3eeae8dde78
+- deterministic T8 spec: a6ba9d4814c175de35547305ac3a82035aceabdc
 
-Status: D-INT-01..05 remain OPEN; D-INT-04 A/B/C unselected; T7 BLOCKED; T8 golden acceptance BLOCKED pending owner-approved compatibility target and separate authorization for capture/fixture/test action. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
+Findings:
+- Formatter branches: missing/None and empty string => unknown; exact lowercase 64-hex => displayed; other values => invalid.
+- Tests cover one valid lowercase digest, absent mapping key and one malformed source-like string/non-echo case.
+- No dedicated assertions for explicit None, empty string, uppercase, wrong lengths, non-hex character, whitespace/newline or non-string values.
+- Validation is lexical on caller-supplied input, not a SHA computation or receipt/publication provenance proof.
+- T8 active crosswalk updated with tested and untested classes. Audit: ISSUE1_T8_DIGEST_VALIDATION_EDGE_CASE_AUDIT_20261205.md.
 
-No compatibility policy, format/migration, payload/key contract, acknowledgement policy, verdict precedence or acceptance gate changed. No code, tests, workflows, issues or PRs changed. Formatter/tests, CI, device and host NOT RUN. PR #2/#3/#4 untouched. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13.
+Gates: D-INT-04 A/B/C unselected; T7 BLOCKED; exact T8 rendered bytes NOT CAPTURED; T8 golden acceptance BLOCKED pending owner-approved compatibility target. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
 
-Unit 64 audit/continuity commit: 0bdd7ca3646ab2f1ecd05508de1e231c2744090a.
+No formatter/test/code/workflow/issue/PR changes; no test execution, CI, device or host action. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and PR #2/#3/#4.
 
-Next: Unit 65 — audit active formatter digest-validation edge cases against report tests and deterministic T8 spec; source-only, no test execution.
+Unit 65 audit/continuity commit: pending final verification.
+
+Next: Unit 66 — reconcile digest-validation edge-case coverage wording across the conformance inventory and decision/evidence matrix; source-only, no test execution or golden capture.

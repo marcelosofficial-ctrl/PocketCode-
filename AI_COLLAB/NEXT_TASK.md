@@ -57,3 +57,12 @@ Audit active formatter digest-validation edge cases against the active report te
 ## Resume constraints
 
 GitHub connector only on pocketcode-ai-workflow-director-research-2026-10-28. Read BOOT, START_HERE, STATE, NEXT_TASK, CHECKPOINT and INBOX fresh; verify live HEAD, latest commits, Issue #1 and comments. One unit per continue; maximum six commits and 25 GitHub calls. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. No PR #2/#3/#4 edits, stack selections, paid service, live execution or Pyodios rerun. Tests/CI/device/host NOT RUN unless separately authorized and actually performed.
+
+
+## Completed — Unit 65: active report-manifest digest edge-case audit
+
+At HEAD 75cd8c87efcf67d1a0864ae6c53c7ebf20601ee0, inspected formatter blob a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205 and report-test blob 94769a987c4981e20f423b400e01b3eeae8dde78. The lowercase 64-hex valid value, absent key and one malformed source-like string are tested. Explicit None, empty string, uppercase hex, wrong lengths, non-hex characters, whitespace/newline and non-string values are not separately tested. Updated the T8 active crosswalk to state tested and untested classes. Audit: ISSUE1_T8_DIGEST_VALIDATION_EDGE_CASE_AUDIT_20261205.md. Lexical validation is not digest provenance; exact format-1 bytes remain NOT CAPTURED and golden acceptance remains owner-gated. No tests executed; NOT RUN.
+
+## Next unit — Unit 66
+
+Reconcile digest-validation edge-case coverage wording across the conformance inventory and decision/evidence matrix. Source-only; preserve D-INT-04/T8 gates, no test execution or golden capture.

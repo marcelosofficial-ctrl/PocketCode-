@@ -1,15 +1,15 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–64 DONE; next Unit 65.
+Updated 2026-12-05; Units 21–65 DONE; next Unit 66.
 
 ## Rules
-0. Active queue authority: refresh reads; stale blockers are not evidence.
-1. GitHub connector only; no coding workspace/Codex handoff or other-chat messages.
-2. One unit per continue; max 6 commits/25 calls. Read dependencies; docs/tests only unless specified.
-3. No preliminary checkpoint. Finish, then commit CHECKPOINT and queue with DONE + SHAs + next step.
-4. CI claims require run ID. Use VERIFIED / INFERRED / UNKNOWN / NOT RUN.
-5. Empty sources/ and .codex/.chatgpt-projects are not the repo. Retry failed writes once, then Contents API; verify branch. Missing-file 404 is not a stop.
-6. No locks/threading/re-entrancy; do not edit PR #2/#3/#4 or exceed 1,500 words/file. Public repo: no private data.
-7. Finish before reply; first unfinished unit wins, including DOING. Never tell another chat to stop.
+0. Refresh the queue; stale blockers are not evidence.
+1. GitHub only; no coding workspace/handoff or other-chat messages.
+2. One unit per continue; max 6 commits/25 calls; read dependencies.
+3. No preliminary checkpoint; finish with DONE, SHAs and next step.
+4. CI claims need run IDs; label evidence VERIFIED/INFERRED/UNKNOWN/NOT RUN.
+5. Ignore empty sources/ and .codex/.chatgpt-projects; retry writes once, then Contents API; verify branch.
+6. No locks/threading/re-entrancy; leave PR #2/#3/#4 untouched; keep files under 1,500 words; no public secrets.
+7. Finish one unit before replying; first unfinished wins; never stop or message other chats.
 
 ## APPROVED QUEUE (do the first unit not marked DONE). An empty list does not mean the project is finished. Never reply that the queue is empty, and never stop. If every line is DONE, do the first BACKLOG item in this same reply.
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
@@ -101,4 +101,5 @@ Updated 2026-12-05; Units 21–64 DONE; next Unit 65.
 62. [DONE] T8 baseline/spec cross-checked; historical wording and active blob prefixes corrected; pins unchanged; bytes NOT CAPTURED; golden BLOCKED; NOT RUN.
 63. [DONE] Active T8 formatter/test delta audited. Optional manifest line changes format-1 bytes; compatibility unresolved pending owner target; no execution/golden capture.
 64. [DONE] Cross-checked additive format-1 field across owner packet, decision register and conformance inventory; clarified active line, preserving D-INT-04/T7/T8 gates; source-only, NOT RUN.
-65. [TODO] Audit active formatter digest-validation edge cases against tests and deterministic T8 spec; source-only, no test execution.
+65. [DONE] Audited active formatter digest-validation branches against report tests and T8 spec; only valid lowercase, absent-key and one malformed-string examples are tested; other explicit edge classes remain untested. Source-only, NOT RUN.
+66. [TODO] Reconcile digest-validation edge-case coverage wording across conformance inventory and decision/evidence matrix; source-only, preserve D-INT-04/T8 gates.

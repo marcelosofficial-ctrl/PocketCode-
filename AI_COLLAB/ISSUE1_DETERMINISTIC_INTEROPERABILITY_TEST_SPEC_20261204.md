@@ -2,8 +2,8 @@
 
 **Date:** 2026-12-04  
 **Status:** Design-only; NOT IMPLEMENTED / NOT RUN.  
-**Inputs:** Unit 17 interoperability contract and Unit 18 conformance inventory.  
-**Authority:** Future model-test specification only. No code/test edits or execution, schema freeze, migration, host/provider/runtime/storage/transport selection or live proof authorized.
+**Inputs:** Unit 17 contract and Unit 18 inventory.  
+**Authority:** Design only; no edits, execution, schema freeze, migration, stack choice or live proof authorized.
 
 ## 1. Prerequisite decisions
 
@@ -35,7 +35,7 @@ Proposed test names are future identifiers, not existing tests.
 
 ## 2A. Active-branch test crosswalk (source audit; not T1–T9 implementation)
 
-T1–T9 names above remain proposed. Current lower-level coverage and verified gaps:
+T1–T9 names above remain proposed. Current coverage/gaps:
 
 - **T1:** `scripts/test_request_manifest.py`: `test_same_bytes_keep_the_same_digest`, `test_changed_source_is_a_different_request`, `test_changed_input_is_a_different_request`, `test_input_order_is_part_of_the_manifest`, `test_unsafe_name_is_rejected`. No versioned golden vectors, duplicate-name, empty-input-policy or non-ASCII normalization suite. Manifest has source/input lengths and digests; no schema/version, runtime, entrypoint, policy or reservation identity.
 - **T2:** `test_fake_outbox.py`: atomic reservation, exact replay, explicit new-attempt authorization and changed-request rejection; `test_fake_coordinator.py`: reservation/event composition and repair. Coordinator accepts opaque fingerprint/request bytes, not a typed semantic manifest; semantic manifest-to-effect reservation remains unproved.
@@ -44,7 +44,7 @@ T1–T9 names above remain proposed. Current lower-level coverage and verified g
 - **T5:** `test_execution_projection.py` rejects stale attempt IDs; `test_fake_coordinator.py` checks stale-fence observations after same-attempt retry. Projection accepts one expected attempt; no cross-attempt current/history selector or reverse-completion policy.
 - **T6:** `test_request_manifest_receipt.py` covers optional digest binding, omission compatibility, changed-source binding and malformed digest rejection. `create_result_receipt` does not accept/forward that digest; coordinator reservation has no typed reserved-manifest binding. T2→T6 composition absent.
 - **T7:** `test_result_receipts.py` covers caller-supplied outcome, idempotency replay, changed-result conflict and destination-scoped keys. `publish_report` accepts receipt/destination/success/time/key, not exact rendered bytes, format, length or digest. `format_report` accepts an arbitrary mapping; exact payload-to-receipt binding absent.
-- **T8:** `test_report_contract.py` covers verdict precedence, simulated labeling, escaping and bounds. Historical pins remain fixed in the source-baseline inventory; the active formatter/test blob prefixes below identify the current crosswalk only. Exact rendered bytes are NOT CAPTURED; golden assertions remain owner-gated.
+- **T8:** `test_report_contract.py` covers verdict, simulated labeling, escaping and bounds; manifest tests cover one valid lowercase digest, absent-key `unknown`, one malformed string `invalid` and non-echo. Explicit `None`/empty, uppercase, wrong-length/nonhex/whitespace/newline and non-string inputs are not separately tested. Historical pins remain fixed; active blob prefixes below identify current source only. Exact bytes NOT CAPTURED; golden assertions owner-gated.
 - **T9:** `test_result_receipts.py`, `test_event_journal.py` and `test_release_grant_conformance.py` cover object digest/length, attempt/effect membership, quarantine, authorization, grant replay and event integrity. No authenticated producer-to-process provenance, durable host read-back or receiver proof.
 
 Active source/test pins (8-character Git blob-SHA prefixes): manifest `d4894137` / tests `e58becce`; outbox `bc31c2c2` / tests `a99bf569`; dispatch `165d141b` / tests `7bcfa95c`; coordinator `6d1b82b9` / tests `bbfb8461`; projection `f32237c8` / tests `cbd756cc`; receipts `fb35c47e` / manifest tests `e89733c2` / receipt tests `5ddf77b5`; report `a897c2b1` / tests `94769a98`; journal `e64d18be` / tests `d30d95e2`. Paths and prefixes match the active recursive tree. These are blob IDs, not commit IDs.
