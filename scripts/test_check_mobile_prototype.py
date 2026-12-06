@@ -125,6 +125,18 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace("sample.select();", "navigator.clipboard.readText();")
         self.assertTrue(any("Forbidden" in error for error in module.check_html(html)))
 
+    def test_rejects_dynamic_import(self):
+        html = VALID.replace("sample.select();", "import('/unapproved.js');")
+        self.assertTrue(any("Forbidden" in error for error in module.check_html(html)))
+
+    def test_rejects_drag_drop_file_capture(self):
+        html = VALID.replace("sample.select();", 'document.addEventListener("drop", handleDrop);')
+        self.assertTrue(any("Forbidden" in error for error in module.check_html(html)))
+
+    def test_rejects_linked_asset_reference(self):
+        html = VALID.replace("</head>", '<link rel="stylesheet" href="/extra.css"></head>')
+        self.assertTrue(any("Externally loaded asset" in error for error in module.check_html(html)))
+
     def test_rejects_run_script_reference(self):
         html = VALID.replace("updateSourceCount();", 'document.getElementById("runButton").disabled = false; updateSourceCount();', 1)
         self.assertTrue(any("must not enable or attach execution behavior" in error for error in module.check_html(html)))
