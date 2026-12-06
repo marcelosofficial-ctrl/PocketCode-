@@ -6,7 +6,7 @@ Updated: 2026-12-06 after Unit 98.
 
 ## Current resume point
 
-- Unit 98 DONE. Next: Unit 99 — audit accessible control relationships and state descriptions for editor, file picker, inventory and Clear across responsive/empty/populated states; source-only.
+- Unit 99 DONE. Next: Unit 100 — audit sample handoff accessible name/read-only state, copy/select action names and copy-status relationship across success/fallback; source-only, no browser/device/CI.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 
@@ -34,3 +34,5 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
 - Static assertions/mutation fixtures are not execution, browser, keyboard, assistive-technology, device, runtime, accessibility or security proof. Units 91–98 checker/tests NOT RUN; no browser/device/CI validation.
 - No runtime/provider/host decision is inferred. Keep VERIFIED / INFERRED / UNKNOWN / NOT RUN distinctions exact.
+
+- Unit 99: checker resolves all static aria-labelledby/aria-describedby IDREFs and rejects unresolved, hidden/inert/aria-hidden, empty and ID-selector-hidden targets; associated labels require visible text; Clear retains visible name and native disabled state (not aria-disabled). Six mutation regressions; 129 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.

@@ -38,6 +38,44 @@ def check_html(html: str) -> list[str]:
     if missing:
         errors.append("Missing required controls: " + ", ".join(missing))
 
+    # Every static ARIA IDREF must resolve to a unique, exposed, non-empty target.
+    id_elements = {}
+    for opening in re.finditer(r"<([a-z][a-z0-9:-]*)\b([^>]*)>", html, re.I):
+        tag_name, attributes = opening.group(1), opening.group(2)
+        id_match = re.search(r'\bid=["\']([^"\']+)["\']', attributes, re.I)
+        if not id_match:
+            continue
+        closing = re.search(r"</" + re.escape(tag_name) + r"\s*>", html[opening.end():], re.I)
+        body = html[opening.end():opening.end() + closing.start()] if closing else ""
+        id_elements[id_match.group(1)] = (attributes, body)
+    for opening in re.finditer(r"<([a-z][a-z0-9:-]*)\b([^>]*)>", html, re.I):
+        for relation in ("aria-labelledby", "aria-describedby"):
+            reference = re.search(r'\b' + relation + r'=["\']([^"\']*)["\']', opening.group(2), re.I)
+            if not reference:
+                continue
+            for target_id in reference.group(1).split():
+                target = id_elements.get(target_id)
+                if target is None:
+                    errors.append("ARIA " + relation + " reference does not resolve: " + target_id)
+                    continue
+                target_attributes, target_body = target
+                if re.search(r'\bhidden\b|\binert\b|aria-hidden=["\']true["\']', target_attributes, re.I):
+                    errors.append("ARIA " + relation + " target must remain exposed: " + target_id)
+                if re.search(r"#" + re.escape(target_id) + r"\s*\{[^}]*display\s*:\s*none", html, re.I):
+                    errors.append("ARIA " + relation + " target must not be hidden by responsive styling: " + target_id)
+                target_text = re.sub(r"<[^>]+>", " ", target_body)
+                if not re.sub(r"\s+", "", target_text):
+                    errors.append("ARIA " + relation + " target must contain a meaningful description or name: " + target_id)
+    for label in re.finditer(r"<label\b([^>]*)>(.*?)</label\s*>", html, re.I | re.S):
+        label_for = re.search(r'\bfor=["\']([^"\']+)["\']', label.group(1), re.I)
+        if label_for and not re.sub(r"<[^>]+>|\s+", "", label.group(2)):
+            errors.append("Associated labels must retain visible, non-empty control names: " + label_for.group(1))
+    clear_control = re.search(r'<button\b(?=[^>]*\bid=["\']clearFiles["\'])([^>]*)>(.*?)</button\s*>', html, re.I | re.S)
+    if (not clear_control or not re.search(r"\bdisabled\b", clear_control.group(1), re.I)
+            or re.search(r"\baria-disabled\s*=", clear_control.group(1), re.I)
+            or not re.sub(r"<[^>]+>|\s+", "", clear_control.group(2))):
+        errors.append("Clear must keep its visible accessible name and native disabled state; do not simulate disabled with ARIA")
+
     if not re.search(r'<meta\s+name=["\']viewport["\']', html, re.I):
         errors.append("Responsive viewport metadata is missing")
     if not re.search(r'<p\b(?=[^>]*\bid=["\']sourceHelp["\'])', html, re.I) or not re.search(r'<textarea\b(?=[^>]*\bid=["\']sourceEditor["\'])(?=[^>]*\baria-describedby=["\'][^"\']*sourceHelp[^"\']*sourceCount[^"\']*["\'])', html, re.I):

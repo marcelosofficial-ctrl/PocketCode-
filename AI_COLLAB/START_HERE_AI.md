@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 98; next 99.
+Updated 2026-12-06; through Unit 99; next 100.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -44,4 +44,4 @@ Updated 2026-12-06; through Unit 98; next 99.
 96. [DONE] Audited selection live-region semantics and focus continuity: one polite/atomic task-status channel handles chooser outcomes, copy feedback remains separate, the named inventory list is not live, and accepted feedback follows the committed/rendered inventory. Five mutation regressions added (111 methods by static count); NOT RUN. Native screen-reader/browser behavior remains unverified.
 97. [DONE] Audited dynamic inventory list semantics across initial/empty/populated/cleared rendering. The named list is rebuilt atomically, its empty placeholder and each populated row remain exposed list items, filename and exact size stay in reading order, and Clear disabled state derives from the resulting inventory. Six mutation regressions added (117 methods by static count); NOT RUN. Browser/screen-reader behavior remains unverified.
 98. [DONE] Audited Clear availability as a single projection of committed inventory, plus exact accepted/unchanged counts across append, repeat, reject, cancel, empty and clear transitions. Six mutation regressions added (123 methods by static count); NOT RUN. No direct Clear-state writes outside the shared renderer.
-99. [NEXT] Audit accessible control relationships and state descriptions for editor, picker, inventory and Clear across responsive/empty/populated states; source-only, no browser/device/CI.
+99. [DONE] Audited accessible control relationships and state descriptions for editor, picker, inventory and Clear. Static checker now resolves every aria-labelledby/aria-describedby IDREF and rejects missing, empty, hidden or responsively hidden targets; associated labels must retain visible names; Clear retains its visible name and native disabled state rather than aria-disabled. Six mutation regressions added (129 test methods by static count only). Checker/tests NOT RUN; browser/keyboard/screen-reader/device/CI NOT RUN. Source HTML unchanged.\n100. [NEXT] Audit the sample handoff's accessible name, read-only state, copy/select control names and copy-status relationship across success/fallback states; source-only, no browser/device/CI.

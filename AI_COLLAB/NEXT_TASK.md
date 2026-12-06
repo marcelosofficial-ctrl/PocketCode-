@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–97 are DONE; see START_HERE_AI.md and CHECKPOINT.md for full sequence and commit pins. Unit 98 is DONE: Clear availability is a single derived projection of committed inventory inside renderFiles; no handler writes clearButton.disabled directly. Accepted append/repeat status distinguishes batch additions from resulting inventory count. Rejection, cancellation and empty-selection feedback derive unchanged counts from the preserved selected array. Clear empties state, rerenders the empty list/disabled control, then announces zero remaining. Six mutation regressions added (123 test methods by static count only). Static checker/tests NOT RUN. Browser, keyboard, screen-reader, device and CI validation NOT RUN. Next: Unit 99 — audit accessible control relationships and state descriptions for editor, picker, inventory and Clear across responsive/empty/populated states; source-only.
+Units 90–98 are DONE; see START_HERE_AI.md and CHECKPOINT.md for full sequence and commit pins. Unit 99 is DONE: static checker resolves every aria-labelledby/aria-describedby IDREF and rejects unresolved, empty, hidden or responsively hidden targets; associated labels must retain visible names; Clear must retain its visible accessible name and native disabled state, not aria-disabled. Six mutation regressions added (129 test methods by static count only). Source HTML unchanged. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Next: Unit 100 — audit the sample handoff accessible name, read-only state, copy/select controls and copy-status relationship across success/fallback states; source-only.
 
 ## Slice 1 — approved scope and behavior
 
@@ -47,3 +47,13 @@ T7/T8 reconciled manifest→receipt→report propagation, publication payload id
 - Clear transition remains: empty inventory → reset picker → focus enabled picker → render empty list and disabled Clear → announce zero remaining.
 - Six mutation regressions added. Test method count: 123 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN.
 - Source implementation unchanged; checker/test commit records Unit 98. Next Unit 99 as above.
+
+
+## Unit 99 evidence
+
+- Source audit confirmed the editor label plus sourceHelp/sourceCount descriptions; picker label plus filePickerHelp/fileRules descriptions; inventory role=list named by its visible filesHeading; and Run's runExplanation description.
+- Static checker now walks all static aria-labelledby/aria-describedby IDREFs and rejects unresolved targets, hidden/inert/aria-hidden targets, empty target text, and targets hidden by ID-based display:none rules. It also rejects associated labels with empty visible text.
+- Clear must retain visible button text and native disabled state; aria-disabled is rejected as a substitute for the native disabled attribute.
+- Six mutation regressions cover unresolved references, hidden targets, empty naming target, responsive CSS hiding, Clear native/visible state and empty associated labels.
+- Test method count: 129 (static count only). Checker/tests NOT RUN. Browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged.
+- Next Unit 100: audit sample handoff name/readonly semantics, copy/select action names and copy-status relationship across clipboard success/fallback; source-only.

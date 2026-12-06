@@ -600,5 +600,33 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
 
 
+    def test_rejects_unresolved_accessibility_id_reference(self):
+        html = VALID.replace('aria-describedby="filePickerHelp fileRules"', 'aria-describedby="filePickerHelp missingRules"')
+        self.assertTrue(any("does not resolve: missingRules" in error for error in module.check_html(html)))
+
+    def test_rejects_hidden_accessibility_description_target(self):
+        html = VALID.replace('<p id="filePickerHelp">', '<p id="filePickerHelp" hidden>')
+        self.assertTrue(any("target must remain exposed: filePickerHelp" in error for error in module.check_html(html)))
+
+    def test_rejects_empty_accessibility_name_target(self):
+        html = VALID.replace('<h2 id="filesHeading">2. File inventory</h2>', '<h2 id="filesHeading"></h2>')
+        self.assertTrue(any("meaningful description or name: filesHeading" in error for error in module.check_html(html)))
+
+    def test_rejects_accessibility_description_hidden_at_responsive_breakpoint(self):
+        html = VALID.replace('</style>', '#fileRules{display:none}</style>')
+        self.assertTrue(any("must not be hidden by responsive styling: fileRules" in error for error in module.check_html(html)))
+
+    def test_clear_must_use_native_disabled_state_and_visible_name(self):
+        html = VALID.replace('id="clearFiles" type="button" disabled', 'id="clearFiles" type="button" aria-disabled="true"')
+        self.assertTrue(any("native disabled state" in error for error in module.check_html(html)))
+        html = VALID.replace('id="clearFiles" type="button" disabled>Clear selection</button>', 'id="clearFiles" type="button" disabled></button>')
+        self.assertTrue(any("visible accessible name" in error for error in module.check_html(html)))
+
+    def test_rejects_associated_label_without_visible_name(self):
+        html = VALID.replace('<label class="hint" for="filePicker">Select .txt or .csv files</label>', '<label class="hint" for="filePicker"> </label>')
+        self.assertTrue(any("non-empty control names: filePicker" in error for error in module.check_html(html)))
+
+
+
 if __name__ == "__main__":
     unittest.main()
