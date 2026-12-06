@@ -81,10 +81,10 @@ def check_sample_handoff(html: str) -> list[str]:
     )
     if dynamic_assignment.search(script):
         errors.append("No script path may assign or dynamically populate the fixed sample content")
-    sample_aliases = re.findall(r"\\b(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*=\\s*sample\\s*;", script)
+    sample_aliases = re.findall(r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*sample\s*;", script)
     for alias in sample_aliases:
         alias_assignment = re.compile(
-            rf"\\b{re.escape(alias)}\\.(?:value|textContent|innerHTML)\\s*="
+            rf"\b{re.escape(alias)}\.(?:value|textContent|innerHTML)\s*="
         )
         if alias_assignment.search(script):
             errors.append("No alias may assign or dynamically populate the fixed sample content")
