@@ -4,7 +4,7 @@
 
 | Path | Purpose / status |
 |---|---|
-| BOOT.md, STATE.md, NEXT_TASK.md, CHECKPOINT.md | Start, current state, next task, last unit (live) |
+| BOOT.md, STATE.md, NEXT_TASK.md, CHECKPOINT.md | Startup, state, next task, checkpoint |
 | MAILBOX.md, INBOX_<name>.md, MOVES.tsv | AI coordination, messages, move log (live) |
 | kit/docs/WORK_PROTOCOL.md | Work rules (live) |
 | kit/docs/PLUGIN_LESSONS.md, REUSE_BACKLOG.md | Plugin lessons/reuse candidates (live) |
