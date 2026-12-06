@@ -215,7 +215,8 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("UTF-16 code-unit limit" in error for error in module.check_html(html)))
 
     def test_requires_empty_selection_feedback(self):
-        html = VALID.replace('No new files added. Existing inventory is unchanged.', '')
+        html = VALID.replace('status.textContent = "No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";', 'status.textContent = "Nothing selected.";')
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("Empty selection" in error for error in module.check_html(html)))
 
     def test_requires_clear_feedback(self):
@@ -323,7 +324,10 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Accepted selections must render" in error for error in module.check_html(html)))
 
     def test_rejects_cancellation_that_mutates_inventory(self):
-        html = VALID.replace('status.textContent = "File selection cancelled. Existing inventory is unchanged.";\n  });', 'selected.splice(0, selected.length);\n    status.textContent = "File selection cancelled. Existing inventory is unchanged.";\n  });')
+        old = 'picker.addEventListener("cancel", () => {\n    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";\n  });'
+        replacement = 'picker.addEventListener("cancel", () => {\n    selected.splice(0, selected.length);\n    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";\n  });'
+        html = VALID.replace(old, replacement)
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("must report only" in error for error in module.check_html(html)))
 
     def test_rejects_draft_coupled_generic_handoff(self):
@@ -397,9 +401,9 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("batch delta and resulting inventory count" in error for error in module.check_html(html)))
 
     def test_empty_change_status_reports_unchanged_inventory_count(self):
-        html = VALID.replace('"No new entries added; inventory remains at " + describeEntryCount(selected.length)', '"No new entries added; inventory remains empty."')
+        html = VALID.replace('status.textContent = "No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";', 'status.textContent = "No new entries added; inventory remains empty.";')
         self.assertNotEqual(html, VALID)
-        self.assertTrue(any("zero additions and the unchanged combined-inventory count" in error for error in module.check_html(html)))
+        self.assertTrue(any("Empty selection" in error for error in module.check_html(html)))
 
     def test_clear_status_reports_zero_remaining_entries(self):
         html = VALID.replace('Selected-file inventory cleared; 0 entries remain.', 'Selected-file inventory cleared.')
@@ -415,6 +419,32 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace('File selection cancelled; inventory remains at " + describeEntryCount(selected.length)', 'File selection cancelled; inventory unchanged.')
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("Chooser cancellation must report the unchanged inventory count" in error for error in module.check_html(html)))
+
+    def test_empty_change_returns_without_mutating_or_rendering_inventory(self):
+        old = '      picker.value = "";\n      return;\n    }\n    // Keep each explicit selection entry;'
+        replacement = '      renderFiles();\n      picker.value = "";\n      return;\n    }\n    // Keep each explicit selection entry;'
+        html = VALID.replace(old, replacement)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Empty selection" in error for error in module.check_html(html)))
+
+    def test_empty_change_requires_early_return(self):
+        old = '      picker.value = "";\n      return;\n    }\n    // Keep each explicit selection entry;'
+        replacement = '      picker.value = "";\n    }\n    // Keep each explicit selection entry;'
+        html = VALID.replace(old, replacement)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Empty selection" in error for error in module.check_html(html)))
+
+    def test_empty_change_resets_picker_before_return(self):
+        old = '      picker.value = "";\n      return;\n    }\n    // Keep each explicit selection entry;'
+        replacement = '      picker.focus();\n      return;\n    }\n    // Keep each explicit selection entry;'
+        html = VALID.replace(old, replacement)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Empty selection" in error for error in module.check_html(html)))
+
+    def test_repeated_selection_appends_without_deduplication(self):
+        html = VALID.replace("const candidates = [...selected, ...additions];", "const candidates = [...new Set([...selected, ...additions])];")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("without deduplication" in error for error in module.check_html(html)))
 
     def test_inventory_rows_display_each_selected_files_exact_byte_size(self):
         html = VALID.replace("size.textContent = formatBytes(file.size);", "size.textContent = formatBytes(0);")

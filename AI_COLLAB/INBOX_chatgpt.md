@@ -61,3 +61,7 @@ Unit 91 audited combined-inventory count reporting across append, repeated selec
 
 ### MSG 2026-12-06-92 | ChatGPT continuity record | Status: DONE
 Unit 92 corrected static-checker fidelity: removed a stale cancellation-copy check incompatible with the live exact-count status; moved selection-handler extraction before its first use; retained exact cancellation count/no-mutation checks; required each inventory row to display its own File.size; added one regression (92 methods, static count only). NOT RUN: checker/tests/browser/device/CI/host. Issue #1 remains OPEN with seven unchecked criteria. Next Unit 93: audit empty-selection no-op and repeated-selection lifecycle invariants; source-only.
+
+
+### MSG 2026-12-06-93 | ChatGPT continuity record | Status: DONE
+Unit 93 made empty picker change events a true no-op: exact zero-addition/unchanged-count status, chooser reset, early return before candidate construction or inventory mutation/rendering. Checker now guards branch order/no-render and requires append-with-duplicates candidate construction. Repaired stale empty/cancellation regression mutations and added four focused regressions (96 methods, static count only). README aligned. Fixed literal backslash-n queue separator in START_HERE. NOT RUN: checker/tests/browser/device/CI/host. Issue #1 OPEN; seven criteria unchecked. Next Unit 94: audit picker reset/reselection and empty-selection state transitions; source-only.

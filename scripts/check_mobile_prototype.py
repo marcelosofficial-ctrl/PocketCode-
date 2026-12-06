@@ -186,8 +186,17 @@ def check_html(html: str) -> list[str]:
         errors.append("Clipboard failure must focus and select the sample for manual copying")
     selection_handler = re.search(r'picker.addEventListener\("change",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
     selection_code = selection_handler.group(1) if selection_handler else ""
-    if not selection_handler or "No new entries added; inventory remains at " not in selection_handler.group(1) or "describeEntryCount(selected.length)" not in selection_handler.group(1):
-        errors.append("Empty selection must report zero additions and the unchanged combined-inventory count")
+    empty_start = selection_code.find("if (incoming.length === 0) {")
+    empty_end = selection_code.find("\n    }", empty_start) if empty_start >= 0 else -1
+    empty_block = selection_code[empty_start:empty_end] if empty_end >= 0 else ""
+    empty_order = [
+        empty_block.find('status.textContent = "No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";'),
+        empty_block.find('picker.value = "";'),
+        empty_block.find("return;"),
+    ]
+    candidates_at = selection_code.find("const candidates = [...selected, ...additions];")
+    if empty_start < 0 or empty_end < 0 or any(position < 0 for position in empty_order) or empty_order != sorted(empty_order) or any(token in empty_block for token in ("selected.splice", "renderFiles()", "fileList.")) or candidates_at < 0 or empty_start > candidates_at:
+        errors.append("Empty selection must report the unchanged count, reset the chooser and return before inventory mutation or rendering")
     if "Selected-file inventory cleared; 0 entries remain." not in inline_script:
         errors.append("Clear action must announce that zero inventory entries remain")
     if "Clipboard unavailable. The sample text is selected for manual copying." not in inline_script:
@@ -205,8 +214,8 @@ def check_html(html: str) -> list[str]:
         errors.append("Rejected file batches must report only; they must not mutate or rerender inventory state")
     if inline_script.count('rejectSelection("Selection rejected:') != 4:
         errors.append("Every file-selection rejection path must use the atomic rejection helper")
-    if "const additions = incoming;" not in inline_script or "selected.splice(0, selected.length, ...candidates);" not in inline_script:
-        errors.append("Explicit repeated selections must remain separate inventory entries")
+    if "const additions = incoming;" not in selection_code or "const candidates = [...selected, ...additions];" not in selection_code or "selected.splice(0, selected.length, ...candidates);" not in selection_code:
+        errors.append("Explicit repeated selections must append every incoming entry without deduplication")
     if "Re-selecting a file adds another entry" not in inline_script:
         errors.append("Repeated-selection behavior must be disclosed to the user")
     if "function describeEntryCount(count)" not in inline_script or 'count === 1 ? " entry" : " entries"' not in inline_script or "describeEntryCount(additions.length)" not in selection_code or 'inventory now contains " + describeEntryCount(selected.length)' not in selection_code or "Added " not in inline_script or "to the metadata-only inventory;" not in inline_script or "file contents were not read or uploaded." not in inline_script:

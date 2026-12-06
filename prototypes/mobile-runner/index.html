@@ -118,6 +118,11 @@ Review this intake-only example. Suggest what evidence a real execution report s
   }
   picker.addEventListener("change", () => {
     const incoming = Array.from(picker.files || []);
+    if (incoming.length === 0) {
+      status.textContent = "No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";
+      picker.value = "";
+      return;
+    }
     // Keep each explicit selection entry; metadata tuples can collide for distinct files.
     const additions = incoming;
     const candidates = [...selected, ...additions];
@@ -141,9 +146,7 @@ Review this intake-only example. Suggest what evidence a real execution report s
     }
     selected.splice(0, selected.length, ...candidates);
     renderFiles();
-    status.textContent = additions.length
-      ? "Added " + describeEntryCount(additions.length) + "; inventory now contains " + describeEntryCount(selected.length) + ". Re-selecting a file adds another entry to the metadata-only inventory; file contents were not read or uploaded."
-      : "No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";
+    status.textContent = "Added " + describeEntryCount(additions.length) + "; inventory now contains " + describeEntryCount(selected.length) + ". Re-selecting a file adds another entry to the metadata-only inventory; file contents were not read or uploaded.";
     picker.value = "";
   });
   picker.addEventListener("cancel", () => {

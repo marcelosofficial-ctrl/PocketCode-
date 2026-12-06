@@ -35,7 +35,7 @@ Unit 87 and Unit 88 source/checker/test and continuity commit SHAs are in CHECKP
 
 ## Next unit — Unit 93
 
-Audit empty-selection no-op and repeated-selection lifecycle invariants against the current source, checker and regression mutations. Preserve combined-inventory arithmetic, append semantics, exact status counts, metadata-only boundaries and atomic rejection. Add only source-verifiable guards/regressions. No browser/device/CI execution.
+Audit picker reset/reselection and empty-selection state transitions against the current source, checker and regression mutations. Verify successful/rejected/empty/cancelled/cleared paths reset the chooser at the intended point, preserve inventory on no-op/rejection/cancellation, and permit explicit re-selection as a distinct append. Keep Slice 1 metadata-only; source-only, no browser/device/CI execution.
 
 ## Durable gates and safety boundaries
 
