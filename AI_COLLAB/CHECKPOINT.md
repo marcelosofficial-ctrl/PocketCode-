@@ -55,4 +55,4 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Checker requires exactly one picker change listener and one cancel listener. It also requires exactly five picker resets across the distinct terminal paths: two mutually exclusive change branches (empty and accepted), plus rejection, cancellation and Clear.
 - Each helper/handler is constrained to one reset. Accepted selection must announce its committed result before resetting; existing empty/rejection/cancel/Clear ordering and inventory preservation remain intact.
 - Eight mutation regressions cover duplicate listeners, duplicate/missing resets and accepted reset/announcement reordering. Main suite 202 + handoff 12 = 214 methods by static count only.
-- Commit: f9a430fbb115ce964552785285bee4bfe6210ef8. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
+- Commits: f9a430fbb115ce964552785285bee4bfe6210ef8 and 897f0ab1c034f1faa2b7c2f7a144104d2e9cf2af. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.

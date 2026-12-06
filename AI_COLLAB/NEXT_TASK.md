@@ -38,6 +38,6 @@ T7/T8 source and evidence reconciliation is recorded in INDEX and historical che
 - 101–103: stale async clipboard completion protection and fixed-sample provenance; checker regex repair and alias/global mutation guards.
 - 104–105: draft/counter isolation and filename/size-only picker metadata boundaries; no file content/MIME reads.
 - 106–107: selected array is sole inventory authority; renderer/counts derive from committed state; only validated selection and Clear mutate.
-- 108: one picker change and cancel listener; exactly one reset for each terminal outcome (empty, accepted, rejected, cancelled, cleared); accepted feedback precedes reset. Eight mutation regressions; 202 main + 12 handoff = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source/test commit f9a430f.
+- 108: one picker change and cancel listener; exactly one reset for each terminal outcome (empty, accepted, rejected, cancelled, cleared); accepted feedback precedes reset. Eight mutation regressions; 202 main + 12 handoff = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source/test commits f9a430f and 897f0ab.
 - Next Unit 109: audit repeated empty/clear no-op transitions and truthful status when committed inventory is already empty.
 
