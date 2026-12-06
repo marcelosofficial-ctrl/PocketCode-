@@ -6,19 +6,10 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 The T7/T8 pass reconciled manifest→receipt→report propagation, publication payload identity, report acknowledgement, historical versus active format-1 source, digest validation claims, golden-byte wording and owner-decision dependencies. Active formatter adds `Request manifest:` under format 1; this is source evidence, not owner approval or captured output. D-INT-04 asks separately for exact baseline/output target, format-version policy and bounded golden-byte capture permission. T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. No code/tests changed or run. Issue #1 OPEN.
 
-## Completed — Unit 73: first product slice plan
+## Completed — Units 73–75: Slice 1 plan, preflight and owner approval
 
-At starting HEAD `4714820a`, rechecked Issue #1, first-run workflow, $0 rules, security, execution acceptance, host audit, gate map and prototype. Recommended ending broad research and building a dependency-free mobile task-intake UI: editable explicit-paste source, selected-file review, disabled Run boundary, visibly simulated examples and selectable/copyable sample report. No runtime, host, framework, storage, API or provider selected. Not a real runner; Issue #1 remains open. Added `ISSUE1_FIRST_PRODUCT_SLICE_PLAN_20261206.md`. No code/tests changed or run; bounded source/test approval remains required.
+Planned and preflighted a dependency-free phone-first task-intake preview. Issue #1 remained OPEN with seven unchecked criteria; $0/no-host/no-runtime constraints held. The owner explicitly approved bounded Slice 1 source/test edits. Implemented editable Python draft, explicit .txt/.csv metadata inventory (256 KiB/file, five files, 1 MiB total), permanently disabled Run and a generic selectable/copyable handoff. No execution, file reads, upload, network, persistence, IDs, artifacts, stack choice, deployment or Actions run. Checker/tests and browser/device/assistive-tech validation NOT RUN.
 
-## Completed — Unit 74: implementation preflight and approval-boundary refresh
-
-Refetched startup files, live branch, latest five commits, Issue #1 and comments. HEAD at start: `a37c438e1475501d3785706924ea88cfcad3fa26`; no newer commits; Issue #1 OPEN, seven criteria unchecked, no comments. Inspected prototype HTML, README, checker/tests and workflows. Slice 1 can stay within documented static files. No Actions run or deployment triggered.
-
-## Completed — Unit 75: owner-approved Slice 1 mobile task intake
-
-Owner explicitly approved bounded source/test edits. Replaced fixed-fixture simulation with dependency-free phone-first intake. Editable source (65,536-character cap); user-selected .txt/.csv files inventoried by filename and size only (256 KiB/file, five files, 1 MiB total). Run disabled and execution unavailable. Illustrative handoff is not tied to draft and has selectable/copyable fallback.
-
-No Python execution, file-content reads, uploads, network, persistence, job/execution IDs, artifacts, runtime/provider/framework/API/storage/host selection, deployment, Actions run, device action, account or spend. Static checker/tests authored, NOT RUN. Browser, mobile and assistive-technology validation NOT RUN. Issue #1 remains OPEN with seven criteria unchecked; Slice 1 is not Issue #1 acceptance.
 
 ## Completed — Unit 76: Slice 1 source review and bounded corrections
 
