@@ -101,7 +101,7 @@ Changes:
 Validation: checker/tests NOT RUN. No browser, screen-reader, keyboard, device, CI/Actions, deployment or host validation. Issue #1 OPEN; seven criteria unchecked. Slice 1 only; no execution/runtime/provider/host choice.
 
 Implementation commit: afc2da169c8a0fa2dbbc58988b37862edeed230b
-Continuity documentation commit: this record's commit is pinned in the following checkpoint update.
-Compare from starting HEAD: pending final comparison
+Continuity documentation commit: a2e4b5f47f545d127d9f72e2a79177728b0988f9
+Compare from starting HEAD 7d71aad7172adeb3d13e1f1d4b09e31ba97f6aa7: 3 commits ahead, 0 behind; 8 files changed. The intermediate 7f839986f8e7154ecef9b87af554c2713cd00600 was an empty no-op commit; source and continuity changes are in afc2da1 and a2e4b5f.
 
 Next: Unit 89 — audit selection-batch and inventory state semantics against visible status copy; source-only, no browser/device/CI.
