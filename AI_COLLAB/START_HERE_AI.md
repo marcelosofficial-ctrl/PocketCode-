@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 82; next 83.
+Updated 2026-12-06; through Unit 83; next 84.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -113,12 +113,13 @@ Updated 2026-12-06; through Unit 82; next 83.
 73. [DONE] Planned intake; no runtime/host choice.
 74. [DONE] Verified files/workflows; no Actions/deployment.
 75. [DONE] Owner-approved intake: editable draft, file metadata, disabled Run, sample handoff; no execution.
-76. [DONE] Fixed intake defects; static checks NOT RUN.
-77. [DONE] Atomic selection/rejection; repeat, clear, inclusive limits; NOT RUN.
-78. [DONE] Labels/help, focus, responsive layout and quiet typing; four tests.
-79. [DONE] Checker: fixture, bounds, accessibility, external-script/network guards; eight tests (32), NOT RUN.
+76. [DONE] Intake fixes; static checks NOT RUN.
+77. [DONE] Atomic selection/rejection, repeats, clear, inclusive limits; NOT RUN.
+78. [DONE] Accessibility/layout/quiet typing; four tests.
+79. [DONE] Checker fixture/bounds/accessibility/network guards; eight tests, NOT RUN.
 
-80. [DONE] Selection/copy: cancellation, zero-byte, UTF-16 and clipboard fallback; NOT RUN.
-81. [DONE] Status: atomic single-channel feedback; seven tests (44), NOT RUN.
-82. [DONE] Editor/picker accessibility and clear-focus return; seven regressions (51), NOT RUN (a36c5b9e).
-83. [NEXT] Audit preview handoff/report claims and clarity; no browser/device/CI.
+80. [DONE] Selection/copy edge cases and fallback; NOT RUN.
+81. [DONE] Single-channel status feedback; seven tests (44), NOT RUN.
+82. [DONE] Editor/picker labels/help/focus; seven tests (51), NOT RUN.
+83. [DONE] Starter/file boundaries and generic handoff clarified; five tests (56), NOT RUN.
+84. [NEXT] Audit source and file selection lifecycle copy/edge-state consistency; source-only, no browser/device/CI.

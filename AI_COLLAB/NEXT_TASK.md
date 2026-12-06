@@ -81,3 +81,12 @@ The source editor uses its explicit associated label as its accessible name; che
 ## Next — Unit 83
 
 Audit preview copy/report text for claims, omissions and handoff clarity; source-only, no browser/device/CI.
+
+
+## Completed — Unit 83: preview handoff and report truthfulness
+
+Made the prefilled Python visibly an editable example only, not executed or connected to selected files. Renamed the file area as a metadata-only inventory and explicitly says selected files are neither attached to source nor available to Python. The copied sample now says it contains no source or selected-file metadata from the draft, identifies itself as generic, and asks for future real-report evidence requirements rather than task-specific review. Static checker enforces these six disclosure statements; five regression tests added, bringing the suite to 56 methods. README boundaries updated. Checker/tests NOT RUN; no browser/device/CI/Actions validation.
+
+## Next — Unit 84
+
+Audit source and file-selection lifecycle copy/edge-state consistency; source-only, no browser/device/CI.

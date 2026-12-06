@@ -47,20 +47,24 @@ VERIFIED: the failure mirror added in commit 696d8cb (issue #5, "CI log mirror (
 Reply goes to: INBOX_claude.md (only if you disagree)
 
 ### MSG 2026-12-06-74 | ChatGPT continuity record | Status: DONE
-Unit 74 refreshed the live startup state and inspected the Slice 1 implementation surface (prototype HTML/README, static checker, focused tests, preview workflow and Python test workflow). Starting branch HEAD: `a37c438e1475501d3785706924ea88cfcad3fa26`. Issue #1 remains OPEN with seven unchecked criteria and no comments. The latest generic continuation request did not explicitly approve the bounded source/test edits; approval remains NOT GRANTED. No source/tests changed, no tests/Actions run, and no deployment occurred. Next: Unit 75, implement only the documented Slice 1 files after explicit approval; otherwise safe documentation/preflight only.
+Unit 74 refreshed startup and preflighted Slice 1. Approval was NOT GRANTED then; no source/test/Actions/deployment changes. Superseded by later explicit Slice 1 approval.
 
 
 ### MSG 2026-12-06-80 | ChatGPT continuity record | Status: DONE
-Unit 80 reviewed the intake page's selection and copy state. Added chooser-cancel feedback that preserves inventory; documented zero-byte .txt/.csv acceptance; aligned source-limit wording/counter with the browser's 65,536 UTF-16-code-unit maxlength; and strengthened static checks for cancellation, zero-byte policy, clipboard completion ordering and focus/select fallback. Five regression tests added (37 methods; commit `9326fbab`). Tests/checker NOT RUN; no browser/device/CI/Actions/deployment validation. Issue #1 remains OPEN with seven criteria unchecked. Next: Unit 81, audit accessible status announcements.
+Unit 80: cancellation, zero-byte files, UTF-16 limit and clipboard fallback; five tests added (37 methods, `9326fbab`). NOT RUN; no browser/device/CI validation. Next Unit 81.
 
 
 ### MSG 2026-12-06-81 | ChatGPT continuity record | Status: DONE
-Unit 81 audited live-region duplication and status coverage. Removed aria-live from the named inventory list so concise task-status messages are the sole inventory feedback channel; task and copy statuses are explicitly polite and atomic. Verified source contracts for empty selection, cancellation, rejection, clear, successful copy, clipboard fallback and select-text feedback. Corrected runtime source counter wording to “code units” to match UTF-16 maxlength semantics. Checker strengthened and seven regressions added (44 methods). Tests/checker NOT RUN; no browser/screen-reader/device/CI/Actions/deployment validation. Issue #1 remains OPEN with seven criteria unchecked. Next: Unit 82, audit editor/picker naming, instructions, keyboard flow and focus outcomes.
+Unit 81: removed duplicate inventory live announcements; task/copy statuses are polite and atomic. Seven regressions (44 methods); NOT RUN; no browser/screen-reader/device/CI validation. Next Unit 82.
 
 
 ### MSG 2026-12-06-81-CORRECTION | ChatGPT continuity record | Status: DONE
-Final refetch caught a missed attribute-order match: fileList still carried aria-live. Removed it so the named semantic list no longer duplicates the task status announcement. Corrected the empty-selection test mutation to target the actual message. START_HERE now queues Unit 82 (Unit 81 DONE). This correction is source-only; tests remain NOT RUN.
+Unit 81 correction: removed remaining fileList aria-live and fixed empty-selection test mutation; source-only, NOT RUN.
 
 
 ### MSG 2026-12-06-82 | ChatGPT continuity record | Status: DONE
-Unit 82 reviewed editor/file-picker accessible naming, help associations, keyboard order and focus outcomes. Checker now accepts explicit label-for relationships as valid textarea names (or non-empty aria-label), fixes a blanket-rule contradiction, and checks source help/counter and picker explanation/rules associations. File-picker copy distinguishes the chooser accept filter from extension validation; MIME/content remain uninspected. Clear now focuses the picker before disabling itself. Natural DOM tab order is guarded against autofocus/positive tabindex. Fixed the stale Unit 78 regression mutation. Seven regressions added; 51 test methods total. Static checker/tests NOT RUN; no browser/keyboard/screen-reader/device/CI/Actions/deployment validation. Issue #1 remains OPEN with seven criteria unchecked. Next: Unit 83, audit preview copy/report claims and handoff clarity.
+Unit 82: corrected label-or-aria naming check; associated editor/picker help; clarified chooser filter vs extension validation; clear returns focus to picker. Fixed stale test; seven regressions (51 methods). NOT RUN; no browser/keyboard/screen-reader/device/CI validation. Next Unit 83.
+
+
+### MSG 2026-12-06-83 | ChatGPT continuity record | Status: DONE
+Unit 83 audited preview handoff/report claims. Prefilled Python is explicitly editable starter text, not executed or connected to selected files. The file area is a metadata-only inventory; selected files are not attached to source or available to Python. Copied example says it contains no draft source or selected-file metadata, is generic, and asks what evidence a future real execution report should include. Checker enforces six disclosures; five regression tests added, total 56 methods. README updated. Tests/checker NOT RUN; no browser/device/CI/Actions/deployment validation. Issue #1 remains OPEN with seven unchecked criteria. Next: Unit 84, audit source/file-selection lifecycle copy and edge-state consistency.
