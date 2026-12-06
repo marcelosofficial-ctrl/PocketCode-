@@ -67,7 +67,7 @@ Adapter/host claims need authorization, target/environment, threat model, proced
 6. Extend T9 only for verified gaps.
 7. Review traceability and adapter-only evidence separately.
 
-Fail closed on ambiguous identity, absent required manifest, stale attempt, changed same-key payload, invalid version or contradictory observation. No sleeps, wall-clock races, provider calls, network, subprocesses or device dependencies in model tests.
+Fail closed on ambiguous identity, absent manifest, stale attempt, changed same-key payload, invalid version or contradiction. Model tests use no sleeps, races, provider/network calls, subprocesses or devices.
 
 ## 5. Preservation and disposition
 

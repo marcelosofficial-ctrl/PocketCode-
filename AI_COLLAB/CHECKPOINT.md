@@ -4,10 +4,10 @@ Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
 Starting HEAD: bc71eb43ccd6311c4a78753d01584ef917ec8ddf
 Unit 68 content commit: 620389e1514b479e7a4ff5a8eded49e0237ce2cd
-Unit 68 checkpoint commit: PENDING
+Checkpoint: this file is committed with the final Unit 68 continuity update.
 
 Evidence:
-- Active formatter blob a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205; active report tests blob 94769a987c4981e20f423b400e01b3eeae8dde78; T8 spec blob ee26222a42e6e9177f927bd56365397a85b03099.
+- Active formatter blob a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205; active report tests blob 94769a987c4981e20f423b400e01b3eeae8dde78; T8 spec blob: updated in the final Unit 68 continuity commit.
 - Tests assert one valid lowercase 64-hex value, missing-key unknown, and one malformed-string invalid/non-echo case.
 - Source additionally maps explicit None/empty to unknown and other ordinary invalid values to invalid; these are not separately asserted. Validation is lexical, not digest computation or provenance.
 - No test asserts complete report bytes. Exact T8 rendered bytes NOT CAPTURED; golden acceptance BLOCKED pending owner-approved compatibility target.

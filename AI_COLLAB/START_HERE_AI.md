@@ -104,5 +104,5 @@ Updated 2026-12-05; Units 21–67 done; next 68.
 65. [DONE] Audited formatter digest branches vs tests/spec; three examples asserted, other edge classes untested. Source-only.
 66. [DONE] Reconciled digest edge coverage in inventory/matrix; gates unchanged.
 67. [DONE] Reconciled owner packet/register digest coverage; gates unchanged.
-68. [DONE] Separated T8 digest test assertions, formatter behavior and golden-byte evidence; source-only, NOT RUN.
+68. [DONE] Separated T8 digest tests, source behavior and golden-byte evidence; NOT RUN.
 69. [TODO] Compare remaining active format-1 formatter behavior with historical pinned source; classify deltas without rendering bytes.
