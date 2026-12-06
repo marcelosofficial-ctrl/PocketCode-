@@ -34,4 +34,5 @@ Updated 2026-12-06; through Unit 89; next 90.
 86. [DONE] Corrected attachment/type-validation copy, repaired a stale handoff mutation, and added two semantic-copy regressions (69 total); NOT RUN. Unit commits recorded in CHECKPOINT.md.
 87. [DONE] Safe filename rendering: untrusted names remain text, invisible controls/bidi formatting are escaped for display, direction is isolated, original filename remains the extension-validation input; four regression tests added (73 total), NOT RUN.
 88. [DONE] Inventory clarity: exact labelled byte counts, no filename ellipsis, preserve valid Unicode code points; three regressions (76 methods), NOT RUN.
-89. [DONE] Selection/inventory status now reports exact accepted counts, zero rejected additions and the metadata-only content boundary; checker guards rejection/clear ordering and four regressions added (80 methods), NOT RUN.\n90. [NEXT] Audit file-size limit feedback and batch rejection precedence; source-only, no browser/device/CI.
+89. [DONE] Selection/inventory status now reports exact accepted counts, zero rejected additions and the metadata-only content boundary; checker guards rejection/clear ordering and four regressions added (80 methods), NOT RUN.
+90. [NEXT] Audit file-size limit feedback and batch rejection precedence; source-only, no browser/device/CI.

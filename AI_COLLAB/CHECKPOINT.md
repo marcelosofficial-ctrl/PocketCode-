@@ -122,5 +122,6 @@ Validation: static checker and tests NOT RUN. No browser, screen-reader, keyboar
 
 Implementation commits: 4ccaa4f0a4661d221be5fc18aaf32a73b8422ce7; e23fa6b7d12502bba9080fa734f0048c41bab29a; 26cecd45dde7c1fc16e254dd1631802c180eceb2; 07f70585d3f9ce8ff149deb499eb6d9fae2e46ab.
 Continuity documentation commit: 9a96460f129a3a20cd894db17a9e91c3f5faad40. Compare from starting HEAD 236ed4e3e5c79198072a280ee252c646ba0ecd4a: 5 commits ahead, 0 behind; 8 files changed (4 implementation and 4 continuity files).
+Checkpoint pin commit: 7dbb3dc6ba2d060da03b656ca2edeeebe239b90f (subsequent verification compared 6 commits ahead, 0 behind; 8 files changed).
 
 Next: Unit 90 — audit file-size limit feedback and batch rejection precedence; source-only, no browser/device/CI.
