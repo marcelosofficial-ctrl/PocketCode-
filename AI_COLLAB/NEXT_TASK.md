@@ -2,95 +2,41 @@
 
 Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
-## Continuity summary — Units 53–72
+## Current state
 
-The T7/T8 pass reconciled manifest→receipt→report propagation, publication payload identity, report acknowledgement, historical versus active format-1 source, digest validation claims, golden-byte wording and owner-decision dependencies. Active formatter adds `Request manifest:` under format 1; this is source evidence, not owner approval or captured output. D-INT-04 asks separately for exact baseline/output target, format-version policy and bounded golden-byte capture permission. T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. No code/tests changed or run. Issue #1 OPEN.
+Unit 86 is DONE. Next: Unit 87 — audit safe rendering of untrusted selected filenames and metadata; source-only, no browser/device/CI. Slice 1 remains an intake-only preview; its source/checker/tests have not been executed in this chat.
 
-## Completed — Units 73–75: Slice 1 plan, preflight and owner approval
+## Continuity: earlier architecture and evidence (Units 53–72)
 
-Planned and preflighted a dependency-free phone-first task-intake preview. Issue #1 remained OPEN with seven unchecked criteria; $0/no-host/no-runtime constraints held. The owner explicitly approved bounded Slice 1 source/test edits. Implemented editable Python draft, explicit .txt/.csv metadata inventory (256 KiB/file, five files, 1 MiB total), permanently disabled Run and a generic selectable/copyable handoff. No execution, file reads, upload, network, persistence, IDs, artifacts, stack choice, deployment or Actions run. Checker/tests and browser/device/assistive-tech validation NOT RUN.
+The T7/T8 pass reconciled manifest→receipt→report propagation, publication payload identity, report acknowledgement, historical versus active format-1 source, digest-validation claims, golden-byte wording and owner-decision dependencies. The active formatter's `Request manifest:` addition is source evidence only. D-INT-04 still requires separate owner decisions on exact baseline/output target, format-version policy and bounded golden-byte capture. T7 BLOCKED; T8 rendered bytes NOT CAPTURED/golden BLOCKED. No architecture, runtime or host decision was inferred.
 
+## Slice 1 — approved scope and current behavior
 
-## Completed — Unit 76: Slice 1 source review and bounded corrections
+The owner explicitly approved bounded source/test changes for a dependency-free, static, phone-first task-intake preview. It provides:
+- An editable Python source draft, prefilled with illustrative starter code only; 65,536 UTF-16 code-unit limit.
+- Explicit user-selected files whose names end in `.txt` or `.csv`; filename extensions only are checked. MIME labels and contents are not inspected or read.
+- Metadata-only inventory: filename and byte size. Files are not attached to the source or available to Python.
+- Limits across the combined inventory: five entries, 256 KiB per file and 1 MiB total. Re-selecting a file intentionally adds another entry.
+- A permanently disabled Run action and a fixed, generic, selectable/copyable example handoff unrelated to the current draft.
+- Source and selected-file metadata in page memory only; reload/leave discards them.
 
-Reviewed HTML, README, checker and tests. Fixed MIME-independent extension checks, metadata-collision deduplication and sample handoff provenance; added four regression cases. Static checker/tests NOT RUN. No browser, assistive-tech, device, Python, Actions or deployment validation.
+No Python execution, file-content reads, upload, network, persistence, fake IDs/results/artifacts, runtime/provider/framework/API/storage/transport/host choice, deployment, Actions run, spend or device action is part of Slice 1. Later slices require separate owner decisions.
 
-## Completed — Unit 77: static file-selection edge-case coverage
+## Completed Slice 1 units
 
-Centralized rejection resets picker and preserves prior inventory. Inventory mutates only after count, extension, per-file and aggregate validation. Re-selection adds a disclosed distinct entry; clear resets inventory and picker. Exact 256 KiB/file and 1 MiB aggregate boundaries are inclusive. Added seven static regressions (20 total). Checker/tests NOT RUN; no browser/device/assistive-tech/Actions/deployment validation.
+- 73–75: planned and preflighted intake, then owner approved bounded Slice 1 implementation.
+- 76–79: corrected extension-only handling and file identity behavior; made rejection atomic; added limit/selection edges; improved keyboard/accessibility/live status; aligned static checker with the real HTML fixture and added source-level safety guards.
+- 80–82: audited cancellation, zero-byte files, UTF-16 semantics, clipboard fallback, announcement behavior, editor/picker labels and help, chooser-filter wording and focus outcomes.
+- 83–85: clarified starter code versus execution, metadata-only files versus executable inputs, generic handoff independence, session lifecycle and reload discard; added small-screen wrapping and session-only disclosure.
+- 86: removed an attachment implication from the hero; made picker wording explicitly filename-extension-only and clear that MIME/content are not inspected; made combined inventory limits explicit; repaired a stale regression mutation so it targets the current handoff disclosure; added two copy-semantics regressions. Total focused test methods: 69 (static count only).
 
-## Completed — Unit 78: source-level usability and accessibility review
+Latest Unit 86 source/checker/test and continuity commit SHAs are in CHECKPOINT.md. Static checker/tests remain NOT RUN; there has been no browser, keyboard, screen-reader, device, CI/Actions, deployment, Python or host validation.
 
-Reviewed keyboard order, live feedback, inventory semantics and narrow-screen CSS. Removed the editor's per-keystroke writes to the shared live status region; the character counter still updates. Added source-editor instructions, a named polite list with list-item semantics for empty/populated inventory, and four static regression cases for live-region noise, list semantics, source instructions and narrow layout. Checker now guards focus indicators, status regions and responsive rules; test fixture now includes the source limit constants and extension allowlist. README documents announcement behavior.
+## Durable gates and safety boundaries
 
-Changed prototype HTML/README, static checker and focused tests. Checker/tests authored, NOT RUN. No browser, keyboard/assistive-tech, mobile device, Python, CI, Actions or deployment validation. Issue #1 remains OPEN; seven criteria unchecked. Slice 1 remains intake-only.
-
-## Completed — Unit 79: static-checker blind spots and fixture fidelity
-
-The 24-test synthetic HTML fixture did not match the live prototype; several mutations targeted markup that was absent. Replaced it with a fixture read directly from `prototypes/mobile-runner/index.html` and corrected mutations to match actual labels, disabled Run markup, source listener and extension regex.
-
-Strengthened `scripts/check_mobile_prototype.py` to require actual five-file-count enforcement, referenced help/heading IDs, picker and Run descriptions, read-only illustrative report, and no inline Run reference. Added rejection checks for script `src`, linked assets, dynamic imports/script creation, clipboard reads and drop listeners. README now states the checker is source-text regression coverage, not a security boundary.
-
-Eight focused regressions added; suite now has 32 test methods. Static checker/tests NOT RUN. No Python, browser, device, assistive-tech, CI/Actions or deployment validation. This is not a security proof and Issue #1 remains OPEN with seven unchecked criteria.
-
-Source commits: `b3282b1f3412aad07e5c2f4606fbe758379387c0`, `ff45361107b98caf1656a74caf279d3a23154234`, `0f08943af6d0a243d3bd0465e61ba6f4499ff25b`, `918e694fafa16c75ab172ed1bf263613713843af`, `29950fb94290b8c7c3355f20ef11f33446373bd4`.
-
-## Next unit — Unit 80: audit file-selection state and source/copy edge cases from the real page; source-only, no browser/device/CI.
-
-## Durable gates
-
-- Issue #1 OPEN; seven acceptance criteria unchecked. No executable PocketCode host/runtime adapter in audited branch.
-- $0 only; no paid accounts, trials, billing, provider workloads or public execution endpoint.
-- Preserve Pyodios artifact; do not rerun. Native comparator and actual PocketCode host remain unestablished.
-- D-INT-04 OPEN; T7 BLOCKED; T8 rendered bytes NOT CAPTURED/golden BLOCKED.
-- Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
-- No tests, CI, device, host or deployment claims without exact evidence.
-
-
-## Completed — Unit 80: file-selection state and source/copy edge cases
-
-Chooser cancellation reports cancellation without changing inventory. Zero-byte .txt/.csv files remain valid metadata entries; upper size bounds remain inclusive. Source wording/counter match the 65,536 UTF-16 code-unit textarea maxlength (some emoji count as two). Static checks guard cancellation, zero-byte policy, source-limit wording, clipboard completion before success feedback, and focus/select fallback. Five regression tests added (37 methods total; source commit `9326fbab`). README updated. Tests NOT RUN; no browser, device, CI, Actions or deployment validation.
-
-## Next — Unit 81
-
-Audit accessible status announcements for chooser cancellation/rejection, empty selection, clear and copy fallback. Source-only; no browser/device/CI.
-
-
-## Completed — Unit 81: accessible status announcement audit
-
-The inventory list previously had its own polite live region while selection also updated task status, risking duplicate announcements. Kept its named list semantics but removed live-region behavior; concise task-status messages are now the single feedback channel for inventory changes. Task and copy status regions explicitly use polite, atomic status semantics. Audited empty selection, cancellation, rejection, clear, successful copy, clipboard fallback and select-text feedback. Corrected the live source counter runtime string from “characters” to “code units” so it matches UTF-16 maxlength semantics. Checker now guards these contracts; seven regressions added (44 test methods). README updated. Tests/checker NOT RUN; no browser, screen reader, device, CI, Actions or deployment validation.
-
-## Next — Unit 82
-
-Audit source editor and file-picker accessible naming, instructions and keyboard flow for label/help associations and focus outcomes; source-only, no browser/device/CI.
-
-
-## Completed — Unit 82: editor and picker accessible names, instructions and focus
-
-The source editor uses its explicit associated label as its accessible name; checker now accepts either a non-empty aria-label or a matching label-for association instead of incorrectly requiring aria-label on every textarea. Editor help and the non-live source counter are both associated with the editor. File picker help now explicitly explains metadata-only handling and is associated together with the format/size rules. Wording distinguishes the chooser accept filter from post-selection filename-extension validation; MIME labels/content are not inspected. Clear-selection returns focus to the file picker before the now-empty Clear control is disabled. Natural DOM order remains in place; checker rejects autofocus/positive tabindex. Corrected a stale Unit 78 test mutation to match the current non-live inventory list. Seven new regressions; suite has 51 test methods. Static checker/tests NOT RUN; no browser, keyboard, screen-reader, device, CI, Actions or deployment validation.
-
-## Next — Unit 83
-
-Audit preview copy/report text for claims, omissions and handoff clarity; source-only, no browser/device/CI.
-
-
-## Completed — Unit 83: preview handoff and report truthfulness
-
-Made the prefilled Python visibly an editable example only, not executed or connected to selected files. Renamed the file area as a metadata-only inventory and explicitly says selected files are neither attached to source nor available to Python. The copied sample now says it contains no source or selected-file metadata from the draft, identifies itself as generic, and asks for future real-report evidence requirements rather than task-specific review. Static checker enforces these six disclosure statements; five regression tests added, bringing the suite to 56 methods. README boundaries updated. Checker/tests NOT RUN; no browser/device/CI/Actions validation.
-
-## Completed — Unit 84: source and file-selection lifecycle consistency
-
-Audited initial source/inventory state, source edits and counter initialization, accepted/empty/rejected selections, chooser cancellation, clear/focus, reload and generic handoff independence. Source and inventory are page-session memory only; edits update the counter without task-status changes, accepted selections append then reset the chooser, cancellation leaves inventory untouched, rejection preserves prior entries, and reload discards both. README documents the lifecycle and lack of a source-clear control. Static checker guards disclosures, initialization, chooser reset, cancellation immutability and handoff independence. Five regression tests added; suite has 61 methods. Tests/checker NOT RUN; no browser, keyboard, screen-reader, device, CI/Actions, deployment or host validation.
-
-## Next — Unit 85
-
-Audit remaining mobile intake status, keyboard and small-screen consistency; source-only, no browser/device/CI.
-
-
-## Completed — Unit 85: mobile intake status, keyboard and small-screen consistency
-
-Audited status-region semantics, natural control order, visible focus styles, native file-picker sizing, filename wrapping, file-row stacking and header behavior. Corrected the checker/HTML mismatch by making the session-only lifetime of both source and selected-file metadata explicit in the UI. Header now wraps; native picker has a shrinkable flex basis; long names wrap; small-screen file rows stack. Checker guards these rules and six regressions were added; suite now has 67 methods. Checker/tests NOT RUN; no browser, keyboard, screen-reader, device, CI/Actions or deployment validation. Commits: `1bd18701d43cce3b9fa1524de90c855bb80c01b9` (preview/checker/tests) and `a22ab03ffeb50146fa0797181f37769fc1bee566` (checker correction and continuity).
-
-## Next — Unit 86
-
-Audit remaining task-intake semantics and copy clarity; source-only, no browser/device/CI.
+- Issue #1 OPEN: “MVP gate: prove a safe Python run-and-inspect workflow”; all seven acceptance criteria remain unchecked. No executable PocketCode host/runtime adapter is established by this preview.
+- $0 only. No paid accounts, trials, billing, provider workloads, public execution endpoint, or spend.
+- Preserve the Pyodios artifact; do not rerun. Native comparator and actual PocketCode host remain unestablished.
+- D-INT-04 OPEN; T7 BLOCKED; T8 rendered bytes NOT CAPTURED/golden acceptance BLOCKED.
+- Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13 exactly. PR #2/#3/#4 remain untouched.
+- No CI, test, device, host, deployment or security-proof claim without exact evidence. Static source assertions are not browser, runtime, accessibility or security proof.

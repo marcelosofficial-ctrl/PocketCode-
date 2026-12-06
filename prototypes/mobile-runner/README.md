@@ -1,12 +1,12 @@
 # PocketCode mobile task-intake preview
 
-A dependency-free, static, phone-first draft workspace. It demonstrates explicit source entry and a user-selected input-file inventory while keeping the execution boundary honest.
+A dependency-free, static, phone-first draft workspace. It demonstrates explicit source entry and a metadata-only inventory for files selected by the user, while keeping the execution boundary honest.
 
 ## Included
 
 - Editable Python source (type or paste only; maximum 65,536 UTF-16 code units, matching the browser textarea limit; some emoji count as two code units). The prefilled example is starter text only, not executed or connected to selected files.
-- Explicit multi-file selection for `.txt` and `.csv` files; selected files enter a metadata-only inventory and are not attached to the source or available to Python.
-- Visible limits: 256 KiB per file, five files maximum, 1 MiB combined.
+- Explicit multi-file selection for filenames ending in `.txt` or `.csv`; only the filename extension is checked. Selected files enter a metadata-only inventory and are not attached to the source or available to Python.
+- Visible limits: 256 KiB per file, five inventory entries maximum, 1 MiB combined inventory size. Existing entries and new selections count together.
 - Narrow layouts wrap the header and file controls, allow the native picker to shrink, stack file rows and lower panels, and wrap long filenames without relying on horizontal page scrolling.
 - Filename and byte-size inventory; the chooser `accept` filter is a convenience, not validation. `.txt`/`.csv` filename extensions are checked after selection; MIME labels and file contents are not inspected.
 - Clear-selection action returns keyboard focus to the file picker before disabling the now-empty Clear button; visible validation/rejection feedback; cancelling the chooser leaves the existing inventory unchanged and reports cancellation; the selected-file inventory is a named list; concise polite status messages announce selection, cancellation, rejection and clearing once, avoiding a second full-list announcement.

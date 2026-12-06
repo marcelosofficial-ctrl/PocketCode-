@@ -71,6 +71,28 @@ Next: Unit 86 — audit remaining task-intake semantics and copy clarity; source
 Unit 85 commit record:
 - Preview/layout and initial checker/test changes: 1bd18701d43cce3b9fa1524de90c855bb80c01b9.
 - Responsive-regex correction, regression expectation correction and continuity: a22ab03ffeb50146fa0797181f37769fc1bee566.
-- Final branch HEAD at Unit 85 completion: a22ab03ffeb50146fa0797181f37769fc1bee566. Compare from Unit 84 HEAD: 2 commits ahead, 0 behind, 8 files changed.
+- Final branch HEAD at Unit 85 completion: e406a638e0e38171b223ca1e0a54ea93c46f010b. Compare from Unit 84 HEAD: 2 commits ahead, 0 behind, 8 files changed.
 - Final changed files refetched and SHAs verified. No tests/checker executed.
 
+
+
+DONE: Unit 86 — audit remaining task-intake semantics and copy clarity.
+Repository: marcelosofficial-ctrl/PocketCode-
+Branch: pocketcode-ai-workflow-director-research-2026-10-28
+Starting HEAD: e406a638e0e38171b223ca1e0a54ea93c46f010b
+
+Changes:
+- Hero copy now describes reviewing metadata for selected files and explicitly says files are not attached; removed the misleading suggestion that users choose files to attach.
+- Picker help/label now describes .txt/.csv filename extensions. It says explicitly that only the filename extension is checked and MIME labels/content are not inspected.
+- Visible limits now clarify that five inventory entries and 1 MiB apply to the combined inventory, including existing entries and additions.
+- README aligned with metadata-only, filename-extension-only semantics.
+- Checker now guards hero attachment semantics, filename-only validation disclosure and visible combined-inventory limits.
+- Repaired a stale handoff regression whose mutation targeted a phrase absent from the current HTML; it now asserts the actual replacement occurred before checking rejection. Added two semantic-copy regressions. Test-method count: 69 (static source count).
+
+Validation: checker/tests authored but NOT RUN. No Python execution, browser, keyboard, screen-reader, mobile device, CI/Actions, deployment or host validation. Static source checks do not prove rendered browser behavior or accessibility.
+
+Scope: Slice 1 only. Issue #1 remains OPEN with seven unchecked criteria. $0 only; no runtime/provider/host/storage/transport/API choice, execution, persistence, network, upload, spend, deployment or device action. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
+
+Source changes and regressions are committed together with README and continuity updates. Exact implementation commit SHA and verified file blobs will be pinned in the follow-up checkpoint commit.
+
+Next: Unit 87 — audit safe rendering of untrusted selected filenames and metadata; source-only, no browser/device/CI.

@@ -43,7 +43,10 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Forbidden" in error for error in errors))
 
     def test_rejects_live_draft_claim_in_sample(self):
-        html = VALID.replace("Source: Not included in this illustrative sample", "Source: User source included")
+        needle = "No source text from your draft is included"
+        self.assertIn(needle, VALID)
+        html = VALID.replace(needle, "Source: User source included", 1)
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("Illustrative handoff" in error for error in module.check_html(html)))
 
     def test_rejects_missing_extension_validation(self):
@@ -222,6 +225,16 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
     def test_rejects_positive_tabindex_or_autofocus(self):
         html = VALID.replace('<textarea class="editor"', '<textarea autofocus tabindex="2" class="editor"')
         self.assertTrue(any("natural DOM keyboard order" in error for error in module.check_html(html)))
+
+    def test_rejects_hero_copy_that_implies_file_attachment(self):
+        html = VALID.replace("review metadata for files you select", "review the files you choose to attach", 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Task-intake copy must describe metadata review" in error for error in module.check_html(html)))
+
+    def test_rejects_file_picker_copy_that_implies_content_validation(self):
+        html = VALID.replace("Only the filename extension is checked; MIME labels and file contents are not inspected.", "File MIME types and contents are validated.", 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("filename-extension-only checking" in error for error in module.check_html(html)))
 
     def test_requires_starter_code_disclosure(self):
         html = VALID.replace("Example starter code — editable only; not executed or connected to selected files.", "Python code")

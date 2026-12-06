@@ -82,8 +82,12 @@ def check_html(html: str) -> list[str]:
         errors.append("Illustrative sample must remain read-only")
     if not re.search(r'<button\b(?=[^>]*\bid=["\']runButton["\'])(?=[^>]*\bdisabled\b)', html, re.I):
         errors.append("Run must remain disabled")
+    if "review metadata for files you select" not in html or "files you choose to attach" in html.lower():
+        errors.append("Task-intake copy must describe metadata review, not imply file attachment")
+    if "Only the filename extension is checked; MIME labels and file contents are not inspected." not in html:
+        errors.append("File picker must state filename-extension-only checking and no MIME/content inspection")
     for phrase in (
-        "Execution unavailable in this preview", "256 KiB", "1 MiB",
+        "Execution unavailable in this preview", "256 KiB", "1 MiB", "5 inventory entries maximum", "1 MiB combined inventory size",
         "NOT SUBMITTED", "NOT RUN", "NONE", "No files selected.",
         "file contents are not read", "not uploaded",
     ):

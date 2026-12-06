@@ -13,7 +13,7 @@
 <body>
 <div class="wrap">
 <header class="top"><div class="brand"><span class="mark">›_</span><span>PocketCode</span></div><span class="tag">Interactive preview</span></header>
-<section class="hero"><div class="eyebrow">A calmer way to hand off work</div><h1>Start with the task. Keep the evidence honest.</h1><p>Prepare a small Python task and review the files you choose to attach. This preview is an intake workspace only; execution is not available here.</p></section>
+<section class="hero"><div class="eyebrow">A calmer way to hand off work</div><h1>Start with the task. Keep the evidence honest.</h1><p>Prepare a small Python source draft and review metadata for files you select. This preview is an intake workspace only; files are not attached and execution is not available here.</p></section>
 <aside class="boundary" aria-label="Execution availability notice"><div aria-hidden="true">ⓘ</div><div><strong>Execution unavailable in this preview</strong><p>Your draft stays in this page session. Nothing is uploaded, saved for later, or executed. The Run action is intentionally disabled.</p></div></aside>
 <main class="card">
 <div class="cardhead"><div><strong>New task</strong><div class="muted">Draft workspace · not submitted</div></div><span class="tag">DRAFT ONLY</span></div>
@@ -34,9 +34,9 @@ print(f"Loaded {len(rows)} rows")
 <div class="counter"><span>Source draft · current page only</span><span id="sourceCount">0 / 65,536 code units</span></div>
 <section class="filebox" aria-labelledby="filesHeading">
 <div class="section-title"><h2 id="filesHeading">2. File inventory</h2><span class="hint">Optional · metadata only</span></div>
-<p id="filePickerHelp">Choose plain-text or CSV files for a metadata-only inventory. Selected files are not attached to the source or available to Python in this preview. Only filenames and sizes are shown; contents are not read or uploaded. Draft source and selected-file metadata exist only in the current page session.</p>
-<div class="file-actions"><label class="hint" for="filePicker">Choose text or CSV files</label><input class="file-input" id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple aria-describedby="filePickerHelp fileRules"><button class="btn secondary" id="clearFiles" type="button" disabled>Clear selection</button></div>
-<p id="fileRules">Chooser filter: .txt and .csv (not content validation). Filename extensions are checked after selection; MIME labels and file contents are not inspected. Maximum 256 KiB per file · Maximum 5 files · 1 MiB total.</p>
+<p id="filePickerHelp">Select files with .txt or .csv filename extensions for a metadata-only inventory. Only the filename extension is checked; MIME labels and file contents are not inspected. Selected files are not attached to the source or available to Python in this preview. Only filenames and sizes are shown; contents are not read or uploaded. Draft source and selected-file metadata exist only in the current page session.</p>
+<div class="file-actions"><label class="hint" for="filePicker">Select .txt or .csv files</label><input class="file-input" id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple aria-describedby="filePickerHelp fileRules"><button class="btn secondary" id="clearFiles" type="button" disabled>Clear selection</button></div>
+<p id="fileRules">Chooser filter: .txt and .csv (not content validation). Filename extensions are checked after selection; MIME labels and file contents are not inspected. Limits: 256 KiB per file · 5 inventory entries maximum · 1 MiB combined inventory size.</p>
 <div class="file-list" id="fileList" role="list" aria-labelledby="filesHeading"><div class="empty">No files selected.</div></div>
 </section>
 <div class="runrow"><button class="btn primary" id="runButton" type="button" disabled aria-describedby="runExplanation">Run task</button><span class="run-note" id="runExplanation">Unavailable — no execution service is connected.</span></div>
