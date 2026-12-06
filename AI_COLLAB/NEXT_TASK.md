@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–98 are DONE; see START_HERE_AI.md and CHECKPOINT.md for full sequence and commit pins. Unit 99 is DONE: static checker resolves every aria-labelledby/aria-describedby IDREF and rejects unresolved, empty, hidden or responsively hidden targets; associated labels must retain visible names; Clear must retain its visible accessible name and native disabled state, not aria-disabled. Six mutation regressions added (129 test methods by static count only). Source HTML unchanged. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Next: Unit 100 — audit the sample handoff accessible name, read-only state, copy/select controls and copy-status relationship across success/fallback states; source-only.
+Units 90–100 are DONE; see START_HERE_AI.md and CHECKPOINT.md for full sequence and commit pins. Unit 100: Audited the sample handoff's accessible name and native read-only state, visible copy/select button names, and separate polite/atomic copy-status channel. Checker guards clipboard success only after awaited write, truthful failure/manual-selection fallback, and all three copy/select outcomes staying out of task status. Ten mutation regressions added (139 test methods by static count only). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Next: Unit 101 — audit sample handoff copy/select focus and status reset/ordering across repeated actions; source-only.
 
 ## Slice 1 — approved scope and behavior
 
@@ -57,3 +57,13 @@ T7/T8 reconciled manifest→receipt→report propagation, publication payload id
 - Six mutation regressions cover unresolved references, hidden targets, empty naming target, responsive CSS hiding, Clear native/visible state and empty associated labels.
 - Test method count: 129 (static count only). Checker/tests NOT RUN. Browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged.
 - Next Unit 100: audit sample handoff name/readonly semantics, copy/select action names and copy-status relationship across clipboard success/fallback; source-only.
+
+
+## Unit 100 evidence
+
+- The sample report textarea retains a meaningful accessible name and native `readonly`; `aria-readonly` is not accepted as a substitute.
+- Copy and Select text buttons retain visible names that are not overridden by ARIA naming attributes.
+- Copy feedback stays in its own polite, atomic `copyStatus` region; success, clipboard fallback and manual select each write exactly once there and never to task `status`.
+- Success is announced only after `await navigator.clipboard.writeText(sample.value)` resolves. Failure focuses/selects the sample and explicitly says manual copying is available; Select text does not claim clipboard success.
+- Ten mutation regressions added. Test method count: 139 (static count only). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged.
+- Next Unit 101: audit sample handoff copy/select focus and status reset/ordering across repeated actions; source-only.

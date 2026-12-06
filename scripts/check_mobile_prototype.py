@@ -229,6 +229,42 @@ def check_html(html: str) -> list[str]:
         errors.append("Copy success must not be announced before the clipboard write completes")
     if not copy_handler or not re.search(r'catch \{\s*sample.focus\(\);\s*sample.select\(\);', copy_handler.group(1), re.S):
         errors.append("Clipboard failure must focus and select the sample for manual copying")
+
+    # The fixed handoff is a named, native read-only control; its action buttons
+    # keep their visible labels as their accessible names.
+    sample_textarea = re.search(r'<textarea\b([^>]*)id=["\']sampleReport["\']([^>]*)>', html, re.I)
+    sample_attributes = (sample_textarea.group(1) + sample_textarea.group(2)) if sample_textarea else ""
+    if not sample_textarea or not re.search(r'\breadonly(?:\s|$)', sample_attributes, re.I):
+        errors.append("Sample handoff must remain natively read-only")
+    if not re.search(r'\baria-label=["\']Selectable illustrative AI handoff report["\']', sample_attributes, re.I):
+        errors.append("Sample handoff must retain its meaningful accessible name")
+    if re.search(r'\baria-readonly\b', sample_attributes, re.I):
+        errors.append("Sample handoff must use native readonly rather than simulated aria-readonly")
+    for control_id, visible_name in (("copySample", "Copy example handoff"), ("selectSample", "Select text")):
+        button = re.search(r'<button\b([^>]*)id=["\']' + control_id + r'["\']([^>]*)>(.*?)</button>', html, re.I | re.S)
+        attributes = (button.group(1) + button.group(2)) if button else ""
+        visible_text = re.sub(r'<[^>]+>', '', button.group(3)).strip() if button else ""
+        if not button or visible_text != visible_name:
+            errors.append(control_id + " must retain its clear visible accessible name")
+        if re.search(r'\baria-label\s*=|\baria-labelledby\s*=', attributes, re.I):
+            errors.append(control_id + " must not override its visible accessible name")
+    copy_status_tag = re.search(r'<div\b(?=[^>]*\bid=["\']copyStatus["\'])[^>]*>', html, re.I)
+    if not copy_status_tag or not re.search(r'\brole=["\']status["\']', copy_status_tag.group(0), re.I) or not re.search(r'\baria-live=["\']polite["\']', copy_status_tag.group(0), re.I) or not re.search(r'\baria-atomic=["\']true["\']', copy_status_tag.group(0), re.I):
+        errors.append("Copy feedback must retain its own polite, atomic status region")
+    select_handler = re.search(r'document.getElementById\("selectSample"\)\.addEventListener\("click",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
+    select_code = select_handler.group(1) if select_handler else ""
+    if not select_handler or not all(token in select_code for token in ("sample.focus();", "sample.select();", 'document.getElementById("copyStatus").textContent =')):
+        errors.append("Select-text action must focus and select the handoff and report through copy-status")
+    if select_code and ("status.textContent" in select_code or "navigator.clipboard" in select_code):
+        errors.append("Select-text feedback must stay in the copy-status channel without claiming clipboard success")
+    if copy_handler:
+        copy_code = copy_handler.group(1)
+        if len(re.findall(r'getElementById\("copyStatus"\)\.textContent\s*=', copy_code)) != 2 or "status.textContent" in copy_code:
+            errors.append("Clipboard success and fallback must each update only the separate copy-status channel")
+        if "Illustrative sample copied. No task was submitted." not in copy_code or "Clipboard unavailable. The sample text is selected for manual copying." not in copy_code:
+            errors.append("Clipboard success and fallback messages must remain distinct and truthful")
+    if len(re.findall(r'getElementById\("copyStatus"\)\.textContent\s*=', inline_script)) != 3:
+        errors.append("Copy and select actions must produce exactly three copy-status outcomes")
     selection_handler = re.search(r'picker.addEventListener\("change",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
     reject_selection = re.search(r'function rejectSelection\(message\)\s*\{(.*?)\n  \}', inline_script, re.S)
     focus_sensitive_handlers = (

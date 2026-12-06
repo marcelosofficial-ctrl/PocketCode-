@@ -627,6 +627,47 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("non-empty control names: filePicker" in error for error in module.check_html(html)))
 
 
+    def test_sample_handoff_must_remain_natively_read_only(self):
+        html = VALID.replace('id="sampleReport" readonly', 'id="sampleReport"')
+        self.assertTrue(any("natively read-only" in error for error in module.check_html(html)))
+
+    def test_sample_handoff_must_retain_its_accessible_name(self):
+        html = VALID.replace('aria-label="Selectable illustrative AI handoff report"', 'aria-label=""')
+        self.assertTrue(any("meaningful accessible name" in error for error in module.check_html(html)))
+
+    def test_sample_handoff_must_not_simulate_readonly_with_aria(self):
+        html = VALID.replace('id="sampleReport" readonly', 'id="sampleReport" aria-readonly="true" readonly')
+        self.assertTrue(any("native readonly" in error for error in module.check_html(html)))
+
+    def test_copy_button_must_keep_visible_accessible_name(self):
+        html = VALID.replace('Copy example handoff</button>', '</button>')
+        self.assertTrue(any("copySample must retain" in error for error in module.check_html(html)))
+
+    def test_select_button_must_keep_visible_accessible_name(self):
+        html = VALID.replace('Select text</button>', '</button>')
+        self.assertTrue(any("selectSample must retain" in error for error in module.check_html(html)))
+
+    def test_copy_button_must_not_override_its_visible_name(self):
+        html = VALID.replace('id="copySample" type="button"', 'id="copySample" aria-label="Submit task" type="button"')
+        self.assertTrue(any("must not override its visible" in error for error in module.check_html(html)))
+
+    def test_copy_feedback_must_keep_its_own_polite_atomic_region(self):
+        html = VALID.replace('id="copyStatus" role="status" aria-live="polite" aria-atomic="true"', 'id="copyStatus" role="status" aria-live="assertive" aria-atomic="false"')
+        self.assertTrue(any("own polite, atomic status region" in error for error in module.check_html(html)))
+
+    def test_clipboard_success_must_not_write_to_task_status(self):
+        html = VALID.replace('document.getElementById("copyStatus").textContent = "Illustrative sample copied.', 'status.textContent = "Illustrative sample copied.')
+        self.assertTrue(any("separate copy-status channel" in error for error in module.check_html(html)))
+
+    def test_clipboard_fallback_must_report_manual_copy_truthfully(self):
+        html = VALID.replace('Clipboard unavailable. The sample text is selected for manual copying.', 'Clipboard failed.')
+        self.assertTrue(any("success and fallback messages" in error for error in module.check_html(html)))
+
+    def test_select_action_must_report_through_copy_status(self):
+        html = VALID.replace('document.getElementById("copyStatus").textContent = "Select and copy the illustrative sample text."', 'status.textContent = "Select and copy the illustrative sample text."')
+        self.assertTrue(any("Select-text action" in error or "copy-status channel" in error for error in module.check_html(html)))
+
+
 
 if __name__ == "__main__":
     unittest.main()

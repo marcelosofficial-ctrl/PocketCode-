@@ -2,11 +2,11 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-06 after Unit 98.
+Updated: 2026-12-06 after Unit 100.
 
 ## Current resume point
 
-- Unit 99 DONE. Next: Unit 100 — audit sample handoff accessible name/read-only state, copy/select action names and copy-status relationship across success/fallback; source-only, no browser/device/CI.
+- Unit 100 DONE. Next: Unit 101 — audit sample handoff copy/select focus and status reset/ordering across repeated actions; source-only, no browser/device/CI.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 
@@ -36,3 +36,6 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - No runtime/provider/host decision is inferred. Keep VERIFIED / INFERRED / UNKNOWN / NOT RUN distinctions exact.
 
 - Unit 99: checker resolves all static aria-labelledby/aria-describedby IDREFs and rejects unresolved, hidden/inert/aria-hidden, empty and ID-selector-hidden targets; associated labels require visible text; Clear retains visible name and native disabled state (not aria-disabled). Six mutation regressions; 129 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
+
+
+- Unit 100: sample handoff has a meaningful accessible name and native readonly state; copy/select buttons retain visible names without ARIA overrides; copy feedback is isolated to its polite/atomic copyStatus region across success, failure/manual fallback and select outcomes. Success follows awaited clipboard write; fallback focuses/selects the sample and does not claim success. Ten mutation regressions; 139 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.

@@ -21,3 +21,7 @@ Unit 98 audited inventory/control state consistency. Clear disabled is derived e
  
 ### MSG 2026-12-06-99 | ChatGPT continuity record | Status: DONE
 Unit 99 audited accessible relationships for editor, picker, inventory and Clear. The checker now resolves all static aria-labelledby/aria-describedby IDREFs and rejects unresolved, hidden/inert/aria-hidden, empty or responsively hidden targets; associated labels must retain visible names. Clear must retain visible text and native disabled state rather than aria-disabled. Six mutation regressions added (129 methods by static count only). HTML unchanged. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Next Unit 100: audit sample handoff name/read-only semantics, copy/select control names and copy-status relationship across success/fallback states.
+
+
+### MSG 2026-12-06-100 | ChatGPT continuity record | Status: DONE
+Audited the sample handoff's accessible name and native read-only state, visible copy/select button names, and separate polite/atomic copy-status channel. Checker guards clipboard success only after awaited write, truthful failure/manual-selection fallback, and all three copy/select outcomes staying out of task status. Ten mutation regressions added (139 test methods by static count only). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Next Unit 101: audit sample handoff copy/select focus and status reset/ordering across repeated actions.
