@@ -218,6 +218,7 @@ def check_html(html: str) -> list[str]:
         errors.append("Clear-selection must empty inventory, reset picker, render empty state, then announce the clear")
     if "additions.some(file => file.size > MAX_FILE)" not in inline_script or "total > MAX_TOTAL" not in inline_script or ">= MAX_FILE" in inline_script or ">= MAX_TOTAL" in inline_script:
         errors.append("Exact per-file and aggregate size boundaries must be inclusive")
+    selection_code = selection_handler.group(1) if selection_handler else ""
     validation_order = [
         selection_code.find("if (candidates.length > MAX_FILES)"),
         selection_code.find("if (additions.some(file => !/\\.(txt|csv)$/i.test(file.name)))"),
