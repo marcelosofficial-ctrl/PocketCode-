@@ -33,7 +33,7 @@ print(f"Loaded {len(rows)} rows")
 <section class="filebox" aria-labelledby="filesHeading">
 <div class="section-title"><h2 id="filesHeading">2. Input files</h2><span class="hint">Optional · selected by you</span></div>
 <p>Choose plain-text or CSV files for this draft’s inventory. Only the filename and size are shown; file contents are not read or uploaded.</p>
-<div class="file-actions"><input class="file-input" id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple aria-describedby="fileRules"><button class="btn secondary" id="clearFiles" type="button" disabled>Clear selection</button></div>
+<div class="file-actions"><label class="hint" for="filePicker">Choose text or CSV files</label><input class="file-input" id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple aria-describedby="fileRules"><button class="btn secondary" id="clearFiles" type="button" disabled>Clear selection</button></div>
 <p id="fileRules">Allowed: .txt and .csv · Maximum 256 KiB per file · Maximum 5 files · 1 MiB total</p>
 <div class="file-list" id="fileList" aria-live="polite"><div class="empty">No files selected.</div></div>
 </section>
@@ -101,15 +101,19 @@ Please review the task requirements and suggest improvements. Do not infer that 
   }
   picker.addEventListener("change", () => {
     const incoming = Array.from(picker.files || []);
-    const combined = [...selected, ...incoming];
-    if (combined.length > MAX_FILES) {
+    const seen = new Set(selected.map(file => file.name + ":" + file.size + ":" + file.lastModified));
+    const additions = incoming.filter(file => {
+      const key = file.name + ":" + file.size + ":" + file.lastModified;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    const candidates = [...selected, ...additions];
+    if (candidates.length > MAX_FILES) {
       status.textContent = "Selection rejected: choose no more than 5 files.";
       picker.value = "";
       return;
     }
-    const seen = new Set(selected.map(file => file.name + ":" + file.size + ":" + file.lastModified));
-    const additions = incoming.filter(file => !seen.has(file.name + ":" + file.size + ":" + file.lastModified));
-    const candidates = [...selected, ...additions];
     let total = 0;
     for (const file of candidates) {
       const extensionOK = /\.(txt|csv)$/i.test(file.name);

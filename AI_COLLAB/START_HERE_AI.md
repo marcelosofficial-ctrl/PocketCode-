@@ -16,15 +16,15 @@ Updated 2026-12-06; Units 21–75 done; next 76.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs passed and mirror skipped. Later docs-only commits are not covered.
 
 ## BACKLOG (the project continues here when the list above is all DONE)
-1. [DONE] Pyodide/WASM vs embedded CPython desk comparison against the frozen first-run matrix; both NOT RUN and not Issue #1 live acceptance. No runtime/vendor selection or live action.
-2. [DONE — Issue #5 closed] Exact-head CI failure mirror verified; see approved queue item 2 and `AI_COLLAB/STATE.md`.
-3. [DONE] Owner-run packet prepared: Pyodios oracle-matching artifact exists but Editor PythonError made the full run INCONCLUSIVE; preserve/no rerun. Native CPython and PocketCode host remain unestablished; preparation is not authorization.
-4. [DONE] Acceptance crosswalk separates substrate, competitor and actual-host proof; no live action or runtime selection.
-5. [DONE] BOOT/startup contract aligned: fresh GitHub reads, live HEAD/commit recovery, one unit per continue, no preliminary checkpoint, final continuity commit, no handoff.
-6. [DONE — finite error fixtures] Added/indexed `ISSUE1_FINITE_ERROR_FIXTURE_EXTENSION_20261204.md`: separate SyntaxError and ValueError fixtures, evidence rules and fresh-workspace boundaries. Canonical CSV unchanged. NOT RUN; not authorization.
-7. [DONE — integrated finite-suite matrix] Added/indexed `ISSUE1_INTEGRATED_FINITE_SUITE_MATRIX_20261204.md`: four cases, separate workspaces and evidence axes. Preserve Pyodios workspace; any new success attempt needs a fresh project and explicit authorization. NOT RUN.
-8. [DONE — host/security desk] No PocketCode runner found; C0–C5, decision packet and security matrix indexed. Live security NOT RUN/UNKNOWN; no candidate selected.
-9. [DONE — $0 eligibility gate] Indexed candidate-neutral identity/cost/account/execution/capability/scope criteria; no candidate eligible, no live action or selection (`98c5d97f`).
+1. [DONE] Pyodide/WASM vs embedded CPython desk comparison; NOT RUN, no runtime/vendor selection.
+2. [DONE — Issue #5 closed] Exact-head CI failure mirror verified; see STATE.md.
+3. [DONE] Owner-run packet: Pyodios artifact preserved; Editor PythonError made run INCONCLUSIVE. Native CPython/PocketCode host unestablished; no rerun.
+4. [DONE] Acceptance crosswalk separates substrate, competitor and host proof; no live action/runtime selection.
+5. [DONE] BOOT contract: fresh GitHub reads, HEAD recovery, one unit/continue, final continuity commit, no handoff.
+6. [DONE — finite error fixtures] Indexed separate SyntaxError/ValueError fixtures and evidence rules; CSV unchanged; NOT RUN.
+7. [DONE — integrated finite-suite matrix] Four cases, separate workspaces/evidence axes; preserve Pyodios; new run needs approval; NOT RUN.
+8. [DONE — host/security desk] No PocketCode runner found; C0–C5/security matrix indexed; live security UNKNOWN; no candidate selected.
+9. [DONE — $0 eligibility gate] Candidate-neutral identity/cost/account/execution/scope criteria; no candidate eligible (`98c5d97f`).
 
 10. [DONE — C0 intake] Owner target/candidate/$0/proof inputs and action gates recorded (`94be5df9`); readiness is not authorization.
 

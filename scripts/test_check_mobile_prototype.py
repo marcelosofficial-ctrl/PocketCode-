@@ -12,7 +12,7 @@ spec.loader.exec_module(module)
 VALID = """<!doctype html>
 <meta name="viewport" content="width=device-width">
 <textarea id="sourceEditor" maxlength="65536" aria-label="Python source"></textarea>
-<input id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple>
+<label for="filePicker">Choose files</label><input id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple>
 <div id="fileList">No files selected.</div><button id="clearFiles" disabled>Clear</button>
 <button id="runButton" disabled>Run task</button><span id="runExplanation">Execution unavailable in this preview</span>
 <div id="status" role="status">NOT SUBMITTED NOT RUN NONE</div>
@@ -40,6 +40,10 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
     def test_rejects_browser_persistence(self):
         errors = module.check_html(VALID.replace("sample.select();", "localStorage.setItem('x','y');"))
         self.assertTrue(any("Forbidden" in error for error in errors))
+
+    def test_rejects_missing_file_picker_label(self):
+        errors = module.check_html(VALID.replace('<label for="filePicker">Choose files</label>', ""))
+        self.assertTrue(any("associated label" in error for error in errors))
 
     def test_rejects_missing_file_limits(self):
         errors = module.check_html(VALID.replace("256 KiB", "unlimited"))

@@ -38,6 +38,8 @@ def check_html(html: str) -> list[str]:
         errors.append("Source editor must have the 65,536-character limit")
     if not re.search(r'<input\b(?=[^>]*\bid=["\']filePicker["\'])(?=[^>]*\btype=["\']file["\'])(?=[^>]*\bmultiple\b)(?=[^>]*\baccept=["\'][^"\']*\.txt[^"\']*\.csv)', html, re.I):
         errors.append("Explicit multi-file .txt/.csv picker is missing")
+    if 'for="filePicker"' not in html:
+        errors.append("File picker is missing an associated label")
     if not re.search(r'<button\b(?=[^>]*\bid=["\']runButton["\'])(?=[^>]*\bdisabled\b)', html, re.I):
         errors.append("Run must remain disabled")
     for phrase in (
@@ -47,6 +49,10 @@ def check_html(html: str) -> list[str]:
     ):
         if phrase.lower() not in html.lower():
             errors.append("Missing explicit boundary/limit text: " + phrase)
+
+    for required in ("MAX_FILE = 256 * 1024", "MAX_TOTAL = 1024 * 1024", "MAX_FILES = 5", "file.size > MAX_FILE", "total > MAX_TOTAL"):
+        if required not in html:
+            errors.append("Missing enforced file-selection bound: " + required)
 
     script_blocks = re.findall(r"<script\b[^>]*>(.*?)</script\s*>", html, re.I | re.S)
     inline_script = "\n".join(script_blocks)
