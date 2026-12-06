@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 81; next 82.
+Updated 2026-12-06; through Unit 82; next 83.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -113,11 +113,12 @@ Updated 2026-12-06; through Unit 81; next 82.
 73. [DONE] Planned intake; no runtime/host choice.
 74. [DONE] Verified files/workflows; no Actions/deployment.
 75. [DONE] Owner-approved intake: editable draft, file metadata, disabled Run, sample handoff; no execution.
-76. [DONE] Fixed extension/collision/sample defects; static regressions NOT RUN.
-77. [DONE] Atomic rejection, repeats, picker reset, inclusive limits; NOT RUN.
-78. [DONE] Accessibility: labels/help, focus, responsive layout, quiet typing; four regressions.
-79. [DONE] Checker audit: real HTML fixture; bounds, disabled Run, accessibility, no external scripts, clipboard reads/drop. Eight regressions (32); NOT RUN.
+76. [DONE] Fixed intake defects; static checks NOT RUN.
+77. [DONE] Atomic selection/rejection; repeat, clear, inclusive limits; NOT RUN.
+78. [DONE] Labels/help, focus, responsive layout and quiet typing; four tests.
+79. [DONE] Checker: fixture, bounds, accessibility, external-script/network guards; eight tests (32), NOT RUN.
 
-80. [DONE] Selection/copy audit: cancel, zero-byte, UTF-16, clipboard fallback (`9326fbab`); tests NOT RUN.
-81. [DONE] Status: one channel, atomic feedback; seven tests (44), NOT RUN.
-82. [NEXT] Audit editor/file-picker accessible names, instructions, keyboard flow and focus; source-only, no browser/device/CI.
+80. [DONE] Selection/copy: cancellation, zero-byte, UTF-16 and clipboard fallback; NOT RUN.
+81. [DONE] Status: atomic single-channel feedback; seven tests (44), NOT RUN.
+82. [DONE] Editor/picker accessibility and clear-focus return; seven regressions (51), NOT RUN (a36c5b9e).
+83. [NEXT] Audit preview handoff/report claims and clarity; no browser/device/CI.

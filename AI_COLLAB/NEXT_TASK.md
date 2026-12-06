@@ -72,3 +72,12 @@ The inventory list previously had its own polite live region while selection als
 ## Next — Unit 82
 
 Audit source editor and file-picker accessible naming, instructions and keyboard flow for label/help associations and focus outcomes; source-only, no browser/device/CI.
+
+
+## Completed — Unit 82: editor and picker accessible names, instructions and focus
+
+The source editor uses its explicit associated label as its accessible name; checker now accepts either a non-empty aria-label or a matching label-for association instead of incorrectly requiring aria-label on every textarea. Editor help and the non-live source counter are both associated with the editor. File picker help now explicitly explains metadata-only handling and is associated together with the format/size rules. Wording distinguishes the chooser accept filter from post-selection filename-extension validation; MIME labels/content are not inspected. Clear-selection returns focus to the file picker before the now-empty Clear control is disabled. Natural DOM order remains in place; checker rejects autofocus/positive tabindex. Corrected a stale Unit 78 test mutation to match the current non-live inventory list. Seven new regressions; suite has 51 test methods. Static checker/tests NOT RUN; no browser, keyboard, screen-reader, device, CI, Actions or deployment validation.
+
+## Next — Unit 83
+
+Audit preview copy/report text for claims, omissions and handoff clarity; source-only, no browser/device/CI.
