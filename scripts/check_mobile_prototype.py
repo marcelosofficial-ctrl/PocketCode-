@@ -135,8 +135,6 @@ def check_html(html: str) -> list[str]:
     ]
     if not clear_handler or any(position < 0 for position in clear_order) or clear_order != sorted(clear_order) or clear_code.count("picker.focus();") != 1:
         errors.append("Clear must empty inventory, reset and focus the enabled picker exactly once, then rerender and disable Clear")
-    if not clear_handler or clear_handler.group(1).find("picker.focus();") < 0 or clear_handler.group(1).find("picker.focus();") > clear_handler.group(1).find("renderFiles();"):
-        errors.append("Clear action must move focus to the file picker before disabling the Clear control")
     if "Chooser filter:" not in html or "not content validation" not in html or "Filename extensions are checked after selection" not in html:
         errors.append("File chooser filter must be distinguished from post-selection extension validation")
     if not re.search(r'role=["\']status["\']', html, re.I):
