@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Unit 88 is DONE. Next: Unit 89 — audit selection-batch and inventory state semantics against visible status copy; source-only, no browser/device/CI. Slice 1 remains an intake-only preview; its source/checker/tests have not been executed in this chat.
+Unit 89 is DONE. Accepted status now reports grammatical singular/plural entry counts and the metadata-only/unread/unuploaded boundary; rejected status explicitly reports zero incoming additions while preserving existing inventory. Checker guards rejected-batch immutability and clear-state ordering; four regressions added (80 methods, static count only). Next: Unit 90 — audit file-size limit feedback and batch rejection precedence; source-only, no browser/device/CI. Slice 1 remains an intake-only preview; checker/tests have NOT RUN.
 
 ## Continuity: earlier architecture and evidence (Units 53–72)
 
@@ -33,9 +33,9 @@ No Python execution, file-content reads, upload, network, persistence, fake IDs/
 
 Unit 87 and Unit 88 source/checker/test and continuity commit SHAs are in CHECKPOINT.md. Static checker/tests remain NOT RUN; there has been no browser, keyboard, screen-reader, device, CI/Actions, deployment, Python or host validation.
 
-## Next unit — Unit 89
+## Next unit — Unit 90
 
-Audit selection-batch and inventory state semantics against visible status copy. Trace accepted, rejected, empty, cancelled, repeated and cleared batches; ensure each status describes exactly what changed and never implies file contents were read or attached. Add only source-verifiable guards/regressions. No browser/device/CI execution.
+Audit per-file and aggregate size-limit feedback, validation precedence and rejected-batch status against the existing inventory plus incoming selection. Ensure each rejection identifies the applicable bound, adds no incoming entries, and preserves existing inventory. Add only source-verifiable guards/regressions. No browser/device/CI execution.
 
 ## Durable gates and safety boundaries
 

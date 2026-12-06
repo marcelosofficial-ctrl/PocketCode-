@@ -105,3 +105,22 @@ Continuity documentation commit: a2e4b5f47f545d127d9f72e2a79177728b0988f9
 Compare from starting HEAD 7d71aad7172adeb3d13e1f1d4b09e31ba97f6aa7: 3 commits ahead, 0 behind; 8 files changed. The intermediate 7f839986f8e7154ecef9b87af554c2713cd00600 was an empty no-op commit; source and continuity changes are in afc2da1 and a2e4b5f.
 
 Next: Unit 89 — audit selection-batch and inventory state semantics against visible status copy; source-only, no browser/device/CI.
+
+
+DONE: Unit 89 — selection-batch and inventory status semantics.
+Repository: marcelosofficial-ctrl/PocketCode-
+Branch: pocketcode-ai-workflow-director-research-2026-10-28
+Starting HEAD: 236ed4e3e5c79198072a280ee252c646ba0ecd4a
+
+Changes:
+- Accepted batches now announce the exact number of entries with grammatical singular/plural wording and explicitly identify the destination as a metadata-only inventory; the status says file contents were not read or uploaded.
+- Rejected batches explicitly say no entries from the incoming selection were added and existing inventory is unchanged; rejection helper source guards forbid inventory mutation or rerendering.
+- Checker now enforces accepted-count/content-boundary wording, rejection immutability, and clear order (empty inventory, reset picker, render empty state, then announce).
+- Four regression methods added; focused suite now has 80 methods (static count only). README documents the lifecycle/status semantics.
+
+Validation: static checker and tests NOT RUN. No browser, screen-reader, keyboard, device, CI/Actions, deployment or host validation. Issue #1 OPEN; seven criteria unchecked. Slice 1 only; no execution/runtime/provider/host choice.
+
+Implementation commits: 4ccaa4f0a4661d221be5fc18aaf32a73b8422ce7; e23fa6b7d12502bba9080fa734f0048c41bab29a; 26cecd45dde7c1fc16e254dd1631802c180eceb2; 07f70585d3f9ce8ff149deb499eb6d9fae2e46ab.
+Compare from starting HEAD 236ed4e3e5c79198072a280ee252c646ba0ecd4a: 4 commits ahead, 0 behind; 4 files changed. Continuity documentation commit is recorded in the following checkpoint pin.
+
+Next: Unit 90 — audit file-size limit feedback and batch rejection precedence; source-only, no browser/device/CI.

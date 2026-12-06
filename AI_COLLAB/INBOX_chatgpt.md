@@ -45,3 +45,7 @@ Unit 87 hardened untrusted filename presentation: filenames render via textConte
 
 ### MSG 2026-12-06-88 | ChatGPT continuity record | Status: DONE
 Unit 88 improved metadata presentation: inventory sizes are explicitly labelled exact byte counts with no rounding; filename wrapping is protected against ellipsis/clamping; valid Unicode code points are preserved without normalization. README and checker aligned; three regression methods added (76 total). Implementation commit afc2da169c8a0fa2dbbc58988b37862edeed230b. NOT RUN; no browser/screen-reader/device/CI/Actions/deployment validation. Issue #1 OPEN, seven criteria unchecked. Next Unit 89: audit selection-batch and inventory state semantics against visible status copy; source-only.
+
+
+### MSG 2026-12-06-89 | ChatGPT continuity record | Status: DONE
+Unit 89 audited accepted, rejected, empty, cancelled, repeated and cleared selection semantics. Accepted status now gives an exact grammatical entry count and explicitly says metadata-only inventory; file contents were not read or uploaded. Rejection status says zero incoming entries were added and existing inventory is unchanged; source checker rejects rejection-helper inventory mutation and enforces clear ordering. README aligned; four regression methods added (80 total). Static checker/tests NOT RUN; no browser/keyboard/screen-reader/device/CI/Actions/deployment/host validation. Issue #1 remains OPEN with seven unchecked criteria. Next Unit 90: audit per-file/aggregate size-limit feedback and rejection precedence, source-only.
