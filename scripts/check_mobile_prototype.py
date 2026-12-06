@@ -623,6 +623,13 @@ def check_html(html: str) -> list[str]:
         errors.append("Chooser cancellation must report only; it must not mutate inventory state")
     if not cancel_handler or "inventory remains at " not in cancel_handler.group(1) or "describeEntryCount(selected.length)" not in cancel_handler.group(1):
         errors.append("Chooser cancellation must report the unchanged inventory count")
+    # Counts are projections, not independent state. Every visible entry count must
+    # come directly from the committed inventory, except the accepted batch delta.
+    count_sources = re.findall(r"describeEntryCount\(([^()]*)\)", inline_script)
+    if sorted(count_sources) != sorted(["selected.length"] * 4 + ["additions.length"]):
+        errors.append("Inventory entry counts must use committed selected.length for current state and additions.length only for the accepted batch delta")
+    if render_code and re.search(r"\b(?:incoming|additions|candidates)\b", render_code):
+        errors.append("Inventory renderer must project only committed selected entries, never picker candidates or a pending batch")
     if "No new entries added; inventory remains at " not in inline_script or "describeEntryCount(selected.length)" not in inline_script:
         errors.append("An empty change event must report zero additions and the unchanged combined-inventory count")
     if copy_handler and any(token in copy_handler.group(1) for token in ("sourceEditor", "filePicker", "fileList", "selected", "editor.value")):

@@ -906,5 +906,55 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("must not escape to external state" in error for error in module.check_html(html)))
 
 
+
+    def test_inventory_renderer_cannot_project_uncommitted_candidates(self):
+        html = VALID.replace("for (const file of selected)", "for (const file of candidates)")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("project only committed selected entries" in error for error in module.check_html(html)))
+
+    def test_inventory_renderer_cannot_project_the_incoming_batch(self):
+        html = VALID.replace("for (const file of selected)", "for (const file of incoming)")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("project only committed selected entries" in error for error in module.check_html(html)))
+
+    def test_count_projection_rejects_an_extra_candidate_count(self):
+        html = VALID.replace('describeEntryCount(additions.length)', 'describeEntryCount(additions.length) + describeEntryCount(candidates.length)', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Inventory entry counts must use committed" in error for error in module.check_html(html)))
+
+    def test_count_projection_rejects_a_cached_or_literal_count(self):
+        html = VALID.replace('describeEntryCount(selected.length)', 'describeEntryCount(0)', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Inventory entry counts must use committed" in error for error in module.check_html(html)))
+
+    def test_accepted_batch_delta_must_not_use_committed_total(self):
+        html = VALID.replace('describeEntryCount(additions.length)', 'describeEntryCount(selected.length)', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("batch delta and resulting inventory count" in error for error in module.check_html(html)))
+
+    def test_clear_feedback_cannot_precede_inventory_commit(self):
+        old = '    selected.splice(0, selected.length);\n    picker.value = "";'
+        replacement = '    status.textContent = "Selected-file inventory cleared; 0 entries remain.";\n    selected.splice(0, selected.length);\n    picker.value = "";'
+        html = VALID.replace(old, replacement, 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Clear-selection must empty inventory" in error for error in module.check_html(html)))
+
+    def test_rejection_feedback_cannot_use_pending_candidate_count(self):
+        html = VALID.replace('describeEntryCount(selected.length)', 'describeEntryCount(candidates.length)', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("preserved inventory" in error for error in module.check_html(html)))
+
+    def test_cancellation_feedback_cannot_use_a_stale_literal_count(self):
+        html = VALID.replace('File selection cancelled; inventory remains at " + describeEntryCount(selected.length)',
+                             'File selection cancelled; inventory remains at " + describeEntryCount(0)')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("derive its unchanged count" in error or "Inventory entry counts must use committed" in error
+                            for error in module.check_html(html)))
+
+    def test_renderer_cannot_mix_committed_and_candidate_entries(self):
+        html = VALID.replace("for (const file of selected)", "for (const file of selected.concat(candidates))")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("project only committed selected entries" in error for error in module.check_html(html)))
+
 if __name__ == "__main__":
     unittest.main()
