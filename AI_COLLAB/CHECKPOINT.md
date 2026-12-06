@@ -20,6 +20,6 @@ Gates: D-INT-04 A/B/C unselected; T7 BLOCKED; exact T8 rendered bytes NOT CAPTUR
 
 No formatter/test/code/workflow/issue/PR changes; no test execution, CI, device or host action. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and PR #2/#3/#4.
 
-Unit 65 audit/continuity commit: pending final verification.
+Unit 65 audit/continuity commit: 06ded192ead84859c7b76b3b104d58fa0277262e.
 
 Next: Unit 66 — reconcile digest-validation edge-case coverage wording across the conformance inventory and decision/evidence matrix; source-only, no test execution or golden capture.
