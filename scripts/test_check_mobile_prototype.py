@@ -301,5 +301,27 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace(".file-row{align-items:flex-start;flex-direction:column;gap:3px}", ".file-row{align-items:flex-start;gap:3px}")
         self.assertTrue(any("Narrow-screen layout" in error for error in module.check_html(html)))
 
+
+    def test_rejects_untrusted_filename_html_insertion(self):
+        html = VALID.replace("name.textContent = displayFileName(file.name);", "name.innerHTML = file.name;")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Forbidden" in error or "textContent rendering path" in error for error in module.check_html(html)))
+
+    def test_requires_visible_escaping_for_filename_controls_and_bidi(self):
+        html = VALID.replace("return name.replace(/", "return name.replaceAll(/")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Filename formatter" in error for error in module.check_html(html)))
+
+    def test_requires_filename_direction_isolation(self):
+        html = VALID.replace('name.dir = "auto";', "")
+        self.assertTrue(any("Filename direction" in error for error in module.check_html(html)))
+        html = VALID.replace("unicode-bidi:isolate", "unicode-bidi:normal")
+        self.assertTrue(any("direction must be isolated" in error for error in module.check_html(html)))
+
+    def test_extension_validation_uses_original_filename(self):
+        html = VALID.replace(".test(file.name)", ".test(displayFileName(file.name))")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("extension allowlist" in error for error in module.check_html(html)))
+
 if __name__ == "__main__":
     unittest.main()

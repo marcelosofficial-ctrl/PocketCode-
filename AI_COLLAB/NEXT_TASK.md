@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Unit 86 is DONE. Next: Unit 87 — audit safe rendering of untrusted selected filenames and metadata; source-only, no browser/device/CI. Slice 1 remains an intake-only preview; its source/checker/tests have not been executed in this chat.
+Unit 87 is DONE. Next: Unit 88 — audit remaining metadata and inventory presentation edge cases; source-only, no browser/device/CI. Slice 1 remains an intake-only preview; its source/checker/tests have not been executed in this chat.
 
 ## Continuity: earlier architecture and evidence (Units 53–72)
 
@@ -29,8 +29,13 @@ No Python execution, file-content reads, upload, network, persistence, fake IDs/
 - 80–82: audited cancellation, zero-byte files, UTF-16 semantics, clipboard fallback, announcement behavior, editor/picker labels and help, chooser-filter wording and focus outcomes.
 - 83–85: clarified starter code versus execution, metadata-only files versus executable inputs, generic handoff independence, session lifecycle and reload discard; added small-screen wrapping and session-only disclosure.
 - 86: removed an attachment implication from the hero; made picker wording explicitly filename-extension-only and clear that MIME/content are not inspected; made combined inventory limits explicit; repaired a stale regression mutation so it targets the current handoff disclosure; added two copy-semantics regressions. Total focused test methods: 69 (static count only).
+- 87: kept selected filenames on a textContent-only rendering path; escaped C0/C1 controls, selected invisible characters and bidi formatting controls as visible code-point notation; isolated filename direction with dir=auto and CSS unicode-bidi:isolate; extension checks continue to use the original browser filename. Checker forbids HTML injection sinks and guards formatter/disclosure; four regression tests added (73 methods, static count only).
 
-Latest Unit 86 source/checker/test and continuity commit SHAs are in CHECKPOINT.md. Static checker/tests remain NOT RUN; there has been no browser, keyboard, screen-reader, device, CI/Actions, deployment, Python or host validation.
+Latest Unit 87 source/checker/test and continuity commit SHAs are in CHECKPOINT.md. Static checker/tests remain NOT RUN; there has been no browser, keyboard, screen-reader, device, CI/Actions, deployment, Python or host validation.
+
+## Next unit — Unit 88
+
+Audit the remaining metadata/inventory presentation edge cases without expanding Slice 1: unusual but valid Unicode names, filename truncation/wrapping and assistive-technology wording; ensure displayed byte sizes remain truthful and no metadata is mistaken for file contents. Add only source-verifiable guards/regressions. No browser/device/CI execution.
 
 ## Durable gates and safety boundaries
 

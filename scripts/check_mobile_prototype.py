@@ -24,6 +24,7 @@ FORBIDDEN_SCRIPT = (
     r"navigator\.clipboard\.read(?:Text)?\s*\(", r"addEventListener\s*\(\s*[\"']drop[\"']",
     r"\bsendBeacon\s*\(", r"\bWebTransport\b", r"\bRTCPeerConnection\b",
     r"\bFileReader\b", r"\.arrayBuffer\s*\(", r"\.stream\s*\(", r"\.text\s*\(",
+    r"\binnerHTML\b", r"\bouterHTML\b", r"\binsertAdjacentHTML\s*\(", r"\bdocument\.write\s*\(",
 )
 
 
@@ -60,6 +61,8 @@ def check_html(html: str) -> list[str]:
         errors.append("Native file picker must be shrinkable and wrap without forcing horizontal overflow")
     if not re.search(r"[.]file-name[{][^}]*overflow-wrap:anywhere", html):
         errors.append("Long selected filenames must wrap within the inventory row")
+    if not re.search(r"[.]file-name[{][^}]*unicode-bidi:isolate", html):
+        errors.append("Filename direction must be isolated from surrounding inventory metadata")
     if not re.search(r"[.]file-row[{][^}]*flex-direction:column", html):
         errors.append("Narrow-screen file rows must stack to keep filename and size readable")
     if not re.search(r'button:focus-visible,textarea:focus-visible,input:focus-visible', html):
@@ -144,6 +147,15 @@ def check_html(html: str) -> list[str]:
             errors.append(message)
     if "extensionOK = /\\.(txt|csv)$/i.test(file.name)" not in inline_script:
         errors.append("File extension allowlist is missing")
+    if 'name.dir = "auto";' not in inline_script:
+        errors.append("Filename direction must follow its own text, not surrounding UI")
+    if "name.textContent = displayFileName(file.name);" not in inline_script or "name.innerHTML" in inline_script:
+        errors.append("Untrusted filenames must use the sanitized textContent rendering path")
+    for required in ("function displayFileName(name)", "return name.replace(/", r"\u0000-\u001F", r"\u007F-\u009F", r"\u202A-\u202E", r"\u2060-\u206F", "character.codePointAt(0)", r"\\u{"):
+        if required not in inline_script:
+            errors.append("Filename formatter must visibly escape control and bidirectional formatting code points: " + required)
+    if r"For safe display, invisible control and bidirectional formatting code points in filenames appear as \u{...} escapes; extension checks use the original filename." not in html:
+        errors.append("Filename display sanitization and original-name validation must be disclosed")
     if "typeOK" in inline_script:
         errors.append("MIME-type filtering is not part of the declared filename-only preview")
     if "navigator.clipboard.writeText" not in inline_script or "sample.select()" not in inline_script:

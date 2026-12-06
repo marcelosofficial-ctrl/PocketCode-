@@ -105,3 +105,22 @@ Compare from starting HEAD e406a638e0e38171b223ca1e0a54ea93c46f010b: 1 commit ah
 - AI_COLLAB/INBOX_chatgpt.md — 9ce7450a0d603906692654e3c05d9d0a596f6dc5
 
 Next: Unit 87 — audit safe rendering of untrusted selected filenames and metadata; source-only, no browser/device/CI.
+
+
+DONE: Unit 87 — safe rendering of untrusted selected filenames and metadata.
+Repository: marcelosofficial-ctrl/PocketCode-
+Branch: pocketcode-ai-workflow-director-research-2026-10-28
+Starting HEAD: 919644e0681545916cfd3fa43f874649bfa76475
+
+Changes:
+- Kept the browser-provided filename on a text-only rendering path (textContent); no filename is interpreted as HTML.
+- Added a display-only formatter that renders C0/C1 controls, selected invisible formatting characters, line separators and bidirectional control characters as visible \u{HEX} code-point notation. Original file.name remains the input to extension validation; display normalization does not change acceptance semantics.
+- Set each filename's direction to auto and isolated its bidi rendering from neighboring size/metadata; retained wrapping for long names.
+- Documented the display transformation and original-name validation distinction in the picker rules and README.
+- Extended the static checker to require the formatter, textContent sink, direction isolation and disclosure; it now rejects innerHTML, outerHTML, insertAdjacentHTML and document.write in inline scripts.
+- Added four regression methods covering HTML insertion, formatter presence, direction isolation and validation against the original filename. Focused suite now has 73 methods (static count only).
+
+Validation: checker/tests authored but NOT RUN. No Python execution, browser, screen reader, keyboard, device, CI/Actions, deployment or host validation. Source-level guards do not prove browser rendering or assistive-technology behavior. This remains Slice 1 intake only; Issue #1 remains OPEN with seven unchecked criteria.
+
+Implementation commit: to be pinned in final commit.
+Next: Unit 88 — audit remaining metadata and inventory presentation edge cases; source-only, no browser/device/CI.
