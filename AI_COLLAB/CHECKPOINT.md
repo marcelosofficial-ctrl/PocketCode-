@@ -125,3 +125,11 @@ Continuity documentation commit: 9a96460f129a3a20cd894db17a9e91c3f5faad40. Compa
 Checkpoint pin commit: 7dbb3dc6ba2d060da03b656ca2edeeebe239b90f (subsequent verification compared 6 commits ahead, 0 behind; 8 files changed).
 
 Next: Unit 90 — audit file-size limit feedback and batch rejection precedence; source-only, no browser/device/CI.
+
+
+DONE: Unit 90 — size-limit feedback and rejection precedence.
+Starting HEAD: 0bc7270b296a5112eea3f6aa67c76237bcb1ebd6
+Deterministic order: combined entry count, incoming extension, incoming per-file size, aggregate bytes over existing plus incoming entries, then mutation. Copy names the five-entry combined-inventory, 256 KiB per-file and 1 MiB combined-inventory bounds. Aggregate sums candidates; exact upper bounds remain inclusive. Rejected batches remain atomic. README/checker updated; six regression methods added; 86 test methods (static count).
+Validation: checker/tests NOT RUN; no browser/device/CI/host validation. Issue #1 OPEN; seven criteria unchecked. Slice 1 only.
+Implementation commits: 7c502671461baf96d84205cfa7f6418b0bdcae96; bd4023bdbd5993fd075942e147d6ee80bb8b953c; 75e19a76d6c7b836628e4d77897fa5ffba859c3e; c93ba817cb4c6944a21ac392884ae1e1be1f4d24.
+Next: Unit 91 — audit combined-inventory arithmetic and accepted/empty status counts across append/clear lifecycle; source-only.

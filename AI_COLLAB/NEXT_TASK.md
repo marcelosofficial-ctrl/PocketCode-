@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Unit 89 is DONE. Accepted status now reports grammatical singular/plural entry counts and the metadata-only/unread/unuploaded boundary; rejected status explicitly reports zero incoming additions while preserving existing inventory. Checker guards rejected-batch immutability and clear-state ordering; four regressions added (80 methods, static count only). Next: Unit 90 — audit file-size limit feedback and batch rejection precedence; source-only, no browser/device/CI. Slice 1 remains an intake-only preview; checker/tests have NOT RUN.
+Unit 90 is DONE. Rejection precedence is deterministic: combined entry count, incoming filename extension, incoming per-file size, then aggregate size over existing plus incoming entries. Copy names the combined five-entry, 256 KiB per-file and 1 MiB combined-inventory limits; aggregate calculation includes existing inventory. Six regressions added (86 methods, static count only); README/checker aligned. Checker/tests NOT RUN. Next: Unit 91 — audit combined-inventory arithmetic and accepted/empty status counts across append/clear lifecycle; source-only, no browser/device/CI. Slice 1 remains intake-only.
 
 ## Continuity: earlier architecture and evidence (Units 53–72)
 
@@ -33,9 +33,9 @@ No Python execution, file-content reads, upload, network, persistence, fake IDs/
 
 Unit 87 and Unit 88 source/checker/test and continuity commit SHAs are in CHECKPOINT.md. Static checker/tests remain NOT RUN; there has been no browser, keyboard, screen-reader, device, CI/Actions, deployment, Python or host validation.
 
-## Next unit — Unit 90
+## Next unit — Unit 91
 
-Audit per-file and aggregate size-limit feedback, validation precedence and rejected-batch status against the existing inventory plus incoming selection. Ensure each rejection identifies the applicable bound, adds no incoming entries, and preserves existing inventory. Add only source-verifiable guards/regressions. No browser/device/CI execution.
+Audit combined-inventory arithmetic and accepted/empty status counts across append/clear lifecycle. Trace existing entries plus incoming entries, aggregate bytes, repeated selections, empty change events and clearing; ensure count/size totals and status copy describe the actual delta without implying file-content access. Add only source-verifiable guards/regressions. No browser/device/CI execution.
 
 ## Durable gates and safety boundaries
 
