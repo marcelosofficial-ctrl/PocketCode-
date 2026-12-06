@@ -61,6 +61,10 @@ D-INT-04 A/B/C remain unselected; T7 BLOCKED; exact T8 bytes NOT CAPTURED and go
 
 Cross-checked the active always-emitted `Request manifest:` line against the owner packet, decision register, contract, conformance inventory, decision/evidence matrix and deterministic T8 spec. Those owner-facing materials already identified the additive line and left compatibility unapproved; the conceptual contract's closing “No ... report format 1 changes” could obscure the implementation-level delta. Clarified that no owner-approved format-1 contract change is made here while the active formatter source does add the line under the existing label. Audit: `ISSUE1_T8_OWNER_COMPATIBILITY_RECONCILIATION_20261205.md`. D-INT-04 A/B/C remain unselected; T7 BLOCKED; exact bytes NOT CAPTURED and golden acceptance BLOCKED. No code/tests or execution; NOT RUN.
 
-## Next unit — Unit 71
+## Completed — Unit 71: T8 golden-acceptance wording cross-check
 
-Refresh the remaining T8 compatibility evidence and identify the next source-only reconciliation gap without capturing output bytes or inferring owner approval.
+Compared the deterministic T8 acceptance row with historical source pins, active formatter/test blobs and Unit 70 owner-compatibility reconciliation. “Exact legacy bytes/marker stable” could be read as an immediately assertable expectation, although historical pins are source-only, active format 1 adds an always-emitted `Request manifest:` line, and no complete output bytes or owner-selected target exist. Reworded the row: historical bytes are a candidate baseline; byte equality is not asserted until the owner selects the compatibility target. Precedence, escaping and bounds remain preservation concerns, not byte-compatibility proof. Audit: `ISSUE1_T8_GOLDEN_ACCEPTANCE_WORDING_AUDIT_20261205.md`. No source/test changes or execution; NOT RUN. D-INT-04 A/B/C unchanged; T7 BLOCKED; bytes NOT CAPTURED; golden BLOCKED.
+
+## Next unit — Unit 72
+
+Cross-check T8 acceptance dependencies against the owner packet and decision register; determine whether baseline selection, format-version policy and authorization to capture golden bytes are requested as separate owner decisions. Do not infer answers or capture bytes.

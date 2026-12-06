@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–70 done; next 71.
+Updated 2026-12-05; Units 21–71 done; next 72.
 
 ## Rules
 0. Refresh the queue; stale blockers are not evidence.
@@ -106,4 +106,5 @@ Updated 2026-12-05; Units 21–70 done; next 71.
 67. [DONE] Reconciled owner packet/register digest coverage; gates unchanged.
 68. [DONE] Separated T8 digest tests, source behavior and golden-byte evidence; NOT RUN.
 69. [DONE] Historical/active formatter diff: manifest additions only; prior logic unchanged; two tests added. NOT RUN.
-70. [DONE] Reconciled owner-facing T8 wording; clarified implementation-level additive line versus owner-approved format-1 contract. No compatibility approval inferred; bytes NOT CAPTURED, golden BLOCKED; NOT RUN.
+70. [DONE] Owner-facing T8 compatibility wording reconciled; no approval inferred.
+71. [DONE] T8 spec aligned: historical bytes are candidate baseline only; active format 1 adds a line. No capture or approval.
