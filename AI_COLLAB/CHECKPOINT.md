@@ -48,3 +48,13 @@ Implementation and docs commit: a4a51032d0f842f1328c999b3596679777ce91cf.
 NOT RUN for Units 86–93: static checker/tests, browser, keyboard, screen-reader, device, CI/Actions, deployment, Python execution and host validation. Test-method figures are static counts only.
 Issue #1 remains OPEN with seven unchecked criteria. Slice 1 remains metadata-only; Run disabled. No runtime/provider/storage/transport/host choice, spend, upload, persistence, network or execution. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden acceptance BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
 Next: Unit 94 — audit picker reset/reselection and empty-selection state transitions; source-only.
+
+Final Unit 93 pin (starting HEAD 58b8feb244d7fa6bd9c1cf6cad5fc08ad2fc6a85): two commits ahead, zero behind; eight files changed. Final refetch blob SHAs:
+- prototypes/mobile-runner/index.html — db8fc0e25d5bf768590245dab2092d6f569f3d75
+- prototypes/mobile-runner/README.md — 5fc896367e3ea11b99d8652967b810b48338a5db
+- scripts/check_mobile_prototype.py — a54f53183eb16e6b7d3057baf73cc2b317317e6a
+- scripts/test_check_mobile_prototype.py — 8f4bb8a8a5fbb5b0022520d227766ead468bab10
+- AI_COLLAB/START_HERE_AI.md — 660415c25bce1af40d3ad83c8a677cef63fb7b00
+- AI_COLLAB/NEXT_TASK.md — 76be2b4a6b2a0a27ddfd66b028a2e687356063ac
+- AI_COLLAB/INBOX_chatgpt.md — 3565161b4bb359dd5c141ee43af170c12e6c02a2
+CHECKPOINT.md is re-fetched after this final pin commit; see final response for its verified blob SHA.
