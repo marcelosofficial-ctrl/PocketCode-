@@ -70,7 +70,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("selectable-text fallback" in error for error in module.check_html(VALID.replace("sample.select();", "console.log('copy');"))))
 
     def test_rejects_non_atomic_rejection_handler(self):
-        html = VALID.replace('picker.value = "";\n    status.textContent', 'status.textContent')
+        html = VALID.replace('picker.value = "";\\n    status.textContent = message', 'picker.value = "";\\n    selected.splice(0, selected.length);\\n    status.textContent = message')
         self.assertTrue(any("reset the picker and preserve" in error for error in module.check_html(html)))
 
     def test_rejects_a_rejection_path_that_bypasses_helper(self):
