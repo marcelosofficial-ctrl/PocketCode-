@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–72 done; next 73.
+Updated 2026-12-06; Units 21–73 done; next 74.
 
 ## Rules
 0. Refresh the queue; stale blockers are not evidence.
@@ -107,5 +107,5 @@ Updated 2026-12-05; Units 21–72 done; next 73.
 68. [DONE] Separated T8 digest tests, source behavior and golden-byte evidence; NOT RUN.
 69. [DONE] Historical/active formatter diff: manifest additions only; prior logic unchanged; two tests added. NOT RUN.
 70. [DONE] Owner-facing T8 compatibility wording reconciled; no approval inferred.
-71. [DONE] T8 baseline wording aligned; bytes not captured.
-72. [DONE] D-INT-04 split into baseline, version and capture gates; no choices inferred. Next: MVP slice.
+71. [DONE] T8 byte-baseline wording; no capture.
+72. [DONE] D-INT-04 split into baseline, version and capture gates; no choices inferred.
