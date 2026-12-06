@@ -45,3 +45,18 @@ D-INT-04 A/B/C remain unselected; T7 BLOCKED; exact T8 bytes NOT CAPTURED and go
 ## Next unit — Unit 69
 
 Compare remaining active format-1 formatter behavior with the historical pinned source; classify source-level deltas without rendering or capturing bytes.
+
+
+## Completed — Unit 69: full historical/active format-1 formatter source comparison
+
+Compared the complete historical formatter/test blobs at commit `1b0e8fa422a290a62989d60bfeb610ec8a788d4b` with the active branch blobs at starting HEAD `d6266adcc09344ef349dd94b6af10d6ff89dd67d`. Historical pins: formatter `2459137b6f8d4b6bfadd6218e5a9bd92e75b0817`, tests `85109f056009d65a274e9306deb39b68e1fefbd2`. Active pins: formatter `a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205`, tests `94769a987c4981e20f423b400e01b3eeae8dde78`.
+
+A full line-level comparison found only additions in the formatter: `re` import, lowercase 64-hex regex, caller-mapping digest classification and the `Request manifest:` output line. No historical formatter lines were removed or modified; verdict classification, status normalization, simulated handling, escaping, bounds, truncation, sections and LF joining are unchanged. The new line is emitted for every report, with `unknown` when no digest is supplied, and is inserted between Run ID and Verdict while the label remains `Report format: 1`.
+
+The test diff adds exactly two methods (historical 12; active 14); all 12 historical methods are unchanged. The additions assert one valid digest/non-echo case and one missing-key plus malformed-string case. No test asserts the complete output or compatibility with a consumer. This is a source-level structural delta, not a rendered-byte capture, golden fixture or compatibility verdict. Audit: `ISSUE1_T8_HISTORICAL_ACTIVE_FORMATTER_FULL_DIFF_AUDIT_20261205.md`. No code/test edits or execution; NOT RUN.
+
+D-INT-04 A/B/C remain unselected; T7 BLOCKED; exact T8 bytes NOT CAPTURED and golden acceptance BLOCKED pending owner-approved target. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
+
+## Next unit — Unit 70
+
+Reconcile the active T8 formatter/report-shape delta with owner-facing compatibility wording; ensure no document implies that retaining the format-1 label establishes compatibility or approval.
