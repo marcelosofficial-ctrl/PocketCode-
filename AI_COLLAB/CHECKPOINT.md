@@ -56,3 +56,13 @@ Unit 84 changes:
 Validation: source/checker/tests authored but NOT RUN. No browser, keyboard, screen-reader, device, CI/Actions, deployment or host validation. Slice 1 only; Issue #1 OPEN with seven unchecked criteria; no runtime/provider/host choice.
 
 Next: Unit 85 — audit remaining mobile intake status, keyboard and small-screen consistency; source-only, no browser/device/CI.
+
+
+Unit 85 changes:
+- Fixed a checker/UI mismatch: explicitly disclosed in the page that source draft and selected-file metadata both exist only in the current page session.
+- Header wraps; native file picker can shrink and wrap; long filenames wrap; inventory rows stack on narrow screens. Existing lower-panel and file-action responsive behavior retained.
+- Static checker guards these responsive rules and session disclosure. Six regression tests added; suite has 67 methods.
+
+Validation: checker/tests authored but NOT RUN. No browser, keyboard, screen-reader, device, CI/Actions, deployment or host validation. Static source assertions do not prove viewport rendering or assistive-technology behavior. Slice 1 only; Issue #1 OPEN with seven unchecked criteria; no runtime/provider/host choice.
+
+Next: Unit 86 — audit remaining task-intake semantics and copy clarity; source-only, no browser/device/CI.

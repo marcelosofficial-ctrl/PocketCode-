@@ -85,3 +85,12 @@ Audited initial source/inventory state, source edits and counter initialization,
 ## Next — Unit 85
 
 Audit remaining mobile intake status, keyboard and small-screen consistency; source-only, no browser/device/CI.
+
+
+## Completed — Unit 85: mobile intake status, keyboard and small-screen consistency
+
+Audited status-region semantics, natural control order, visible focus styles, native file-picker sizing, filename wrapping, file-row stacking and header behavior. Corrected the checker/HTML mismatch by making the session-only lifetime of both source and selected-file metadata explicit in the UI. Header now wraps; native picker has a shrinkable flex basis; long names wrap; small-screen file rows stack. Checker guards these rules and six regressions were added; suite now has 67 methods. Checker/tests NOT RUN; no browser, keyboard, screen-reader, device, CI/Actions or deployment validation.
+
+## Next — Unit 86
+
+Audit remaining task-intake semantics and copy clarity; source-only, no browser/device/CI.
