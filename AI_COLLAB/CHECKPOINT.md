@@ -7,7 +7,7 @@ Updated: 2026-12-06 after Unit 107.
 ## Current resume point
 
 - Unit 107 DONE. Next Unit 108: audit cross-handler event lifecycle and picker reset/reselection semantics; source-only, preserve Slice 1 boundaries.
-- Unit 107 adds committed-inventory renderer/count provenance guards and eight mutation regressions; 193 main + 12 handoff = 205 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. See latest commits below.
+- Unit 107 adds committed-inventory renderer/count provenance guards and nine mutation regressions; 194 main + 12 handoff = 206 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. See latest commits below.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 
@@ -48,4 +48,4 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Unit 105: file-selection, inventory-render, Clear, rejection and cancellation scopes cannot access draft/generic sample or recognized aliases; file objects are limited to name/size metadata. Ten regressions; 170 main + 12 handoff = 182 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
 - Unit 106: selected array is sole inventory authority; only validated selection and Clear may mutate. Renderer/rejection/cancel are read-only; aliases, indexed/length writes, reassignment and external escapes are rejected. Fifteen regressions; 185 main + 12 handoff = 197 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
 
-- Unit 107: renderer is forbidden from incoming/additions/candidates and must project committed selected entries only; count helper calls are exactly four selected.length current-state projections plus one additions.length accepted delta. Rejection/cancel preserve current count; accepted feedback follows commit/render; Clear feedback follows empty render. Eight mutation regressions. Commits: checker/test pins recorded in the latest commit list. Next Unit 108: cross-handler event lifecycle and picker reset/reselection semantics.
+- Unit 107: renderer is forbidden from incoming/additions/candidates and must project committed selected entries only; count helper calls are exactly four selected.length current-state projections plus one additions.length accepted delta. Rejection/cancel preserve current count; accepted feedback follows commit/render; Clear feedback follows empty render. Nine mutation regressions. Commits: checker/test pins recorded in the latest commit list. Next Unit 108: cross-handler event lifecycle and picker reset/reselection semantics.

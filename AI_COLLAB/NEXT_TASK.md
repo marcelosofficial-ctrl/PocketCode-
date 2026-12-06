@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–107 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 107 tightened projection provenance: renderer is limited to committed selected entries; displayed counts are selected.length except accepted batch delta additions.length. Eight mutation regressions; 193 main + 12 handoff = 205 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Unit 108 next: cross-handler event lifecycle and picker reset/reselection semantics.
+Units 90–107 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 107 tightened projection provenance: renderer is limited to committed selected entries; displayed counts are selected.length except accepted batch delta additions.length. Nine mutation regressions; 194 main + 12 handoff = 206 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Unit 108 next: cross-handler event lifecycle and picker reset/reselection semantics.
 
 ## Slice 1 — approved scope and behavior
 
@@ -101,6 +101,6 @@ T7/T8 source and evidence reconciliation is recorded in INDEX and historical che
 ## Unit 107 evidence
 
 - Renderer is explicitly forbidden from referencing incoming/additions/candidates; it renders committed selected entries only. All five count projections are constrained: four current-state counts from selected.length and one accepted batch delta from additions.length.
-- Eight mutation regressions cover candidate/incoming renderer sources, mixed projections, extra/literal/cached counts, incorrect accepted delta, premature Clear feedback, candidate rejection counts and stale cancellation counts.
-- Main test module: 193 methods; handoff module: 12; combined 205 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
+- Nine mutation regressions cover candidate/incoming renderer sources, mixed projections, extra/literal/cached counts, incorrect accepted delta, premature Clear feedback, candidate rejection counts and stale cancellation counts.
+- Main test module: 194 methods; handoff module: 12; combined 206 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
 - Checker/test commits and continuity SHAs are pinned in the latest checkpoint. Next Unit 108: cross-handler event lifecycle and picker reset/reselection semantics.
