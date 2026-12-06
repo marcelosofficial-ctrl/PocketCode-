@@ -416,6 +416,11 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("Chooser cancellation must report the unchanged inventory count" in error for error in module.check_html(html)))
 
+    def test_inventory_rows_display_each_selected_files_exact_byte_size(self):
+        html = VALID.replace("size.textContent = formatBytes(file.size);", "size.textContent = formatBytes(0);")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exact selected File.size metadata" in error for error in module.check_html(html)))
+
 
 if __name__ == "__main__":
     unittest.main()

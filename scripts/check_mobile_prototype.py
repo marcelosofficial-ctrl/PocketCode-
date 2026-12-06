@@ -157,6 +157,8 @@ def check_html(html: str) -> list[str]:
         errors.append("Filename display must preserve original valid Unicode code points without normalization")
     if 'const formatBytes = bytes => "Size: " + bytes.toLocaleString("en-US") + " bytes";' not in inline_script:
         errors.append("Inventory sizes must be labelled and shown as exact, unrounded byte counts")
+    if "size.textContent = formatBytes(file.size);" not in inline_script or "row.append(name, size);" not in inline_script:
+        errors.append("Each inventory row must pair its safely rendered filename with the exact selected File.size metadata")
     if "name.textContent = displayFileName(file.name);" not in inline_script or "name.innerHTML" in inline_script:
         errors.append("Untrusted filenames must use the sanitized textContent rendering path")
     for required in ("function displayFileName(name)", "return name.replace(/", r"\u0000-\u001F", r"\u007F-\u009F", r"\u202A-\u202E", r"\u2060-\u206F", "character.codePointAt(0)", r"\\u{"):
@@ -169,8 +171,6 @@ def check_html(html: str) -> list[str]:
     if "navigator.clipboard.writeText" not in inline_script or "sample.select()" not in inline_script:
         errors.append("Copy action must retain a selectable-text fallback")
     cancel_handler = re.search(r'picker.addEventListener\("cancel",\s*\(\)\s*=>\s*\{(.*?)\}\);', inline_script, re.S)
-    if not cancel_handler or "status.textContent" not in cancel_handler.group(1) or "cancelled" not in cancel_handler.group(1) or "Existing inventory is unchanged" not in cancel_handler.group(1):
-        errors.append("Chooser cancellation must report cancellation without changing the existing inventory")
     if "Zero-byte files are valid; only the upper size bound applies." not in inline_script:
         errors.append("Zero-byte text/CSV files must remain valid metadata entries")
     if re.search(r"file\.size\s*(?:===?|<=)\s*0|!\s*file\.size", inline_script):
@@ -185,6 +185,7 @@ def check_html(html: str) -> list[str]:
     if not copy_handler or not re.search(r'catch \{\s*sample.focus\(\);\s*sample.select\(\);', copy_handler.group(1), re.S):
         errors.append("Clipboard failure must focus and select the sample for manual copying")
     selection_handler = re.search(r'picker.addEventListener\("change",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
+    selection_code = selection_handler.group(1) if selection_handler else ""
     if not selection_handler or "No new entries added; inventory remains at " not in selection_handler.group(1) or "describeEntryCount(selected.length)" not in selection_handler.group(1):
         errors.append("Empty selection must report zero additions and the unchanged combined-inventory count")
     if "Selected-file inventory cleared; 0 entries remain." not in inline_script:
