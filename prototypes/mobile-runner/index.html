@@ -85,7 +85,7 @@ Review this intake-only example. Suggest what evidence a real execution report s
   }
   function rejectSelection(message) {
     picker.value = "";
-    status.textContent = message + " Existing inventory is unchanged.";
+    status.textContent = message + " No entries from this selection were added; existing inventory is unchanged.";
   }
   function renderFiles() {
     fileList.replaceChildren();
@@ -143,7 +143,7 @@ Review this intake-only example. Suggest what evidence a real execution report s
     selected.splice(0, selected.length, ...candidates);
     renderFiles();
     status.textContent = additions.length
-      ? additions.length + " selection entry/entries added to the draft inventory. Re-selecting a file adds another entry; contents were not read or uploaded."
+      ? "Added " + additions.length + (additions.length === 1 ? " entry" : " entries") + " to the metadata-only inventory. Re-selecting a file adds another entry; file contents were not read or uploaded."
       : "No new files added. Existing inventory is unchanged.";
     picker.value = "";
   });

@@ -187,7 +187,27 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_requires_clear_feedback(self):
         html = VALID.replace('status.textContent = "Selected-file inventory cleared.";', 'status.textContent = "";')
-        self.assertTrue(any("Clear action must announce" in error for error in module.check_html(html)))
+        self.assertTrue(any("Clear-selection must empty inventory" in error for error in module.check_html(html)))
+
+    def test_rejects_rejection_helper_that_mutates_inventory(self):
+        html = VALID.replace('picker.value = "";\\n    status.textContent = message', 'picker.value = "";\\n    selected.splice(0, selected.length);\\n    status.textContent = message')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("must not mutate or rerender inventory" in error for error in module.check_html(html)))
+
+    def test_requires_grammatical_exact_accepted_entry_count(self):
+        html = VALID.replace('(additions.length === 1 ? " entry" : " entries")', '" selection entry/entries"')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exact entry count" in error for error in module.check_html(html)))
+
+    def test_rejects_accepted_status_that_implies_file_content_import(self):
+        html = VALID.replace("file contents were not read or uploaded.", "file contents were imported.")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("unread/unuploaded boundary" in error for error in module.check_html(html)))
+
+    def test_rejected_batch_status_says_no_incoming_entries_were_added(self):
+        html = VALID.replace("No entries from this selection were added; existing inventory is unchanged.", "Existing inventory is unchanged.")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("report zero additions" in error for error in module.check_html(html)))
 
     def test_requires_clipboard_fallback_feedback(self):
         html = VALID.replace('Clipboard unavailable. The sample text is selected for manual copying.', 'Clipboard failed.')
