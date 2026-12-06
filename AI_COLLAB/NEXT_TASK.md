@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–106 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 105 constrained file-selection, inventory-render, Clear, rejection and cancellation scopes to metadata-only operation, isolated from draft/sample state and aliases. File objects are limited to name/size, including indexed collection entries and recognized local aliases; content reads, MIME inspection, uploads and persistence remain forbidden. Fifteen mutation regressions; 197 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e, bf899c3eb5a6c400db98ac74414611aef9098501 and 179dd4de0d3b29c068ef5e714c3cd44cf10259d3. Next Unit 107: audit status and inventory projection provenance under malformed or reordered transitions.
+Units 90–106 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 106 enforces the selected array as the sole page-session inventory authority: only accepted picker selection may commit a candidate snapshot and only Clear may empty it; rendering, rejection and cancellation are read-only. Checker rejects mutators outside those handlers, indexed/length writes, reassignment, retained aliases and external escapes. Fifteen mutation regressions; 185 main + 12 handoff = 197 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits: 28bcf6225f39e11188f3fbbfe2b57f412024e927 and 5fabd602e549f060154edec52e9b883583c713e1. Next Unit 107: audit status and inventory projection provenance under malformed or reordered transitions.
 
 ## Slice 1 — approved scope and behavior
 
@@ -86,7 +86,7 @@ T7/T8 reconciled manifest→receipt→report propagation, publication payload id
 - HTML unchanged. Checker isolates file-selection, inventory-render, Clear, rejection and cancellation scopes from the editable draft and generic sample, including direct DOM lookups and recognized editor/sample aliases.
 - File objects are restricted to original `name` and exact `size` metadata. MIME-property inspection is rejected for direct File references, indexed incoming/inventory entries and recognized local file aliases. Existing global guards continue to reject FileReader, text/arrayBuffer/stream reads, network/upload paths and browser persistence. Page-session disclosure and selection bounds/atomicity/reselection behavior remain.
 - Ten mutation regressions added. Main test module: 170 methods; handoff module: 12; combined 182 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN.
-- Source/test commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e, bf899c3eb5a6c400db98ac74414611aef9098501 and 179dd4de0d3b29c068ef5e714c3cd44cf10259d3. Next Unit 106: audit inventory state provenance across rendering and selection transitions; only explicit picker selection may mutate selected metadata.
+- Source/test commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e, bf899c3eb5a6c400db98ac74414611aef9098501 and 179dd4de0d3b29c068ef5e714c3cd44cf10259d3. Next Unit 107: audit status and inventory projection provenance under malformed or reordered transitions.
 
 
 ## Unit 106 evidence
