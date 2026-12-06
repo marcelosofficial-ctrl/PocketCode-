@@ -316,6 +316,22 @@ def check_html(html: str) -> list[str]:
     clear_order = [clear_block.find('selected.splice(0, selected.length);'), clear_block.find('picker.value = "";'), clear_block.find("renderFiles();"), clear_block.find('status.textContent = "Selected-file inventory cleared; 0 entries remain.";')]
     if clear_start < 0 or any(position < 0 for position in clear_order) or clear_order != sorted(clear_order):
         errors.append("Clear-selection must empty inventory, reset picker, render empty state, then announce the clear")
+    # Clear availability is a projection of committed inventory, never a second state.
+    disabled_writes = re.findall(r'\bclearButton\.disabled\s*=', inline_script)
+    if len(disabled_writes) != 1 or not render_match or "clearButton.disabled = selected.length === 0;" not in render_match.group(1):
+        errors.append("Clear availability must have one source of truth: derive disabled from current inventory only inside renderFiles")
+    clear_projection = render_match.group(1).find("clearButton.disabled = selected.length === 0;") if render_match else -1
+    if clear_projection < 0 or render_match.group(1).find("fileList.append(empty);") > clear_projection or render_match.group(1).find("fileList.append(row);") > clear_projection:
+        errors.append("Clear availability must be projected after the empty or populated list has been rendered")
+    if not reject_selection or "describeEntryCount(selected.length)" not in reject_selection.group(1):
+        errors.append("Rejected batches must derive their unchanged count from the preserved inventory, not rejected candidates")
+    if not cancel_handler or "describeEntryCount(selected.length)" not in cancel_handler.group(1):
+        errors.append("Cancellation must derive its unchanged count from the preserved inventory")
+    empty_status = 'status.textContent = "No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";'
+    if empty_status not in selection_code:
+        errors.append("An empty chooser change must report the exact current inventory count")
+    if 'inventory now contains " + describeEntryCount(selected.length)' not in selection_code:
+        errors.append("Accepted append and repeated selections must announce the resulting combined inventory count")
     if "additions.some(file => file.size > MAX_FILE)" not in inline_script or "total > MAX_TOTAL" not in inline_script or ">= MAX_FILE" in inline_script or ">= MAX_TOTAL" in inline_script:
         errors.append("Exact per-file and aggregate size boundaries must be inclusive")
     selection_code = selection_handler.group(1) if selection_handler else ""

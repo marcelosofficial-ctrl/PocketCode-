@@ -566,6 +566,38 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("visible section heading" in error for error in module.check_html(html)))
 
+    def test_rejects_clear_disabled_state_written_outside_inventory_renderer(self):
+        html = VALID.replace('    picker.value = "";\n    status.textContent = message', '    picker.value = "";\n    clearButton.disabled = true;\n    status.textContent = message')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("one source of truth" in error for error in module.check_html(html)))
+
+    def test_rejects_clear_state_derived_from_incoming_batch_instead_of_inventory(self):
+        html = VALID.replace("clearButton.disabled = selected.length === 0;", "clearButton.disabled = incoming.length === 0;")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("one source of truth" in error for error in module.check_html(html)))
+
+    def test_rejects_empty_selection_status_with_hardcoded_count(self):
+        html = VALID.replace('status.textContent = "No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";', 'status.textContent = "No new entries added; inventory remains at 0 entries.";')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exact current inventory count" in error for error in module.check_html(html)))
+
+    def test_rejects_cancellation_count_from_a_non_inventory_value(self):
+        html = VALID.replace('File selection cancelled; inventory remains at " + describeEntryCount(selected.length)', 'File selection cancelled; inventory remains at " + describeEntryCount(0)')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("derive its unchanged count" in error for error in module.check_html(html)))
+
+    def test_rejects_rejection_count_from_rejected_candidates(self):
+        html = VALID.replace('" + describeEntryCount(selected.length) + ".";', '" + describeEntryCount(candidates.length) + ".";', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("preserved inventory" in error for error in module.check_html(html)))
+
+    def test_rejects_clear_announcement_before_empty_inventory_render(self):
+        old = '    picker.focus();\n    renderFiles();\n    status.textContent = "Selected-file inventory cleared; 0 entries remain.";'
+        replacement = '    picker.focus();\n    status.textContent = "Selected-file inventory cleared; 0 entries remain.";\n    renderFiles();'
+        html = VALID.replace(old, replacement)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Clear-selection must empty inventory" in error for error in module.check_html(html)))
+
 
 
 if __name__ == "__main__":
