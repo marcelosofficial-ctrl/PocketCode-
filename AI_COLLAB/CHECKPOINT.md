@@ -1,21 +1,23 @@
-DONE: Unit 77 — static file-selection edge-case coverage.
+DONE: Unit 78 — source-level usability and accessibility review.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Starting HEAD: 9eda29135b465f811ec0dd3c2bf2dcc9c91efa46
+Starting HEAD: bfb1156ae6efefcf77ca188bcd77a3f0e266ea32
 
 Changed:
-- prototypes/mobile-runner/index.html: centralized rejection handler resets picker and preserves prior inventory; mutation occurs only after all validation. Re-selection intentionally adds a disclosed separate entry; clear resets inventory and picker. Exact size limits are inclusive.
-- prototypes/mobile-runner/README.md: documents atomic rejection, repeated-entry semantics and inclusive limits.
-- scripts/check_mobile_prototype.py: asserts rejection helper, picker reset, clear behavior, validation-before-mutation and inclusive boundaries.
-- scripts/test_check_mobile_prototype.py: seven additional static regressions (20 total).
+- prototypes/mobile-runner/index.html: removed shared live-status writes on each editor keystroke; character counter still updates. Added concise source/session instructions, named polite file-list semantics and list-item roles for empty and populated states.
+- prototypes/mobile-runner/README.md: documents live announcement behavior and inventory semantics.
+- scripts/check_mobile_prototype.py: checks source instructions, accessible status regions, named live list/list items, focus indicators, narrow-screen wrapping/stacking, and absence of per-keystroke live-status writes.
+- scripts/test_check_mobile_prototype.py: four focused regressions added (24 total static test methods).
 
-Review found no need for runtime, host, provider, framework, API, storage or transport selection. No Python execution, test execution, browser, screen-reader, mobile device, Actions, deployment, upload, network or spend. All execution/runtime validation remains NOT RUN. Issue #1 remains OPEN with seven unchecked criteria; Slice 1 does not satisfy Issue #1.
+Review notes:
+- Keyboard order remains natural DOM order: source editor, file picker, enabled clear action when applicable, disabled Run boundary, then sample-copy controls. Disabled controls are intentionally not focusable.
+- Existing focus-visible outline covers buttons, textarea and inputs. File actions wrap; lower panels stack below 560px; file rows stack on narrow screens.
+- Dynamic inventory is exposed as a labelled list with polite announcements. Discrete file/copy outcomes remain status feedback. Typing updates only the character counter, avoiding repeated live-region announcements.
+- No new execution, persistence, network, host, provider, framework, storage or transport behavior.
+
+No Python/test execution, browser, keyboard automation, screen-reader, mobile device, CI/Actions or deployment validation. Static checker and tests are authored but NOT RUN. Issue #1 remains OPEN with seven unchecked criteria; Slice 1 does not satisfy Issue #1.
 
 $0 only. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
 
-Unit 77 implementation/documentation commit: 4751ad01b5f159e8c1b4c1a007f9326661596887
-Static-checker assertion correction commit: 79c49acfda9841c6c8b19da404fd532a933d6a93
-Final continuity update follows the two source commits above; fetch live branch HEAD on resume.
-
-Next: Unit 78 — source-level usability and accessibility review. No Python/browser/device/CI/deploy action or later-slice authorization.
+Next: Unit 79 — audit static-checker blind spots and fixture fidelity; source-only, no execution/device/CI.

@@ -36,6 +36,18 @@ def check_html(html: str) -> list[str]:
 
     if not re.search(r'<meta\s+name=["\']viewport["\']', html, re.I):
         errors.append("Responsive viewport metadata is missing")
+    if not re.search(r'<p\b(?=[^>]*\bid=["\']sourceHelp["\'])', html, re.I) or not re.search(r'<textarea\b(?=[^>]*\bid=["\']sourceEditor["\'])(?=[^>]*\baria-describedby=["\']sourceHelp["\'])', html, re.I):
+        errors.append("Source editor must expose concise input and session-limit instructions")
+    if not re.search(r'<div\b(?=[^>]*\bid=["\']fileList["\'])(?=[^>]*\brole=["\']list["\'])(?=[^>]*\baria-labelledby=["\']filesHeading["\'])(?=[^>]*\baria-live=["\']polite["\'])', html, re.I):
+        errors.append("Selected-file inventory must be a named, politely announced list")
+    if not re.search(r'<div\b(?=[^>]*\bid=["\']status["\'])(?=[^>]*\brole=["\']status["\'])', html, re.I) or not re.search(r'<div\b(?=[^>]*\bid=["\']copyStatus["\'])(?=[^>]*\brole=["\']status["\'])', html, re.I):
+        errors.append("Task and sample-copy feedback must use accessible status regions")
+    if not re.search(r'empty.setAttribute\("role", "listitem"\)', html) or not re.search(r'row.setAttribute\("role", "listitem"\)', html):
+        errors.append("Empty and populated inventory entries must retain list-item semantics")
+    if not re.search(r'@media\(max-width:560px\)', html) or not re.search(r'\.file-actions\{[^}]*flex-wrap:wrap', html) or not re.search(r'\.lower\{grid-template-columns:1fr\}', html):
+        errors.append("Narrow-screen layout must wrap file actions and stack lower panels")
+    if not re.search(r'button:focus-visible,textarea:focus-visible,input:focus-visible', html):
+        errors.append("Keyboard focus indicators are missing from interactive controls")
     if not re.search(r'<textarea\b[^>]*\bid=["\']sourceEditor["\'][^>]*\bmaxlength=["\']65536["\']', html, re.I):
         errors.append("Source editor must have the 65,536-character limit")
     if not re.search(r'<input\b(?=[^>]*\bid=["\']filePicker["\'])(?=[^>]*\btype=["\']file["\'])(?=[^>]*\bmultiple\b)(?=[^>]*\baccept=["\'][^"\']*\.txt[^"\']*\.csv)', html, re.I):
@@ -75,12 +87,15 @@ def check_html(html: str) -> list[str]:
             errors.append("Textarea is missing an accessible label")
     if "Source: Not included in this illustrative sample" not in html:
         errors.append("Illustrative handoff must not imply it includes the live draft")
-    if "extensionOK = /\\.(txt|csv)$/i" not in inline_script:
+    if "extensionOK = /\\.(txt|csv)$/i.test(file.name)" not in inline_script:
         errors.append("File extension allowlist is missing")
     if "typeOK" in inline_script:
         errors.append("MIME-type filtering is not part of the declared filename-only preview")
     if "navigator.clipboard.writeText" not in inline_script or "sample.select()" not in inline_script:
         errors.append("Copy action must retain a selectable-text fallback")
+    editor_input = re.search(r'editor.addEventListener\("input",\s*\(\)\s*=>\s*\{(.*?)\}\);', inline_script, re.S)
+    if not editor_input or "updateSourceCount()" not in editor_input.group(1) or "status.textContent" in editor_input.group(1):
+        errors.append("Typing must update the character counter without spamming the shared live status region")
 
     rejection = re.search(r"function rejectSelection\(message\)\s*\{(.*?)\}", inline_script, re.S)
     if not rejection or 'picker.value = "";' not in rejection.group(1) or "Existing inventory is unchanged" not in rejection.group(1):

@@ -20,7 +20,8 @@
 <section class="draft" aria-labelledby="sourceHeading">
 <div class="section-title"><h2 id="sourceHeading">1. Python source</h2><span class="hint">Type or paste explicitly</span></div>
 <label class="hint" for="sourceEditor">Task source code</label>
-<textarea class="editor" id="sourceEditor" spellcheck="false" maxlength="65536" autocapitalize="off" autocomplete="off" autocorrect="off">from pathlib import Path
+<p class="hint" id="sourceHelp">Type or paste Python source. Maximum 65,536 characters. This draft stays in the current page session.</p>
+<textarea class="editor" id="sourceEditor" aria-describedby="sourceHelp" spellcheck="false" maxlength="65536" autocapitalize="off" autocomplete="off" autocorrect="off">from pathlib import Path
 import csv
 
 input_path = Path("items.csv")
@@ -35,7 +36,7 @@ print(f"Loaded {len(rows)} rows")
 <p>Choose plain-text or CSV files for this draft’s inventory. Only the filename and size are shown; file contents are not read or uploaded.</p>
 <div class="file-actions"><label class="hint" for="filePicker">Choose text or CSV files</label><input class="file-input" id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple aria-describedby="fileRules"><button class="btn secondary" id="clearFiles" type="button" disabled>Clear selection</button></div>
 <p id="fileRules">Allowed: .txt and .csv · Maximum 256 KiB per file · Maximum 5 files · 1 MiB total</p>
-<div class="file-list" id="fileList" aria-live="polite"><div class="empty">No files selected.</div></div>
+<div class="file-list" id="fileList" role="list" aria-labelledby="filesHeading" aria-live="polite"><div class="empty">No files selected.</div></div>
 </section>
 <div class="runrow"><button class="btn primary" id="runButton" type="button" disabled aria-describedby="runExplanation">Run task</button><span class="run-note" id="runExplanation">Unavailable — no execution service is connected.</span></div>
 <div class="status" id="status" role="status" aria-live="polite">Your draft has not been submitted.</div>
@@ -85,12 +86,14 @@ Please review the task requirements and suggest improvements. Do not infer that 
     if (!selected.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
+      empty.setAttribute("role", "listitem");
       empty.textContent = "No files selected.";
       fileList.append(empty);
     } else {
       for (const file of selected) {
         const row = document.createElement("div");
         row.className = "file-row";
+        row.setAttribute("role", "listitem");
         const name = document.createElement("span");
         name.className = "file-name";
         name.textContent = file.name;
@@ -144,7 +147,6 @@ Please review the task requirements and suggest improvements. Do not infer that 
   });
   editor.addEventListener("input", () => {
     updateSourceCount();
-    status.textContent = "Draft edited in this page session. Nothing was submitted.";
   });
   document.getElementById("copySample").addEventListener("click", async () => {
     const sample = document.getElementById("sampleReport");

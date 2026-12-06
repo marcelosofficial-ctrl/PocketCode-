@@ -11,16 +11,17 @@ spec.loader.exec_module(module)
 
 VALID = """<!doctype html>
 <meta name="viewport" content="width=device-width">
-<label for="sourceEditor">Python source</label><textarea id="sourceEditor" maxlength="65536" aria-label="Python source"></textarea>
+<label for="sourceEditor">Python source</label><p id="sourceHelp">Maximum 65,536 characters. Current page only.</p><textarea id="sourceEditor" maxlength="65536" aria-label="Python source" aria-describedby="sourceHelp"></textarea>
 <label for="filePicker">Choose files</label><input id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple>
-<div id="fileList">No files selected.</div><button id="clearFiles" disabled>Clear</button>
+<div id="fileList" role="list" aria-labelledby="filesHeading" aria-live="polite"><div role="listitem">No files selected.</div></div><button id="clearFiles" disabled>Clear</button>
 <button id="runButton" disabled>Run task</button><span id="runExplanation">Execution unavailable in this preview</span>
-<div id="status" role="status">NOT SUBMITTED NOT RUN NONE</div>
-<textarea id="sampleReport" readonly aria-label="Example handoff">file contents are not read; not uploaded; 256 KiB; 1 MiB; Source: Not included in this illustrative sample</textarea>
+<div id="status" role="status">NOT SUBMITTED NOT RUN NONE</div><div id="copyStatus" role="status">Sample not copied.</div>
+<textarea id="sampleReport" readonly aria-label="Selectable illustrative AI handoff report">file contents are not read; not uploaded; 256 KiB; 1 MiB; Source: Not included in this illustrative sample</textarea>
 <button id="copySample">Copy</button><button id="selectSample">Select</button>
 <script>
 navigator.clipboard.writeText(text);
 sample.select();
+editor.addEventListener("input", () => { updateSourceCount(); });
 function rejectSelection(message) {
     picker.value = "";
     status.textContent = message + " Existing inventory is unchanged.";
@@ -28,6 +29,8 @@ function rejectSelection(message) {
 const additions = incoming;
 selected.splice(0, selected.length, ...candidates);
 Re-selecting a file adds another entry
+empty.setAttribute("role", "listitem");
+row.setAttribute("role", "listitem");
 clearButton.addEventListener("click", () => {
     selected.splice(0, selected.length);
     picker.value = "";
@@ -35,6 +38,8 @@ clearButton.addEventListener("click", () => {
   });
 if (file.size > MAX_FILE) {}
 if (total > MAX_TOTAL) {}
+@media(max-width:560px) .file-actions{display:flex;flex-wrap:wrap;} .lower{grid-template-columns:1fr;}
+button:focus-visible,textarea:focus-visible,input:focus-visible{}
 rejectSelection("Selection rejected: choose no more than 5 files.");
 rejectSelection("Selection rejected: only .txt and .csv filename extensions are accepted.");
 rejectSelection("Selection rejected: each file must be 256 KiB or smaller.");
@@ -93,7 +98,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_rejects_missing_copy_fallback(self):
         errors = module.check_html(VALID.replace("sample.select();", "console.log('copy');"))
-        self.assertTrue(any("selectable-text fallback" in error for error in errors))
+        self.assertTrue(any("selectable-text fallback" in error for error in module.check_html(VALID.replace("sample.select();", "console.log('copy');"))))
 
     def test_rejects_non_atomic_rejection_handler(self):
         html = VALID.replace('picker.value = "";\n    status.textContent', 'status.textContent')
@@ -122,6 +127,22 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
     def test_rejects_aggregate_exclusive_boundary(self):
         html = VALID.replace("total > MAX_TOTAL", "total >= MAX_TOTAL")
         self.assertTrue(any("inclusive" in error for error in module.check_html(html)))
+
+    def test_rejects_inventory_without_named_live_list_semantics(self):
+        html = VALID.replace('role="list" aria-labelledby="filesHeading" aria-live="polite"', 'aria-live="polite"')
+        self.assertTrue(any("named, politely announced list" in error for error in module.check_html(html)))
+
+    def test_rejects_typing_that_updates_shared_live_status(self):
+        html = VALID.replace('updateSourceCount(); });', 'updateSourceCount(); status.textContent = "Draft edited"; });')
+        self.assertTrue(any("without spamming" in error for error in module.check_html(html)))
+
+    def test_rejects_missing_narrow_screen_layout(self):
+        html = VALID.replace('@media(max-width:560px) .file-actions{display:flex;flex-wrap:wrap;} .lower{grid-template-columns:1fr;}', '')
+        self.assertTrue(any("Narrow-screen layout" in error for error in module.check_html(html)))
+
+    def test_rejects_missing_source_instructions(self):
+        html = VALID.replace('<p id="sourceHelp">Maximum 65,536 characters. Current page only.</p>', '')
+        self.assertTrue(any("input and session-limit instructions" in error for error in module.check_html(html)))
 
 
 if __name__ == "__main__":
