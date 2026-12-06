@@ -87,6 +87,10 @@ Audit preview copy/report text for claims, omissions and handoff clarity; source
 
 Made the prefilled Python visibly an editable example only, not executed or connected to selected files. Renamed the file area as a metadata-only inventory and explicitly says selected files are neither attached to source nor available to Python. The copied sample now says it contains no source or selected-file metadata from the draft, identifies itself as generic, and asks for future real-report evidence requirements rather than task-specific review. Static checker enforces these six disclosure statements; five regression tests added, bringing the suite to 56 methods. README boundaries updated. Checker/tests NOT RUN; no browser/device/CI/Actions validation.
 
-## Next — Unit 84
+## Completed — Unit 84: source and file-selection lifecycle consistency
 
-Audit source and file-selection lifecycle copy/edge-state consistency; source-only, no browser/device/CI.
+Audited initial source/inventory state, source edits and counter initialization, accepted/empty/rejected selections, chooser cancellation, clear/focus, reload and generic handoff independence. Source and inventory are page-session memory only; edits update the counter without task-status changes, accepted selections append then reset the chooser, cancellation leaves inventory untouched, rejection preserves prior entries, and reload discards both. README documents the lifecycle and lack of a source-clear control. Static checker guards disclosures, initialization, chooser reset, cancellation immutability and handoff independence. Five regression tests added; suite has 61 methods. Tests/checker NOT RUN; no browser, keyboard, screen-reader, device, CI/Actions, deployment or host validation.
+
+## Next — Unit 85
+
+Audit remaining mobile intake status, keyboard and small-screen consistency; source-only, no browser/device/CI.

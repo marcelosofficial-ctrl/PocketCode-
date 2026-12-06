@@ -45,3 +45,14 @@ Unit 83 changes:
 Validation: source/checker/tests authored but NOT RUN. No browser, device, CI/Actions, deployment or host validation. This remains Slice 1 intake only; Issue #1 OPEN, seven acceptance criteria unchecked; no runtime/provider/host choice.
 
 Next: Unit 84 — audit source and file selection lifecycle copy/edge-state consistency; source-only, no browser/device/CI.
+
+
+Unit 84 changes:
+- Source/inventory lifecycle traced from initialization through edit/select/reject/cancel/clear/reload/copy. Session-only memory and reload discard are explicit; source edits update only the UTF-16 counter.
+- Accepted selections append entries, render and report success, then reset the chooser. Empty selection adds nothing; cancellation leaves state unchanged; rejected batches preserve prior entries; clear resets inventory/picker and returns focus.
+- README documents source clearing by selecting/deleting text and clarifies the generic sample is not a state snapshot.
+- Checker guards lifecycle disclosures, initialization, selection ordering/reset, cancellation immutability and handoff independence. Five regressions added; suite has 61 methods.
+
+Validation: source/checker/tests authored but NOT RUN. No browser, keyboard, screen-reader, device, CI/Actions, deployment or host validation. Slice 1 only; Issue #1 OPEN with seven unchecked criteria; no runtime/provider/host choice.
+
+Next: Unit 85 — audit remaining mobile intake status, keyboard and small-screen consistency; source-only, no browser/device/CI.
