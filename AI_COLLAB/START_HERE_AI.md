@@ -104,5 +104,5 @@ Updated 2026-12-06; Units 21–78 done; next 79.
 75. [DONE] Owner-approved static task draft, bounded file metadata inventory, disabled Run and illustrative handoff; no execution proof.
 76. [DONE] Corrected extension checks, metadata collisions and sample provenance; strengthened static regressions. NOT RUN.
 77. [DONE] Atomic file rejection, explicit repeat entries, picker reset and inclusive limits; static checks authored, NOT RUN.
-78. [DONE] Source-level accessibility/usability: polite named file list, list-item semantics, source instructions, keyboard-focus and narrow-layout checks; typing no longer floods live status. Four regressions added; NOT RUN.
+78. [DONE] Source-level accessibility/usability: polite named file list, list-item semantics, source instructions, keyboard-focus and narrow-layout checks; typing no longer floods live status. Four regressions and fixture contract aligned; NOT RUN.
 79. [NEXT] Audit Slice 1 static-checker blind spots and fixture fidelity; source-only, no execution/device/CI.

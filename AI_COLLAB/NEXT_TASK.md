@@ -30,7 +30,7 @@ Centralized rejection resets picker and preserves prior inventory. Inventory mut
 
 ## Completed — Unit 78: source-level usability and accessibility review
 
-Reviewed keyboard order, live feedback, inventory semantics and narrow-screen CSS. Removed the editor's per-keystroke writes to the shared live status region; the character counter still updates. Added source-editor instructions, a named polite list with list-item semantics for empty/populated inventory, and four static regression cases for live-region noise, list semantics, source instructions and narrow layout. Checker now guards focus indicators, status regions and responsive rules. README documents announcement behavior.
+Reviewed keyboard order, live feedback, inventory semantics and narrow-screen CSS. Removed the editor's per-keystroke writes to the shared live status region; the character counter still updates. Added source-editor instructions, a named polite list with list-item semantics for empty/populated inventory, and four static regression cases for live-region noise, list semantics, source instructions and narrow layout. Checker now guards focus indicators, status regions and responsive rules; test fixture now includes the source limit constants and extension allowlist. README documents announcement behavior.
 
 Changed prototype HTML/README, static checker and focused tests. Checker/tests authored, NOT RUN. No browser, keyboard/assistive-tech, mobile device, Python, CI, Actions or deployment validation. Issue #1 remains OPEN; seven criteria unchecked. Slice 1 remains intake-only.
 
