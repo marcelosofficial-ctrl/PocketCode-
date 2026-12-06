@@ -93,6 +93,15 @@ Validation: checker/tests authored but NOT RUN. No Python execution, browser, ke
 
 Scope: Slice 1 only. Issue #1 remains OPEN with seven unchecked criteria. $0 only; no runtime/provider/host/storage/transport/API choice, execution, persistence, network, upload, spend, deployment or device action. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
 
-Source changes and regressions are committed together with README and continuity updates. Exact implementation commit SHA and verified file blobs will be pinned in the follow-up checkpoint commit.
+Implementation commit: c73f133e76874b0083c04aa156c031f8c498ee93
+Compare from starting HEAD e406a638e0e38171b223ca1e0a54ea93c46f010b: 1 commit ahead, 0 behind; 8 files changed. All eight changed files were re-fetched from the live branch and their blob SHAs verified:
+- prototypes/mobile-runner/index.html — 2c6f2d06d8fbcab13dfbc29ecec8e68c1788616f
+- prototypes/mobile-runner/README.md — 937d3dba8f036f754f4b583263a0c555864f86fa
+- scripts/check_mobile_prototype.py — 9ad4f779bfedb30d9672a523341994bb3966040d
+- scripts/test_check_mobile_prototype.py — 5b70bd85d9b70b6c3fc0c4d8d11f811a0a71b496
+- AI_COLLAB/START_HERE_AI.md — 4866bb997977951019539c0fc2d56bfb69a1118e
+- AI_COLLAB/NEXT_TASK.md — 170096c17c702efc775ecce7fd298827b6175193
+- AI_COLLAB/CHECKPOINT.md — f6d7828bc743deb4a5f57642de27426f00b68ee5
+- AI_COLLAB/INBOX_chatgpt.md — 9ce7450a0d603906692654e3c05d9d0a596f6dc5
 
 Next: Unit 87 — audit safe rendering of untrusted selected filenames and metadata; source-only, no browser/device/CI.
