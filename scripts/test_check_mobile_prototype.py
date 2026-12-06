@@ -223,5 +223,26 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace('<textarea class="editor"', '<textarea autofocus tabindex="2" class="editor"')
         self.assertTrue(any("natural DOM keyboard order" in error for error in module.check_html(html)))
 
+    def test_requires_starter_code_disclosure(self):
+        html = VALID.replace("Example starter code — editable only; not executed or connected to selected files.", "Python code")
+        self.assertTrue(any("Starter source" in error for error in module.check_html(html)))
+
+    def test_requires_file_inventory_execution_boundary(self):
+        html = VALID.replace("Selected files are not attached to the source or available to Python in this preview.", "Files selected here are inputs.")
+        self.assertTrue(any("not imply selected files are executable inputs" in error for error in module.check_html(html)))
+
+    def test_handoff_must_exclude_draft_source_and_file_metadata(self):
+        html = VALID.replace("No selected-file metadata from your draft is included", "Inputs: file list included")
+        errors = module.check_html(html)
+        self.assertTrue(any("no draft file metadata" in error for error in errors))
+
+    def test_handoff_must_identify_generic_example(self):
+        html = VALID.replace("This generic example contains no details from your draft.", "This is your report.")
+        self.assertTrue(any("identify itself as generic" in error for error in module.check_html(html)))
+
+    def test_handoff_prompt_must_request_future_evidence_requirements(self):
+        html = VALID.replace("Suggest what evidence a real execution report should include.", "Review my task and fix it.")
+        self.assertTrue(any("future evidence requirements" in error for error in module.check_html(html)))
+
 if __name__ == "__main__":
     unittest.main()

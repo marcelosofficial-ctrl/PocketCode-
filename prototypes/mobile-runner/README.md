@@ -4,19 +4,19 @@ A dependency-free, static, phone-first draft workspace. It demonstrates explicit
 
 ## Included
 
-- Editable Python source (type or paste only; maximum 65,536 UTF-16 code units, matching the browser textarea limit; some emoji count as two code units).
-- Explicit multi-file selection for `.txt` and `.csv` files.
+- Editable Python source (type or paste only; maximum 65,536 UTF-16 code units, matching the browser textarea limit; some emoji count as two code units). The prefilled example is starter text only, not executed or connected to selected files.
+- Explicit multi-file selection for `.txt` and `.csv` files; selected files enter a metadata-only inventory and are not attached to the source or available to Python.
 - Visible limits: 256 KiB per file, five files maximum, 1 MiB combined.
 - Filename and byte-size inventory; the chooser `accept` filter is a convenience, not validation. `.txt`/`.csv` filename extensions are checked after selection; MIME labels and file contents are not inspected.
 - Clear-selection action returns keyboard focus to the file picker before disabling the now-empty Clear button; visible validation/rejection feedback; cancelling the chooser leaves the existing inventory unchanged and reports cancellation; the selected-file inventory is a named list; concise polite status messages announce selection, cancellation, rejection and clearing once, avoiding a second full-list announcement.
 - Source typing updates its UTF-16 code-unit count without announcing every keystroke; task and copy outcomes use separate polite, atomic status regions. The inventory itself is not a live region, avoiding duplicate announcements when its contents change.
 - Rejected batches are atomic: the prior inventory stays intact, the picker resets, and status says existing entries are unchanged. Zero-byte `.txt`/`.csv` files are valid metadata entries; only values above the per-file or aggregate upper bounds are rejected. Exact upper size limits are inclusive.
 - Run is permanently disabled and labelled unavailable.
-- Selectable/copyable illustrative handoff, explicitly not tied to the current draft.
+- Selectable/copyable generic illustrative handoff; it contains no source or selected-file details from the current draft and asks what a future real execution report should include.
 
 ## Deliberate boundaries
 
-This preview does not execute Python, inspect file contents, upload files, make network requests, persist drafts, create job or execution IDs, produce output artifacts, or claim a real run. Draft source and selected-file metadata exist only in the current page session. Reloading discards them.
+This preview does not execute Python, attach selected files to source, make selected files available to Python, inspect file contents, upload files, make network requests, persist drafts, create job or execution IDs, produce output artifacts, or claim a real run. Draft source and selected-file metadata exist only in the current page session. Reloading discards them.
 
 The file chooser is an explicit user action. There is no clipboard polling, drag/drop capture, background file access, or automatic import. The file list displays metadata only; it does not read file bytes.
 

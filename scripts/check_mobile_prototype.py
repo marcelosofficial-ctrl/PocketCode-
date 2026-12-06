@@ -120,8 +120,16 @@ def check_html(html: str) -> list[str]:
         has_for_label = bool(textarea_id and re.search(r'<label\b(?=[^>]*\bfor=["\']' + re.escape(textarea_id.group(1)) + r'["\'])[^>]*>\s*\S.*?</label>', html, re.I | re.S))
         if not has_aria_label and not has_for_label:
             errors.append("Textarea is missing an accessible name from a label or aria-label")
-    if "Source: Not included in this illustrative sample" not in html:
-        errors.append("Illustrative handoff must not imply it includes the live draft")
+    for phrase, message in (
+        ("Example starter code — editable only; not executed or connected to selected files.", "Starter source must be disclosed as illustrative and unexecuted"),
+        ("Selected files are not attached to the source or available to Python in this preview.", "File inventory must not imply selected files are executable inputs"),
+        ("No source text from your draft is included", "Illustrative handoff must disclose that it contains no draft source"),
+        ("No selected-file metadata from your draft is included", "Illustrative handoff must disclose that it contains no draft file metadata"),
+        ("This generic example contains no details from your draft.", "Illustrative handoff must identify itself as generic, not draft-specific"),
+        ("Suggest what evidence a real execution report should include.", "Handoff request must ask for future evidence requirements, not missing task details"),
+    ):
+        if phrase not in html:
+            errors.append(message)
     if "extensionOK = /\\.(txt|csv)$/i.test(file.name)" not in inline_script:
         errors.append("File extension allowlist is missing")
     if "typeOK" in inline_script:

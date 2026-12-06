@@ -19,7 +19,8 @@
 <div class="cardhead"><div><strong>New task</strong><div class="muted">Draft workspace · not submitted</div></div><span class="tag">DRAFT ONLY</span></div>
 <section class="draft" aria-labelledby="sourceHeading">
 <div class="section-title"><h2 id="sourceHeading">1. Python source</h2><span class="hint">Type or paste explicitly</span></div>
-<label class="hint" for="sourceEditor">Task source code</label>
+<label class="hint" for="sourceEditor">Python source draft</label>
+<p class="hint">Example starter code — editable only; not executed or connected to selected files.</p>
 <p class="hint" id="sourceHelp">Type or paste Python source. Maximum 65,536 UTF-16 code units (some emoji count as two). This draft stays in the current page session.</p>
 <textarea class="editor" id="sourceEditor" aria-describedby="sourceHelp sourceCount" spellcheck="false" maxlength="65536" autocapitalize="off" autocomplete="off" autocorrect="off">from pathlib import Path
 import csv
@@ -32,8 +33,8 @@ print(f"Loaded {len(rows)} rows")
 </textarea>
 <div class="counter"><span>Source draft · current page only</span><span id="sourceCount">0 / 65,536 code units</span></div>
 <section class="filebox" aria-labelledby="filesHeading">
-<div class="section-title"><h2 id="filesHeading">2. Input files</h2><span class="hint">Optional · selected by you</span></div>
-<p id="filePickerHelp">Choose plain-text or CSV files for this draft’s inventory. Only filenames and sizes are shown; contents are not read or uploaded.</p>
+<div class="section-title"><h2 id="filesHeading">2. File inventory</h2><span class="hint">Optional · metadata only</span></div>
+<p id="filePickerHelp">Choose plain-text or CSV files for a metadata-only inventory. Selected files are not attached to the source or available to Python in this preview. Only filenames and sizes are shown; contents are not read or uploaded.</p>
 <div class="file-actions"><label class="hint" for="filePicker">Choose text or CSV files</label><input class="file-input" id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple aria-describedby="filePickerHelp fileRules"><button class="btn secondary" id="clearFiles" type="button" disabled>Clear selection</button></div>
 <p id="fileRules">Chooser filter: .txt and .csv (not content validation). Filename extensions are checked after selection; MIME labels and file contents are not inspected. Maximum 256 KiB per file · Maximum 5 files · 1 MiB total.</p>
 <div class="file-list" id="fileList" role="list" aria-labelledby="filesHeading"><div class="empty">No files selected.</div></div>
@@ -49,15 +50,16 @@ print(f"Loaded {len(rows)} rows")
 <section class="mini" style="margin-top:14px" aria-labelledby="sampleHeading"><h2 id="sampleHeading">Example AI handoff · illustrative only</h2><p>This sample is not connected to your draft and does not describe an execution attempt.</p><textarea class="report" id="sampleReport" readonly aria-label="Selectable illustrative AI handoff report">POCKETCODE — ILLUSTRATIVE INTAKE SUMMARY
 Status: DRAFT ONLY — NOT SUBMITTED
 Execution: UNAVAILABLE IN THIS PREVIEW
-Source: Not included in this illustrative sample
-Inputs: User-selected filename and size metadata only
+Source: No source text from your draft is included
+Inputs: No selected-file metadata from your draft is included
+This generic example contains no details from your draft.
 Python execution: NOT RUN
 Files uploaded: NONE
 Output artifacts: NONE
 Execution ID: NONE
 Evidence: No process or runtime facts observed.
 
-Please review the task requirements and suggest improvements. Do not infer that code has run.</textarea><div class="report-actions"><button class="btn primary" id="copySample" type="button">Copy example handoff</button><button class="btn secondary" id="selectSample" type="button">Select text</button></div><div class="status" id="copyStatus" role="status" aria-live="polite" aria-atomic="true">The sample remains selectable if clipboard access is unavailable.</div></section>
+Review this intake-only example. Suggest what evidence a real execution report should include. Do not infer code has run.</textarea><div class="report-actions"><button class="btn primary" id="copySample" type="button">Copy example handoff</button><button class="btn secondary" id="selectSample" type="button">Select text</button></div><div class="status" id="copyStatus" role="status" aria-live="polite" aria-atomic="true">The sample remains selectable if clipboard access is unavailable.</div></section>
 <p class="foot"><strong>Preview boundary:</strong> this page demonstrates task intake only. A future execution capability requires separate architecture, security, cost, and owner decisions.</p>
 </div>
 <script>
