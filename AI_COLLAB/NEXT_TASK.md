@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–96 are DONE; see START_HERE_AI.md and CHECKPOINT.md for the full sequence and commit pins. Unit 97 is DONE: audited dynamic inventory list semantics after initial, empty, populated and cleared renders. The renderer clears stale children before rebuilding; the named `role=list` remains stable; the empty placeholder and each populated row are exposed `role=listitem` children; filename and exact byte-size text are appended in reading order; and Clear disabled state derives once from the resulting inventory. Six mutation regressions added (117 test methods by static count only). Static checker/tests NOT RUN. Browser, keyboard, screen-reader, device and CI validation NOT RUN. Next: Unit 98 — audit inventory control and status-state consistency across initial, append, repeat, reject, cancel, empty and clear transitions, especially Clear enabled/disabled state and unchanged-count feedback; source-only.
+Units 90–97 are DONE; see START_HERE_AI.md and CHECKPOINT.md for full sequence and commit pins. Unit 98 is DONE: Clear availability is a single derived projection of committed inventory inside renderFiles; no handler writes clearButton.disabled directly. Accepted append/repeat status distinguishes batch additions from resulting inventory count. Rejection, cancellation and empty-selection feedback derive unchanged counts from the preserved selected array. Clear empties state, rerenders the empty list/disabled control, then announces zero remaining. Six mutation regressions added (123 test methods by static count only). Static checker/tests NOT RUN. Browser, keyboard, screen-reader, device and CI validation NOT RUN. Next: Unit 99 — audit accessible control relationships and state descriptions for editor, picker, inventory and Clear across responsive/empty/populated states; source-only.
 
 ## Slice 1 — approved scope and behavior
 
@@ -38,3 +38,12 @@ T7/T8 reconciled manifest→receipt→report propagation, publication payload id
 - Six mutation regressions reject stale children, hidden/semantically incorrect empty and populated items, missing size text, incorrect Clear disabled state and loss of the visible list heading.
 - Test method count: 117 (static count only). Checker/tests NOT RUN. Browser/keyboard/screen-reader/device/CI NOT RUN.
 - Implementation commit: 43e721326a61195fef6390f3ec673101eba8f6bb. Next Unit 98 as above.
+
+
+## Unit 98 evidence
+
+- Checker requires exactly one clearButton.disabled assignment, inside renderFiles, derived from selected.length === 0 after either list branch. Direct writes from handlers or derivation from incoming/candidate data are rejected.
+- Accepted append/repeat feedback reports both the batch delta and resulting combined inventory count. Empty, rejection and cancellation feedback read the unchanged count from the preserved selected inventory; no rejected candidate count or hardcoded count may substitute.
+- Clear transition remains: empty inventory → reset picker → focus enabled picker → render empty list and disabled Clear → announce zero remaining.
+- Six mutation regressions added. Test method count: 123 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN.
+- Source implementation unchanged; checker/test commit records Unit 98. Next Unit 99 as above.

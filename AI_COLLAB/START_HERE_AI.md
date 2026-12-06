@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 97; next 98.
+Updated 2026-12-06; through Unit 98; next 99.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -43,4 +43,5 @@ Updated 2026-12-06; through Unit 97; next 98.
 95. [DONE] Audited keyboard focus continuity: selection/rejection/cancellation handlers do not force focus changes; Clear empties, resets, focuses the enabled picker exactly once, then rerenders/disables Clear. Checker rejects focus-stealing handlers and any tabindex/autofocus override; six mutation regressions (106 methods, static count only); NOT RUN. Native chooser focus restoration still needs browser/device validation.
 96. [DONE] Audited selection live-region semantics and focus continuity: one polite/atomic task-status channel handles chooser outcomes, copy feedback remains separate, the named inventory list is not live, and accepted feedback follows the committed/rendered inventory. Five mutation regressions added (111 methods by static count); NOT RUN. Native screen-reader/browser behavior remains unverified.
 97. [DONE] Audited dynamic inventory list semantics across initial/empty/populated/cleared rendering. The named list is rebuilt atomically, its empty placeholder and each populated row remain exposed list items, filename and exact size stay in reading order, and Clear disabled state derives from the resulting inventory. Six mutation regressions added (117 methods by static count); NOT RUN. Browser/screen-reader behavior remains unverified.
-98. [NEXT] Audit inventory control and status-state consistency across initial, append, repeat, reject, cancel, empty and clear transitions, with particular attention to Clear enabled/disabled state and accurate unchanged-count feedback; source-only, no browser/device/CI.
+98. [DONE] Audited Clear availability as a single projection of committed inventory, plus exact accepted/unchanged counts across append, repeat, reject, cancel, empty and clear transitions. Six mutation regressions added (123 methods by static count); NOT RUN. No direct Clear-state writes outside the shared renderer.
+99. [NEXT] Audit accessible control relationships and state descriptions for editor, picker, inventory and Clear across responsive/empty/populated states; source-only, no browser/device/CI.
