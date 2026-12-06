@@ -225,6 +225,28 @@ def check_html(html: str) -> list[str]:
     if not editor_input or "updateSourceCount()" not in editor_input.group(1) or "status.textContent" in editor_input.group(1):
         errors.append("Typing must update the source counter without spamming the shared live status region")
 
+    # Selection feedback has one dedicated channel; copy feedback remains separate.
+    live_region_tags = re.findall(r'<[a-z][^>]*(?:aria-live\\s*=|role\\s*=\\s*["\\']status["\\'])[^>]*>', html, re.I)
+    live_region_ids = []
+    for tag in live_region_tags:
+        match = re.search(r'\\bid=["\\']([^"\\']+)["\\']', tag, re.I)
+        live_region_ids.append(match.group(1) if match else "")
+    if sorted(live_region_ids) != ["copyStatus", "status"]:
+        errors.append("Only the task-status and separate copy-status regions may be live announcement channels")
+    if inline_script.count("status.textContent =") != 5:
+        errors.append("All five chooser outcomes must announce once through the single task-status channel")
+    if selection_code.count("status.textContent =") != 2 or "copyStatus" in selection_code:
+        errors.append("Accepted and empty selection feedback must use the task-status channel exactly once per outcome")
+    if reject_selection and reject_selection.group(1).count("status.textContent =") != 1:
+        errors.append("Rejected selection must update the task-status channel exactly once")
+    if cancel_handler and cancel_handler.group(1).count("status.textContent =") != 1:
+        errors.append("Chooser cancellation must update the task-status channel exactly once")
+    success_mutation = selection_code.find("selected.splice(0, selected.length, ...candidates);")
+    success_render = selection_code.find("renderFiles();", success_mutation)
+    success_announce = selection_code.find("status.textContent =", success_mutation)
+    if min(success_mutation, success_render, success_announce) < 0 or not success_mutation < success_render < success_announce:
+        errors.append("Accepted selection feedback must follow the committed inventory update and rendered list")
+
     rejection = re.search(r"function rejectSelection\(message\)\s*\{(.*?)\}", inline_script, re.S)
     if not rejection or 'picker.value = "";' not in rejection.group(1) or "No entries from this selection were added" not in rejection.group(1) or "inventory remains at " not in rejection.group(1) or "describeEntryCount(selected.length)" not in rejection.group(1):
         errors.append("Rejected file batches must report zero additions, reset the picker and preserve the exact existing inventory count")

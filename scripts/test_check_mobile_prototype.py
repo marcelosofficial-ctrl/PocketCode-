@@ -506,5 +506,33 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("exact selected File.size metadata" in error for error in module.check_html(html)))
 
 
+    def test_rejects_task_status_without_polite_atomic_semantics(self):
+        html = VALID.replace('id="status" role="status" aria-live="polite" aria-atomic="true"', 'id="status" role="status" aria-live="assertive" aria-atomic="false"')
+        self.assertTrue(any("polite, atomic status regions" in error for error in module.check_html(html)))
+
+    def test_rejects_an_additional_live_announcement_channel(self):
+        html = VALID.replace('<div class="file-list" id="fileList"', '<div aria-live="polite" id="extraAnnouncements"></div><div class="file-list" id="fileList"')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("announcement channels" in error for error in module.check_html(html)))
+
+    def test_rejects_accepted_announcement_before_inventory_render(self):
+        old = '    renderFiles();\\n    status.textContent = "Added "'
+        replacement = '    status.textContent = "Added "'
+        html = VALID.replace(old, replacement, 1)
+        html = html.replace(' + "file contents were not read or uploaded.";\\n    picker.value = "";', ' + "file contents were not read or uploaded.";\\n    renderFiles();\\n    picker.value = "";', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("follow the committed inventory update" in error for error in module.check_html(html)))
+
+    def test_rejects_duplicate_selection_status_writes(self):
+        html = VALID.replace('    status.textContent = "Added " + describeEntryCount(additions.length);', '    status.textContent = "Added " + describeEntryCount(additions.length);\\n    status.textContent += " Updated.";')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("announce once" in error for error in module.check_html(html)))
+
+    def test_rejects_copy_status_used_for_selection_feedback(self):
+        html = VALID.replace('status.textContent = "Added " + describeEntryCount(additions.length)', 'document.getElementById("copyStatus").textContent = "Added " + describeEntryCount(additions.length)')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("task-status channel" in error for error in module.check_html(html)))
+
+
 if __name__ == "__main__":
     unittest.main()
