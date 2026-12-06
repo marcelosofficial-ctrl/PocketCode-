@@ -119,25 +119,21 @@ Review this intake-only example. Suggest what evidence a real execution report s
     const additions = incoming;
     const candidates = [...selected, ...additions];
     if (candidates.length > MAX_FILES) {
-      rejectSelection("Selection rejected: choose no more than 5 files.");
+      rejectSelection("Selection rejected: the combined inventory may contain no more than 5 entries.");
       return;
     }
-    let total = 0;
-    for (const file of candidates) {
-      const extensionOK = /\.(txt|csv)$/i.test(file.name);
-      if (!extensionOK) {
-        rejectSelection("Selection rejected: only .txt and .csv filename extensions are accepted.");
-        return;
-      }
-      // Zero-byte files are valid; only the upper size bound applies.
-      if (file.size > MAX_FILE) {
-        rejectSelection("Selection rejected: each file must be 256 KiB or smaller.");
-        return;
-      }
-      total += file.size;
+    if (additions.some(file => !/\.(txt|csv)$/i.test(file.name))) {
+      rejectSelection("Selection rejected: only .txt and .csv filename extensions are accepted.");
+      return;
     }
+    if (additions.some(file => file.size > MAX_FILE)) {
+      // Zero-byte files are valid; only the upper size bound applies.
+      rejectSelection("Selection rejected: each file must be 256 KiB or smaller.");
+      return;
+    }
+    const total = candidates.reduce((sum, file) => sum + file.size, 0);
     if (total > MAX_TOTAL) {
-      rejectSelection("Selection rejected: the combined selection must not exceed 1 MiB.");
+      rejectSelection("Selection rejected: the combined inventory must not exceed 1 MiB.");
       return;
     }
     selected.splice(0, selected.length, ...candidates);

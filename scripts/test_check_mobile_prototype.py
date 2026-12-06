@@ -97,6 +97,34 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace("total > MAX_TOTAL", "total >= MAX_TOTAL")
         self.assertTrue(any("inclusive" in error for error in module.check_html(html)))
 
+    def test_rejects_count_message_that_omits_existing_inventory(self):
+        html = VALID.replace("combined inventory may contain no more than 5 entries.", "choose no more than 5 files.")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Entry-count rejection" in error for error in module.check_html(html)))
+
+    def test_rejects_aggregate_message_that_misstates_scope(self):
+        html = VALID.replace("combined inventory must not exceed 1 MiB.", "combined selection must not exceed 1 MiB")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Aggregate rejection" in error for error in module.check_html(html)))
+
+    def test_rejects_aggregate_total_that_omits_existing_inventory(self):
+        html = VALID.replace("candidates.reduce((sum, file) => sum + file.size, 0)", "additions.reduce((sum, file) => sum + file.size, 0)")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Aggregate byte total" in error for error in module.check_html(html)))
+
+    def test_rejects_unstable_size_validation_precedence(self):
+        html = VALID.replace(
+            "if (additions.some(file => !/\\.(txt|csv)$/i.test(file.name))) {",
+            "if (additions.some(file => file.size > MAX_FILE)) {\n      rejectSelection(\"Selection rejected: each file must be 256 KiB or smaller.\");\n      return;\n    }\n    if (additions.some(file => !/\\.(txt|csv)$/i.test(file.name))) {",
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("validation precedence" in error for error in module.check_html(html)))
+
+    def test_rejects_per_file_check_that_revalidates_existing_entries(self):
+        html = VALID.replace("additions.some(file => file.size > MAX_FILE)", "candidates.some(file => file.size > MAX_FILE)")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("validation precedence" in error or "per-file size" in error for error in module.check_html(html)))
+
     def test_rejects_inventory_without_named_live_list_semantics(self):
         html = VALID.replace('role="list" aria-labelledby="filesHeading"', 'role="list"')
         self.assertTrue(any("named semantic list" in error for error in module.check_html(html)))
@@ -150,7 +178,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Chooser cancellation" in error for error in module.check_html(html)))
 
     def test_rejects_zero_byte_file_policy_regression(self):
-        html = VALID.replace("if (file.size > MAX_FILE) {", "if (file.size === 0) { rejectSelection('Empty file'); return; }\n      if (file.size > MAX_FILE) {")
+        html = VALID.replace("if (additions.some(file => file.size > MAX_FILE)) {", "if (additions.some(file => file.size === 0)) { rejectSelection('Empty file'); return; }\n    if (additions.some(file => file.size > MAX_FILE)) {")
         self.assertTrue(any("Zero-byte files must not be rejected" in error for error in module.check_html(html)))
 
     def test_requires_browser_accurate_source_length_wording(self):

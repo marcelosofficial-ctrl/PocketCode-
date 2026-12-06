@@ -101,8 +101,9 @@ def check_html(html: str) -> list[str]:
 
     for required in (
         "MAX_FILE = 256 * 1024", "MAX_TOTAL = 1024 * 1024",
-        "MAX_FILES = 5", "file.size > MAX_FILE", "total > MAX_TOTAL",
-        "candidates.length > MAX_FILES",
+        "MAX_FILES = 5", "additions.some(file => file.size > MAX_FILE)",
+        "const total = candidates.reduce((sum, file) => sum + file.size, 0);",
+        "total > MAX_TOTAL", "candidates.length > MAX_FILES",
     ):
         if required not in html:
             errors.append("Missing enforced file-selection bound: " + required)
@@ -215,9 +216,27 @@ def check_html(html: str) -> list[str]:
     clear_order = [clear_block.find('selected.splice(0, selected.length);'), clear_block.find('picker.value = "";'), clear_block.find("renderFiles();"), clear_block.find('status.textContent = "Selected-file inventory cleared.";')]
     if clear_start < 0 or any(position < 0 for position in clear_order) or clear_order != sorted(clear_order):
         errors.append("Clear-selection must empty inventory, reset picker, render empty state, then announce the clear")
-    if "file.size > MAX_FILE" not in inline_script or "total > MAX_TOTAL" not in inline_script or ">= MAX_FILE" in inline_script or ">= MAX_TOTAL" in inline_script:
+    if "additions.some(file => file.size > MAX_FILE)" not in inline_script or "total > MAX_TOTAL" not in inline_script or ">= MAX_FILE" in inline_script or ">= MAX_TOTAL" in inline_script:
         errors.append("Exact per-file and aggregate size boundaries must be inclusive")
-    if inline_script.find("selected.splice(0, selected.length, ...candidates);") < inline_script.find("if (total > MAX_TOTAL)"):
+    validation_order = [
+        selection_code.find("if (candidates.length > MAX_FILES)"),
+        selection_code.find("if (additions.some(file => !/\\.(txt|csv)$/i.test(file.name)))"),
+        selection_code.find("if (additions.some(file => file.size > MAX_FILE))"),
+        selection_code.find("const total = candidates.reduce((sum, file) => sum + file.size, 0);"),
+        selection_code.find("if (total > MAX_TOTAL)"),
+        selection_code.find("selected.splice(0, selected.length, ...candidates);"),
+    ]
+    if any(position < 0 for position in validation_order) or validation_order != sorted(validation_order):
+        errors.append("Selection validation precedence must be count, extension, per-file size, aggregate size, then inventory mutation")
+    if "combined inventory may contain no more than 5 entries." not in selection_code:
+        errors.append("Entry-count rejection must identify the combined inventory and five-entry limit")
+    if "each file must be 256 KiB or smaller." not in selection_code:
+        errors.append("Per-file rejection must identify the 256 KiB limit")
+    if "combined inventory must not exceed 1 MiB." not in selection_code or "combined selection must not exceed 1 MiB" in selection_code:
+        errors.append("Aggregate rejection must identify the combined inventory and 1 MiB limit")
+    if "const total = candidates.reduce((sum, file) => sum + file.size, 0);" not in selection_code:
+        errors.append("Aggregate byte total must include existing inventory and incoming entries")
+    if "selected.splice(0, selected.length, ...candidates);" in selection_code and selection_code.find("selected.splice(0, selected.length, ...candidates);") < selection_code.find("if (total > MAX_TOTAL)"):
         errors.append("Selection inventory must not mutate before all batch validations pass")
     # Source and inventory lifecycle must match the session-only UI claims.
     if "Your draft stays in this page session." not in html or "Reloading this page discards the draft." not in html:
