@@ -226,10 +226,10 @@ def check_html(html: str) -> list[str]:
         errors.append("Typing must update the source counter without spamming the shared live status region")
 
     # Selection feedback has one dedicated channel; copy feedback remains separate.
-    live_region_tags = re.findall(r'<[a-z][^>]*(?:aria-live\\s*=|role\\s*=\\s*["\\']status["\\'])[^>]*>', html, re.I)
+    live_region_tags = re.findall(r'<[a-z][^>]*(?:aria-live\s*=|role\s*=\s*["\']status["\'])[^>]*>', html, re.I)
     live_region_ids = []
     for tag in live_region_tags:
-        match = re.search(r'\\bid=["\\']([^"\\']+)["\\']', tag, re.I)
+        match = re.search(r'\\bid=["\']([^"\']+)["\']', tag, re.I)
         live_region_ids.append(match.group(1) if match else "")
     if sorted(live_region_ids) != ["copyStatus", "status"]:
         errors.append("Only the task-status and separate copy-status regions may be live announcement channels")

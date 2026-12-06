@@ -224,7 +224,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Clear-selection must empty inventory" in error for error in module.check_html(html)))
 
     def test_rejects_rejection_helper_that_mutates_inventory(self):
-        html = VALID.replace('picker.value = "";\n    status.textContent = message', 'picker.value = "";\\n    selected.splice(0, selected.length);\\n    status.textContent = message')
+        html = VALID.replace('picker.value = "";\n    status.textContent = message', 'picker.value = "";\n    selected.splice(0, selected.length);\n    status.textContent = message')
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("must not mutate or rerender inventory" in error for error in module.check_html(html)))
 
@@ -516,16 +516,16 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("announcement channels" in error for error in module.check_html(html)))
 
     def test_rejects_accepted_announcement_before_inventory_render(self):
-        old = '    renderFiles();\\n    status.textContent = "Added "'
+        old = '    renderFiles();\n    status.textContent = "Added "'
         replacement = '    status.textContent = "Added "'
         html = VALID.replace(old, replacement, 1)
-        html = html.replace(' + "file contents were not read or uploaded.";\\n    picker.value = "";', ' + "file contents were not read or uploaded.";\\n    renderFiles();\\n    picker.value = "";', 1)
+        html = html.replace(' + "file contents were not read or uploaded.";\n    picker.value = "";', ' + "file contents were not read or uploaded.";\n    renderFiles();\n    picker.value = "";', 1)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("follow the committed inventory update" in error for error in module.check_html(html)))
 
     def test_rejects_duplicate_selection_status_writes(self):
-        old = '    picker.value = "";\\n  });\\n  picker.addEventListener("cancel"'
-        replacement = '    status.textContent += " Updated.";\\n    picker.value = "";\\n  });\\n  picker.addEventListener("cancel"'
+        old = '    picker.value = "";\n  });\n  picker.addEventListener("cancel"'
+        replacement = '    status.textContent += " Updated.";\n    picker.value = "";\n  });\n  picker.addEventListener("cancel"'
         html = VALID.replace(old, replacement, 1)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("announce once" in error for error in module.check_html(html)))
