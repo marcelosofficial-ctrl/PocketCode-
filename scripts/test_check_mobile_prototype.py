@@ -536,5 +536,37 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("task-status channel" in error for error in module.check_html(html)))
 
 
+    def test_rejects_inventory_render_without_clearing_stale_children(self):
+        html = VALID.replace("    fileList.replaceChildren();", "    // stale inventory children retained", 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("replace stale children" in error for error in module.check_html(html)))
+
+    def test_rejects_empty_inventory_placeholder_without_listitem_role(self):
+        html = VALID.replace('empty.setAttribute("role", "listitem");', 'empty.setAttribute("aria-hidden", "true");')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Empty inventory must expose one visible" in error for error in module.check_html(html)))
+
+    def test_rejects_populated_inventory_row_without_listitem_role(self):
+        html = VALID.replace('row.setAttribute("role", "listitem");', 'row.setAttribute("role", "group");')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Each populated inventory entry must be one exposed list item" in error for error in module.check_html(html)))
+
+    def test_rejects_missing_populated_filename_or_size_text(self):
+        html = VALID.replace("size.textContent = formatBytes(file.size);", 'size.textContent = "";')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Each populated inventory entry must be one exposed list item" in error for error in module.check_html(html)))
+
+    def test_rejects_clear_disabled_state_not_derived_from_inventory(self):
+        html = VALID.replace("clearButton.disabled = selected.length === 0;", "clearButton.disabled = false;")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Clear-button disabled state" in error for error in module.check_html(html)))
+
+    def test_rejects_inventory_without_visible_accessible_heading(self):
+        html = VALID.replace('<h2 id="filesHeading">2. File inventory</h2>', '<h2 id="filesHeading">Files</h2>')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("visible section heading" in error for error in module.check_html(html)))
+
+
+
 if __name__ == "__main__":
     unittest.main()

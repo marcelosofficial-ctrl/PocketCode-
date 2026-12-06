@@ -225,6 +225,54 @@ def check_html(html: str) -> list[str]:
     if not editor_input or "updateSourceCount()" not in editor_input.group(1) or "status.textContent" in editor_input.group(1):
         errors.append("Typing must update the source counter without spamming the shared live status region")
 
+    # The inventory is a stable named list whose children are replaced as one state snapshot.
+    render_match = re.search(r"function renderFiles\(\)\s*\{(.*?)\n  \}", inline_script, re.S)
+    if not render_match:
+        errors.append("Inventory renderer is missing; dynamic list semantics cannot be checked")
+    else:
+        render_code = render_match.group(1)
+        if not render_code.lstrip().startswith("fileList.replaceChildren();"):
+            errors.append("Every inventory render must replace stale children before constructing the current state")
+        empty_branch = re.search(r"if \(!selected\.length\)\s*\{(.*?)\}\s*else\s*\{", render_code, re.S)
+        populated_branch = re.search(r"\}\s*else\s*\{(.*?)\n    \}", render_code, re.S)
+        if not empty_branch:
+            errors.append("Empty inventory state must have its own list-item placeholder branch")
+        else:
+            empty_code = empty_branch.group(1)
+            if not all(token in empty_code for token in (
+                'document.createElement("div")', 'empty.className = "empty";',
+                'empty.setAttribute("role", "listitem");',
+                'empty.textContent = "No files selected.";', "fileList.append(empty);",
+            )):
+                errors.append("Empty inventory must expose one visible, named list item rather than an unstructured message")
+            if "aria-hidden" in empty_code or "aria-live" in empty_code:
+                errors.append("Empty-state list item must remain exposed in the named list and must not become another live region")
+        if not populated_branch:
+            errors.append("Populated inventory state must render its entries as list items")
+        else:
+            populated_code = populated_branch.group(1)
+            if not all(token in populated_code for token in (
+                "for (const file of selected)", 'document.createElement("div")',
+                'row.setAttribute("role", "listitem");',
+                'name.className = "file-name";', 'name.dir = "auto";',
+                "name.textContent = displayFileName(file.name);",
+                'size.className = "file-size";', "size.textContent = formatBytes(file.size);",
+                "row.append(name, size);", "fileList.append(row);",
+            )):
+                errors.append("Each populated inventory entry must be one exposed list item with its safely rendered filename and exact size")
+            if "aria-hidden" in populated_code or "aria-live" in populated_code:
+                errors.append("Populated list items must remain exposed and must not create duplicate live announcements")
+        clear_state = render_code.find("clearButton.disabled = selected.length === 0;")
+        append_positions = [render_code.find("fileList.append(empty);"), render_code.find("fileList.append(row);")]
+        if clear_state < 0 or render_code.count("clearButton.disabled =") != 1 or any(p < 0 or p > clear_state for p in append_positions):
+            errors.append("Clear-button disabled state must be derived once from the final inventory after rendering either list state")
+    if len(re.findall(r'\.setAttribute\("role", "listitem"\)', inline_script)) != 2:
+        errors.append("Only the empty placeholder and populated inventory rows may be generated as list items")
+    if not re.search(r'<h2\b(?=[^>]*\bid=["\']filesHeading["\'])[^>]*>\s*2\. File inventory\s*</h2>', html, re.I):
+        errors.append("The dynamic inventory list must retain its visible section heading as its accessible name")
+    if not re.search(r'updateSourceCount\(\);\s*renderFiles\(\);', inline_script):
+        errors.append("Initial empty inventory must be rendered through the same semantic renderer used by later state changes")
+
     # Selection feedback has one dedicated channel; copy feedback remains separate.
     live_region_tags = re.findall(r'<[a-z][^>]*(?:aria-live\s*=|role\s*=\s*["\']status["\'])[^>]*>', html, re.I)
     live_region_ids = []
