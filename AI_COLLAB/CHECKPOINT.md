@@ -85,10 +85,10 @@ DONE: Unit 95 — keyboard focus continuity.
 
 Unit 95 final source pin (implementation commit 649a2e3eb486d4c14899cb1e28afb48bf0ab81f8; docs commit 52802b3c1793e995f5d48bd1502cc43a888e10da; starting HEAD 399b97d646ae0262ccea2f7b218e5ae75d184e04):
 - prototypes/mobile-runner/index.html — bff39397e9cac53f93a3b7535659d2366d6781d3
-- scripts/check_mobile_prototype.py — 40778bdf016345265a64f50541870a50870142d1
-- scripts/test_check_mobile_prototype.py — 3c6ee2b25c3ce72a1beb671fa7d7bd3a92c8f71b
+- scripts/check_mobile_prototype.py — 8cb0572f2fdfc1e19705a6562e45ea335b6a358b
+- scripts/test_check_mobile_prototype.py — 000937be3feda86a7c2f5004ee2142c0c19a922c
 - prototypes/mobile-runner/README.md — 0f6bf37d7c8cfc004711b339dd5ec9f5b6410d58
-- AI_COLLAB/START_HERE_AI.md — 5ca4c3df4fcff5702c50e67bd705e5610f76765b
-- AI_COLLAB/NEXT_TASK.md — 38619c8feec92ac65b8386382e519039d4f20257
-- AI_COLLAB/INBOX_chatgpt.md — 42499719341c9abba75f5b40fa329b541f04e3d1
-- Checker cleanup SHA and this final checkpoint SHA are confirmed by refetch after commit.
+- AI_COLLAB/START_HERE_AI.md — 49108365142c171abeaf94ab873200c3e46c4333
+- AI_COLLAB/NEXT_TASK.md — 401047caa4b789d21e88539d9438add9eac40512
+- AI_COLLAB/INBOX_chatgpt.md — c1cd0e2a730cb2a37976493d51ed7d2d8f7a42f5
+- Final guard refinement commit: c017a2e37c2e1279e98e5484d6ce7719310d9fe5 (general focus/blur call detection; unrelated-control mutation regression; 106 methods by static count).
