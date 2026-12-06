@@ -2,14 +2,14 @@
 Updated 2026-12-06; Units 21–75 done; next 76.
 
 ## Rules
-0. Refresh the queue; stale blockers are not evidence.
+0. Refresh queue; stale blockers are not evidence.
 1. GitHub only; no coding workspace/handoff or other-chat messages.
 2. One unit per continue; max 6 commits/25 calls.
-3. No preliminary checkpoint; finish with DONE, SHAs and next step.
-4. CI claims need run IDs; label evidence VERIFIED/INFERRED/UNKNOWN/NOT RUN.
-5. Ignore empty sources/ and .codex/.chatgpt-projects; retry writes once, then Contents API; verify branch.
+3. No preliminary checkpoint; finish with DONE, SHAs, next step.
+4. CI claims need run IDs; label VERIFIED/INFERRED/UNKNOWN/NOT RUN.
+5. Ignore empty sources/ and .codex/.chatgpt-projects; retry once, then Contents API; verify branch.
 6. No locks/threading; leave PR #2/#3/#4 untouched; files under 1,500 words; no secrets.
-7. Finish first unfinished unit; never stop/message other chats.
+7. Finish first unfinished unit; no other-chat messages.
 
 ## APPROVED QUEUE (do the first unit not marked DONE). An empty list does not mean the project is finished. Never reply that the queue is empty, and never stop. If every line is DONE, do the first BACKLOG item in this same reply.
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
