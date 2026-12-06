@@ -1,6 +1,6 @@
 # INDEX
 
- History: verify first.
+ History: verify.
 
 | Path | Purpose / status |
 |---|---|
@@ -63,6 +63,7 @@
 
 ## Issue #1 acceptance
 ISSUE1_ACCEPTANCE_GAP_AND_EVIDENCE_CROSSWALK_20261204.md — Issue #1 acceptance, Pyodios/native comparator and actual-host gaps (S).
+ISSUE1_T8_OWNER_DECISION_SEPARATION_AUDIT_20261205.md — separates baseline, version policy and golden-capture permission; no choices made (S).
 ISSUE1_EXECUTABLE_HOST_SOURCE_AUDIT_20261204.md — audited tree has simulation/models, no executable host/API/adapter (S).
 ISSUE1_HOST_NEUTRAL_VERTICAL_SLICE_GATE_MAP_20261204.md — host-neutral gate and staged acceptance; no stack selected (S).
 ISSUE1_OWNER_DECISION_PACKET_20261204.md — candidate classes, proof boundaries and separate owner gates; no selection/authorization (S).

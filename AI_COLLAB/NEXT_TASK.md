@@ -68,3 +68,12 @@ Compared the deterministic T8 acceptance row with historical source pins, active
 ## Next unit — Unit 72
 
 Cross-check T8 acceptance dependencies against the owner packet and decision register; determine whether baseline selection, format-version policy and authorization to capture golden bytes are requested as separate owner decisions. Do not infer answers or capture bytes.
+
+
+## Completed — Unit 72: separate T8 owner-decision gates
+
+Cross-checked owner packet, register, contract and deterministic T8 spec. D-INT-04 bundled compatibility target and version policy; separate capture permission was prose only, not a reply field. Updated packet/register/spec to ask independently for (4A) exact baseline/output target, (4B) format-version policy and (4C) bounded capture authorization/refusal/deferment. Added/indexed `ISSUE1_T8_OWNER_DECISION_SEPARATION_AUDIT_20261205.md`. No choices inferred; no bytes captured; no code/tests changed or run. T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED; Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
+
+## Next unit — Unit 73
+
+Prepare an implementation-ready, no-spend MVP slice from the first-run workflow and Issue #1 criteria. Identify the smallest user-visible vertical slice, dependencies, evidence boundaries and owner approvals. Prefer implementation planning over general research. No runtime/provider/host/storage/transport selection, spend or product code/test edits without explicit authorization.

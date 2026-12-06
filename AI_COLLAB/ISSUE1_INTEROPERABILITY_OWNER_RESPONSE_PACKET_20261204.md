@@ -54,17 +54,15 @@ Also decide how failure, timeout, cancellation or incomplete evidence affect cur
 
 ### 4. D-INT-04 — What exact report is published?
 
-**Choose compatibility policy:**
+Answer three **independent gates**; none implies another.
 
-- **A — Freeze format 1:** preserve exact current bytes/semantics; no new fields. Richer payload needs a separately versioned format.
-- **B — Versioned evolution:** retain format 1 for legacy receipts and define a new version for receipt-bound bytes, digest/length and publication metadata.
-- **C — Other:** owner defines compatibility and migration policy.
+**4A. Compatibility baseline/output target:** A — historical format-1 source revision and expected rendered-byte contract (source pins are not output bytes); B — active formatter revision, including whether its `Request manifest:` line is in scope; C — other exact revision/contract; UNKNOWN/defer leaves T8 blocked.
 
-For the chosen format specify reportable immutable receipt fields, deterministic UTF-8/newline/escaping rules, bounds, whether digest/length cover exact rendered bytes, and publication-key scope (receipt revision, destination, format, payload). Separately choose recipient acknowledgement: **out of scope**, or **in scope with receiver evidence bound to exact report digest**.
+**4B. Format-version policy:** A — freeze owner-selected format-1 bytes; incompatible additions need a new version. B — preserve defined legacy format 1 and place incompatible evolution in a new version with migration/dual-version rules. C — other; UNKNOWN/defer preserves current behavior without approval. Active source adds `Request manifest:` under `Report format: 1`; this does not decide whether that label is correct.
 
-**Consequences:** A must name the source revision and exact golden vectors that define the frozen format-1 byte contract; the current formatter accepts arbitrary mappings, so “freeze current bytes” is not a complete fixture by itself. Active format 1 adds caller-mapping `Request manifest:`; historical pins and 06497fc are not rendered bytes or compatibility approval. B needs a migration/dual-version plan. Copy is not delivery or AI consumption.
+**4C. Separate golden-byte capture permission:** YES, only after 4A/4B, naming formatter revision, fixtures, environment, output location and limits; NO or DEFER/UNKNOWN leaves bytes NOT CAPTURED. Baseline/version answers are not capture authorization. Permission covers only that bounded capture, not implementation, migration, host/device work, deployment, accounts or spend.
 
-**Unblocks:** T7 only after receipt projection, serialization, bounds and key scope are all specified. Historical source inventory is recorded; rendered bytes remain NOT CAPTURED. T8 golden assertions remain BLOCKED pending owner-approved compatibility target. Verdict precedence and CASE-04 remain unchanged absent separate approval.
+Separately define immutable receipt fields, UTF-8/newline/escaping, bounds, exact-byte digest/length, publication-key scope and whether receiver acknowledgement is in scope with exact-digest evidence. T7 remains blocked on payload/key semantics; T8 requires all three gates. Copy is not delivery or AI consumption.
 
 ### 5. D-INT-05 — What establishes artifact producer provenance?
 
@@ -88,18 +86,11 @@ Also decide read-back, partial-write/quarantine/version behavior and release fre
 
 ## C. Source-verifiable facts — no owner choice needed
 
-Current source facts:
-
-1. `RequestManifest` hashes source bytes and ordered named inputs; no schema version, entrypoint, runtime/policy identity or retained source bytes.
-2. `FakeOutboxStore.reserve` accepts caller IDs, fingerprint and request bytes; exact replay returns the reservation. It does not recompute a byte fingerprint or bind a manifest.
-3. Store new-attempt reservation requires terminal predecessor and literal `True` (`test_effect_id_new_attempt_requires_terminal_and_explicit_authorization`); coordinator cannot forward the flag. It is not authenticated user authorization.
-4. Dispatch reconciliation preserves an existing attempt; same-attempt transport retry is not an explicit new execution.
-5. Receiver consumption uses EffectId + fingerprint, not AttemptId; tests cover same-effect duplicate/conflict only.
-6. Receipt manifest digest is optional. Direct-store tests cover binding, changed source, legacy omission and invalid digest; coordinator cannot forward it or compare it with reservation.
-7. Receipt revisions are same-effect/same-attempt, not cross-attempt correction links. Projection rejects stale attempts/fences but defines no global current attempt.
-8. `format_report` emits format 1 from arbitrary mappings; no production caller joins it to `publish_report`. Publication accepts receipt, destination, caller outcome/time and optional key (scope receipt+destination+key); it carries no format, bytes, length/hash, revision or receiver evidence. The end-to-end copy test never renders/passes report bytes; success is caller-supplied, not acknowledgement. Manifest tests cover one valid lowercase 64-hex, missing-key `unknown`, and one malformed-string `invalid`/non-echo; `None`, empty, uppercase, wrong length, non-hex, whitespace/newline and non-string classes lack separate assertions.
-9. `ArtifactInput` has supplied bytes + EffectId/AttemptId, not ExecutionId/producer. `test_result_receipts.py` covers `test_stage_records_exact_digest_size_and_attempt`, `test_partial_write_is_quarantined`, `test_digest_mismatch_is_quarantined`, `test_receipt_binds_attempt_evidence_and_artifact_manifest`, `test_receipt_rejects_artifact_from_different_effect_with_same_attempt_id` and `test_receipt_rejects_mismatched_artifact_attempt`. No test joins producer identity to staged bytes.
-10. `EventJournal` accepts caller-supplied `AuthenticatedProducer`; `test_event_journal.py` covers `test_accepts_verified_authorized_producer`, `test_same_source_event_id_from_different_authenticated_producer_is_quarantined`, `test_same_source_event_id_cannot_be_replayed_across_attempt_scope` and `test_unverified_object_rejected`. `_validate_producer` does not verify credentials; fingerprint is not persisted. Release/CAS tests cover separate membership/version/replay/fence/outbox paths, not provenance.
+1. Manifest digest covers source bytes and ordered inputs; no schema version, runtime/entrypoint/policy identity or retained source.
+2. Outbox accepts caller IDs/fingerprint/request bytes; it does not recompute or bind a manifest. Store-level new-attempt authorization is literal `True`; coordinator cannot forward it. Reconciliation preserves the attempt; receiver duplicate scope is EffectId + fingerprint, not AttemptId.
+3. Receipt manifest binding is optional; coordinator cannot forward/compare it. Receipt revisions stay within one effect/attempt; projection has no global current-attempt policy.
+4. Formatter emits format 1 from arbitrary mappings; no production caller joins it to publication. Publication records receipt/destination/caller outcome/time/key, not report bytes, format, digest/length, revision or receiver evidence. Copy success is caller-supplied. Digest tests assert valid lowercase hex, missing-key unknown and one malformed invalid/non-echo case only.
+5. Artifact bytes are caller supplied with effect/attempt, not authenticated execution provenance. Journal producer identity is caller supplied; credential verification is absent. Existing integrity, membership, quarantine, release and event tests do not join authenticated producer identity to staged bytes.
 
 Cite contrary source for factual corrections; these are not policy choices.
 

@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–71 done; next 72.
+Updated 2026-12-05; Units 21–72 done; next 73.
 
 ## Rules
 0. Refresh the queue; stale blockers are not evidence.
@@ -8,7 +8,7 @@ Updated 2026-12-05; Units 21–71 done; next 72.
 3. No preliminary checkpoint; finish with DONE, SHAs and next step.
 4. CI claims need run IDs; label evidence VERIFIED/INFERRED/UNKNOWN/NOT RUN.
 5. Ignore empty sources/ and .codex/.chatgpt-projects; retry writes once, then Contents API; verify branch.
-6. No locks/threading/re-entrancy; leave PR #2/#3/#4 untouched; keep files under 1,500 words; no public secrets.
+6. No locks/threading; leave PR #2/#3/#4 untouched; files under 1,500 words; no secrets.
 7. Finish first unfinished unit; never stop/message other chats.
 
 ## APPROVED QUEUE (do the first unit not marked DONE). An empty list does not mean the project is finished. Never reply that the queue is empty, and never stop. If every line is DONE, do the first BACKLOG item in this same reply.
@@ -107,4 +107,5 @@ Updated 2026-12-05; Units 21–71 done; next 72.
 68. [DONE] Separated T8 digest tests, source behavior and golden-byte evidence; NOT RUN.
 69. [DONE] Historical/active formatter diff: manifest additions only; prior logic unchanged; two tests added. NOT RUN.
 70. [DONE] Owner-facing T8 compatibility wording reconciled; no approval inferred.
-71. [DONE] T8 spec aligned: historical bytes are candidate baseline only; active format 1 adds a line. No capture or approval.
+71. [DONE] T8 baseline wording aligned; bytes not captured.
+72. [DONE] D-INT-04 split into baseline, version and capture gates; no choices inferred. Next: MVP slice.
