@@ -2,11 +2,11 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-06 after Unit 101.
+Updated: 2026-12-06 after Unit 102.
 
 ## Current resume point
 
-- Unit 101 DONE. Next: Unit 102 — audit sample handoff action data provenance and immutability: copy/select must use only the fixed generic sample, never draft or file metadata; source-only, no browser/device/CI.
+- Unit 102 DONE. Next: Unit 103 — inspect the active approved queue/backlog and take its first unfinished item.\n- Unit 102 added a source-only checker and nine mutation regressions. Exact fixed sample literal is pinned; Copy payload must be exactly sample.value; both actions are barred from draft/file/status reads, sample mutation and submission/dispatch side effects. Test method count 159 (static count only). Checker/tests/browser/device/CI NOT RUN; sample HTML unchanged.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 

@@ -29,3 +29,7 @@ Audited the sample handoff's accessible name and native read-only state, visible
 
 ### MSG 2026-12-06-101 | ChatGPT continuity record | Status: DONE
 Audited repeated copy/select actions and fixed stale asynchronous clipboard completions. Each copy starts a shared monotonic action sequence and announces a pending state before clipboard work; success/failure results are ignored if a newer action superseded them. Select invalidates pending copy work before focus/selection, so stale failures cannot steal focus or overwrite newer status. Eleven mutation regressions added (150 test methods by static count). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Next Unit 102: audit sample handoff action data provenance and immutability; copy/select must use only the fixed generic sample, never draft or file metadata.
+
+
+### MSG 2026-12-06-102 | ChatGPT continuity record | Status: DONE
+Unit 102 audited fixed handoff data provenance and immutability. Added `scripts/check_sample_handoff.py` and `scripts/test_check_sample_handoff.py`. The checker pins the exact generic textarea literal, requires Copy to write only `sample.value`, confines sample references to the two explicit handlers, rejects draft/file/picker/task-status reads, rejects sample mutation, and rejects submit/dispatch/transmission side effects. Nine mutation regressions added; 159 test methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged. Next: Unit 103 — first unfinished approved backlog item after refreshing the active queue.
