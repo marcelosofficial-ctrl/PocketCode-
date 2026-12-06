@@ -6,7 +6,7 @@
 
 ## 1. Purpose and boundary
 
-Define portable identity/evidence across explicit input, effect, attempt, execution, observations, receipts, artifacts and user-initiated AI handoff. PocketCode owns these control-plane relationships; a runner/provider task ID is only an external correlation reference.
+Define identity/evidence across input, effect, attempt, execution, observations, receipts, artifacts and user-initiated AI handoff. PocketCode owns these control-plane relationships; a runner/provider task ID is only an external correlation reference.
 
 Conceptual only; not production architecture. The branch has pure/in-memory models, not an executable PocketCode host, authenticated ingress or durable coordinator. Digests identify bytes relative to a digest; they do not authenticate producers, prove execution correctness, containment or release authorization.
 
