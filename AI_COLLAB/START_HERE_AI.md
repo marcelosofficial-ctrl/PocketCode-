@@ -1,10 +1,10 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; Units 21–75 done; next 76.
+Updated 2026-12-06; Units 21–76 done; next 77.
 
 ## Rules
-0. Refresh queue; stale blockers are not evidence.
-1. GitHub only; no coding workspace/handoff or other-chat messages.
-2. One unit per continue; max 6 commits/25 calls.
+0. Refresh queue; verify blockers.
+1. GitHub only; no workspace or handoff.
+2. One unit/continue; max 6 commits/25 calls.
 3. No preliminary checkpoint; finish with DONE, SHAs, next step.
 4. CI claims need run IDs; label VERIFIED/INFERRED/UNKNOWN/NOT RUN.
 5. Ignore empty sources/ and .codex/.chatgpt-projects; retry once, then Contents API; verify branch.
@@ -114,3 +114,6 @@ Updated 2026-12-06; Units 21–75 done; next 76.
 74. [DONE] Implementation preflight: exact files/workflow triggers and approval gate checked; no source edits or Actions/deployment.
 75. [DONE] Owner-approved Slice 1: editable task draft, bounded selected-file metadata inventory, disabled Run, illustrative copyable handoff; static checks only, no execution/browser/device proof.
 76. [NEXT] Review exact Slice 1 commit and diff, static checker/tests and accessibility/security boundary; fix only in-scope defects. No Actions/deploy/device/Python run or later-slice authorization.
+
+76. [DONE] Slice 1 source review: accept supported extensions independent of browser MIME labels, retain distinct selections with colliding metadata, correct sample provenance, and expand static boundary/accessibility regressions. NOT RUN.
+77. [NEXT] Inspect source/test checker changes and complete in-scope Slice 1 review. No Python/browser/device/CI/deploy execution or later-slice authorization.

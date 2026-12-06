@@ -19,6 +19,8 @@ FORBIDDEN_SCRIPT = (
     r"\bsessionStorage\b", r"serviceWorker", r"\beval\s*\(",
     r"\bnew\s+Function\b", r"\bimportScripts\s*\(",
     r"\bWorker\s*\(", r"\bSharedWorker\s*\(",
+    r"\bsendBeacon\s*\(", r"\bWebTransport\b", r"\bRTCPeerConnection\b",
+    r"\bFileReader\b", r"\.arrayBuffer\s*\(", r"\.stream\s*\(", r"\.text\s*\(",
 )
 
 
@@ -38,8 +40,9 @@ def check_html(html: str) -> list[str]:
         errors.append("Source editor must have the 65,536-character limit")
     if not re.search(r'<input\b(?=[^>]*\bid=["\']filePicker["\'])(?=[^>]*\btype=["\']file["\'])(?=[^>]*\bmultiple\b)(?=[^>]*\baccept=["\'][^"\']*\.txt[^"\']*\.csv)', html, re.I):
         errors.append("Explicit multi-file .txt/.csv picker is missing")
-    if 'for="filePicker"' not in html:
-        errors.append("File picker is missing an associated label")
+    for control_id in ("sourceEditor", "filePicker"):
+        if f'for="{control_id}"' not in html:
+            errors.append("Control is missing an associated label: " + control_id)
     if not re.search(r'<button\b(?=[^>]*\bid=["\']runButton["\'])(?=[^>]*\bdisabled\b)', html, re.I):
         errors.append("Run must remain disabled")
     for phrase in (
@@ -68,8 +71,14 @@ def check_html(html: str) -> list[str]:
     if not re.search(r'role=["\']status["\']', html, re.I):
         errors.append("Accessible status feedback is missing")
     for textarea in re.findall(r"<textarea\b([^>]*)>", html, re.I):
-        if not re.search(r'\baria-label=["\']', textarea, re.I) and not re.search(r'\bid=["\']sourceEditor["\']', textarea, re.I):
+        if not re.search(r'\baria-label=["\']', textarea, re.I):
             errors.append("Textarea is missing an accessible label")
+    if "Source: Not included in this illustrative sample" not in html:
+        errors.append("Illustrative handoff must not imply it includes the live draft")
+    if "extensionOK = /\\.(txt|csv)$/i" not in inline_script:
+        errors.append("File extension allowlist is missing")
+    if "typeOK" in inline_script:
+        errors.append("MIME-type filtering is not part of the declared filename-only preview")
     if "navigator.clipboard.writeText" not in inline_script or "sample.select()" not in inline_script:
         errors.append("Copy action must retain a selectable-text fallback")
     return errors

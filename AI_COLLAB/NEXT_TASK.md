@@ -20,7 +20,11 @@ Owner explicitly approved the bounded source/test edits. Replaced the fixed-fixt
 
 No Python execution, file-content reads, uploads, network, persistence, job/execution IDs, artifacts, runtime/provider/framework/API/storage/host selection, deployment, Actions run, device action, account or spend. Static checker and focused regression tests were authored, but NOT RUN. Browser behavior, mobile devices and assistive-technology validation remain NOT RUN. Issue #1 remains OPEN with seven criteria unchecked; Slice 1 is not Issue #1 acceptance.
 
-## Next unit — Unit 76: exact Slice 1 review
+## Completed — Unit 76: Slice 1 source review and bounded corrections
+
+Reviewed exact HTML, README, static checker and regression tests. Fixed three concrete UI correctness issues: browser MIME variation no longer rejects valid `.txt`/`.csv` extension selections; separate files with colliding name/size/mtime metadata are no longer silently deduplicated; sample handoff no longer implies live source is included. Tightened static checks for source-editor labeling, filename-only validation, sample provenance and file-content-read/network APIs; added four regression cases. Static checker/tests remain NOT RUN. No browser, assistive-tech, device, Python, Actions or deployment validation.
+
+## Next unit — Unit 77: inspect the exact Unit 76 diff and finish source-only review
 
 Review the exact commit and changed source/test files, inspect the static checker and regression coverage, and fix only in-scope defects. Keep browser/device/assistive-technology/Python execution NOT RUN unless separately authorized. No Actions, deployment, architecture/runtime/storage/host choice or later-slice work without separate approval.
 

@@ -48,7 +48,7 @@ print(f"Loaded {len(rows)} rows")
 <section class="mini" style="margin-top:14px" aria-labelledby="sampleHeading"><h2 id="sampleHeading">Example AI handoff · illustrative only</h2><p>This sample is not connected to your draft and does not describe an execution attempt.</p><textarea class="report" id="sampleReport" readonly aria-label="Selectable illustrative AI handoff report">POCKETCODE — ILLUSTRATIVE INTAKE SUMMARY
 Status: DRAFT ONLY — NOT SUBMITTED
 Execution: UNAVAILABLE IN THIS PREVIEW
-Source: User-editable text is present in this page session
+Source: Not included in this illustrative sample
 Inputs: User-selected filename and size metadata only
 Python execution: NOT RUN
 Files uploaded: NONE
@@ -101,13 +101,8 @@ Please review the task requirements and suggest improvements. Do not infer that 
   }
   picker.addEventListener("change", () => {
     const incoming = Array.from(picker.files || []);
-    const seen = new Set(selected.map(file => file.name + ":" + file.size + ":" + file.lastModified));
-    const additions = incoming.filter(file => {
-      const key = file.name + ":" + file.size + ":" + file.lastModified;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+    // Keep each explicit selection entry; metadata tuples can collide for distinct files.
+    const additions = incoming;
     const candidates = [...selected, ...additions];
     if (candidates.length > MAX_FILES) {
       status.textContent = "Selection rejected: choose no more than 5 files.";
@@ -117,9 +112,8 @@ Please review the task requirements and suggest improvements. Do not infer that 
     let total = 0;
     for (const file of candidates) {
       const extensionOK = /\.(txt|csv)$/i.test(file.name);
-      const typeOK = !file.type || file.type === "text/plain" || file.type === "text/csv" || file.type === "application/vnd.ms-excel";
-      if (!extensionOK || !typeOK) {
-        status.textContent = "Selection rejected: only plain-text .txt and .csv files are accepted.";
+      if (!extensionOK) {
+        status.textContent = "Selection rejected: only .txt and .csv filename extensions are accepted.";
         picker.value = "";
         return;
       }

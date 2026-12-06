@@ -7,8 +7,8 @@ A dependency-free, static, phone-first draft workspace. It demonstrates explicit
 - Editable Python source (type or paste only; maximum 65,536 characters).
 - Explicit multi-file selection for `.txt` and `.csv` files.
 - Visible limits: 256 KiB per file, five files maximum, 1 MiB combined.
-- Filename and byte-size inventory; file contents are not read.
-- Clear-selection action and visible validation/rejection feedback.
+- Filename and byte-size inventory; `.txt`/`.csv` extensions are checked, but MIME labels and file contents are not inspected.
+- Clear-selection action and visible validation/rejection feedback. Every selected entry is retained, even if its metadata matches another file.
 - Run is permanently disabled and labelled unavailable.
 - Selectable/copyable illustrative handoff, explicitly not tied to the current draft.
 

@@ -1,20 +1,17 @@
-DONE: Unit 75 — implemented the owner-approved Slice 1 mobile task-intake preview.
+DONE: Unit 76 — source-level review and bounded Slice 1 corrections.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Starting HEAD: d15400443cc01c248f42e3e19bfd2a0487c05aa9
-Implementation commit: bd1b4deb290c6613fe5ee7c7b73e8be39b558098
-Continuity correction: f0fa6b33bc387bad9212b6299a85291a0fe64dc8
+Starting HEAD: a854326c7fa6db6444f3a8a471a86058be416435
 
 Changed:
-- prototypes/mobile-runner/index.html: editable source draft; explicit .txt/.csv selection; filename/byte-size inventory; 256 KiB per file, five files and 1 MiB combined; clear/reject feedback; disabled Run; visible execution-unavailable boundary; illustrative selectable/copyable handoff.
-- prototypes/mobile-runner/README.md: behavior, limits and non-goals.
-- scripts/check_mobile_prototype.py: source-only checks for controls, limits, disabled Run, network/persistence/worker/dynamic-code absence and copy fallback.
-- scripts/test_check_mobile_prototype.py: focused regression tests.
-- AI_COLLAB/NEXT_TASK.md, CHECKPOINT.md, START_HERE_AI.md: continuity.
+- prototypes/mobile-runner/index.html: extension-only .txt/.csv validation avoids browser MIME false negatives; each explicitly selected entry is retained instead of deduplicating potentially distinct files by metadata; sample handoff accurately says it does not include the live draft.
+- prototypes/mobile-runner/README.md: documents extension-only checks, no MIME/content inspection, and preservation of each selected entry.
+- scripts/check_mobile_prototype.py: checks source and file-picker labels, sample provenance, filename extension validation; rejects additional network/file-read API patterns.
+- scripts/test_check_mobile_prototype.py: four additional regression tests (12 total).
 
-Owner explicitly approved Slice 1. No Python execution, file-content reads, uploads, network, persistence, IDs, artifacts, runtime/provider/framework/API/storage/host selection, deployment, Actions run, device action, account or spend. Static checks/tests were authored but NOT RUN. Browser, mobile device and assistive-technology validation remain NOT RUN. Issue #1 remains OPEN; seven criteria unchecked; Slice 1 is not Issue #1 acceptance.
+Review found no need for runtime, host, provider, framework, API, storage or transport selection. No Python execution, test execution, browser, screen-reader, mobile device, Actions, deployment, upload, network or spend. All execution/runtime validation remains NOT RUN. Issue #1 remains OPEN with seven unchecked criteria; Slice 1 does not satisfy Issue #1.
 
-$0 only. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13. PR #2/#3/#4 untouched.
+$0 only. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
 
-Next: Unit 76 — exact commit/source/test review and in-scope corrections only. No Actions/deploy/device/Python execution or later-slice authorization.
+Next: Unit 77 — inspect exact Unit 76 diff and complete source-only review. No Python/browser/device/CI/deploy action or later-slice authorization.
