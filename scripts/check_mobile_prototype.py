@@ -271,7 +271,7 @@ def check_html(html: str) -> list[str]:
     ]
     if any(position < 0 for position in success_order) or success_order != sorted(success_order):
         errors.append("Accepted selections must render, report addition, then reset the chooser")
-    if cancel_handler and any(token in cancel_handler.group(1) for token in ("selected.splice", "renderFiles()", 'picker.value =')):
+    if cancel_handler and any(token in cancel_handler.group(1) for token in ("selected.splice", "renderFiles()", "fileList.")):
         errors.append("Chooser cancellation must report only; it must not mutate inventory state")
     if not cancel_handler or "inventory remains at " not in cancel_handler.group(1) or "describeEntryCount(selected.length)" not in cancel_handler.group(1):
         errors.append("Chooser cancellation must report the unchanged inventory count")

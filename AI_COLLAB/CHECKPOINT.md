@@ -64,3 +64,13 @@ DONE: Unit 94 — picker reset/reselection and empty-selection transitions.
 - Accepted: append → render → announce batch delta/resulting count → reset chooser. Rejected: reset chooser → announce zero additions and retained count; no inventory mutation/render. Empty change: report unchanged count → reset → return before candidate construction/mutation/render. Cancellation resets chooser before reporting unchanged count and performs no inventory mutation/render. Clear: empty inventory → reset chooser → focus picker → render empty state → announce zero. Explicit re-selection remains a distinct append (no deduplication).
 - Checker guards cancellation reset/order and rejection reset-before-feedback while preserving no-mutation rules. Four mutation regressions: cancellation reset missing/order and rejection reset missing/order. 100 test methods by static count only. Checker/tests NOT RUN.
 - Implementation commit: 81a07b19278177f3943731799b31f4f7c1574933. Next: Unit 95 — audit chooser focus restoration and keyboard continuity; source-only.
+
+Final Unit 94 verification pin (source commit 81a07b19278177f3943731799b31f4f7c1574933; continuity commit a79947c227c9c7ba5f12adaf5233faef3c365486; starting HEAD fc672a7d28c325483d397be0aec11ed36e53a144; two commits ahead, zero behind):
+- prototypes/mobile-runner/index.html — 65b35f3dd65e883196691c9e2461884de6851d69
+- scripts/check_mobile_prototype.py — corrected checker SHA to be recorded in final refetch
+- scripts/test_check_mobile_prototype.py — 54dcdec2062e6dc18d2b11ffcab65cea4bc774dc
+- prototypes/mobile-runner/README.md — 84fb0aa5f915d5283d225767a4c9a8fd2f127f40
+- AI_COLLAB/START_HERE_AI.md — ce9ad3098af2e9d72af2b6a70bb92b33427a7ece
+- AI_COLLAB/NEXT_TASK.md — e69b0f03acb1811bc819833de4b8801ddce69355
+- AI_COLLAB/INBOX_chatgpt.md — 190f2f8251a4cb3eb728530149f20eff2df4524a
+- Checker and checkpoint final hashes are pinned by the final continuity commit.
