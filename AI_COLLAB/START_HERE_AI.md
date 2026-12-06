@@ -1,10 +1,10 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; Units 21–76 done; next 77.
+Updated 2026-12-06; Units 21–75 done; next 76.
 
 ## Rules
-0. Refresh queue; verify blockers.
-1. GitHub only; no workspace or handoff.
-2. One unit/continue; max 6 commits/25 calls.
+0. Refresh queue; stale blockers are not evidence.
+1. GitHub only; no coding workspace/handoff or other-chat messages.
+2. One unit per continue; max 6 commits/25 calls.
 3. No preliminary checkpoint; finish with DONE, SHAs, next step.
 4. CI claims need run IDs; label VERIFIED/INFERRED/UNKNOWN/NOT RUN.
 5. Ignore empty sources/ and .codex/.chatgpt-projects; retry once, then Contents API; verify branch.
@@ -16,14 +16,14 @@ Updated 2026-12-06; Units 21–76 done; next 77.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs passed and mirror skipped. Later docs-only commits are not covered.
 
 ## BACKLOG (the project continues here when the list above is all DONE)
-1. [DONE] Pyodide/WASM vs embedded CPython desk comparison; NOT RUN, no runtime/vendor selection.
-2. [DONE — Issue #5 closed] Exact-head CI failure mirror verified; see STATE.md.
-3. [DONE] Owner-run packet: Pyodios artifact preserved; Editor PythonError made run INCONCLUSIVE. Native CPython/PocketCode host unestablished; no rerun.
-4. [DONE] Acceptance crosswalk separates substrate, competitor and host proof; no live action/runtime selection.
+1. [DONE] Pyodide vs embedded CPython comparison; NOT RUN; no selection.
+2. [DONE — Issue #5] Exact-head CI failure mirror; STATE.md.
+3. [DONE] Owner-run packet: Pyodios artifact preserved; Editor PythonError; run INCONCLUSIVE. Host unestablished; no rerun.
+4. [DONE] Crosswalk separates substrate, competitor and host proof; no live action/runtime selection.
 5. [DONE] BOOT contract: fresh GitHub reads, HEAD recovery, one unit/continue, final continuity commit, no handoff.
-6. [DONE — finite error fixtures] Indexed separate SyntaxError/ValueError fixtures and evidence rules; CSV unchanged; NOT RUN.
-7. [DONE — integrated finite-suite matrix] Four cases, separate workspaces/evidence axes; preserve Pyodios; new run needs approval; NOT RUN.
-8. [DONE — host/security desk] No PocketCode runner found; C0–C5/security matrix indexed; live security UNKNOWN; no candidate selected.
+6. [DONE — finite error fixtures] SyntaxError/ValueError fixtures and evidence rules indexed; CSV unchanged; NOT RUN.
+7. [DONE — integrated finite-suite matrix] Four cases/workspaces/evidence axes; preserve Pyodios; new run needs approval; NOT RUN.
+8. [DONE — host/security desk] No runner found; C0–C5/security matrix indexed; security UNKNOWN; no candidate selected.
 9. [DONE — $0 eligibility gate] Candidate-neutral identity/cost/account/execution/scope criteria; no candidate eligible (`98c5d97f`).
 
 10. [DONE — C0 intake] Owner target/candidate/$0/proof inputs and action gates recorded (`94be5df9`); readiness is not authorization.
@@ -114,6 +114,3 @@ Updated 2026-12-06; Units 21–76 done; next 77.
 74. [DONE] Implementation preflight: exact files/workflow triggers and approval gate checked; no source edits or Actions/deployment.
 75. [DONE] Owner-approved Slice 1: editable task draft, bounded selected-file metadata inventory, disabled Run, illustrative copyable handoff; static checks only, no execution/browser/device proof.
 76. [NEXT] Review exact Slice 1 commit and diff, static checker/tests and accessibility/security boundary; fix only in-scope defects. No Actions/deploy/device/Python run or later-slice authorization.
-
-76. [DONE] Slice 1 source review: accept supported extensions independent of browser MIME labels, retain distinct selections with colliding metadata, correct sample provenance, and expand static boundary/accessibility regressions. NOT RUN.
-77. [NEXT] Inspect source/test checker changes and complete in-scope Slice 1 review. No Python/browser/device/CI/deploy execution or later-slice authorization.
