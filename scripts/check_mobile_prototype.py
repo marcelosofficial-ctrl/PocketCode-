@@ -185,10 +185,10 @@ def check_html(html: str) -> list[str]:
     if not copy_handler or not re.search(r'catch \{\s*sample.focus\(\);\s*sample.select\(\);', copy_handler.group(1), re.S):
         errors.append("Clipboard failure must focus and select the sample for manual copying")
     selection_handler = re.search(r'picker.addEventListener\("change",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
-    if not selection_handler or "No new files added. Existing inventory is unchanged." not in selection_handler.group(1):
-        errors.append("Empty selection must produce concise unchanged-inventory status feedback")
-    if "Selected-file inventory cleared." not in inline_script:
-        errors.append("Clear action must announce that the selected-file inventory was cleared")
+    if not selection_handler or "No new entries added; inventory remains at " not in selection_handler.group(1) or "describeEntryCount(selected.length)" not in selection_handler.group(1):
+        errors.append("Empty selection must report zero additions and the unchanged combined-inventory count")
+    if "Selected-file inventory cleared; 0 entries remain." not in inline_script:
+        errors.append("Clear action must announce that zero inventory entries remain")
     if "Clipboard unavailable. The sample text is selected for manual copying." not in inline_script:
         errors.append("Clipboard failure must announce the manual-copy fallback")
     if "Select and copy the illustrative sample text." not in inline_script:
@@ -198,9 +198,9 @@ def check_html(html: str) -> list[str]:
         errors.append("Typing must update the source counter without spamming the shared live status region")
 
     rejection = re.search(r"function rejectSelection\(message\)\s*\{(.*?)\}", inline_script, re.S)
-    if not rejection or 'picker.value = "";' not in rejection.group(1) or "No entries from this selection were added" not in rejection.group(1) or "existing inventory is unchanged" not in rejection.group(1):
-        errors.append("Rejected file batches must report zero additions, reset the picker and preserve the existing inventory")
-    elif any(token in rejection.group(1) for token in ("selected.", "selected.splice", "renderFiles()", "fileList.")):
+    if not rejection or 'picker.value = "";' not in rejection.group(1) or "No entries from this selection were added" not in rejection.group(1) or "inventory remains at " not in rejection.group(1) or "describeEntryCount(selected.length)" not in rejection.group(1):
+        errors.append("Rejected file batches must report zero additions, reset the picker and preserve the exact existing inventory count")
+    elif any(token in rejection.group(1) for token in ("selected.splice", "renderFiles()", "fileList.")):
         errors.append("Rejected file batches must report only; they must not mutate or rerender inventory state")
     if inline_script.count('rejectSelection("Selection rejected:') != 4:
         errors.append("Every file-selection rejection path must use the atomic rejection helper")
@@ -208,12 +208,12 @@ def check_html(html: str) -> list[str]:
         errors.append("Explicit repeated selections must remain separate inventory entries")
     if "Re-selecting a file adds another entry" not in inline_script:
         errors.append("Repeated-selection behavior must be disclosed to the user")
-    if 'additions.length === 1 ? " entry" : " entries"' not in inline_script or "Added " not in inline_script or "to the metadata-only inventory." not in inline_script or "file contents were not read or uploaded." not in inline_script:
-        errors.append("Accepted batches must report the exact entry count and preserve the metadata-only, unread/unuploaded boundary")
+    if "function describeEntryCount(count)" not in inline_script or 'count === 1 ? " entry" : " entries"' not in inline_script or "describeEntryCount(additions.length)" not in inline_script or "describeEntryCount(selected.length)" not in inline_script or "Added " not in inline_script or "inventory now contains " not in inline_script or "to the metadata-only inventory;" not in inline_script or "file contents were not read or uploaded." not in inline_script:
+        errors.append("Accepted batches must report the batch delta and resulting inventory count with grammatical wording and preserve the metadata-only boundary")
     clear_start = inline_script.find('clearButton.addEventListener("click"')
     clear_end = inline_script.find("});", clear_start)
     clear_block = inline_script[clear_start:clear_end]
-    clear_order = [clear_block.find('selected.splice(0, selected.length);'), clear_block.find('picker.value = "";'), clear_block.find("renderFiles();"), clear_block.find('status.textContent = "Selected-file inventory cleared.";')]
+    clear_order = [clear_block.find('selected.splice(0, selected.length);'), clear_block.find('picker.value = "";'), clear_block.find("renderFiles();"), clear_block.find('status.textContent = "Selected-file inventory cleared; 0 entries remain.";')]
     if clear_start < 0 or any(position < 0 for position in clear_order) or clear_order != sorted(clear_order):
         errors.append("Clear-selection must empty inventory, reset picker, render empty state, then announce the clear")
     if "additions.some(file => file.size > MAX_FILE)" not in inline_script or "total > MAX_TOTAL" not in inline_script or ">= MAX_FILE" in inline_script or ">= MAX_TOTAL" in inline_script:
@@ -261,8 +261,10 @@ def check_html(html: str) -> list[str]:
         errors.append("Accepted selections must render, report addition, then reset the chooser")
     if cancel_handler and any(token in cancel_handler.group(1) for token in ("selected.splice", "renderFiles()", 'picker.value =')):
         errors.append("Chooser cancellation must report only; it must not mutate inventory state")
-    if "No new files added. Existing inventory is unchanged." not in inline_script:
-        errors.append("An empty change event must not claim that files were added")
+    if not cancel_handler or "inventory remains at " not in cancel_handler.group(1) or "describeEntryCount(selected.length)" not in cancel_handler.group(1):
+        errors.append("Chooser cancellation must report the unchanged inventory count")
+    if "No new entries added; inventory remains at " not in inline_script or "describeEntryCount(selected.length)" not in inline_script:
+        errors.append("An empty change event must report zero additions and the unchanged combined-inventory count")
     if copy_handler and any(token in copy_handler.group(1) for token in ("sourceEditor", "filePicker", "fileList", "selected", "editor.value")):
         errors.append("Generic sample handoff must remain independent of current draft and inventory")
     return errors

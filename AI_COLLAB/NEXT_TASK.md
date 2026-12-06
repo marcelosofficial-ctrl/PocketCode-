@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Unit 90 is DONE. Rejection precedence is deterministic: combined entry count, incoming filename extension, incoming per-file size, then aggregate size over existing plus incoming entries. Copy names the combined five-entry, 256 KiB per-file and 1 MiB combined-inventory limits; aggregate calculation includes existing inventory. Six regressions added (86 methods, static count only); README/checker aligned. Checker/tests NOT RUN. Next: Unit 91 — audit combined-inventory arithmetic and accepted/empty status counts across append/clear lifecycle; source-only, no browser/device/CI. Slice 1 remains intake-only.
+Unit 90 is DONE. Rejection precedence is deterministic: combined entry count, incoming filename extension, incoming per-file size, then aggregate size over existing plus incoming entries. Unit 91 is DONE: accepted status distinguishes batch additions from resulting combined-inventory count; empty, rejected and cancelled outcomes report unchanged count; clear reports zero remaining. Five regressions added (91 methods, static count only); README/checker aligned. Checker/tests NOT RUN. Next: Unit 92 — audit remaining selection metadata/status edge cases and checker fidelity; source-only, no browser/device/CI. Slice 1 remains intake-only.
 
 ## Continuity: earlier architecture and evidence (Units 53–72)
 
@@ -33,9 +33,9 @@ No Python execution, file-content reads, upload, network, persistence, fake IDs/
 
 Unit 87 and Unit 88 source/checker/test and continuity commit SHAs are in CHECKPOINT.md. Static checker/tests remain NOT RUN; there has been no browser, keyboard, screen-reader, device, CI/Actions, deployment, Python or host validation.
 
-## Next unit — Unit 91
+## Next unit — Unit 92
 
-Audit combined-inventory arithmetic and accepted/empty status counts across append/clear lifecycle. Trace existing entries plus incoming entries, aggregate bytes, repeated selections, empty change events and clearing; ensure count/size totals and status copy describe the actual delta without implying file-content access. Add only source-verifiable guards/regressions. No browser/device/CI execution.
+Audit remaining selection metadata/status edge cases and static-checker fidelity against the current source. Preserve combined-inventory arithmetic, repeated-selection semantics, exact status counts, metadata-only boundaries and atomic rejection. Add only source-verifiable guards/regressions. No browser/device/CI execution.
 
 ## Durable gates and safety boundaries
 

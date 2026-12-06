@@ -1,41 +1,4 @@
-DONE: Unit 83 — preview handoff/report truthfulness; starter source, metadata-only inventory and generic report explicitly separated from execution.
-
-Repository: marcelosofficial-ctrl/PocketCode-
-Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Starting HEAD: 2082e5388faa7c7dce30ab837d1990df8ccb2cc1
-Source commit: 1b0c29cd6985ab4c77c454116cceab7ce9123ee0
-Source commit: a36c5b9e540b4681807f1dee6a91eabd3042d412
-
-Changed files: mobile-runner index/README, static checker/tests, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md and INBOX_chatgpt.md.
-
-- The selected-file list had aria-live=polite while task status also announced selection outcomes. This could duplicate announcements. Kept named list semantics, removed its live-region behavior, and made concise task-status messages the sole inventory feedback channel.
-- Task and copy status regions now explicitly use role=status, aria-live=polite and aria-atomic=true.
-- Checker verifies empty-selection, cancellation, rejection, clear, successful copy, clipboard-fallback and select-text feedback.
-- Corrected runtime source counter label from “characters” to “code units”; its value uses JavaScript string length (UTF-16 code units), matching textarea maxlength 65,536.
-- README describes single-channel announcement behavior. Seven regression tests added; suite has 44 test methods.
-
-Validation: static checker/tests authored but NOT RUN. No Python execution, browser, keyboard automation, screen-reader, mobile device, CI/Actions, deployment or host validation. Static source checks cannot establish actual assistive-technology behavior.
-
-Scope: Slice 1 only. No execution, persistence, network, upload, runtime, provider, framework, storage, transport, host or API behavior selected or added. Issue #1 remains OPEN with seven criteria unchecked. $0 only. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
-
-Next: Unit 82 — audit source editor/file-picker accessible naming, instructions, keyboard flow and focus outcomes; source-only, no browser/device/CI.
-
-
-Correction after final source re-fetch: removed the remaining aria-live attribute from fileList (the initial attribute-order replacement had not matched the actual markup). The checker now enforces its absence, and the empty-selection regression mutation now targets the actual status phrase. The final queue entry is Unit 82; Unit 81 is DONE.
-
-
-Units 82–85 compact history: Unit 82 corrected editor/picker accessible-name and help associations, chooser-filter versus validation wording, and clear-focus order (seven regressions; 51 methods). Unit 83 clarified starter code, metadata-only files and generic handoff (five; 56). Unit 84 documented selection/rejection/cancellation/clear/reload lifecycle and guarded state ordering (five; 61). Unit 85 added session-only disclosure and responsive header, picker, filename wrapping and stacked rows (six; 67). All source/checker/tests NOT RUN; no browser, keyboard, screen-reader, device, CI, deployment or host validation. Static checks do not prove rendering or accessibility.
-
-Next: Unit 86 — audit intake semantics and copy; source-only.
-
-
-Unit 85 commit record:
-- Preview/layout and initial checker/test changes: 1bd18701d43cce3b9fa1524de90c855bb80c01b9.
-- Responsive-regex correction, regression expectation correction and continuity: a22ab03ffeb50146fa0797181f37769fc1bee566.
-- Final branch HEAD at Unit 85 completion: e406a638e0e38171b223ca1e0a54ea93c46f010b. Compare from Unit 84 HEAD: 2 commits ahead, 0 behind, 8 files changed.
-- Final changed files refetched and SHAs verified. No tests/checker executed.
-
-
+Historical Units 82–85: accessibility labels/help, chooser-filter wording, clear focus, honest starter/file/handoff boundaries, session lifecycle and responsive layout were completed. All associated source/checker/tests remained NOT RUN; no browser, keyboard, screen-reader, device, CI, deployment or host validation was claimed. Unit 86 onward has detailed completion records below.
 
 DONE: Unit 86 — audit remaining task-intake semantics and copy clarity.
 Repository: marcelosofficial-ctrl/PocketCode-
@@ -136,3 +99,10 @@ Continuity docs commit: bc86d7491b01dede1f1255818ad0812fde936138; compare from s
 Next: Unit 91 — audit combined-inventory arithmetic and accepted/empty status counts across append/clear lifecycle; source-only.
 
 Checkpoint pin commit: ead92d5f082e8cf94da637131c470e05abec6116; final comparison: 7 ahead, 0 behind, 8 files changed.
+
+
+DONE: Unit 91 — combined-inventory count reporting across append/clear lifecycle.
+Starting HEAD: 9df16c25458edb2d85a7daae1b6742c167d22da9
+Changes: added shared grammatical entry-count formatting; accepted status reports batch additions separately from resulting combined-inventory count; empty, rejected and cancelled outcomes report unchanged count; clear explicitly reports zero remaining. Existing combined byte arithmetic, repeated-entry append semantics, rejection atomicity and validation order were preserved. README/checker updated; five regressions added (91 methods, static count only).
+NOT RUN: static checker/tests/browser/keyboard/screen-reader/device/CI/host/deployment. Issue #1 OPEN; seven criteria unchecked. Slice 1 only.
+Next: Unit 92 — audit remaining selection metadata/status edge cases and static-checker fidelity; source-only.

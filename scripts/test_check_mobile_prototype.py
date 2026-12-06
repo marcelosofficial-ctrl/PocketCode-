@@ -391,6 +391,31 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("exact, unrounded byte counts" in error for error in module.check_html(html)))
 
+    def test_accepted_status_distinguishes_batch_delta_from_resulting_inventory_count(self):
+        html = VALID.replace('describeEntryCount(selected.length)', 'describeEntryCount(additions.length)', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("batch delta and resulting inventory count" in error for error in module.check_html(html)))
+
+    def test_empty_change_status_reports_unchanged_inventory_count(self):
+        html = VALID.replace('"No new entries added; inventory remains at " + describeEntryCount(selected.length)', '"No new entries added; inventory remains empty."')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("zero additions and the unchanged combined-inventory count" in error for error in module.check_html(html)))
+
+    def test_clear_status_reports_zero_remaining_entries(self):
+        html = VALID.replace('Selected-file inventory cleared; 0 entries remain.', 'Selected-file inventory cleared.')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("zero inventory entries remain" in error for error in module.check_html(html)))
+
+    def test_rejection_status_reports_preserved_inventory_count(self):
+        html = VALID.replace('describeEntryCount(selected.length)', 'selected.length', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exact existing inventory count" in error for error in module.check_html(html)))
+
+    def test_cancellation_status_reports_unchanged_inventory_count(self):
+        html = VALID.replace('File selection cancelled; inventory remains at " + describeEntryCount(selected.length)', 'File selection cancelled; inventory unchanged.')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Chooser cancellation must report the unchanged inventory count" in error for error in module.check_html(html)))
+
 
 if __name__ == "__main__":
     unittest.main()

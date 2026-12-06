@@ -79,13 +79,16 @@ Review this intake-only example. Suggest what evidence a real execution report s
     return name.replace(/[\u0000-\u001F\u007F-\u009F\u061C\u200B\u200E\u200F\u2028\u2029\u202A-\u202E\u2060-\u206F\uFEFF]/gu, character =>
       "\\u{" + character.codePointAt(0).toString(16).toUpperCase() + "}");
   }
+  function describeEntryCount(count) {
+    return count + (count === 1 ? " entry" : " entries");
+  }
   function updateSourceCount() {
     document.getElementById("sourceCount").textContent =
       editor.value.length.toLocaleString("en-US") + " / 65,536 code units";
   }
   function rejectSelection(message) {
     picker.value = "";
-    status.textContent = message + " No entries from this selection were added; existing inventory is unchanged.";
+    status.textContent = message + " No entries from this selection were added; inventory remains at " + describeEntryCount(selected.length) + ".";
   }
   function renderFiles() {
     fileList.replaceChildren();
@@ -139,19 +142,19 @@ Review this intake-only example. Suggest what evidence a real execution report s
     selected.splice(0, selected.length, ...candidates);
     renderFiles();
     status.textContent = additions.length
-      ? "Added " + additions.length + (additions.length === 1 ? " entry" : " entries") + " to the metadata-only inventory. Re-selecting a file adds another entry; file contents were not read or uploaded."
-      : "No new files added. Existing inventory is unchanged.";
+      ? "Added " + describeEntryCount(additions.length) + "; inventory now contains " + describeEntryCount(selected.length) + ". Re-selecting a file adds another entry to the metadata-only inventory; file contents were not read or uploaded."
+      : "No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";
     picker.value = "";
   });
   picker.addEventListener("cancel", () => {
-    status.textContent = "File selection cancelled. Existing inventory is unchanged.";
+    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";
   });
   clearButton.addEventListener("click", () => {
     selected.splice(0, selected.length);
     picker.value = "";
     picker.focus();
     renderFiles();
-    status.textContent = "Selected-file inventory cleared.";
+    status.textContent = "Selected-file inventory cleared; 0 entries remain.";
   });
   editor.addEventListener("input", () => {
     updateSourceCount();
