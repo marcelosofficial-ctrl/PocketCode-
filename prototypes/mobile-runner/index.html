@@ -20,7 +20,7 @@
 <section class="draft" aria-labelledby="sourceHeading">
 <div class="section-title"><h2 id="sourceHeading">1. Python source</h2><span class="hint">Type or paste explicitly</span></div>
 <label class="hint" for="sourceEditor">Task source code</label>
-<p class="hint" id="sourceHelp">Type or paste Python source. Maximum 65,536 characters. This draft stays in the current page session.</p>
+<p class="hint" id="sourceHelp">Type or paste Python source. Maximum 65,536 UTF-16 code units (some emoji count as two). This draft stays in the current page session.</p>
 <textarea class="editor" id="sourceEditor" aria-describedby="sourceHelp" spellcheck="false" maxlength="65536" autocapitalize="off" autocomplete="off" autocorrect="off">from pathlib import Path
 import csv
 
@@ -30,7 +30,7 @@ with input_path.open(newline="", encoding="utf-8") as source:
 
 print(f"Loaded {len(rows)} rows")
 </textarea>
-<div class="counter"><span>Source draft · current page only</span><span id="sourceCount">0 / 65,536 characters</span></div>
+<div class="counter"><span>Source draft · current page only</span><span id="sourceCount">0 / 65,536 code units</span></div>
 <section class="filebox" aria-labelledby="filesHeading">
 <div class="section-title"><h2 id="filesHeading">2. Input files</h2><span class="hint">Optional · selected by you</span></div>
 <p>Choose plain-text or CSV files for this draft’s inventory. Only the filename and size are shown; file contents are not read or uploaded.</p>
@@ -122,6 +122,7 @@ Please review the task requirements and suggest improvements. Do not infer that 
         rejectSelection("Selection rejected: only .txt and .csv filename extensions are accepted.");
         return;
       }
+      // Zero-byte files are valid; only the upper size bound applies.
       if (file.size > MAX_FILE) {
         rejectSelection("Selection rejected: each file must be 256 KiB or smaller.");
         return;
@@ -138,6 +139,9 @@ Please review the task requirements and suggest improvements. Do not infer that 
       ? additions.length + " selection entry/entries added to the draft inventory. Re-selecting a file adds another entry; contents were not read or uploaded."
       : "No new files added. Existing inventory is unchanged.";
     picker.value = "";
+  });
+  picker.addEventListener("cancel", () => {
+    status.textContent = "File selection cancelled. Existing inventory is unchanged.";
   });
   clearButton.addEventListener("click", () => {
     selected.splice(0, selected.length);

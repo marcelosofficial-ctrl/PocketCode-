@@ -113,6 +113,22 @@ def check_html(html: str) -> list[str]:
         errors.append("MIME-type filtering is not part of the declared filename-only preview")
     if "navigator.clipboard.writeText" not in inline_script or "sample.select()" not in inline_script:
         errors.append("Copy action must retain a selectable-text fallback")
+    cancel_handler = re.search(r'picker.addEventListener\("cancel",\s*\(\)\s*=>\s*\{(.*?)\}\);', inline_script, re.S)
+    if not cancel_handler or "status.textContent" not in cancel_handler.group(1) or "cancelled" not in cancel_handler.group(1) or "Existing inventory is unchanged" not in cancel_handler.group(1):
+        errors.append("Chooser cancellation must report cancellation without changing the existing inventory")
+    if "Zero-byte files are valid; only the upper size bound applies." not in inline_script:
+        errors.append("Zero-byte text/CSV files must remain valid metadata entries")
+    if re.search(r"file\.size\s*(?:===?|<=)\s*0|!\s*file\.size", inline_script):
+        errors.append("Zero-byte files must not be rejected as empty")
+    if "UTF-16 code units" not in html or "0 / 65,536 code units" not in html:
+        errors.append("Source limit text and counter must describe the browser UTF-16 code-unit limit")
+    copy_handler = re.search(r'document.getElementById\("copySample"\)\.addEventListener\("click", async \(\) => \{(.*?)\n  \}\);', inline_script, re.S)
+    if not copy_handler or "await navigator.clipboard.writeText(sample.value);" not in copy_handler.group(1):
+        errors.append("Copy success must wait for the clipboard write to complete")
+    elif copy_handler.group(1).find("await navigator.clipboard.writeText(sample.value);") > copy_handler.group(1).find("Illustrative sample copied. No task was submitted."):
+        errors.append("Copy success must not be announced before the clipboard write completes")
+    if not copy_handler or not re.search(r'catch \{\s*sample.focus\(\);\s*sample.select\(\);', copy_handler.group(1), re.S):
+        errors.append("Clipboard failure must focus and select the sample for manual copying")
     editor_input = re.search(r'editor.addEventListener\("input",\s*\(\)\s*=>\s*\{(.*?)\}\);', inline_script, re.S)
     if not editor_input or "updateSourceCount()" not in editor_input.group(1) or "status.textContent" in editor_input.group(1):
         errors.append("Typing must update the character counter without spamming the shared live status region")

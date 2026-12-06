@@ -141,6 +141,27 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         html = VALID.replace("updateSourceCount();", 'document.getElementById("runButton").disabled = false; updateSourceCount();', 1)
         self.assertTrue(any("must not enable or attach execution behavior" in error for error in module.check_html(html)))
 
+
+    def test_rejects_missing_chooser_cancellation_feedback(self):
+        html = VALID.replace('  picker.addEventListener("cancel", () => {\n    status.textContent = "File selection cancelled. Existing inventory is unchanged.";\n  });\n', "")
+        self.assertTrue(any("Chooser cancellation" in error for error in module.check_html(html)))
+
+    def test_rejects_zero_byte_file_policy_regression(self):
+        html = VALID.replace("if (file.size > MAX_FILE) {", "if (file.size === 0) { rejectSelection('Empty file'); return; }\n      if (file.size > MAX_FILE) {")
+        self.assertTrue(any("Zero-byte files must not be rejected" in error for error in module.check_html(html)))
+
+    def test_requires_browser_accurate_source_length_wording(self):
+        html = VALID.replace("UTF-16 code units", "characters").replace("0 / 65,536 code units", "0 / 65,536 characters")
+        self.assertTrue(any("UTF-16 code-unit limit" in error for error in module.check_html(html)))
+
+    def test_requires_copy_fallback_to_focus_and_select_sample(self):
+        html = VALID.replace("sample.focus();\n      sample.select();", "sample.focus();")
+        self.assertTrue(any("focus and select" in error for error in module.check_html(html)))
+
+    def test_rejects_copy_success_claim_before_clipboard_write(self):
+        html = VALID.replace("await navigator.clipboard.writeText(sample.value);\n      document.getElementById", "document.getElementById")
+        self.assertTrue(any("wait for the clipboard write" in error for error in module.check_html(html)))
+
     def test_rejects_missing_file_picker_help_reference(self):
         html = VALID.replace('aria-describedby="fileRules"', "")
         self.assertTrue(any("format/size instructions" in error for error in module.check_html(html)))
