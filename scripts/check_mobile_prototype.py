@@ -348,6 +348,11 @@ def check_html(html: str) -> list[str]:
         errors.append("Draft source may be read only by the source counter; it must not feed handoff or inventory")
     if re.search(r'(?:\beditor|document\.getElementById\(["\']sourceEditor["\']\))\.value\s*=', inline_script):
         errors.append("Draft editor contents must not be programmatically replaced during the page session")
+    if inline_script.count('"sourceEditor"') + inline_script.count("'sourceEditor'") != 1:
+        errors.append("Draft editor DOM reference must remain limited to its single page-session binding")
+    editor_aliases = re.findall(r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*editor\s*;", inline_script)
+    if any(re.search(r"\b" + re.escape(alias) + r"\.value\b", inline_script) for alias in editor_aliases):
+        errors.append("Draft editor aliases must not read or replace source outside the counter")
 
     # The inventory is a stable named list whose children are replaced as one state snapshot.
     render_match = re.search(r"function renderFiles\(\)\s*\{(.*?)\n  \}", inline_script, re.S)

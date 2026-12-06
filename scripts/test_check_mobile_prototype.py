@@ -752,5 +752,18 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Draft source may be read only" in error for error in module.check_html(html)))
 
 
+    def test_draft_source_cannot_be_read_through_an_editor_alias(self):
+        html = VALID.replace("const sample = document.getElementById(\"sampleReport\");",
+                             'const draft = editor;\n    const sample = document.getElementById("sampleReport");', 1)
+        html = html.replace("navigator.clipboard.writeText(sample.value);",
+                            "navigator.clipboard.writeText(draft.value);", 1)
+        self.assertTrue(any("Draft editor aliases must not read" in error for error in module.check_html(html)))
+
+    def test_draft_source_cannot_be_read_through_a_second_dom_lookup(self):
+        html = VALID.replace("navigator.clipboard.writeText(sample.value);",
+                             'navigator.clipboard.writeText(document.getElementById("sourceEditor").value);', 1)
+        self.assertTrue(any("DOM reference must remain limited" in error for error in module.check_html(html)))
+
+
 if __name__ == "__main__":
     unittest.main()
