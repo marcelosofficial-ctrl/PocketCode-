@@ -6,7 +6,7 @@ Updated: 2026-12-06 after Unit 102.
 
 ## Current resume point
 
-- Unit 102 DONE. Next: Unit 103 — inspect the active approved queue/backlog and take its first unfinished item.\n- Unit 102 added a source-only checker and nine mutation regressions. Exact fixed sample literal is pinned; Copy payload must be exactly sample.value; both actions are barred from draft/file/status reads, sample mutation and submission/dispatch side effects. Test method count 159 (static count only). Checker/tests/browser/device/CI NOT RUN; sample HTML unchanged.
+- Unit 102 DONE. Next: Unit 103 — inspect the active approved queue/backlog and take its first unfinished item.\n- Unit 102 added a source-only checker and nine mutation regressions. Exact fixed sample literal is pinned; Copy payload must be exactly sample.value; both actions are barred from draft/file/status reads, sample mutation and submission/dispatch side effects. Test method count 159 (static count only). Checker/tests/browser/device/CI NOT RUN; sample HTML unchanged. Implementation commit: 9ad81ee668e563d7bb94ce8e36c2d3e6395d4bd0; queue line-break correction: 947874c616a7364fedab0d79189294706d6be48f.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 
