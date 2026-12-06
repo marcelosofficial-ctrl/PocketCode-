@@ -89,7 +89,7 @@ Audit remaining mobile intake status, keyboard and small-screen consistency; sou
 
 ## Completed — Unit 85: mobile intake status, keyboard and small-screen consistency
 
-Audited status-region semantics, natural control order, visible focus styles, native file-picker sizing, filename wrapping, file-row stacking and header behavior. Corrected the checker/HTML mismatch by making the session-only lifetime of both source and selected-file metadata explicit in the UI. Header now wraps; native picker has a shrinkable flex basis; long names wrap; small-screen file rows stack. Checker guards these rules and six regressions were added; suite now has 67 methods. Checker/tests NOT RUN; no browser, keyboard, screen-reader, device, CI/Actions or deployment validation.
+Audited status-region semantics, natural control order, visible focus styles, native file-picker sizing, filename wrapping, file-row stacking and header behavior. Corrected the checker/HTML mismatch by making the session-only lifetime of both source and selected-file metadata explicit in the UI. Header now wraps; native picker has a shrinkable flex basis; long names wrap; small-screen file rows stack. Checker guards these rules and six regressions were added; suite now has 67 methods. Checker/tests NOT RUN; no browser, keyboard, screen-reader, device, CI/Actions or deployment validation. Commits: `1bd18701d43cce3b9fa1524de90c855bb80c01b9` (preview/checker/tests) and `a22ab03ffeb50146fa0797181f37769fc1bee566` (checker correction and continuity).
 
 ## Next — Unit 86
 

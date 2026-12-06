@@ -32,5 +32,5 @@ Updated 2026-12-06; through Unit 85; next 86.
 82. [DONE] Editor/picker labels/help/focus; seven tests (51), NOT RUN.
 83. [DONE] Starter/file boundaries and generic handoff clarified; five tests (56), NOT RUN.
 84. [DONE] Session lifecycle and selection transitions audited; five regressions (61 total), NOT RUN.
-85. [DONE] Audited status, focus indicators and narrow-screen wrapping; six regressions (67 total), NOT RUN.
+85. [DONE] Audited status, focus indicators and narrow-screen wrapping; six regressions (67 total), NOT RUN; commits 1bd1870/a22ab03.
 86. [NEXT] Audit remaining task-intake semantics and copy clarity; source-only, no browser/device/CI.

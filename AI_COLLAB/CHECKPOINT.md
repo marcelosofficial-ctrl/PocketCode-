@@ -66,3 +66,11 @@ Unit 85 changes:
 Validation: checker/tests authored but NOT RUN. No browser, keyboard, screen-reader, device, CI/Actions, deployment or host validation. Static source assertions do not prove viewport rendering or assistive-technology behavior. Slice 1 only; Issue #1 OPEN with seven unchecked criteria; no runtime/provider/host choice.
 
 Next: Unit 86 — audit remaining task-intake semantics and copy clarity; source-only, no browser/device/CI.
+
+
+Unit 85 commit record:
+- Preview/layout and initial checker/test changes: 1bd18701d43cce3b9fa1524de90c855bb80c01b9.
+- Responsive-regex correction, regression expectation correction and continuity: a22ab03ffeb50146fa0797181f37769fc1bee566.
+- Final branch HEAD at Unit 85 completion: a22ab03ffeb50146fa0797181f37769fc1bee566. Compare from Unit 84 HEAD: 2 commits ahead, 0 behind, 8 files changed.
+- Final changed files refetched and SHAs verified. No tests/checker executed.
+

@@ -32,4 +32,4 @@ Unit 84 audited session lifecycle. Source and file metadata are in-memory only; 
 
 
 ### MSG 2026-12-06-85 | ChatGPT continuity record | Status: DONE
-Unit 85 corrected the on-page session lifetime disclosure for source and file metadata; wrapped the header; made native file input shrinkable; guarded long filename wrapping and small-screen file-row stacking. Checker expanded and six regressions added (67 methods). NOT RUN; no browser/keyboard/screen-reader/device/CI/Actions/deployment validation. Issue #1 remains OPEN with seven criteria unchecked. Next Unit 86.
+Unit 85 corrected the on-page session lifetime disclosure for source and file metadata; wrapped the header; made native file input shrinkable; guarded long filename wrapping and small-screen file-row stacking. Checker expanded and six regressions added (67 methods). Commits: 1bd18701d43cce3b9fa1524de90c855bb80c01b9 and a22ab03ffeb50146fa0797181f37769fc1bee566. NOT RUN; no browser/keyboard/screen-reader/device/CI/Actions/deployment validation. Issue #1 remains OPEN with seven criteria unchecked. Next Unit 86.
