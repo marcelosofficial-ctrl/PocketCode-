@@ -807,6 +807,18 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("may inspect only selected-file name and size metadata" in error
                             for error in module.check_html(html)))
 
+    def test_file_selection_cannot_read_mime_from_incoming_array(self):
+        html = VALID.replace("const additions = incoming;",
+                             "const additions = incoming; const mime = incoming[0].type;")
+        self.assertTrue(any("may inspect only selected-file name and size metadata" in error
+                            for error in module.check_html(html)))
+
+    def test_file_selection_cannot_read_metadata_through_file_alias(self):
+        html = VALID.replace("const additions = incoming;",
+                             "const additions = incoming; const chosen = incoming[0]; const mime = chosen.type;")
+        self.assertTrue(any("may inspect only selected-file name and size metadata" in error
+                            for error in module.check_html(html)))
+
 
 if __name__ == "__main__":
     unittest.main()

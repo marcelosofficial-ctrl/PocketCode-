@@ -514,7 +514,19 @@ def check_html(html: str) -> list[str]:
             errors.append(scope_name + " is missing; metadata provenance cannot be checked")
         elif forbidden_file_scope.search(scope_code) or re.search(r"document\.getElementById\([\"'](?:sourceEditor|sampleReport)[\"']\)", scope_code):
             errors.append(scope_name + " must not read or mutate the draft editor or generic sample")
-        if re.search(r"\b(?:file|candidate|addition|incomingFile)\.(?!name\b|size\b)[A-Za-z_$][\w$]*", scope_code):
+        file_aliases = re.findall(
+            r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:incoming|additions|candidates|selected)\s*\[[^\]]+\]\s*;",
+            scope_code,
+        )
+        disallowed_metadata = re.search(
+            r"\b(?:file|candidate|addition|incomingFile)\.(?!name\b|size\b)[A-Za-z_$][\w$]*"
+            r"|\b(?:incoming|additions|candidates|selected)\s*\[[^\]]+\]\.(?!name\b|size\b)[A-Za-z_$][\w$]*",
+            scope_code,
+        )
+        if disallowed_metadata or any(
+            re.search(r"\b" + re.escape(alias) + r"\.(?!name\b|size\b)[A-Za-z_$][\w$]*", scope_code)
+            for alias in file_aliases
+        ):
             errors.append(scope_name + " may inspect only selected-file name and size metadata")
         if re.search(r"\b(?:FileReader|Blob)\b|\.(?:text|arrayBuffer|stream)\s*\(|\.slice\s*\(", scope_code, re.I):
             errors.append(scope_name + " must not read or derive file content")
