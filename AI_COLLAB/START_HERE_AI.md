@@ -30,3 +30,8 @@ Updated 2026-12-06; Units 21–75 done; next 76.
 
 ## Durable gates
 Issue #1 OPEN; seven acceptance criteria unchecked. Slice 1 is intake UI only, not execution or Issue #1 acceptance. $0 only. No runtime/provider/host/storage/transport choice. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched. No unsupported CI, device, browser, host or deployment claims.
+
+73. [DONE] First product slice plan: dependency-free mobile task intake, explicit source/file review, disabled Run boundary; no runtime/host selection.
+74. [DONE] Implementation preflight: exact files/workflow triggers and approval gate checked; no source edits or Actions/deployment.
+75. [DONE] Owner-approved Slice 1: editable task draft, bounded selected-file metadata inventory, disabled Run, illustrative copyable handoff; static checks only, no execution/browser/device proof.
+76. [NEXT] Review exact Slice 1 commit and diff, static checker/tests and accessibility/security boundary; fix only in-scope defects. No Actions/deploy/device/Python run or later-slice authorization.

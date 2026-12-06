@@ -3,19 +3,17 @@ DONE: Unit 75 — implemented the owner-approved Slice 1 mobile task-intake prev
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
 Starting HEAD: d15400443cc01c248f42e3e19bfd2a0487c05aa9
+Implementation commit: bd1b4deb290c6613fe5ee7c7b73e8be39b558098
 
-Changed:
-- `prototypes/mobile-runner/index.html`: editable source draft; explicit .txt/.csv selection and filename/size-only inventory; 256 KiB per-file, five-file and 1 MiB combined limits; clear/reject states; disabled Run; visible execution-unavailable boundary; illustrative, selectable/copyable handoff.
-- `prototypes/mobile-runner/README.md`: preview behavior, limits and non-goals.
-- `scripts/check_mobile_prototype.py`: source-only checks for required controls, visible limits, disabled Run, absence of network/persistence/worker/dynamic-code APIs and copy fallback.
-- `scripts/test_check_mobile_prototype.py`: eight focused regression tests for the static checker.
-- `AI_COLLAB/NEXT_TASK.md`, `CHECKPOINT.md`, `START_HERE_AI.md`: completion and resumption instructions.
+Changed files:
+- prototypes/mobile-runner/index.html: editable source draft; explicit .txt/.csv selection; filename/byte-size inventory; 256 KiB per file, five files and 1 MiB combined; clear/reject feedback; disabled Run; visible execution-unavailable boundary; illustrative selectable/copyable handoff.
+- prototypes/mobile-runner/README.md: behavior, limits and non-goals.
+- scripts/check_mobile_prototype.py: source-only checks for controls, limits, disabled Run, network/persistence/worker/dynamic-code absence and copy fallback.
+- scripts/test_check_mobile_prototype.py: focused regression tests.
+- AI_COLLAB/NEXT_TASK.md, CHECKPOINT.md, START_HERE_AI.md: continuity.
 
-Scope/evidence:
-- Owner explicitly approved Slice 1 in chat.
-- No Python was executed; no file contents are read; no uploads, network, persistence, runtime/provider/framework/API/storage/host selection, deployment, Actions run, device action, account or spend.
-- Static checks/tests are source-level only. Browser behavior, mobile devices, assistive technology and execution are NOT RUN.
-- Issue #1 remains OPEN; seven acceptance criteria unchecked. Slice 1 is not Issue #1 acceptance.
-- $0, preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13 and PR #2/#3/#4 boundaries.
+Owner explicitly approved Slice 1. No Python execution, file-content reads, uploads, network, persistence, IDs, artifacts, runtime/provider/framework/API/storage/host selection, deployment, Actions run, device action, account or spend. Static checks/tests were authored but NOT RUN. Browser, mobile device and assistive-technology validation remain NOT RUN. Issue #1 remains OPEN; seven criteria unchecked; Slice 1 is not Issue #1 acceptance.
 
-Next: Unit 76 — exact-commit review of the Slice 1 diff, checker/tests and continuity; fix only in-scope defects. No new capability or later slice without separate approval.
+$0 only. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13. PR #2/#3/#4 untouched.
+
+Next: Unit 76 — exact commit/source/test review and in-scope corrections only. No Actions/deploy/device/Python execution or later-slice authorization.
