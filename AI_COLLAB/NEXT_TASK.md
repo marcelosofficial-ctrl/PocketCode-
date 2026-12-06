@@ -67,6 +67,12 @@ At HEAD 75cd8c87efcf67d1a0864ae6c53c7ebf20601ee0, inspected formatter blob a897c
 
 Compared the Unit 65 formatter/test audit with the conformance inventory and D-INT-04 matrix row. Both now distinguish actual assertions from source-derived behavior: tests cover one valid lowercase 64-hex value, a missing key returning `unknown`, and one malformed string returning `invalid` without echo. Explicit `None`, empty string, uppercase, wrong length, non-hex, whitespace/newline and non-string classes are not separately asserted. No parameterized coverage or test execution is claimed. Exact T8 bytes remain NOT CAPTURED; golden acceptance remains owner-gated. D-INT-04 A/B/C, T7 and T8 gates unchanged; NOT RUN.
 
-## Next unit — Unit 67
+## Completed — Unit 67: owner packet/register digest coverage
 
-Cross-check digest lexical-validation scope and tested/untested edge-class wording in the owner response packet and decision register. Source-only; preserve D-INT-04/T8 gates.
+Aligned D-INT-04 owner packet/register with the formatter audit and Unit 66 inventory/matrix. Tests cover one valid lowercase 64-hex digest, missing-key `unknown`, and one malformed-string `invalid`/non-echo. `None`, empty, uppercase, wrong length, non-hex, whitespace/newline and non-string classes lack separate assertions. Lexical validation is not provenance. No execution, byte capture or compatibility decision.
+
+D-INT-04 A/B/C remain unselected; T7 BLOCKED; T8 bytes NOT CAPTURED and golden acceptance BLOCKED pending owner target. NOT RUN.
+
+## Next unit — Unit 68
+
+Audit T8 digest claims; separate tests, source and golden-byte evidence.
