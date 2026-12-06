@@ -890,6 +890,21 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Only accepted picker selection and Clear may mutate" in error
                             for error in module.check_html(html)))
 
+    def test_inventory_cannot_escape_to_global_state(self):
+        html = VALID.replace("const selected = [];",
+                             "const selected = []; window.savedInventory = selected;")
+        self.assertTrue(any("must not escape to external state" in error for error in module.check_html(html)))
+
+    def test_inventory_cannot_be_mutated_through_object_assign(self):
+        html = VALID.replace("fileList.replaceChildren();",
+                             "fileList.replaceChildren(); Object.assign(selected, []);", 1)
+        self.assertTrue(any("must not escape to external state" in error for error in module.check_html(html)))
+
+    def test_inventory_cannot_be_passed_to_unknown_function(self):
+        html = VALID.replace("fileList.replaceChildren();",
+                             "fileList.replaceChildren(); persistInventory(selected);", 1)
+        self.assertTrue(any("must not escape to external state" in error for error in module.check_html(html)))
+
 
 if __name__ == "__main__":
     unittest.main()

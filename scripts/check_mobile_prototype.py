@@ -554,7 +554,17 @@ def check_html(html: str) -> list[str]:
     )
     selected_index_write = re.compile(selected_target_pattern + r"\s*\[[^\]]+\]\s*(?:=(?!=)|\+\+|--)")
     selected_length_write = re.compile(selected_target_pattern + r"\s*\.\s*length\s*(?:=(?!=)|\+\+|--)")
-    selected_reassignment = re.compile(r"\bselected\s*(?:=(?!=)|\+=|-=)")
+    selected_escape = re.compile(
+        r"\b(?:Object\.assign|Object\.defineProperty|Reflect\.set)\s*\(\s*" + selected_target_pattern
+        + r"|\b(?:window|globalThis|document)\.[A-Za-z_$][\w$]*\s*=\s*" + selected_target_pattern
+        + r"|\b[A-Za-z_$][\w$]*\s*\(\s*" + selected_target_pattern + r"\s*[,)]"
+        + r"|\b(?:return|yield)\s+" + selected_target_pattern
+    )
+    selected_assignments = list(re.finditer(r"\bselected\s*(?:=(?!=)|\+=|-=)", inline_script))
+    selected_reassignments = [
+        match for match in selected_assignments
+        if not re.search(r"\b(?:const|let|var)\s+$", inline_script[max(0, match.start() - 20):match.start()])
+    ]
     selection_mutations = list(selected_mutator.finditer(selection_code))
     clear_mutations = list(selected_mutator.finditer(clear_code))
     all_mutations = list(selected_mutator.finditer(inline_script))
@@ -562,7 +572,9 @@ def check_html(html: str) -> list[str]:
     expected_clear_mutation = "selected.splice(0, selected.length);"
     if selected_aliases:
         errors.append("Inventory array must not be retained through writable local aliases")
-    if selected_reassignment.search(inline_script) or selected_index_write.search(inline_script) or selected_length_write.search(inline_script):
+    if selected_escape.search(inline_script):
+        errors.append("Inventory array must not escape to external state or unknown mutating code")
+    if selected_reassignments or selected_index_write.search(inline_script) or selected_length_write.search(inline_script):
         errors.append("Inventory state must not be reassigned or mutated through indexed/length writes")
     if len(all_mutations) != 2 or len(selection_mutations) != 1 or len(clear_mutations) != 1:
         errors.append("Only accepted picker selection and Clear may mutate the inventory array")
