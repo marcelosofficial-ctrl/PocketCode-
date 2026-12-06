@@ -31,11 +31,11 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Forbidden" in error for error in errors))
 
     def test_rejects_missing_file_picker_label(self):
-        errors = module.check_html(VALID.replace('<label for="filePicker">Choose files</label>', ""))
+        errors = module.check_html(re.sub(r'<label class="hint" for="filePicker">.*?</label>', '', VALID, count=1, flags=re.S))
         self.assertTrue(any("associated label" in error for error in errors))
 
     def test_rejects_missing_source_label(self):
-        errors = module.check_html(VALID.replace('<label for="sourceEditor">Python source</label>', ""))
+        errors = module.check_html(re.sub(r'<label class="hint" for="sourceEditor">.*?</label>', '', VALID, count=1, flags=re.S))
         self.assertTrue(any("sourceEditor" in error for error in errors))
 
     def test_rejects_file_content_read_api(self):
