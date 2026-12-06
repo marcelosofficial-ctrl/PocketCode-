@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 105; next 106.
+Updated 2026-12-06; through Unit 106; next 107.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -51,4 +51,5 @@ Updated 2026-12-06; through Unit 105; next 106.
 103. [DONE] Repaired checker regex and guarded global/direct/alias sample mutation; three added regressions (162 combined methods), NOT RUN. Commits 70f70d9, c440bad and e34d145.
 104. [DONE] Draft/counter isolation: input handler calls only updateSourceCount; the updater reads editor.value.length (UTF-16 code units) and writes only sourceCount. Added ten mutation regressions for inventory/sample/picker/status leakage, wrong counter target/length, editor replacement, and direct/alias draft reads. Combined static method count: 172. Checker/tests/browser/device/CI NOT RUN; HTML unchanged. Commits 8f304d1 and 09abfaa.
 105. [DONE] File-picker/inventory provenance: selection, rendering, rejection, cancellation and Clear are barred from draft/generic-sample references (including editor/sample aliases and direct DOM lookups); file objects are limited to name/size metadata; content APIs and MIME metadata are rejected. Ten mutation regressions added. Main suite 170 methods + 12 handoff = 182 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source commits 95ecc4d, bf899c3 and 179dd4d.
-106. [NEXT] Audit inventory state provenance across rendering and selection transitions: ensure only explicit picker selection mutates selected metadata, render/feedback derive from committed inventory, and no external or stale alias can write inventory. Source-only; no browser/device/CI.
+106. [DONE] Inventory state authority: only validated explicit picker selection may append the candidate snapshot and Clear may empty the page-session array; renderer/rejection/cancel are read-only. Checker rejects other mutator calls, indexed/length writes, reassignment, retained aliases and external escapes (global state, Object/Reflect mutation, unknown function arguments/returns). Fifteen mutation regressions added; main suite 185 + 12 handoff = 197 by static count only. Checker/tests/browser/device/CI NOT RUN; HTML unchanged. Commits 28bcf62 and 5fabd60.
+107. [NEXT] Audit status and inventory projection provenance under malformed or reordered transitions: ensure every user-facing count/feedback update follows the authoritative committed state, never candidate/stale values, and all non-acceptance paths preserve the prior inventory. Source-only; no browser/device/CI.

@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–105 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 105 constrained file-selection, inventory-render, Clear, rejection and cancellation scopes to metadata-only operation, isolated from draft/sample state and aliases. File objects are limited to name/size, including indexed collection entries and recognized local aliases; content reads, MIME inspection, uploads and persistence remain forbidden. Ten mutation regressions; 182 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e, bf899c3eb5a6c400db98ac74414611aef9098501 and 179dd4de0d3b29c068ef5e714c3cd44cf10259d3. Next Unit 106: audit inventory state provenance and mutation authority.
+Units 90–106 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 105 constrained file-selection, inventory-render, Clear, rejection and cancellation scopes to metadata-only operation, isolated from draft/sample state and aliases. File objects are limited to name/size, including indexed collection entries and recognized local aliases; content reads, MIME inspection, uploads and persistence remain forbidden. Fifteen mutation regressions; 197 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e, bf899c3eb5a6c400db98ac74414611aef9098501 and 179dd4de0d3b29c068ef5e714c3cd44cf10259d3. Next Unit 107: audit status and inventory projection provenance under malformed or reordered transitions.
 
 ## Slice 1 — approved scope and behavior
 
@@ -76,13 +76,9 @@ T7/T8 reconciled manifest→receipt→report propagation, publication payload id
 - Source/test commits: 70f70d997ad60406e6b7b8f3cfc5835a31afbfaa and c440bad0e221dcf361248511b5076ad57161c7b6. Next Unit 104: audit draft editor and source-counter provenance/session lifecycle, ensuring edits affect only draft/counter and do not alter sample or selected-file inventory; retain the 65,536 UTF-16 code-unit boundary.
 
 
-## Unit 104 evidence
+## Unit 104 summary
 
-- HTML source unchanged. Native textarea `maxlength="65536"` and JavaScript string `.length` both express the 65,536 UTF-16 code-unit boundary; the counter renders that exact unit.
-- The editor's sole `input` handler must contain only `updateSourceCount();`. The updater must read `editor.value.length` and write only `sourceCount.textContent`.
-- Checker now rejects draft input mutations to selected inventory, generic sample or picker; counter writes to task status or inventory; code-point rather than code-unit length; programmatic editor replacement; additional draft reads via clipboard; direct DOM lookup and local editor alias access.
-- Ten mutation regressions added. Test method count: 160 in the main prototype suite + 12 handoff suite = 172 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Existing global no-persistence guard and session-discard disclosure remain; no HTML change.
-- Source/test commits: 8f304d1cbe7b82b3f63f9e69112d3ed663f8d7ea and 09abfaa1df1d1f66498c55edb6e08b884725811b.
+- Draft/counter isolation remained intact: only the counter reads editor length and updates its own display; the 65,536 UTF-16 code-unit boundary is preserved. See START_HERE and CHECKPOINT for regression and commit pins. Tests NOT RUN.
 
 
 ## Unit 105 evidence
@@ -91,3 +87,12 @@ T7/T8 reconciled manifest→receipt→report propagation, publication payload id
 - File objects are restricted to original `name` and exact `size` metadata. MIME-property inspection is rejected for direct File references, indexed incoming/inventory entries and recognized local file aliases. Existing global guards continue to reject FileReader, text/arrayBuffer/stream reads, network/upload paths and browser persistence. Page-session disclosure and selection bounds/atomicity/reselection behavior remain.
 - Ten mutation regressions added. Main test module: 170 methods; handoff module: 12; combined 182 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN.
 - Source/test commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e, bf899c3eb5a6c400db98ac74414611aef9098501 and 179dd4de0d3b29c068ef5e714c3cd44cf10259d3. Next Unit 106: audit inventory state provenance across rendering and selection transitions; only explicit picker selection may mutate selected metadata.
+
+
+## Unit 106 evidence
+
+- The selected array remains the sole page-session inventory authority. Checker now requires exactly two mutation operations: the validated picker handler replaces the committed array with its candidate snapshot, and Clear empties it. No other handler may mutate inventory.
+- Renderer, rejection and cancellation are read-only with respect to inventory. Checker rejects direct mutator calls outside the two authorized handlers, indexed/length writes, selected-array reassignment (while allowing its one declaration), writable local aliases, and escapes through global/document state, Object/Reflect mutation, unknown function arguments, or return/yield.
+- Candidate inventory must be copied from committed entries plus the explicit incoming picker batch before validation; existing count/extension/per-file/aggregate validation order and post-commit render/feedback ordering remain required.
+- Fifteen mutation regressions added. Main test module: 185 methods; handoff module: 12; combined 197 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged.
+- Source/test commits: 28bcf6225f39e11188f3fbbfe2b57f412024e927 and 5fabd602e549f060154edec52e9b883583c713e1. Next Unit 107: audit status and inventory projection provenance under malformed or reordered transitions.
