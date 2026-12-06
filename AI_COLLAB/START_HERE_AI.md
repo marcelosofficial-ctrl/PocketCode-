@@ -113,7 +113,6 @@ Updated 2026-12-06; Units 21–76 done; next 77.
 73. [DONE] First product slice plan: dependency-free mobile task intake, explicit source/file review, disabled Run boundary; no runtime/host selection.
 74. [DONE] Implementation preflight: exact files/workflow triggers and approval gate checked; no source edits or Actions/deployment.
 75. [DONE] Owner-approved Slice 1: editable task draft, bounded selected-file metadata inventory, disabled Run, illustrative copyable handoff; static checks only, no execution/browser/device proof.
-76. [NEXT] Review exact Slice 1 commit and diff, static checker/tests and accessibility/security boundary; fix only in-scope defects. No Actions/deploy/device/Python run or later-slice authorization.
-
 76. [DONE] Slice 1 review: MIME-independent extension checks, no metadata-collision dedupe, truthful sample, stronger static/accessibility regressions. NOT RUN.
-77. [NEXT] Complete source-only Slice 1 review; no runtime validation or later-slice authorization.
+
+77. [NEXT] Continue source-only Slice 1 review; runtime validation remains unauthorized.
