@@ -58,3 +58,11 @@ Audited keyboard focus continuity. Accepted/empty selection, rejection and cance
 ## Next unit — Unit 96
 
 Audit selection status announcements and focus behavior with live-region semantics. Confirm status feedback is concise, single-channel, nonduplicated, correctly ordered with state updates, and does not cause scripted focus movement; preserve the named inventory list and polite atomic status region. Source-only; no browser/device/CI execution.
+
+## Completed unit — Unit 96
+
+Audited selection status announcements and focus behavior. The existing task feedback region is the sole chooser-outcome channel (`role=status`, `aria-live=polite`, `aria-atomic=true`); the copy workflow retains its separate polite/atomic region. The named inventory list and its list items remain outside live regions, preventing a second full-list announcement. Accepted feedback follows inventory mutation and render; rejection, empty change, cancellation and clear retain their state-appropriate feedback ordering. Checker now enforces the exact two live regions, one task-status write per chooser outcome, and accepted update/render/announcement order. Five mutation regressions added (111 test methods by static count only). No source focus movement was added; Clear retains its explicit picker focus return. Checker/tests NOT RUN; browser, keyboard, screen-reader, device and CI validation NOT RUN.
+
+## Next unit — Unit 97
+
+Audit dynamic inventory list semantics and accessible state after empty, populated and cleared rerenders; source-only, no browser/device/CI.

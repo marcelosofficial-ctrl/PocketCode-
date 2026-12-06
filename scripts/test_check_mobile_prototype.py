@@ -524,7 +524,9 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("follow the committed inventory update" in error for error in module.check_html(html)))
 
     def test_rejects_duplicate_selection_status_writes(self):
-        html = VALID.replace('    status.textContent = "Added " + describeEntryCount(additions.length);', '    status.textContent = "Added " + describeEntryCount(additions.length);\\n    status.textContent += " Updated.";')
+        old = '    picker.value = "";\\n  });\\n  picker.addEventListener("cancel"'
+        replacement = '    status.textContent += " Updated.";\\n    picker.value = "";\\n  });\\n  picker.addEventListener("cancel"'
+        html = VALID.replace(old, replacement, 1)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("announce once" in error for error in module.check_html(html)))
 

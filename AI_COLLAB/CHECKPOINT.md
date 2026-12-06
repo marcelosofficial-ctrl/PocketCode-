@@ -92,3 +92,9 @@ Unit 95 final source pin (implementation commit 649a2e3eb486d4c14899cb1e28afb48b
 - AI_COLLAB/NEXT_TASK.md — 401047caa4b789d21e88539d9438add9eac40512
 - AI_COLLAB/INBOX_chatgpt.md — c1cd0e2a730cb2a37976493d51ed7d2d8f7a42f5
 - Final guard refinement commit: c017a2e37c2e1279e98e5484d6ce7719310d9fe5 (general focus/blur call detection; unrelated-control mutation regression; 106 methods by static count).
+
+DONE: Unit 96 — selection live-region announcements and focus continuity.
+- One polite, atomic task-status region is the sole chooser-feedback channel; copy status is separate. Inventory remains a named, non-live list. Accepted feedback follows state mutation and list render; rejected, empty, cancelled and cleared outcomes retain state-accurate announcement order. No focus movement is introduced by announcements; Clear keeps its explicit picker focus return.
+- Checker enforces exactly the task and copy live regions, one task-status write per chooser outcome, and accepted mutation → render → announcement order. Five mutation regressions added (111 methods by static count only).
+- Source/checker/tests NOT RUN. Browser, keyboard, screen-reader, device and CI validation NOT RUN. Native assistive-technology announcement timing remains UNKNOWN.
+- Source/checker/tests/README commit: f42c3d2d185fd1ea96d6abdb3fc2c0c6f34ae4e8. Next: Unit 97 — audit dynamic inventory list semantics and accessible state after empty/populated/cleared rerenders; source-only.
