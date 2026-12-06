@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-06 after Unit 104.
+Updated: 2026-12-06 after Unit 105.
 
 ## Current resume point
 
-- Unit 104 DONE. Next Unit 105: audit file-picker/inventory handler provenance; actions must remain metadata-only and must not read or mutate source draft or generic sample. Source-only; no browser/device/CI.
-- Unit 104 checker/test commits: 8f304d1cbe7b82b3f63f9e69112d3ed663f8d7ea and 09abfaa1df1d1f66498c55edb6e08b884725811b. Ten new mutation regressions; combined static method count 172. Checker/tests/browser/device/CI NOT RUN; HTML unchanged. Unit 103 repair and history remain in START_HERE/NEXT_TASK/INBOX.
+- Unit 105 DONE. Next Unit 106: audit inventory state provenance across rendering and selection transitions; only explicit picker selection may mutate selected metadata. Source-only; no browser/device/CI.
+- Unit 105 checker/test commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e and bf899c3eb5a6c400db98ac74414611aef9098501. Eight new mutation regressions; combined static method count 180. Checker/tests/browser/device/CI NOT RUN; HTML unchanged.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 
@@ -33,7 +33,7 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Preserve Pyodios artifact; do not rerun. Native comparator and actual PocketCode host remain unestablished.
 - D-INT-04 OPEN; T7 BLOCKED; T8 rendered bytes NOT CAPTURED; golden acceptance BLOCKED.
 - Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
-- Static assertions/mutation fixtures are not execution, browser, keyboard, assistive-technology, device, runtime, accessibility or security proof. Units 91–98 checker/tests NOT RUN; no browser/device/CI validation.
+- Static assertions/mutation fixtures are not execution, browser, keyboard, assistive-technology, device, runtime, accessibility or security proof. Units 91–105 checker/tests NOT RUN; no browser/device/CI validation.
 - No runtime/provider/host decision is inferred. Keep VERIFIED / INFERRED / UNKNOWN / NOT RUN distinctions exact.
 
 - Unit 99: checker resolves all static aria-labelledby/aria-describedby IDREFs and rejects unresolved, hidden/inert/aria-hidden, empty and ID-selector-hidden targets; associated labels require visible text; Clear retains visible name and native disabled state (not aria-disabled). Six mutation regressions; 129 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
@@ -43,3 +43,6 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 
 
 - Unit 101: copy/select actions now share one initialized monotonic sequence. Copy announces pending before clipboard access; after await, both success and failure ignore stale completions. Select invalidates pending copy before focus/selection, preventing stale results from overwriting feedback or stealing focus. Eleven mutation regressions; 150 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Sample handoff HTML changed; task intake/execution boundaries unchanged.
+
+
+- Unit 105: file-selection, inventory-render, Clear, rejection and cancellation scopes cannot access draft/generic sample or recognized aliases; file objects are limited to name/size metadata. Eight regressions; 180 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Next Unit 106: audit inventory state provenance and transition authority.

@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 104; next 105.
+Updated 2026-12-06; through Unit 105; next 106.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -50,4 +50,5 @@ Updated 2026-12-06; through Unit 104; next 105.
 102. [DONE] Added fixed-generic-sample provenance checker: clipboard payload is sample.value only; Copy/Select cannot read task/file state or submit; nine regressions (159 methods), NOT RUN. Source commit 9ad81ee; continuity fix 947874c.
 103. [DONE] Repaired checker regex and guarded global/direct/alias sample mutation; three added regressions (162 combined methods), NOT RUN. Commits 70f70d9, c440bad and e34d145.
 104. [DONE] Draft/counter isolation: input handler calls only updateSourceCount; the updater reads editor.value.length (UTF-16 code units) and writes only sourceCount. Added ten mutation regressions for inventory/sample/picker/status leakage, wrong counter target/length, editor replacement, and direct/alias draft reads. Combined static method count: 172. Checker/tests/browser/device/CI NOT RUN; HTML unchanged. Commits 8f304d1 and 09abfaa.
-105. [NEXT] Audit file-picker/inventory handler provenance: process filename/size metadata only; never read or mutate source draft or generic sample; preserve no-content-read, no-upload and page-session boundaries. Source-only; no browser/device/CI.
+105. [DONE] File-picker/inventory provenance: selection, rendering, rejection, cancellation and Clear are barred from draft/generic-sample references (including editor/sample aliases and direct DOM lookups); file objects are limited to name/size metadata; content APIs and MIME metadata are rejected. Eight mutation regressions added. Main suite 168 methods + 12 handoff = 180 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source commits 95ecc4d and bf899c3.
+106. [NEXT] Audit inventory state provenance across rendering and selection transitions: ensure only explicit picker selection mutates selected metadata, render/feedback derive from committed inventory, and no external or stale alias can write inventory. Source-only; no browser/device/CI.

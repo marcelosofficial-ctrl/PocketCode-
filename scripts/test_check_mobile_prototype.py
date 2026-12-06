@@ -764,6 +764,49 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
                              'navigator.clipboard.writeText(document.getElementById("sourceEditor").value);', 1)
         self.assertTrue(any("DOM reference must remain limited" in error for error in module.check_html(html)))
 
+    def test_file_selection_cannot_read_or_mutate_draft(self):
+        html = VALID.replace("const incoming = Array.from(picker.files || []);",
+                             'const incoming = Array.from(picker.files || []); editor.value = "changed";')
+        self.assertTrue(any("File-selection handler must not read or mutate" in error for error in module.check_html(html)))
+
+    def test_file_selection_cannot_read_or_mutate_generic_sample(self):
+        html = VALID.replace("const incoming = Array.from(picker.files || []);",
+                             'const incoming = Array.from(picker.files || []); sample.value = editor.value;')
+        self.assertTrue(any("File-selection handler must not read or mutate" in error for error in module.check_html(html)))
+
+    def test_file_selection_cannot_use_draft_alias(self):
+        html = VALID.replace("const incoming = Array.from(picker.files || []);",
+                             'const incoming = Array.from(picker.files || []); draft.value = "changed";')
+        html = html.replace('const editor = document.getElementById("sourceEditor");',
+                            'const editor = document.getElementById("sourceEditor"); const draft = editor;')
+        self.assertTrue(any("File-selection handler must not read or mutate" in error for error in module.check_html(html)))
+
+    def test_inventory_renderer_cannot_read_generic_sample(self):
+        html = VALID.replace("name.textContent = displayFileName(file.name);",
+                             'name.textContent = displayFileName(file.name) + sample.value;')
+        self.assertTrue(any("Inventory renderer must not read or mutate" in error for error in module.check_html(html)))
+
+    def test_clear_handler_cannot_mutate_draft(self):
+        html = VALID.replace("selected.splice(0, selected.length);",
+                             'selected.splice(0, selected.length); editor.value = "";', 1)
+        self.assertTrue(any("Inventory clear handler must not read or mutate" in error for error in module.check_html(html)))
+
+    def test_rejection_helper_cannot_mutate_generic_sample(self):
+        html = VALID.replace('picker.value = "";\n    status.textContent = message',
+                             'picker.value = ""; sample.value = "";\n    status.textContent = message', 1)
+        self.assertTrue(any("Selection rejection helper must not read or mutate" in error for error in module.check_html(html)))
+
+    def test_file_selection_cannot_read_file_text(self):
+        html = VALID.replace("const incoming = Array.from(picker.files || []);",
+                             "const incoming = Array.from(picker.files || []); incoming[0].text();")
+        self.assertTrue(any("Forbidden" in error or "must not read or derive file content" in error
+                            for error in module.check_html(html)))
+
+    def test_inventory_must_not_inspect_file_mime_metadata(self):
+        html = VALID.replace("displayFileName(file.name)", "displayFileName(file.name + file.type)")
+        self.assertTrue(any("may inspect only selected-file name and size metadata" in error
+                            for error in module.check_html(html)))
+
 
 if __name__ == "__main__":
     unittest.main()

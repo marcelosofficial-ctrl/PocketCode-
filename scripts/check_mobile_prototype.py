@@ -484,6 +484,45 @@ def check_html(html: str) -> list[str]:
         errors.append("Aggregate byte total must include existing inventory and incoming entries")
     if "selected.splice(0, selected.length, ...candidates);" in selection_code and selection_code.find("selected.splice(0, selected.length, ...candidates);") < selection_code.find("if (total > MAX_TOTAL)"):
         errors.append("Selection inventory must not mutate before all batch validations pass")
+    # File-picker, inventory and clear actions may handle File metadata only.
+    # They must remain completely independent of the editable draft and generic sample.
+    selection_code = selection_handler.group(1) if selection_handler else ""
+    render_code = render_match.group(1) if render_match else ""
+    clear_match = re.search(r'clearButton.addEventListener\("click",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
+    clear_code = clear_match.group(1) if clear_match else ""
+    reject_code = reject_selection.group(1) if reject_selection else ""
+    cancel_code = cancel_handler.group(1) if cancel_handler else ""
+    file_scopes = {
+        "File-selection handler": selection_code,
+        "Inventory renderer": render_code,
+        "Inventory clear handler": clear_code,
+        "Selection rejection helper": reject_code,
+        "Selection cancellation handler": cancel_code,
+    }
+    draft_aliases = re.findall(r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*editor\s*;", inline_script)
+    sample_aliases = re.findall(
+        r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*document\.getElementById\([\"']sampleReport[\"']\)\s*;",
+        inline_script,
+    )
+    forbidden_file_scope = re.compile(
+        r"\b(?:editor|sourceEditor|sourceCount|sample|sampleReport|copySample|selectSample|copyStatus|sampleActionSequence|navigator|FileReader|Blob)\b"
+        + ("|" + "|".join(re.escape(alias) for alias in draft_aliases + sample_aliases) if draft_aliases or sample_aliases else ""),
+        re.I,
+    )
+    for scope_name, scope_code in file_scopes.items():
+        if not scope_code:
+            errors.append(scope_name + " is missing; metadata provenance cannot be checked")
+        elif forbidden_file_scope.search(scope_code) or re.search(r"document\.getElementById\([\"'](?:sourceEditor|sampleReport)[\"']\)", scope_code):
+            errors.append(scope_name + " must not read or mutate the draft editor or generic sample")
+        if re.search(r"\b(?:file|candidate|addition|incomingFile)\.(?!name\b|size\b)[A-Za-z_$][\w$]*", scope_code):
+            errors.append(scope_name + " may inspect only selected-file name and size metadata")
+        if re.search(r"\b(?:FileReader|Blob)\b|\.(?:text|arrayBuffer|stream)\s*\(|\.slice\s*\(", scope_code, re.I):
+            errors.append(scope_name + " must not read or derive file content")
+    if "const incoming = Array.from(picker.files || []);" not in selection_code:
+        errors.append("File selection must enumerate only the explicitly chosen picker entries")
+    if not all(token in selection_code for token in ("file.name", "file.size")):
+        errors.append("File-selection validation must use the original filename and exact byte-size metadata")
+
     # Source and inventory lifecycle must match the session-only UI claims.
     if "Your draft stays in this page session." not in html or "Reloading this page discards the draft." not in html:
         errors.append("Source lifecycle must disclose session-only handling and reload discard")

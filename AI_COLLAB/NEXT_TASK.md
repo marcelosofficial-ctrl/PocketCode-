@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–104 are DONE; see START_HERE_AI.md and CHECKPOINT.md for the queue and commit pins. Unit 104 audited draft editor/source-counter isolation without changing HTML: input invokes only the counter updater; only that updater reads `editor.value.length` and writes `sourceCount`; direct and aliased draft reads, editor replacement, inventory/sample/picker/status side effects and non-UTF-16 counter logic are rejected. Ten mutation regressions added. Combined static test-method count: 172. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Commits: 8f304d1cbe7b82b3f63f9e69112d3ed663f8d7ea and 09abfaa1df1d1f66498c55edb6e08b884725811b. Next Unit 105: audit file-picker/inventory handler provenance; metadata-only, no draft/sample access or mutation, no content reads/uploads/persistence.
+Units 90–105 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 105 constrained file-selection, inventory-render, Clear, rejection and cancellation scopes to metadata-only operation, isolated from draft/sample state and aliases. File objects are limited to name/size; content reads, MIME inspection, uploads and persistence remain forbidden. Eight mutation regressions; 180 combined methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits: 95ecc4df0cbd74f3a4f80f774c8612e851f6600e and bf899c3eb5a6c400db98ac74414611aef9098501. Next Unit 106: audit inventory state provenance and mutation authority.
 
 ## Slice 1 — approved scope and behavior
 
