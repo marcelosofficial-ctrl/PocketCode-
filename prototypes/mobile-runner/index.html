@@ -150,6 +150,7 @@ Review this intake-only example. Suggest what evidence a real execution report s
     picker.value = "";
   });
   picker.addEventListener("cancel", () => {
+    picker.value = "";
     status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";
   });
   clearButton.addEventListener("click", () => {

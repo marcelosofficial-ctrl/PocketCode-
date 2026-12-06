@@ -210,6 +210,8 @@ def check_html(html: str) -> list[str]:
     rejection = re.search(r"function rejectSelection\(message\)\s*\{(.*?)\}", inline_script, re.S)
     if not rejection or 'picker.value = "";' not in rejection.group(1) or "No entries from this selection were added" not in rejection.group(1) or "inventory remains at " not in rejection.group(1) or "describeEntryCount(selected.length)" not in rejection.group(1):
         errors.append("Rejected file batches must report zero additions, reset the picker and preserve the exact existing inventory count")
+    elif rejection.group(1).find('picker.value = "";') > rejection.group(1).find("status.textContent ="):
+        errors.append("Rejected file batches must reset the picker before reporting the unchanged inventory")
     elif any(token in rejection.group(1) for token in ("selected.splice", "renderFiles()", "fileList.")):
         errors.append("Rejected file batches must report only; they must not mutate or rerender inventory state")
     if inline_script.count('rejectSelection("Selection rejected:') != 4:
@@ -277,6 +279,13 @@ def check_html(html: str) -> list[str]:
         errors.append("An empty change event must report zero additions and the unchanged combined-inventory count")
     if copy_handler and any(token in copy_handler.group(1) for token in ("sourceEditor", "filePicker", "fileList", "selected", "editor.value")):
         errors.append("Generic sample handoff must remain independent of current draft and inventory")
+    if cancel_handler:
+        cancel_code = cancel_handler.group(1)
+        cancel_order = [cancel_code.find('picker.value = "";'), cancel_code.find("status.textContent =")]
+        if any(position < 0 for position in cancel_order) or cancel_order != sorted(cancel_order):
+            errors.append("Chooser cancellation must reset the picker before reporting the unchanged inventory")
+        if any(token in cancel_code for token in ("selected.splice", "renderFiles()", "fileList.")):
+            errors.append("Chooser cancellation must report only; it must not mutate inventory state")
     return errors
 
 

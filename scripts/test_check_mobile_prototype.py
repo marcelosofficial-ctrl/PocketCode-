@@ -324,11 +324,33 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Accepted selections must render" in error for error in module.check_html(html)))
 
     def test_rejects_cancellation_that_mutates_inventory(self):
-        old = 'picker.addEventListener("cancel", () => {\n    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";\n  });'
-        replacement = 'picker.addEventListener("cancel", () => {\n    selected.splice(0, selected.length);\n    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";\n  });'
+        old = 'picker.addEventListener("cancel", () => {\n    picker.value = "";\n    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";\n  });'
+        replacement = 'picker.addEventListener("cancel", () => {\n    picker.value = "";\n    selected.splice(0, selected.length);\n    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";\n  });'
         html = VALID.replace(old, replacement)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("must report only" in error for error in module.check_html(html)))
+
+    def test_rejects_cancellation_without_picker_reset(self):
+        html = VALID.replace('    picker.value = "";\n    status.textContent = "File selection cancelled; inventory remains at "', '    status.textContent = "File selection cancelled; inventory remains at "')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Chooser cancellation must reset" in error for error in module.check_html(html)))
+
+    def test_rejects_cancellation_reset_after_status(self):
+        old = '    picker.value = "";\n    status.textContent = "File selection cancelled; inventory remains at "'
+        replacement = '    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";\n    picker.value = "";'
+        html = VALID.replace(old, replacement)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Chooser cancellation must reset" in error for error in module.check_html(html)))
+
+    def test_rejects_rejection_without_picker_reset(self):
+        html = VALID.replace('    picker.value = "";\n    status.textContent = message', '    status.textContent = message')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Rejected file batches must report zero additions" in error for error in module.check_html(html)))
+
+    def test_rejects_rejection_reset_after_status(self):
+        html = VALID.replace('    picker.value = "";\n    status.textContent = message', '    status.textContent = message + " No entries from this selection were added; inventory remains at " + describeEntryCount(selected.length) + ".";\n    picker.value = "";')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Rejected file batches must reset the picker before reporting" in error for error in module.check_html(html)))
 
     def test_rejects_draft_coupled_generic_handoff(self):
         html = VALID.replace('const sample = document.getElementById("sampleReport");', 'const sample = document.getElementById("sampleReport"); const draft = editor.value;')
