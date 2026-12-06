@@ -1,23 +1,18 @@
-DONE: Unit 68 — audited T8 digest claims and separated test assertions, formatter-source behavior and golden-byte evidence.
+DONE: Unit 69 — compared the complete historical and active T8 formatter/test sources; classified the exact source delta.
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Starting HEAD: bc71eb43ccd6311c4a78753d01584ef917ec8ddf
-Unit 68 content commit: 620389e1514b479e7a4ff5a8eded49e0237ce2cd
-Checkpoint: this file is committed with the final Unit 68 continuity update.
+Starting HEAD: d6266adcc09344ef349dd94b6af10d6ff89dd67d
+Content commit: 5ba740019733bfda272720125c2e0b80b677a504
+Final checkpoint: committed with this continuity update.
 
-Evidence:
-- Active formatter blob a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205; active report tests blob 94769a987c4981e20f423b400e01b3eeae8dde78; T8 spec blob 59ebb9c10dd2305782722dd12e71fb84815d087e (updated crosswalk).
-- Tests assert one valid lowercase 64-hex value, missing-key unknown, and one malformed-string invalid/non-echo case.
-- Source additionally maps explicit None/empty to unknown and other ordinary invalid values to invalid; these are not separately asserted. Validation is lexical, not digest computation or provenance.
-- No test asserts complete report bytes. Exact T8 rendered bytes NOT CAPTURED; golden acceptance BLOCKED pending owner-approved compatibility target.
-- Added ISSUE1_T8_DIGEST_CLAIM_EVIDENCE_AUDIT_20261205.md and clarified the T8 deterministic-spec crosswalk.
+Verified source pins:
+- Historical formatter 2459137b6f8d4b6bfadd6218e5a9bd92e75b0817; tests 85109f056009d65a274e9306deb39b68e1fefbd2 at 1b0e8fa422a290a62989d60bfeb610ec8a788d4b.
+- Active formatter a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205; tests 94769a987c4981e20f423b400e01b3eeae8dde78.
+- Formatter diff: only manifest regex/lookup/classification and an always-emitted Request manifest line were added. All historical formatter lines remain unchanged.
+- Test diff: two methods added; historical 12 remain unchanged (active count 14).
+- New audit: ISSUE1_T8_HISTORICAL_ACTIVE_FORMATTER_FULL_DIFF_AUDIT_20261205.md. INDEX/NEXT_TASK updated.
 
-Gates unchanged:
-- D-INT-04 A/B/C remain unselected; T7 BLOCKED.
-- Issue #1 OPEN; C0 BLOCKED / INCOMPLETE.
-- No format/migration/payload/key/acknowledgement/verdict/acceptance policy selected or changed.
-- No code/tests/workflows/issues/PRs changed. Formatter/tests, CI, device and host NOT RUN.
-- Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
+No output rendering, golden capture, code/test edits or execution. Exact T8 bytes NOT CAPTURED; golden acceptance BLOCKED. D-INT-04 A/B/C unselected; T7 BLOCKED. Issue #1 OPEN; C0 BLOCKED / INCOMPLETE. CI/device/host NOT RUN; PR #2/#3/#4 untouched.
 
-Next: Unit 69 — compare remaining active format-1 formatter behavior with the historical pinned source; classify source-level deltas without rendering or capturing bytes.
+Next: Unit 70 — reconcile active T8 report-shape delta with owner-facing compatibility wording; do not imply approval from the format-1 label.

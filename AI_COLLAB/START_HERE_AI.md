@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–67 done; next 68.
+Updated 2026-12-05; Units 21–69 done; next 70.
 
 ## Rules
 0. Refresh the queue; stale blockers are not evidence.
@@ -99,10 +99,11 @@ Updated 2026-12-05; Units 21–67 done; next 68.
 60. [DONE] D-INT-04/T8 packet/register/INDEX cross-check; source/bytes distinction preserved.
 61. [DONE] T8 inventory/matrix audited; D-INT-04 does not gate recording historical pins; T7/T8 golden gates preserved; NOT RUN.
 62. [DONE] T8 baseline/spec cross-checked; historical wording and active blob prefixes corrected; pins unchanged; bytes NOT CAPTURED; golden BLOCKED; NOT RUN.
-63. [DONE] Active T8 formatter/test delta audited. Optional manifest line changes format-1 bytes; compatibility unresolved pending owner target; no execution/golden capture.
-64. [DONE] Cross-checked additive format-1 field across owner packet, decision register and conformance inventory; clarified active line, preserving D-INT-04/T7/T8 gates; source-only, NOT RUN.
+63. [DONE] Audited active T8 manifest-line delta; compatibility unresolved; no capture.
+64. [DONE] Reconciled additive field across owner packet/register/inventory; gates unchanged.
 65. [DONE] Audited formatter digest branches vs tests/spec; three examples asserted, other edge classes untested. Source-only.
 66. [DONE] Reconciled digest edge coverage in inventory/matrix; gates unchanged.
 67. [DONE] Reconciled owner packet/register digest coverage; gates unchanged.
 68. [DONE] Separated T8 digest tests, source behavior and golden-byte evidence; NOT RUN.
-69. [TODO] Compare remaining active format-1 formatter behavior with historical pinned source; classify deltas without rendering bytes.
+69. [DONE] Historical/active formatter diff: manifest additions only; prior logic unchanged; two tests added. NOT RUN.
+70. [TODO] Reconcile active T8 formatter/report-shape delta with owner-facing compatibility wording; ensure no implied approval.
