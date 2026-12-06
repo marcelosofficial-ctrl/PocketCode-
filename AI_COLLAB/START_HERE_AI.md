@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-05; Units 21–65 DONE; next Unit 66.
+Updated 2026-12-05; Units 21–66 done; next 67.
 
 ## Rules
 0. Refresh the queue; stale blockers are not evidence.
@@ -102,4 +102,5 @@ Updated 2026-12-05; Units 21–65 DONE; next Unit 66.
 63. [DONE] Active T8 formatter/test delta audited. Optional manifest line changes format-1 bytes; compatibility unresolved pending owner target; no execution/golden capture.
 64. [DONE] Cross-checked additive format-1 field across owner packet, decision register and conformance inventory; clarified active line, preserving D-INT-04/T7/T8 gates; source-only, NOT RUN.
 65. [DONE] Audited active formatter digest-validation branches against report tests and T8 spec; only valid lowercase, absent-key and one malformed-string examples are tested; other explicit edge classes remain untested. Source-only, NOT RUN.
-66. [TODO] Reconcile digest-validation edge-case coverage wording across conformance inventory and decision/evidence matrix; source-only, preserve D-INT-04/T8 gates.
+66. [DONE] Reconciled digest edge-class coverage across inventory and matrix; source-only, gates unchanged.
+67. [TODO] Cross-check digest lexical-validation scope and edge classes in owner packet and decision register; source-only, preserve D-INT-04/T8 gates.

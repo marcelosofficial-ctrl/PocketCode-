@@ -63,6 +63,10 @@ GitHub connector only on pocketcode-ai-workflow-director-research-2026-10-28. Re
 
 At HEAD 75cd8c87efcf67d1a0864ae6c53c7ebf20601ee0, inspected formatter blob a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205 and report-test blob 94769a987c4981e20f423b400e01b3eeae8dde78. The lowercase 64-hex valid value, absent key and one malformed source-like string are tested. Explicit None, empty string, uppercase hex, wrong lengths, non-hex characters, whitespace/newline and non-string values are not separately tested. Updated the T8 active crosswalk to state tested and untested classes. Audit: ISSUE1_T8_DIGEST_VALIDATION_EDGE_CASE_AUDIT_20261205.md. Lexical validation is not digest provenance; exact format-1 bytes remain NOT CAPTURED and golden acceptance remains owner-gated. No tests executed; NOT RUN.
 
-## Next unit — Unit 66
+## Completed — Unit 66: digest-validation coverage reconciliation
 
-Reconcile digest-validation edge-case coverage wording across the conformance inventory and decision/evidence matrix. Source-only; preserve D-INT-04/T8 gates, no test execution or golden capture.
+Compared the Unit 65 formatter/test audit with the conformance inventory and D-INT-04 matrix row. Both now distinguish actual assertions from source-derived behavior: tests cover one valid lowercase 64-hex value, a missing key returning `unknown`, and one malformed string returning `invalid` without echo. Explicit `None`, empty string, uppercase, wrong length, non-hex, whitespace/newline and non-string classes are not separately asserted. No parameterized coverage or test execution is claimed. Exact T8 bytes remain NOT CAPTURED; golden acceptance remains owner-gated. D-INT-04 A/B/C, T7 and T8 gates unchanged; NOT RUN.
+
+## Next unit — Unit 67
+
+Cross-check digest lexical-validation scope and tested/untested edge-class wording in the owner response packet and decision register. Source-only; preserve D-INT-04/T8 gates.
