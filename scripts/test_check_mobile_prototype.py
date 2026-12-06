@@ -19,7 +19,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertEqual(module.check_html(VALID), [])
 
     def test_rejects_enabled_run(self):
-        html = VALID.replace('id="runButton" disabled', 'id="runButton"')
+        html = VALID.replace('id="runButton" type="button" disabled', 'id="runButton" type="button"')
         self.assertIn("Run must remain disabled", module.check_html(html))
 
     def test_rejects_network_access(self):
