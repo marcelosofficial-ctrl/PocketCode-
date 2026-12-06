@@ -67,7 +67,7 @@ DONE: Unit 94 — picker reset/reselection and empty-selection transitions.
 
 Final Unit 94 verification pin (source commit 81a07b19278177f3943731799b31f4f7c1574933; continuity commit a79947c227c9c7ba5f12adaf5233faef3c365486; starting HEAD fc672a7d28c325483d397be0aec11ed36e53a144; two commits ahead, zero behind):
 - prototypes/mobile-runner/index.html — 65b35f3dd65e883196691c9e2461884de6851d69
-- scripts/check_mobile_prototype.py — corrected checker SHA to be recorded in final refetch
+- scripts/check_mobile_prototype.py — 7df1f6b2c2cb1cd37ddcc918a04bcd288a502e26
 - scripts/test_check_mobile_prototype.py — 54dcdec2062e6dc18d2b11ffcab65cea4bc774dc
 - prototypes/mobile-runner/README.md — 84fb0aa5f915d5283d225767a4c9a8fd2f127f40
 - AI_COLLAB/START_HERE_AI.md — ce9ad3098af2e9d72af2b6a70bb92b33427a7ece
