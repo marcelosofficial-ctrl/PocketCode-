@@ -96,7 +96,7 @@ Precedence: count → extension → per-file → aggregate → mutation. Copy na
 NOT RUN: checker/tests/browser/device/CI/host. Issue #1 OPEN; seven criteria unchecked.
 Implementation commits: 7c502671461baf96d84205cfa7f6418b0bdcae96; bd4023bdbd5993fd075942e147d6ee80bb8b953c; 75e19a76d6c7b836628e4d77897fa5ffba859c3e; c93ba817cb4c6944a21ac392884ae1e1be1f4d24.
 Continuity docs commit: bc86d7491b01dede1f1255818ad0812fde936138; compare from starting HEAD: 6 ahead, 0 behind, 8 files changed. Commit 878b7c9545fdc66dff11944065c2aa8627e44ee7 was an empty no-op.
-Next: Unit 91 — audit combined-inventory arithmetic and accepted/empty status counts across append/clear lifecycle; source-only.
+Unit 91 completion is recorded below.
 
 Checkpoint pin commit: ead92d5f082e8cf94da637131c470e05abec6116; final comparison: 7 ahead, 0 behind, 8 files changed.
 
@@ -105,4 +105,7 @@ DONE: Unit 91 — combined-inventory count reporting across append/clear lifecyc
 Starting HEAD: 9df16c25458edb2d85a7daae1b6742c167d22da9
 Changes: added shared grammatical entry-count formatting; accepted status reports batch additions separately from resulting combined-inventory count; empty, rejected and cancelled outcomes report unchanged count; clear explicitly reports zero remaining. Existing combined byte arithmetic, repeated-entry append semantics, rejection atomicity and validation order were preserved. README/checker updated; five regressions added (91 methods, static count only).
 NOT RUN: static checker/tests/browser/keyboard/screen-reader/device/CI/host/deployment. Issue #1 OPEN; seven criteria unchecked. Slice 1 only.
+Implementation commit: 6f6257be37f0c5699b1ad11f9c40dfd9de158266.
+Checker/test precision correction: 5f3f6c74c87dd74f9886d528d64ad01d69484629 (guards the exact resulting selected.length value and successful status/reset order).
+Compare from starting HEAD 9df16c25458edb2d85a7daae1b6742c167d22da9: 2 commits ahead, 0 behind; 8 files changed. All eight final file blobs were re-fetched from the branch; hashes are listed in the latest continuity pin.
 Next: Unit 92 — audit remaining selection metadata/status edge cases and static-checker fidelity; source-only.
