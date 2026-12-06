@@ -234,7 +234,7 @@ def check_html(html: str) -> list[str]:
     success_order = [
         selection_code.find("selected.splice(0, selected.length, ...candidates);"),
         selection_code.find("renderFiles();", selection_code.find("selected.splice(0, selected.length, ...candidates);")),
-        selection_code.find("selection entry/entries added to the draft inventory."),
+        selection_code.find("to the metadata-only inventory."),
         selection_code.find('picker.value = "";', selection_code.find("selection entry/entries added to the draft inventory.")),
     ]
     if any(position < 0 for position in success_order) or success_order != sorted(success_order):

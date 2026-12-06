@@ -190,7 +190,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Clear-selection must empty inventory" in error for error in module.check_html(html)))
 
     def test_rejects_rejection_helper_that_mutates_inventory(self):
-        html = VALID.replace('picker.value = "";\\n    status.textContent = message', 'picker.value = "";\\n    selected.splice(0, selected.length);\\n    status.textContent = message')
+        html = VALID.replace('picker.value = "";\n    status.textContent = message', 'picker.value = "";\\n    selected.splice(0, selected.length);\\n    status.textContent = message')
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("must not mutate or rerender inventory" in error for error in module.check_html(html)))
 
