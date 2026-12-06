@@ -192,7 +192,7 @@ def check_html(html: str) -> list[str]:
         errors.append("Source edits must update only the counter; no hidden source reset or persistence")
     if '  updateSourceCount();\n  renderFiles();' not in inline_script:
         errors.append("Initial source counter must be populated after listener setup")
-    if 'const selected = [];' not in inline_script or 'empty.textContent = "No files selected.";'.replace(";", ";") not in inline_script or '  renderFiles();' not in inline_script:
+    if 'const selected = [];' not in inline_script or "empty.textContent = \"No files selected.\";" not in inline_script or '  renderFiles();' not in inline_script:
         errors.append("Initial inventory must render its truthful empty state")
     selection_code = selection_handler.group(1) if selection_handler else ""
     success_order = [
