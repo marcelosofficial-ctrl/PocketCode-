@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 96; next 97.
+Updated 2026-12-06; through Unit 97; next 98.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -42,4 +42,5 @@ Updated 2026-12-06; through Unit 96; next 97.
 94. [DONE] Audited picker reset/reselection and empty-selection transitions: accepted, rejected, empty, cancelled and cleared paths reset the chooser in their defined order; cancellation resets before feedback without inventory mutation; four lifecycle mutation regressions (100 methods, static count only); NOT RUN.
 95. [DONE] Audited keyboard focus continuity: selection/rejection/cancellation handlers do not force focus changes; Clear empties, resets, focuses the enabled picker exactly once, then rerenders/disables Clear. Checker rejects focus-stealing handlers and any tabindex/autofocus override; six mutation regressions (106 methods, static count only); NOT RUN. Native chooser focus restoration still needs browser/device validation.
 96. [DONE] Audited selection live-region semantics and focus continuity: one polite/atomic task-status channel handles chooser outcomes, copy feedback remains separate, the named inventory list is not live, and accepted feedback follows the committed/rendered inventory. Five mutation regressions added (111 methods by static count); NOT RUN. Native screen-reader/browser behavior remains unverified.
-97. [NEXT] Audit dynamic inventory list semantics and accessible state after empty/populated/cleared rerenders; source-only, no browser/device/CI.
+97. [DONE] Audited dynamic inventory list semantics across initial/empty/populated/cleared rendering. The named list is rebuilt atomically, its empty placeholder and each populated row remain exposed list items, filename and exact size stay in reading order, and Clear disabled state derives from the resulting inventory. Six mutation regressions added (117 methods by static count); NOT RUN. Browser/screen-reader behavior remains unverified.
+98. [NEXT] Audit inventory control and status-state consistency across initial, append, repeat, reject, cancel, empty and clear transitions, with particular attention to Clear enabled/disabled state and accurate unchanged-count feedback; source-only, no browser/device/CI.

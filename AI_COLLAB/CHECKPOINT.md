@@ -98,3 +98,9 @@ DONE: Unit 96 — selection live-region announcements and focus continuity.
 - Checker enforces exactly the task and copy live regions, one task-status write per chooser outcome, and accepted mutation → render → announcement order. Five mutation regressions added (111 methods by static count only).
 - Source/checker/tests NOT RUN. Browser, keyboard, screen-reader, device and CI validation NOT RUN. Native assistive-technology announcement timing remains UNKNOWN.
 - Source/checker/tests/README commit: f42c3d2d185fd1ea96d6abdb3fc2c0c6f34ae4e8. Next: Unit 97 — audit dynamic inventory list semantics and accessible state after empty/populated/cleared rerenders; source-only.
+
+DONE: Unit 97 — dynamic inventory list semantics and accessible state.
+- The shared renderer clears stale children before rebuilding the current state. The named semantic list retains its visible heading; the empty placeholder and each populated row are exposed list items. Populated rows expose sanitized filename then exact labelled byte size in reading order. Clear disabled state is derived once from the resulting inventory after either branch.
+- Checker guards renderer reset, empty/populated list-item semantics, row text/ordering, visible heading, initial render path and derived Clear disabled state. Six mutation regressions added (117 test methods by static count only).
+- Checker/tests NOT RUN. Browser, keyboard, screen-reader, device and CI validation NOT RUN; actual assistive-technology reading order remains UNKNOWN.
+- Implementation commit: 43e721326a61195fef6390f3ec673101eba8f6bb. Next: Unit 98 — audit inventory control and status-state consistency across initial, append, repeat, reject, cancel, empty and clear transitions.
