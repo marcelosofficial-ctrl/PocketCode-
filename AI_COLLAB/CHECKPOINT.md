@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-06 after Unit 107.
+Updated: 2026-12-06 after Unit 108.
 
 ## Current resume point
 
-- Unit 107 DONE. Next Unit 108: audit cross-handler event lifecycle and picker reset/reselection semantics; source-only, preserve Slice 1 boundaries.
-- Unit 107 adds committed-inventory renderer/count provenance guards and nine mutation regressions; 194 main + 12 handoff = 206 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. See latest commits below.
+- Unit 108 DONE. Next Unit 109: audit repeated empty/clear no-op transitions and truthful status when committed inventory is already empty; source/test only.
+- Unit 108 adds single-listener and exactly-once picker-reset invariants across empty/accepted/rejected/cancelled/clear paths; accepted feedback must precede reset. Eight regressions; 202 main + 12 handoff = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source/test commit f9a430f.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 
@@ -48,4 +48,11 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Unit 105: file-selection, inventory-render, Clear, rejection and cancellation scopes cannot access draft/generic sample or recognized aliases; file objects are limited to name/size metadata. Ten regressions; 170 main + 12 handoff = 182 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
 - Unit 106: selected array is sole inventory authority; only validated selection and Clear may mutate. Renderer/rejection/cancel are read-only; aliases, indexed/length writes, reassignment and external escapes are rejected. Fifteen regressions; 185 main + 12 handoff = 197 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
 
-- Unit 107: renderer is forbidden from incoming/additions/candidates and must project committed selected entries only; count helper calls are exactly four selected.length current-state projections plus one additions.length accepted delta. Rejection/cancel preserve current count; accepted feedback follows commit/render; Clear feedback follows empty render. Nine mutation regressions. Commits: checker/test pins recorded in the latest commit list. Next Unit 108: cross-handler event lifecycle and picker reset/reselection semantics.
+- Unit 107: renderer is forbidden from incoming/additions/candidates and must project committed selected entries only; count helper calls are exactly four selected.length current-state projections plus one additions.length accepted delta. Rejection/cancel preserve current count; accepted feedback follows commit/render; Clear feedback follows empty render. Nine mutation regressions. Commits: checker/test pins recorded in the latest commit list. Next Unit 109: repeated empty/clear no-op transitions and truthful empty-inventory status.
+
+## Unit 108 source/test evidence
+
+- Checker requires exactly one picker change listener and one cancel listener. It also requires exactly five picker resets across the distinct terminal paths: two mutually exclusive change branches (empty and accepted), plus rejection, cancellation and Clear.
+- Each helper/handler is constrained to one reset. Accepted selection must announce its committed result before resetting; existing empty/rejection/cancel/Clear ordering and inventory preservation remain intact.
+- Eight mutation regressions cover duplicate listeners, duplicate/missing resets and accepted reset/announcement reordering. Main suite 202 + handoff 12 = 214 methods by static count only.
+- Commit: f9a430fbb115ce964552785285bee4bfe6210ef8. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
