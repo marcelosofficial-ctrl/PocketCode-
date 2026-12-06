@@ -129,8 +129,10 @@ Next: Unit 90 — audit file-size limit feedback and batch rejection precedence;
 
 DONE: Unit 90 — size-limit feedback and rejection precedence.
 Starting HEAD: 0bc7270b296a5112eea3f6aa67c76237bcb1ebd6
-Order: combined count, incoming extension, incoming per-file size, combined aggregate, then mutation. Copy names the five-entry combined-inventory, 256 KiB per-file and 1 MiB combined-inventory bounds. Aggregate sums candidates; exact upper bounds remain inclusive. Rejected batches remain atomic. README/checker updated; six regression methods added; 86 test methods (static count).
-Validation: checker/tests and browser/device/CI/host NOT RUN. Issue #1 OPEN; seven criteria unchecked.
+Precedence: count → extension → per-file → aggregate → mutation. Copy names 5-entry, 256 KiB/file and 1 MiB combined-inventory limits. Aggregate sums candidates; exact upper bounds remain inclusive. Rejected batches remain atomic. README/checker updated; six regressions (86 methods, static count).
+NOT RUN: checker/tests/browser/device/CI/host. Issue #1 OPEN; seven criteria unchecked.
 Implementation commits: 7c502671461baf96d84205cfa7f6418b0bdcae96; bd4023bdbd5993fd075942e147d6ee80bb8b953c; 75e19a76d6c7b836628e4d77897fa5ffba859c3e; c93ba817cb4c6944a21ac392884ae1e1be1f4d24.
 Continuity docs commit: bc86d7491b01dede1f1255818ad0812fde936138; compare from starting HEAD: 6 ahead, 0 behind, 8 files changed. Commit 878b7c9545fdc66dff11944065c2aa8627e44ee7 was an empty no-op.
 Next: Unit 91 — audit combined-inventory arithmetic and accepted/empty status counts across append/clear lifecycle; source-only.
+
+Checkpoint pin commit: ead92d5f082e8cf94da637131c470e05abec6116; final comparison: 7 ahead, 0 behind, 8 files changed.
