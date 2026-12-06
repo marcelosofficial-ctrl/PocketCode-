@@ -55,7 +55,7 @@ Active source/test pins (8-character Git blob-SHA prefixes): manifest `d4894137`
 
 Pure tests cannot establish authenticated producer/channel; provider lookup authority, idempotency or retention; durable atomic reservation/outbox/journal across crashes; real child exit or externally enforced resource/network/filesystem limits; storage durability/read-back under eviction; fresh external authorization atomically checked before release; actual clipboard/selectable fallback; or receiver acknowledgement bound to exact digest.
 
-Each adapter/host claim needs separate authorization, target/build/environment, boundary/threat model, repeatable procedure, raw logs/artifact digests, negative controls and VERIFIED/UNKNOWN/NOT RUN disposition. Never promote a model test to host or Issue #1 acceptance.
+Adapter/host claims need authorization, target/environment, threat model, procedure, raw logs/artifact digests, negative controls and VERIFIED/UNKNOWN/NOT RUN. Never promote model tests to host or Issue #1 acceptance.
 
 ## 4. Execution order and stop conditions
 
