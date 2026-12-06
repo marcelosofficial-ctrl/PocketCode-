@@ -34,7 +34,17 @@ Reviewed keyboard order, live feedback, inventory semantics and narrow-screen CS
 
 Changed prototype HTML/README, static checker and focused tests. Checker/tests authored, NOT RUN. No browser, keyboard/assistive-tech, mobile device, Python, CI, Actions or deployment validation. Issue #1 remains OPEN; seven criteria unchecked. Slice 1 remains intake-only.
 
-## Next unit — Unit 79: audit Slice 1 static-checker blind spots and fixture fidelity; source-only, no execution/device/CI.
+## Completed — Unit 79: static-checker blind spots and fixture fidelity
+
+The 24-test synthetic HTML fixture did not match the live prototype; several mutations targeted markup that was absent. Replaced it with a fixture read directly from `prototypes/mobile-runner/index.html` and corrected mutations to match actual labels, disabled Run markup, source listener and extension regex.
+
+Strengthened `scripts/check_mobile_prototype.py` to require actual five-file-count enforcement, referenced help/heading IDs, picker and Run descriptions, read-only illustrative report, and no inline Run reference. Added rejection checks for script `src`, linked assets, dynamic imports/script creation, clipboard reads and drop listeners. README now states the checker is source-text regression coverage, not a security boundary.
+
+Eight focused regressions added; suite now has 32 test methods. Static checker/tests NOT RUN. No Python, browser, device, assistive-tech, CI/Actions or deployment validation. This is not a security proof and Issue #1 remains OPEN with seven unchecked criteria.
+
+Source commits: `b3282b1f3412aad07e5c2f4606fbe758379387c0`, `ff45361107b98caf1656a74caf279d3a23154234`, `0f08943af6d0a243d3bd0465e61ba6f4499ff25b`, `918e694fafa16c75ab172ed1bf263613713843af`, `29950fb94290b8c7c3355f20ef11f33446373bd4`.
+
+## Next unit — Unit 80: audit file-selection state and source/copy edge cases from the real page; source-only, no browser/device/CI.
 
 ## Durable gates
 
