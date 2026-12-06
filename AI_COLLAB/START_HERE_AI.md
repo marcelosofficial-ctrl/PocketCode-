@@ -115,4 +115,4 @@ Updated 2026-12-06; Units 21–76 done; next 77.
 75. [DONE] Owner-approved Slice 1: editable task draft, bounded selected-file metadata inventory, disabled Run, illustrative copyable handoff; static checks only, no execution/browser/device proof.
 76. [DONE] Slice 1 review: MIME-independent extension checks, no metadata-collision dedupe, truthful sample, stronger static/accessibility regressions. NOT RUN.
 
-77. [NEXT] Continue source-only Slice 1 review; runtime validation remains unauthorized.
+77. [NEXT] Add static edge-case regressions for file-selection rejection/clear behavior; do not run Python/browser/device/CI.

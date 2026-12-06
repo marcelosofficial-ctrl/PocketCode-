@@ -24,9 +24,9 @@ No Python execution, file-content reads, uploads, network, persistence, job/exec
 
 Reviewed exact HTML, README, static checker and regression tests. Fixed three concrete UI correctness issues: browser MIME variation no longer rejects valid `.txt`/`.csv` extension selections; separate files with colliding name/size/mtime metadata are no longer silently deduplicated; sample handoff no longer implies live source is included. Tightened static checks for source-editor labeling, filename-only validation, sample provenance and file-content-read/network APIs; added four regression cases. Static checker/tests remain NOT RUN. No browser, assistive-tech, device, Python, Actions or deployment validation.
 
-## Next unit — Unit 77: inspect the exact Unit 76 diff and finish source-only review
+## Next unit — Unit 77: static file-selection edge-case coverage
 
-Review the exact commit and changed source/test files, inspect the static checker and regression coverage, and fix only in-scope defects. Keep browser/device/assistive-technology/Python execution NOT RUN unless separately authorized. No Actions, deployment, architecture/runtime/storage/host choice or later-slice work without separate approval.
+Review and extend source-only regression coverage for selection rejection atomicity, repeated selection, clear/reset and boundary-size cases. Keep Python/test execution, browser, assistive technology, device, Actions and deployment NOT RUN. No runtime, architecture, storage, host or later-slice decisions.
 
 ## Durable gates
 
