@@ -81,6 +81,25 @@ def check_html(html: str) -> list[str]:
         errors.append("MIME-type filtering is not part of the declared filename-only preview")
     if "navigator.clipboard.writeText" not in inline_script or "sample.select()" not in inline_script:
         errors.append("Copy action must retain a selectable-text fallback")
+
+    rejection = re.search(r"function rejectSelection\\(message\\)\\s*\\{(.*?)\\}", inline_script, re.S)
+    if not rejection or 'picker.value = "";' not in rejection.group(1) or "Existing inventory is unchanged" not in rejection.group(1):
+        errors.append("Rejected file batches must reset the picker and preserve the existing inventory")
+    if inline_script.count('rejectSelection("Selection rejected:') != 4:
+        errors.append("Every file-selection rejection path must use the atomic rejection helper")
+    if "const additions = incoming;" not in inline_script or "selected.splice(0, selected.length, ...candidates);" not in inline_script:
+        errors.append("Explicit repeated selections must remain separate inventory entries")
+    if "Re-selecting a file adds another entry" not in inline_script:
+        errors.append("Repeated-selection behavior must be disclosed to the user")
+    clear_start = inline_script.find('clearButton.addEventListener("click"')
+    clear_end = inline_script.find("});", clear_start)
+    clear_block = inline_script[clear_start:clear_end]
+    if clear_start < 0 or 'selected.splice(0, selected.length);' not in clear_block or 'picker.value = "";' not in clear_block or "renderFiles();" not in clear_block:
+        errors.append("Clear-selection must reset both inventory and picker state")
+    if "file.size > MAX_FILE" not in inline_script or "total > MAX_TOTAL" not in inline_script or ">= MAX_FILE" in inline_script or ">= MAX_TOTAL" in inline_script:
+        errors.append("Exact per-file and aggregate size boundaries must be inclusive")
+    if inline_script.find("selected.splice(0, selected.length, ...candidates);") < inline_script.find("if (total > MAX_TOTAL)"):
+        errors.append("Selection inventory must not mutate before all batch validations pass")
     return errors
 
 

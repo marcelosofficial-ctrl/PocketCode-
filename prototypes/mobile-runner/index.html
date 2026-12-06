@@ -76,6 +76,10 @@ Please review the task requirements and suggest improvements. Do not infer that 
     document.getElementById("sourceCount").textContent =
       editor.value.length.toLocaleString("en-US") + " / 65,536 characters";
   }
+  function rejectSelection(message) {
+    picker.value = "";
+    status.textContent = message + " Existing inventory is unchanged.";
+  }
   function renderFiles() {
     fileList.replaceChildren();
     if (!selected.length) {
@@ -105,39 +109,36 @@ Please review the task requirements and suggest improvements. Do not infer that 
     const additions = incoming;
     const candidates = [...selected, ...additions];
     if (candidates.length > MAX_FILES) {
-      status.textContent = "Selection rejected: choose no more than 5 files.";
-      picker.value = "";
+      rejectSelection("Selection rejected: choose no more than 5 files.");
       return;
     }
     let total = 0;
     for (const file of candidates) {
       const extensionOK = /\.(txt|csv)$/i.test(file.name);
       if (!extensionOK) {
-        status.textContent = "Selection rejected: only .txt and .csv filename extensions are accepted.";
-        picker.value = "";
+        rejectSelection("Selection rejected: only .txt and .csv filename extensions are accepted.");
         return;
       }
       if (file.size > MAX_FILE) {
-        status.textContent = "Selection rejected: each file must be 256 KiB or smaller.";
-        picker.value = "";
+        rejectSelection("Selection rejected: each file must be 256 KiB or smaller.");
         return;
       }
       total += file.size;
     }
     if (total > MAX_TOTAL) {
-      status.textContent = "Selection rejected: the combined selection must not exceed 1 MiB.";
-      picker.value = "";
+      rejectSelection("Selection rejected: the combined selection must not exceed 1 MiB.");
       return;
     }
     selected.splice(0, selected.length, ...candidates);
     renderFiles();
     status.textContent = additions.length
-      ? additions.length + " file(s) added to the draft inventory. Contents were not read or uploaded."
+      ? additions.length + " selection entry/entries added to the draft inventory. Re-selecting a file adds another entry; contents were not read or uploaded."
       : "No new files added. Existing inventory is unchanged.";
     picker.value = "";
   });
   clearButton.addEventListener("click", () => {
     selected.splice(0, selected.length);
+    picker.value = "";
     renderFiles();
     status.textContent = "Selected-file inventory cleared.";
   });

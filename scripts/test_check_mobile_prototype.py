@@ -21,6 +21,24 @@ VALID = """<!doctype html>
 <script>
 navigator.clipboard.writeText(text);
 sample.select();
+function rejectSelection(message) {
+    picker.value = "";
+    status.textContent = message + " Existing inventory is unchanged.";
+  }
+const additions = incoming;
+selected.splice(0, selected.length, ...candidates);
+Re-selecting a file adds another entry
+clearButton.addEventListener("click", () => {
+    selected.splice(0, selected.length);
+    picker.value = "";
+    renderFiles();
+  });
+if (file.size > MAX_FILE) {}
+if (total > MAX_TOTAL) {}
+rejectSelection("Selection rejected: choose no more than 5 files.");
+rejectSelection("Selection rejected: only .txt and .csv filename extensions are accepted.");
+rejectSelection("Selection rejected: each file must be 256 KiB or smaller.");
+rejectSelection("Selection rejected: the combined selection must not exceed 1 MiB.");
 </script>
 """
 
@@ -76,6 +94,34 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
     def test_rejects_missing_copy_fallback(self):
         errors = module.check_html(VALID.replace("sample.select();", "console.log('copy');"))
         self.assertTrue(any("selectable-text fallback" in error for error in errors))
+
+    def test_rejects_non_atomic_rejection_handler(self):
+        html = VALID.replace('picker.value = "";\\n    status.textContent', 'status.textContent')
+        self.assertTrue(any("reset the picker and preserve" in error for error in module.check_html(html)))
+
+    def test_rejects_a_rejection_path_that_bypasses_helper(self):
+        html = VALID.replace('rejectSelection("Selection rejected: choose no more than 5 files.");', 'status.textContent = "Selection rejected: choose no more than 5 files.";')
+        self.assertTrue(any("atomic rejection helper" in error for error in module.check_html(html)))
+
+    def test_rejects_early_inventory_mutation(self):
+        html = VALID.replace('if (total > MAX_TOTAL) {', 'selected.splice(0, selected.length, ...candidates);\\n    if (total > MAX_TOTAL) {')
+        self.assertTrue(any("must not mutate before" in error for error in module.check_html(html)))
+
+    def test_rejects_clear_without_picker_reset(self):
+        html = VALID.replace('selected.splice(0, selected.length);\\n    picker.value = "";', 'selected.splice(0, selected.length);')
+        self.assertTrue(any("reset both inventory and picker" in error for error in module.check_html(html)))
+
+    def test_rejects_exclusive_size_boundary(self):
+        html = VALID.replace("file.size > MAX_FILE", "file.size >= MAX_FILE")
+        self.assertTrue(any("inclusive" in error for error in module.check_html(html)))
+
+    def test_requires_reselection_to_be_explicitly_retained(self):
+        html = VALID.replace("Re-selecting a file adds another entry", "Duplicate selections are ignored")
+        self.assertTrue(any("Repeated-selection behavior" in error for error in module.check_html(html)))
+
+    def test_rejects_aggregate_exclusive_boundary(self):
+        html = VALID.replace("total > MAX_TOTAL", "total >= MAX_TOTAL")
+        self.assertTrue(any("inclusive" in error for error in module.check_html(html)))
 
 
 if __name__ == "__main__":

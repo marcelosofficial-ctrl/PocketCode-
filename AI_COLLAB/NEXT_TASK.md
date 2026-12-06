@@ -24,9 +24,13 @@ No Python execution, file-content reads, uploads, network, persistence, job/exec
 
 Reviewed exact HTML, README, static checker and regression tests. Fixed three concrete UI correctness issues: browser MIME variation no longer rejects valid `.txt`/`.csv` extension selections; separate files with colliding name/size/mtime metadata are no longer silently deduplicated; sample handoff no longer implies live source is included. Tightened static checks for source-editor labeling, filename-only validation, sample provenance and file-content-read/network APIs; added four regression cases. Static checker/tests remain NOT RUN. No browser, assistive-tech, device, Python, Actions or deployment validation.
 
-## Next unit — Unit 77: static file-selection edge-case coverage
+## Completed — Unit 77: static file-selection edge-case coverage
 
-Review and extend source-only regression coverage for selection rejection atomicity, repeated selection, clear/reset and boundary-size cases. Keep Python/test execution, browser, assistive technology, device, Actions and deployment NOT RUN. No runtime, architecture, storage, host or later-slice decisions.
+Centralized rejection handling resets the picker and leaves prior inventory untouched. Inventory mutates only after full-batch count, extension, per-file and aggregate checks pass. Re-selecting the same file intentionally adds a distinct disclosed entry; clear resets inventory and picker. Exact 256 KiB/file and 1 MiB aggregate boundaries are inclusive. Added seven static regression tests (20 total). Checker/tests NOT RUN; no browser/device/assistive-tech/Actions/deployment validation.
+
+## Next unit — Unit 78: source-level usability and accessibility review
+
+Inspect keyboard flow, accessible dynamic feedback, narrow-screen usability and inventory semantics. Fix only bounded static prototype defects; no browser/device/CI or later-slice actions.
 
 ## Durable gates
 

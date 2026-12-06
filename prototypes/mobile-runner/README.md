@@ -8,7 +8,8 @@ A dependency-free, static, phone-first draft workspace. It demonstrates explicit
 - Explicit multi-file selection for `.txt` and `.csv` files.
 - Visible limits: 256 KiB per file, five files maximum, 1 MiB combined.
 - Filename and byte-size inventory; `.txt`/`.csv` extensions are checked, but MIME labels and file contents are not inspected.
-- Clear-selection action and visible validation/rejection feedback. Every selected entry is retained, even if its metadata matches another file.
+- Clear-selection action and visible validation/rejection feedback. Every explicit selection is retained as a separate entry, including re-selection of the same file; metadata collisions never silently merge entries.
+- Rejected batches are atomic: the prior inventory stays intact, the picker resets, and status says existing entries are unchanged. Exact size limits are inclusive; values above a limit are rejected.
 - Run is permanently disabled and labelled unavailable.
 - Selectable/copyable illustrative handoff, explicitly not tied to the current draft.
 

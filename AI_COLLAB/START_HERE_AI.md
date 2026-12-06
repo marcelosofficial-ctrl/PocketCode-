@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; Units 21–76 done; next 77.
+Updated 2026-12-06; Units 21–77 done; next 78.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -11,7 +11,7 @@ Updated 2026-12-06; Units 21–76 done; next 77.
 6. No locks/threading; leave PR #2/#3/#4 untouched; files under 1,500 words; no secrets.
 7. Finish first unfinished unit.
 
-## APPROVED QUEUE (first unfinished unit; if all DONE, do the first BACKLOG item). Project continues.
+## APPROVED QUEUE (first unfinished unit; then first BACKLOG item).
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs passed and mirror skipped. Later docs-only commits are not covered.
 
@@ -115,4 +115,6 @@ Updated 2026-12-06; Units 21–76 done; next 77.
 75. [DONE] Owner-approved Slice 1: editable task draft, bounded selected-file metadata inventory, disabled Run, illustrative copyable handoff; static checks only, no execution/browser/device proof.
 76. [DONE] Slice 1 review: MIME-independent extension checks, no metadata-collision dedupe, truthful sample, stronger static/accessibility regressions. NOT RUN.
 
-77. [NEXT] Add static edge-case regressions for file-selection rejection/clear behavior; do not run Python/browser/device/CI.
+77. [DONE] Static edge coverage: atomic rejection, explicit re-selection entries, clear resets inventory/picker, inclusive size limits; checker/tests authored, NOT RUN.
+
+78. [NEXT] Review Slice 1 usability and accessibility source-level gaps; no browser/device/CI or later-slice actions.
