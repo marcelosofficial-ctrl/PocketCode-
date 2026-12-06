@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 100; next 101.
+Updated 2026-12-06; through Unit 101; next 102.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -46,4 +46,5 @@ Updated 2026-12-06; through Unit 100; next 101.
 98. [DONE] Audited Clear availability as a single projection of committed inventory, plus exact accepted/unchanged counts across append, repeat, reject, cancel, empty and clear transitions. Six mutation regressions added (123 methods by static count); NOT RUN. No direct Clear-state writes outside the shared renderer.
 99. [DONE] Audited accessible control relationships and state descriptions for editor, picker, inventory and Clear. Static checker now resolves every aria-labelledby/aria-describedby IDREF and rejects missing, empty, hidden or responsively hidden targets; associated labels must retain visible names; Clear retains its visible name and native disabled state rather than aria-disabled. Six mutation regressions added (129 test methods by static count only). Checker/tests NOT RUN; browser/keyboard/screen-reader/device/CI NOT RUN. Source HTML unchanged.
 100. [DONE] Audited the sample handoff's accessible name and native read-only state, visible copy/select button names, and separate polite/atomic copy-status channel. Checker guards clipboard success only after awaited write, truthful failure/manual-selection fallback, and all three copy/select outcomes staying out of task status. Ten mutation regressions added (139 test methods by static count only). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
-101. [NEXT] Audit the sample handoff's copy/select focus and status reset/ordering behavior across repeated actions; source-only, no browser/device/CI.
+101. [DONE] Audited repeated copy/select actions and fixed stale asynchronous clipboard completions. Each copy starts a shared monotonic action sequence and announces a pending state before clipboard work; success/failure results are ignored if a newer action superseded them. Select invalidates pending copy work before focus/selection, so stale failures cannot steal focus or overwrite newer status. Eleven mutation regressions added (150 test methods by static count). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN.
+102. [NEXT] Audit sample handoff action data provenance and immutability: copy/select must use only the fixed generic sample, never draft or file metadata; source-only, no browser/device/CI.

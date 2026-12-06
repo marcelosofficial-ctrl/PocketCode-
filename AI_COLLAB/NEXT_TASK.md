@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–100 are DONE; see START_HERE_AI.md and CHECKPOINT.md for full sequence and commit pins. Unit 100: Audited the sample handoff's accessible name and native read-only state, visible copy/select button names, and separate polite/atomic copy-status channel. Checker guards clipboard success only after awaited write, truthful failure/manual-selection fallback, and all three copy/select outcomes staying out of task status. Ten mutation regressions added (139 test methods by static count only). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Next: Unit 101 — audit sample handoff copy/select focus and status reset/ordering across repeated actions; source-only.
+Units 90–101 are DONE; see START_HERE_AI.md and CHECKPOINT.md for full sequence and commit pins. Unit 101: Audited repeated copy/select actions and fixed stale asynchronous clipboard completions. Each copy starts a shared monotonic action sequence and announces a pending state before clipboard work; success/failure results are ignored if a newer action superseded them. Select invalidates pending copy work before focus/selection, so stale failures cannot steal focus or overwrite newer status. Eleven mutation regressions added (150 test methods by static count). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Next: Unit 102 — audit sample handoff action data provenance and immutability: copy/select must use only the fixed generic sample, never draft or file metadata; source-only.
 
 ## Slice 1 — approved scope and behavior
 
@@ -67,3 +67,12 @@ T7/T8 reconciled manifest→receipt→report propagation, publication payload id
 - Success is announced only after `await navigator.clipboard.writeText(sample.value)` resolves. Failure focuses/selects the sample and explicitly says manual copying is available; Select text does not claim clipboard success.
 - Ten mutation regressions added. Test method count: 139 (static count only). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged.
 - Next Unit 101: audit sample handoff copy/select focus and status reset/ordering across repeated actions; source-only.
+
+
+## Unit 101 evidence
+
+- A single initialized monotonic sequence orders copy/select actions. Each copy captures a new sequence and announces a pending state before clipboard access.
+- Clipboard success and fallback are ignored if a newer action has superseded the request. A stale failure cannot focus/select the sample or replace newer feedback.
+- Select text invalidates pending clipboard work before focusing/selecting, then reports its own outcome. Only the newest action can publish terminal copy feedback.
+- Eleven mutation regressions added. Test method count: 150 (static count only). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Sample handoff HTML changed; task intake and execution boundaries unchanged.
+- Next Unit 102: audit sample handoff action data provenance and immutability: copy/select must use only the fixed generic sample, never draft or file metadata; source-only.

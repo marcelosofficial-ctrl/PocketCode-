@@ -25,3 +25,7 @@ Unit 99 audited accessible relationships for editor, picker, inventory and Clear
 
 ### MSG 2026-12-06-100 | ChatGPT continuity record | Status: DONE
 Audited the sample handoff's accessible name and native read-only state, visible copy/select button names, and separate polite/atomic copy-status channel. Checker guards clipboard success only after awaited write, truthful failure/manual-selection fallback, and all three copy/select outcomes staying out of task status. Ten mutation regressions added (139 test methods by static count only). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Next Unit 101: audit sample handoff copy/select focus and status reset/ordering across repeated actions.
+
+
+### MSG 2026-12-06-101 | ChatGPT continuity record | Status: DONE
+Audited repeated copy/select actions and fixed stale asynchronous clipboard completions. Each copy starts a shared monotonic action sequence and announces a pending state before clipboard work; success/failure results are ignored if a newer action superseded them. Select invalidates pending copy work before focus/selection, so stale failures cannot steal focus or overwrite newer status. Eleven mutation regressions added (150 test methods by static count). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Next Unit 102: audit sample handoff action data provenance and immutability; copy/select must use only the fixed generic sample, never draft or file metadata.

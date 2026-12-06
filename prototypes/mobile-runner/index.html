@@ -73,7 +73,9 @@ Review this intake-only example. Suggest what evidence a real execution report s
   const fileList = document.getElementById("fileList");
   const clearButton = document.getElementById("clearFiles");
   const status = document.getElementById("status");
+  const copyStatus = document.getElementById("copyStatus");
   const selected = [];
+  let sampleActionSequence = 0;
   const formatBytes = bytes => "Size: " + bytes.toLocaleString("en-US") + " bytes";
   function displayFileName(name) {
     return name.replace(/[\u0000-\u001F\u007F-\u009F\u061C\u200B\u200E\u200F\u2028\u2029\u202A-\u202E\u2060-\u206F\uFEFF]/gu, character =>
@@ -167,21 +169,26 @@ Review this intake-only example. Suggest what evidence a real execution report s
   });
   document.getElementById("copySample").addEventListener("click", async () => {
     const sample = document.getElementById("sampleReport");
+    const actionSequence = ++sampleActionSequence;
+    copyStatus.textContent = "Copying illustrative sample…";
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(sample.value);
-      document.getElementById("copyStatus").textContent = "Illustrative sample copied. No task was submitted.";
+      if (actionSequence !== sampleActionSequence) return;
+      copyStatus.textContent = "Illustrative sample copied. No task was submitted.";
     } catch {
+      if (actionSequence !== sampleActionSequence) return;
       sample.focus();
       sample.select();
-      document.getElementById("copyStatus").textContent = "Clipboard unavailable. The sample text is selected for manual copying.";
+      copyStatus.textContent = "Clipboard unavailable. The sample text is selected for manual copying.";
     }
   });
   document.getElementById("selectSample").addEventListener("click", () => {
     const sample = document.getElementById("sampleReport");
+    sampleActionSequence += 1;
     sample.focus();
     sample.select();
-    document.getElementById("copyStatus").textContent = "Select and copy the illustrative sample text.";
+    copyStatus.textContent = "Select and copy the illustrative sample text.";
   });
   updateSourceCount();
   renderFiles();

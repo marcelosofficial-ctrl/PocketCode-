@@ -656,7 +656,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("own polite, atomic status region" in error for error in module.check_html(html)))
 
     def test_clipboard_success_must_not_write_to_task_status(self):
-        html = VALID.replace('document.getElementById("copyStatus").textContent = "Illustrative sample copied.', 'status.textContent = "Illustrative sample copied.')
+        html = VALID.replace('copyStatus.textContent = "Illustrative sample copied.', 'status.textContent = "Illustrative sample copied.')
         self.assertTrue(any("separate copy-status channel" in error for error in module.check_html(html)))
 
     def test_clipboard_fallback_must_report_manual_copy_truthfully(self):
@@ -664,8 +664,55 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("success and fallback messages" in error for error in module.check_html(html)))
 
     def test_select_action_must_report_through_copy_status(self):
-        html = VALID.replace('document.getElementById("copyStatus").textContent = "Select and copy the illustrative sample text."', 'status.textContent = "Select and copy the illustrative sample text."')
+        html = VALID.replace('copyStatus.textContent = "Select and copy the illustrative sample text."', 'status.textContent = "Select and copy the illustrative sample text."')
         self.assertTrue(any("Select-text action" in error or "copy-status channel" in error for error in module.check_html(html)))
+
+
+    def test_copy_announces_pending_state_before_clipboard_work(self):
+        html = VALID.replace('copyStatus.textContent = "Copying illustrative sample…";', '')
+        self.assertTrue(any("pending state" in error for error in module.check_html(html)))
+
+    def test_copy_request_must_advance_action_sequence(self):
+        html = VALID.replace('const actionSequence = ++sampleActionSequence;', 'const actionSequence = sampleActionSequence;')
+        self.assertTrue(any("pending state" in error for error in module.check_html(html)))
+
+    def test_copy_success_must_ignore_stale_completion(self):
+        html = VALID.replace('if (actionSequence !== sampleActionSequence) return;\n      copyStatus.textContent = "Illustrative sample copied.', 'copyStatus.textContent = "Illustrative sample copied.')
+        self.assertTrue(any("stale completion" in error for error in module.check_html(html)))
+
+    def test_copy_failure_must_ignore_stale_completion_before_focus(self):
+        html = VALID.replace('if (actionSequence !== sampleActionSequence) return;\n      sample.focus();', 'sample.focus();')
+        self.assertTrue(any("ignore stale work before focusing" in error for error in module.check_html(html)))
+
+    def test_select_action_must_invalidate_pending_copy(self):
+        html = VALID.replace('sampleActionSequence += 1;\n    sample.focus();', 'sample.focus();')
+        self.assertTrue(any("invalidate pending copy work" in error for error in module.check_html(html)))
+
+    def test_select_action_must_invalidate_before_moving_focus(self):
+        html = VALID.replace('sampleActionSequence += 1;\n    sample.focus();', 'sample.focus();\n    sampleActionSequence += 1;')
+        self.assertTrue(any("invalidate pending work before focus" in error for error in module.check_html(html)))
+
+    def test_copy_pending_feedback_must_precede_clipboard_await(self):
+        html = VALID.replace('    copyStatus.textContent = "Copying illustrative sample…";\n    try {', '    try {')
+        html = html.replace('      await navigator.clipboard.writeText(sample.value);', '      copyStatus.textContent = "Copying illustrative sample…";\n      await navigator.clipboard.writeText(sample.value);')
+        self.assertTrue(any("announce pending state" in error for error in module.check_html(html)))
+
+    def test_select_status_must_follow_focus_and_selection(self):
+        html = VALID.replace('    sample.focus();\n    sample.select();\n    copyStatus.textContent = "Select and copy the illustrative sample text.";','    copyStatus.textContent = "Select and copy the illustrative sample text.";\n    sample.focus();\n    sample.select();')
+        self.assertTrue(any("invalidate pending work before focus" in error for error in module.check_html(html)))
+
+    def test_copy_fallback_status_must_follow_manual_selection(self):
+        html = VALID.replace('      sample.select();\n      copyStatus.textContent = "Clipboard unavailable.', '      copyStatus.textContent = "Clipboard unavailable.')
+        self.assertTrue(any("ignore stale work before focusing/selecting" in error for error in module.check_html(html)))
+
+    def test_copy_select_actions_must_have_one_pending_and_three_terminal_states(self):
+        html = VALID.replace('copyStatus.textContent = "Copying illustrative sample…";', 'status.textContent = "Copying illustrative sample…";')
+        self.assertTrue(any("pending state and exactly three terminal" in error or "pending, success and fallback" in error for error in module.check_html(html)))
+
+
+    def test_sample_actions_must_share_one_initialized_sequence(self):
+        html = VALID.replace("let sampleActionSequence = 0;", "let sampleActionSequence;")
+        self.assertTrue(any("one initialized sequence" in error for error in module.check_html(html)))
 
 
 
