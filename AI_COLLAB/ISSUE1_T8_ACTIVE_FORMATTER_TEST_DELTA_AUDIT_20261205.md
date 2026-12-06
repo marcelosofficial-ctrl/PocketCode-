@@ -26,7 +26,7 @@ The active test file adds two methods:
 1. valid digest is displayed while supplied `source` and `script` text is not echoed;
 2. absent digest renders `unknown`, malformed source-like digest renders `invalid` and is not echoed.
 
-The existing verdict, simulated, empty/unavailable output, multiline escaping and bounds tests are unchanged. Static method inventory is 13 methods in the active file versus 11 historically; this is not an execution result. The new tests do not individually exercise uppercase hex, empty-string, or non-string digest inputs.
+The existing verdict, simulated, empty/unavailable output, multiline escaping and bounds tests are unchanged. Static method inventory is 14 methods in the active file versus 12 historically; this is not an execution result. The new tests do not individually exercise uppercase hex, empty-string, or non-string digest inputs.
 
 ## T8 compatibility interpretation
 

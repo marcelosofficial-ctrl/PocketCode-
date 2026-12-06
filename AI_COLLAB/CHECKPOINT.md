@@ -11,7 +11,7 @@ Verified source pins:
 
 Findings:
 - Active formatter adds lowercase 64-hex request-manifest validation and inserts a Request manifest line after Run ID, retaining Report format: 1. Historical formatter has no such line.
-- Active test file adds two tests for valid digest display/source non-disclosure and missing/malformed values. Existing verdict, simulated, escaping and bounds coverage is unchanged. Static method inventory: 13 active vs 11 historical; NOT an execution result.
+- Active test file adds two tests for valid digest display/source non-disclosure and missing/malformed values. Existing verdict, simulated, escaping and bounds coverage is unchanged. Static method inventory: 14 active vs 12 historical; NOT an execution result.
 - This is an additive format-1 byte-shape delta. Compatibility is unresolved, not declared accepted or rejected; owner-approved compatibility target remains required.
 - Digest is caller-mapping input; tests do not establish receipt/publication/payload/receiver binding. T7/T8 gates remain.
 - Deterministic spec T8 row clarified; audit added/indexed as ISSUE1_T8_ACTIVE_FORMATTER_TEST_DELTA_AUDIT_20261205.md.
