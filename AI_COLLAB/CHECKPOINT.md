@@ -47,7 +47,7 @@ Implementation and docs commit: a4a51032d0f842f1328c999b3596679777ce91cf.
 
 NOT RUN for Units 86–93: static checker/tests, browser, keyboard, screen-reader, device, CI/Actions, deployment, Python execution and host validation. Test-method figures are static counts only.
 Issue #1 remains OPEN with seven unchecked criteria. Slice 1 remains metadata-only; Run disabled. No runtime/provider/storage/transport/host choice, spend, upload, persistence, network or execution. Preserve Pyodios artifact; do not rerun. D-INT-04 OPEN; T7 BLOCKED; T8 bytes NOT CAPTURED/golden acceptance BLOCKED. Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
-Next: Unit 94 — audit picker reset/reselection and empty-selection state transitions; source-only.
+Units 94 and 95 are complete. Next: Unit 96 — audit selection status announcements and focus behavior with live-region semantics; source-only.
 
 Final Unit 93 pin (starting HEAD 58b8feb244d7fa6bd9c1cf6cad5fc08ad2fc6a85): two commits ahead, zero behind; eight files changed. Final refetch blob SHAs:
 - prototypes/mobile-runner/index.html — db8fc0e25d5bf768590245dab2092d6f569f3d75
@@ -74,3 +74,10 @@ Final Unit 94 verification pin (source commit 81a07b19278177f3943731799b31f4f7c1
 - AI_COLLAB/NEXT_TASK.md — e69b0f03acb1811bc819833de4b8801ddce69355
 - AI_COLLAB/INBOX_chatgpt.md — 190f2f8251a4cb3eb728530149f20eff2df4524a
 - Checker and checkpoint final hashes are pinned by the final continuity commit.
+
+
+DONE: Unit 95 — keyboard focus continuity.
+- Selection, rejection and cancellation handlers do not forcibly focus/blur the picker, editor or Clear control; chooser outcomes retain native focus return behavior. This native behavior remains unverified without browser/device testing.
+- Clear: empty inventory → reset picker value → focus still-enabled picker exactly once → rerender (which disables Clear) → status feedback.
+- Checker rejects focus-stealing selection/rejection/cancellation handlers and any autofocus/tabindex override, preserving native DOM keyboard order. Five mutation regressions: focus-steal in selection, rejection, cancellation; Clear focus after rerender; negative tabindex. 105 methods by static count only. Checker/tests NOT RUN.
+- Source implementation commit: 649a2e3eb486d4c14899cb1e28afb48bf0ab81f8. Next: Unit 96 — audit selection status announcements and focus behavior with live-region semantics; source-only.

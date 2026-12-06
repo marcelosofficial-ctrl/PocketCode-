@@ -71,3 +71,9 @@ DONE: Unit 94 — picker reset/reselection and empty-selection state transitions
 - Accepted/rejected/empty/cancelled/cleared paths have explicit chooser-reset order guards; cancellation resets before feedback and leaves inventory untouched. Rejected paths reset before unchanged-count feedback; accepted explicit re-selection remains append-without-deduplication.
 - Four regression mutations added (100 methods, static count only). Static checker/tests NOT RUN; no browser/device/CI validation.
 - Implementation commit: 81a07b19278177f3943731799b31f4f7c1574933. Next: Unit 95 — audit chooser focus restoration and keyboard continuity; source-only.
+
+
+DONE: Unit 95 — keyboard focus continuity.
+- No forced focus changes in accepted/empty/rejected/cancelled selection outcomes. Clear resets then focuses the still-enabled picker exactly once before rerender disables Clear. Checker rejects focus-stealing selection/rejection/cancellation handlers and tabindex/autofocus overrides.
+- Five mutation regressions added (105 methods, static count only). NOT RUN: checker/tests/browser/device/keyboard/screen-reader/CI.
+- Native browser chooser focus return remains unverified. Source implementation commit: 649a2e3eb486d4c14899cb1e28afb48bf0ab81f8. Next: Unit 96 — audit selection status announcements and focus behavior with live-region semantics.
