@@ -107,6 +107,11 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("Aggregate rejection" in error for error in module.check_html(html)))
 
+    def test_rejects_per_file_message_that_omits_256_kib_limit(self):
+        html = VALID.replace("each file must be 256 KiB or smaller.", "file is too large.")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Per-file rejection" in error for error in module.check_html(html)))
+
     def test_rejects_aggregate_total_that_omits_existing_inventory(self):
         html = VALID.replace("candidates.reduce((sum, file) => sum + file.size, 0)", "additions.reduce((sum, file) => sum + file.size, 0)")
         self.assertNotEqual(html, VALID)
