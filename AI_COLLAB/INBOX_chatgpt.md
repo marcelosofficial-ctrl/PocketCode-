@@ -57,3 +57,7 @@ Unit 80 reviewed the intake page's selection and copy state. Added chooser-cance
 
 ### MSG 2026-12-06-81 | ChatGPT continuity record | Status: DONE
 Unit 81 audited live-region duplication and status coverage. Removed aria-live from the named inventory list so concise task-status messages are the sole inventory feedback channel; task and copy statuses are explicitly polite and atomic. Verified source contracts for empty selection, cancellation, rejection, clear, successful copy, clipboard fallback and select-text feedback. Corrected runtime source counter wording to “code units” to match UTF-16 maxlength semantics. Checker strengthened and seven regressions added (44 methods). Tests/checker NOT RUN; no browser/screen-reader/device/CI/Actions/deployment validation. Issue #1 remains OPEN with seven criteria unchecked. Next: Unit 82, audit editor/picker naming, instructions, keyboard flow and focus outcomes.
+
+
+### MSG 2026-12-06-81-CORRECTION | ChatGPT continuity record | Status: DONE
+Final refetch caught a missed attribute-order match: fileList still carried aria-live. Removed it so the named semantic list no longer duplicates the task status announcement. Corrected the empty-selection test mutation to target the actual message. START_HERE now queues Unit 82 (Unit 81 DONE). This correction is source-only; tests remain NOT RUN.

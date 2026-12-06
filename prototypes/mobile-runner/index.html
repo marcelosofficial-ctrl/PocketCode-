@@ -36,7 +36,7 @@ print(f"Loaded {len(rows)} rows")
 <p>Choose plain-text or CSV files for this draft’s inventory. Only the filename and size are shown; file contents are not read or uploaded.</p>
 <div class="file-actions"><label class="hint" for="filePicker">Choose text or CSV files</label><input class="file-input" id="filePicker" type="file" accept=".txt,.csv,text/plain,text/csv" multiple aria-describedby="fileRules"><button class="btn secondary" id="clearFiles" type="button" disabled>Clear selection</button></div>
 <p id="fileRules">Allowed: .txt and .csv · Maximum 256 KiB per file · Maximum 5 files · 1 MiB total</p>
-<div class="file-list" id="fileList" role="list" aria-labelledby="filesHeading" aria-live="polite"><div class="empty">No files selected.</div></div>
+<div class="file-list" id="fileList" role="list" aria-labelledby="filesHeading"><div class="empty">No files selected.</div></div>
 </section>
 <div class="runrow"><button class="btn primary" id="runButton" type="button" disabled aria-describedby="runExplanation">Run task</button><span class="run-note" id="runExplanation">Unavailable — no execution service is connected.</span></div>
 <div class="status" id="status" role="status" aria-live="polite" aria-atomic="true">Your draft has not been submitted.</div>

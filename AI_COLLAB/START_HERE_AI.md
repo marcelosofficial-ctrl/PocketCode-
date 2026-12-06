@@ -120,4 +120,4 @@ Updated 2026-12-06; through Unit 81; next 82.
 
 80. [DONE] Selection/copy audit: cancel, zero-byte, UTF-16, clipboard fallback (`9326fbab`); tests NOT RUN.
 81. [DONE] Status: one channel, atomic feedback; seven tests (44), NOT RUN.
-81. [NEXT] Audit accessible status feedback across selection and copy outcomes; source-only, no browser/device/CI.
+82. [NEXT] Audit editor/file-picker accessible names, instructions, keyboard flow and focus; source-only, no browser/device/CI.

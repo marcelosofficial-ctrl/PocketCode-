@@ -179,7 +179,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("UTF-16 code-unit limit" in error for error in module.check_html(html)))
 
     def test_requires_empty_selection_feedback(self):
-        html = VALID.replace(': "No new files added. Existing inventory is unchanged."; ', ': ""; ')
+        html = VALID.replace('No new files added. Existing inventory is unchanged.', '')
         self.assertTrue(any("Empty selection" in error for error in module.check_html(html)))
 
     def test_requires_clear_feedback(self):
