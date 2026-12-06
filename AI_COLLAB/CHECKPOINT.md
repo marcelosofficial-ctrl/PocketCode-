@@ -111,15 +111,7 @@ Compare from starting HEAD 9df16c25458edb2d85a7daae1b6742c167d22da9: 2 commits a
 Next: Unit 92 — audit remaining selection metadata/status edge cases and static-checker fidelity; source-only.
 
 
-Unit 91 final branch pin: f31b9286a7af45a7cf200b505711f7ca530b9679. Compare from Unit 91 starting HEAD: 3 commits ahead, 0 behind; 8 files changed. Final refetch blob SHAs:
-- prototypes/mobile-runner/index.html — 4ba8e3320f14bd187c2646df2713974ad5613598
-- prototypes/mobile-runner/README.md — 982c07528b9cdb5d215088c58d988da410023552
-- scripts/check_mobile_prototype.py — e35371ece47345eb31069b9dde1b15cb660a2607
-- scripts/test_check_mobile_prototype.py — ef4e7cec012481d0a3ee2ce016cf712bec1ccc10
-- AI_COLLAB/START_HERE_AI.md — 495e3daa61d46fb2e9d5c08e9812acabc23d348c
-- AI_COLLAB/NEXT_TASK.md — 9bbe9113cbf9f64e3b4c826a3a5cdb05043c5953
-- AI_COLLAB/CHECKPOINT.md — bd113d6fb901d22fca811665b439883a1cff8102 (before this final pin)
-- AI_COLLAB/INBOX_chatgpt.md — 7d873c590208e35f6b8df5917692631468e1d1cd
+Unit 91 final pin: 576ca281fe553599ffad12d9ebff529ab5905ad5; three commits ahead, zero behind from its starting HEAD, with all eight changed-file blobs verified at that checkpoint.
 
 
 DONE: Unit 92 — selection metadata/status edge cases and static-checker fidelity.
@@ -131,3 +123,12 @@ Starting HEAD: 576ca281fe553599ffad12d9ebff529ab5905ad5
 NOT RUN: checker/tests/browser/keyboard/screen-reader/device/CI/host/deployment. Issue #1 OPEN; seven criteria unchecked. Slice 1 only.
 Implementation commit: a2f38a8a9978842a9d51bd020e5ad049c045bdc5.
 Next: Unit 93 — audit empty-selection no-op and repeated-selection lifecycle invariants; source-only.
+
+
+Unit 92 final pin (starting HEAD 576ca281fe553599ffad12d9ebff529ab5905ad5): three commits ahead, zero behind; six files changed. Refetched final non-checkpoint blobs:
+- scripts/check_mobile_prototype.py — 71419c20d3f988cbe3a7cd2679cf2059aa55ea4e
+- scripts/test_check_mobile_prototype.py — 721c96c8a4e39f28cd5393fac879ab8ef003dc4b
+- AI_COLLAB/START_HERE_AI.md — 5b800d151181c8eb4d4454be8e747dd1a6019f6a
+- AI_COLLAB/NEXT_TASK.md — 70ca5d647948ec5dfe6171f2b74678554310c199
+- AI_COLLAB/INBOX_chatgpt.md — fc5883cf020d049c056b673bc7232acdf41c38e8
+The mobile runner HTML and README are unchanged from the Unit 91 verified blobs. CHECKPOINT.md is re-fetched after this final pin commit.
