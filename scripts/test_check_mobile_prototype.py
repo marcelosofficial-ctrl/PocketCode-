@@ -956,5 +956,50 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("project only committed selected entries" in error for error in module.check_html(html)))
 
+
+    def test_picker_change_listener_must_be_registered_once(self):
+        html = VALID.replace('picker.addEventListener("change", () => {',
+                             'picker.addEventListener("change", () => {});\n  picker.addEventListener("change", () => {')
+        self.assertTrue(any("exactly one registered handler" in error for error in module.check_html(html)))
+
+    def test_picker_cancel_listener_must_be_registered_once(self):
+        html = VALID.replace('picker.addEventListener("cancel", () => {',
+                             'picker.addEventListener("cancel", () => {});\n  picker.addEventListener("cancel", () => {')
+        self.assertTrue(any("exactly one registered handler" in error for error in module.check_html(html)))
+
+    def test_empty_and_accepted_change_paths_each_reset_once(self):
+        html = VALID.replace('    picker.value = "";\n  });\n  picker.addEventListener("cancel"',
+                             '    picker.value = "";\n    picker.value = "";\n  });\n  picker.addEventListener("cancel"')
+        self.assertTrue(any("mutually exclusive empty and accepted path" in error for error in module.check_html(html)))
+
+    def test_accepted_selection_must_reset_after_its_status_announcement(self):
+        old = '    status.textContent = "Added " + describeEntryCount(additions.length) + "; inventory now contains " + describeEntryCount(selected.length) + ". Re-selecting a file adds another entry to the metadata-only inventory; file contents were not read or uploaded.";\n    picker.value = "";'
+        new = '    picker.value = "";\n' + old.replace('\n    picker.value = "";', '')
+        html = VALID.replace(old, new)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("before resetting the picker" in error for error in module.check_html(html)))
+
+    def test_rejection_must_not_reset_picker_twice(self):
+        html = VALID.replace('    picker.value = "";\n    status.textContent = message',
+                             '    picker.value = "";\n    picker.value = "";\n    status.textContent = message')
+        self.assertTrue(any("reset the picker exactly once" in error for error in module.check_html(html)))
+
+    def test_cancellation_must_not_reset_picker_twice(self):
+        html = VALID.replace('picker.addEventListener("cancel", () => {\n    picker.value = "";',
+                             'picker.addEventListener("cancel", () => {\n    picker.value = "";\n    picker.value = "";')
+        self.assertTrue(any("reset the picker exactly once" in error for error in module.check_html(html)))
+
+    def test_clear_must_not_reset_picker_twice(self):
+        html = VALID.replace('selected.splice(0, selected.length);\n    picker.value = "";',
+                             'selected.splice(0, selected.length);\n    picker.value = "";\n    picker.value = "";')
+        self.assertTrue(any("reset the picker exactly once" in error for error in module.check_html(html)))
+
+    def test_picker_lifecycle_requires_one_reset_per_terminal_outcome(self):
+        html = VALID.replace('picker.value = "";\n  });\n  editor.addEventListener("input"',
+                             '/* picker reset omitted */\n  });\n  editor.addEventListener("input"')
+        self.assertTrue(any("reset exactly once for empty, accepted, rejected, cancelled and cleared outcomes" in error
+                            for error in module.check_html(html)))
+
+
 if __name__ == "__main__":
     unittest.main()

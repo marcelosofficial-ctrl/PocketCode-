@@ -641,6 +641,32 @@ def check_html(html: str) -> list[str]:
             errors.append("Chooser cancellation must reset the picker before reporting the unchanged inventory")
         if any(token in cancel_code for token in ("selected.splice", "renderFiles()", "fileList.")):
             errors.append("Chooser cancellation must report only; it must not mutate inventory state")
+
+    # Picker lifecycle is a single event channel. Every terminal path resets the
+    # native chooser exactly once, and each outcome publishes one task-status update.
+    if len(re.findall(r'picker\.addEventListener\("change"', inline_script)) != 1:
+        errors.append("File-picker change lifecycle must have exactly one registered handler")
+    if len(re.findall(r'picker\.addEventListener\("cancel"', inline_script)) != 1:
+        errors.append("File-picker cancellation lifecycle must have exactly one registered handler")
+    if len(re.findall(r'\bpicker\.value\s*=', inline_script)) != 5:
+        errors.append("Picker lifecycle must reset exactly once for empty, accepted, rejected, cancelled and cleared outcomes")
+    if selection_handler:
+        change_resets = re.findall(r'\bpicker\.value\s*=', selection_code)
+        empty_reset = empty_block.count('picker.value = "";')
+        accepted_reset = selection_code.count('picker.value = "";') - empty_reset
+        accepted_status = selection_code.find('status.textContent = "Added "')
+        accepted_reset_at = selection_code.find('picker.value = "";', accepted_status)
+        if len(change_resets) != 2 or empty_reset != 1 or accepted_reset != 1:
+            errors.append("Change handler must reset once in each mutually exclusive empty and accepted path")
+        if accepted_status < 0 or accepted_reset_at < accepted_status:
+            errors.append("Accepted selection must publish its committed outcome before resetting the picker")
+    if reject_selection and reject_selection.group(1).count('picker.value = "";') != 1:
+        errors.append("Rejected selection must reset the picker exactly once")
+    if cancel_handler and cancel_handler.group(1).count('picker.value = "";') != 1:
+        errors.append("Cancelled selection must reset the picker exactly once")
+    if clear_match and clear_code.count('picker.value = "";') != 1:
+        errors.append("Clear must reset the picker exactly once")
+
     return errors
 
 
