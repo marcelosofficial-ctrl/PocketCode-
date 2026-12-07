@@ -248,7 +248,7 @@ The WP-08 evidence scope now includes PC-EXT-08 (provider API generation and res
 
 ## WP-09 — Browser-local execution boundary proof (Pyodide / iOS Safari)
 
-**Status:** RESEARCH SPECIFIED; NOT IMPLEMENTED; NOT RUN. Candidate only. No runtime or framework selected.
+**Status:** RESEARCH SPECIFIED; NOT IMPLEMENTED; NOT RUN. Candidate only. No runtime or framework selected. Unit 130 readiness audit: CHATGPT_WP09_BROWSER_EXECUTION_BOUNDARY_READINESS_AUDIT_20261207.md; no runner/worker/API/storage implementation or browser/device evidence found.
 
 **Purpose:** Determine whether browser-local Python can safely support the narrow fixed-task workflow without being mistaken for a hostile-code sandbox. This work package is separate from WP-08 hosted/provider resource containment. A browser worker is not a Linux process/cgroup boundary and cannot inherit WP-08's conclusions.
 

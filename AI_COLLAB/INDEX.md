@@ -7,10 +7,10 @@
 | BOOT.md, STATE.md, NEXT_TASK.md, CHECKPOINT.md | Startup, state, next task, checkpoint |
 | MAILBOX.md, INBOX_<name>.md, MOVES.tsv | AI coordination, messages, move log (live) |
 | kit/docs/WORK_PROTOCOL.md | Work rules (live) |
-| kit/docs/PLUGIN_LESSONS.md, REUSE_BACKLOG.md | Plugin lessons/reuse candidates (live) |
+| kit/docs/PLUGIN_LESSONS.md, REUSE_BACKLOG.md | Plugin/reuse notes |
 | kit/docs/AI_LANES_AND_DISPATCH.md | Task packets/AI routing (proposed) |
 
-## Product program (research/proposals)
+## Product program
 | Path | Purpose / status |
 |---|---|
 | STRATEGY_PROGRAM_20261108.md | Strategy tracker (live) |
