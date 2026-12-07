@@ -617,7 +617,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         new = '    status.textContent = "Added " + describeEntryCount(additions.length) + "; inventory now contains " + describeEntryCount(selected.length) + ". Re-selecting a file adds another entry to the metadata-only inventory; file contents were not read or uploaded.";\n    selected.splice(0, selected.length, ...candidates);\n    renderFiles();\n    status.textContent = "Added "'
         html = VALID.replace(old, new, 1)
         self.assertNotEqual(html, VALID)
-        self.assertTrue(any("follow the committed inventory update" in error or "no success may be published" in error for error in module.check_html(html)))
+        self.assertTrue(any("follow the committed inventory update" in error or "no success may be published" in error or "replace task status exactly once" in error for error in module.check_html(html)))
 
     def test_rejects_copy_status_used_for_selection_feedback(self):
         html = VALID.replace('status.textContent = "Added " + describeEntryCount(additions.length)', 'document.getElementById("copyStatus").textContent = "Added " + describeEntryCount(additions.length)')
