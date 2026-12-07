@@ -10,7 +10,7 @@
 
 The design backlog has a sound evidence hierarchy: pure tests prove deterministic logic, fakes prove scripted coordination, and actual provider/store/API/device boundaries are required for real guarantees. The D-06/D-07/D-08 invariants are mutually compatible at the specification level; no direct contradiction was found in the original cross-decision audit. However, the active branch still contains only in-memory models and a static mobile simulation. Several important identity and trust boundaries remain intentionally external to those models. They must stay BLOCKED/UNKNOWN rather than be promoted by model coverage.
 
-The October 29 review checklist's D-01..D-04 owner-open and D-05 blocked labels remain consistent with the owner decision register. The later OD-01..OD-13 decisions (2026-11-11) resolve policy defaults but explicitly do not authorize implementation or prove conformance. They are a distinct namespace from D-01..D-08 and D-INT-01..05. The December 4 interoperability register still marks D-INT-01..05 OPEN; T1–T7 remain blocked, T8 golden bytes remain uncaptured/blocked, and T9 provenance extension remains blocked. Do not merge these registers or infer owner choices.
+D-01..D-04 remain owner-open and D-05 remains blocked. OD-01..OD-13 (adopted 2026-11-11) are policy decisions, not implementation authorization or proof, and are distinct from D-01..D-08 and D-INT-01..05. The 2026-12-04 register leaves all D-INT decisions open; T1–T7 blocked, T8 golden bytes uncaptured/blocked, and T9 provenance extension blocked.
 
 ## Findings
 
@@ -71,13 +71,11 @@ EventJournal validates an AuthenticatedProducer value's fields, audience and aut
 
 ## Minimum sequence that avoids premature schema freeze
 
-1. Keep D-01..D-04 and D-INT-01..05 OPEN. Preserve CASE-04 as INCOMPLETE/timed_out. Do not freeze verdict, manifest, event identity, current-attempt or report-byte schemas.
-2. Finish source-pinned pure tests only for already-settled validation/immutability properties; mark tests whose expected semantics depend on open decisions BLOCKED.
-3. Use COORD-01..12 as a fake-coordinator test inventory, with ordered event logs, explicit tenant/job/attempt scope, zero dispatch on stale policy, one dispatch on ambiguous acknowledgement, and no redispatch on UNKNOWN. Do not describe fake tests as provider proof.
-4. Before durability claims, select/authorize a store and prove tenant-scoped uniqueness, atomic reservation/outbox, journal/receipt append, monotonic versions, restart/restore, concurrent writers, lost-ack repair and retention.
-5. Only after explicit provider/boundary approval, test token scope/retention, authoritative lookup/final absence, applied-policy binding, termination and resource/egress enforcement.
-6. Only after a real artifact store/API exists, test exact immutable bytes, current authorization, tenant non-disclosure, quarantine, object replacement/TOCTOU and bounded completed release. Keep client receipt acknowledgement separate.
-7. Device and canonical LOOP/CASE acceptance follow an actual PocketCode host and supported target build; the static preview is not execution proof.
+1. Keep D-01..D-04 and D-INT-01..05 OPEN; preserve CASE-04 as INCOMPLETE/timed_out. Do not freeze verdict, manifest, event identity, current-attempt or report-byte schemas.
+2. Complete pure tests only for settled validation/immutability properties; mark tests depending on open decisions BLOCKED.
+3. Use COORD-01..12 for fake call-order, identity, stale-policy and ambiguous-ack branches. Fake results are not provider proof.
+4. Before durability claims, prove tenant-scoped uniqueness, atomic reservation/outbox, journal/receipt append, monotonic versions, restart/restore, concurrency, lost-ack repair and retention at a selected store.
+5. After separate approval, test provider lookup/policy/termination; actual artifact-store/API release and tenant non-disclosure; then supported-device and canonical LOOP/CASE acceptance against a real PocketCode host.
 
 ## Evidence and disposition
 
