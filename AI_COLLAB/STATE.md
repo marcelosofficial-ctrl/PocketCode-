@@ -1,11 +1,11 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 131. Current facts only; use INDEX.md for source documents and older evidence.
+Updated: 2026-12-07 after Unit 132. Current facts only; use INDEX.md for source documents and older evidence.
 
 ## Product and hard constraints
-- Phone-first, provider-neutral AI workflow/control plane for iOS and Android. MVP: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report for any AI -> corrected rerun as a distinct attempt.
+- Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
 - $0 only (D-005/D-006). No paid API/provider/host/workload, Apple Developer Program, TestFlight or App Store.
-- No runtime, provider, database, transport, storage engine or new host selected. GitHub Pages is an owner-approved no-spend preview only.
+- No runtime/provider/database/transport/storage/new host selected. GitHub Pages is an owner-approved no-spend preview only.
 - Explicit user paste/import; no clipboard polling, overlays or automatic capture. Untrusted code needs disposable, externally constrained execution; stock Pyodide/WASM is trusted-light-task only.
 - Preserve CommandId, EffectId, DispatchAttemptId, ExecutionId, ObservationSequence, ResultReceiptId/revision and PublicationAttemptId. Unknown/degraded evidence never becomes PASS/FAIL by inference.
 - Preserve LOOP-01..14, CASE-01..16, all D-IDs and OD-01..13. PocketCode and RevDev remain separate. PR #2/#3/#4 owner-controlled and untouched. No secrets/private data in this public repo.
@@ -29,7 +29,7 @@ Updated: 2026-12-07 after Unit 131. Current facts only; use INDEX.md for source 
 ### 2026-12-07 WP-05/WP-06 audits
 - WP-05 Unit 126: journal/reducer/receipt controls are sequential and in-memory; caller-constructible producer identity is not authentication, tenant scope is absent, and durable report-history/restart/concurrent-version/cross-store publication proof is missing. D-04/D-08 OPEN; RH-01..14 NOT RUN.
 - WP-06 Unit 127: artifact/release predicates and grant CAS/fencing model are in-memory. Trusted tenant/auth, durable read-back/transaction, HTTP/stream controls and client receipt are unproven. D-03/D-07/D-INT-05 OPEN; AR-01..14 boundary proof NOT RUN.
-- WP-09 Units 130–131: static preview only; no runner/worker/API/persistence implementation. Unit 131 separates parent↔supervisor and supervisor↔worker channels; default Worker messages are untrusted. Port reachability, capability graph, state/sequence, crash/queue races and termination remain unproven. Pyodide 314.0.5 and 314.0.7 findings are separate version evidence. Stock Pyodide is not a hostile-code sandbox; no hard quotas/trusted deadline. BLOCKED / NOT IMPLEMENTED / NOT RUN.
+- WP-09 Units 130–132: static preview only; no runner/worker/API/persistence implementation. Unit 131 separates parent↔supervisor and supervisor↔worker channels; default Worker messages are untrusted. Unit 132 confirms submitted code/data remain untrusted, unrestricted arbitrary-code execution is an MVP non-goal, and the first executable profile remains owner-open (fixed task recommended for proof only). Port reachability, capability graph, state/sequence, crash/queue races and termination remain unproven. Pyodide 314.0.5/314.0.7 are separate version evidence; stock Pyodide is not a hostile-code sandbox. BLOCKED / NOT IMPLEMENTED / NOT RUN.
 - WP-08 Unit 129: resource-limit taxonomy, kill-domain/host log containment, async teardown, provider-generation inventory and orphan-recovery test design reconciled in CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md. RES-01..10/TDN-01..08 are design labels only; no host/provider observations or tests. PC-EXT-02/04/08/09 BLOCKED; $0/owner gate unchanged.
 - Audits: CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md; CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md. No tests, CI, storage, provider, host, workload or device actions were performed.
 - Grant model (VERIFIED in source at 45cb200, regression tests corrected at ed4d821): identical progress is a semantic no-op; changed progress advances aggregate and appends matching versioned event/outbox records at one in-memory commit point; consumer recomputes canonical event digest and validates source/event identity/version before accepting. Tests cover valid-digest identity collisions and malformed envelope rejection; CI status for these later changes must be pinned to exact SHA. Model is not durable/atomic across processes; producer authentication, relay leases/fences, stale acknowledgements and consumer inbox/restore remain adapter obligations.

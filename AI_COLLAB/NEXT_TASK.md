@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-07 after Unit 131. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-07 after Unit 132. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–131 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–129 audited WP-00 through WP-08. Unit 130 found only a static preview and unimplemented browser-boundary designs; stock Pyodide is not a hostile-code sandbox and has no hard quotas/deadline. Unit 131 reconciled two separate channels (parent↔supervisor; supervisor↔worker bootstrap), untrusted default Worker messages, private-capability reachability, protocol state/sequence gaps and narrow termination acknowledgements. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN. No runtime/origin/host/storage choice or browser/device action. Next Unit 132: refresh queue and do the first unfinished backlog item.
+Units 90–132 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–129 audited WP-00 through WP-08. Units 130–131 found only a static preview and unimplemented browser-boundary/protocol designs; stock Pyodide is not a hostile-code sandbox. Unit 132 reconciled product scope: all code/data remain untrusted; unrestricted arbitrary-code execution is a non-goal; first executable profile (fixed task, user-submitted convenience, or defer) remains owner-open. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN. No runtime/origin/host/storage choice or browser/device action. Next Unit 133: refresh queue and do the first unfinished backlog item.
 
 ## Slice 1/ — approved scope and behavior
 

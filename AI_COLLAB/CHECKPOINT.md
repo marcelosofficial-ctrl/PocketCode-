@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 131.
+Updated: 2026-12-07 after Unit 132.
 
 ## Current resume point
 
@@ -18,7 +18,8 @@ Updated: 2026-12-07 after Unit 131.
 - Unit 129 DONE: WP-08 source/readiness audit at CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md. RES-01..10 and TDN-01..08 remain proposed test design; PC-EXT-02/04/08/09 BLOCKED/NOT RUN. No provider/host/account/workload/test/CI activity.
 - Unit 130 DONE: WP-09 browser-local execution-boundary readiness audit at CHATGPT_WP09_BROWSER_EXECUTION_BOUNDARY_READINESS_AUDIT_20261207.md. Static preview only; no runner, worker, runtime loader, API or persistence implementation. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN.
 - Unit 131 DONE: WP-09 private MessagePort protocol consistency audit at CHATGPT_WP09_PRIVATE_MESSAGEPORT_PROTOCOL_CONSISTENCY_AUDIT_20261207.md. Reconciled two distinct channels, untrusted default Worker messages, private capability reachability, 314.0.5/314.0.7 version boundaries, state/sequence gaps and narrow termination acknowledgements. Source-only; no implementation or browser/device tests. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN.
-- Next Unit 132: refresh queue and perform the first unfinished backlog item.
+- Unit 132 DONE: WP-09 execution trust-model scope reconciliation at CHATGPT_WP09_EXECUTION_TRUST_MODEL_SCOPE_AUDIT_20261207.md. Separated untrusted-data handling, fixed/allowlisted task proof, user-submitted convenience and arbitrary hostile-code containment. Product spec excludes unrestricted arbitrary-code execution, but first executable profile remains owner-open. Conservative Profile A recommendation only; no owner decision, implementation or tests. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN.
+- Next Unit 133: refresh queue and perform the first unfinished backlog item.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
