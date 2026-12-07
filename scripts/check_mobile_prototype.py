@@ -431,6 +431,20 @@ def check_html(html: str) -> list[str]:
         errors.append("Rejected file batches must reset the picker before reporting the unchanged inventory")
     elif any(token in rejection.group(1) for token in ("selected.splice", "renderFiles()", "fileList.")):
         errors.append("Rejected file batches must report only; they must not mutate or rerender inventory state")
+    if rejection:
+        reject_code = rejection.group(1)
+        exact_rejection_feedback = re.search(
+            r'status\.textContent\s*=\s*message\s*\+\s*" No entries from this selection were added; inventory remains at "\s*'
+            r'\+\s*describeEntryCount\(selected\.length\)\s*\+\s*"\.";',
+            reject_code,
+        )
+        if not exact_rejection_feedback:
+            errors.append("Rejected-batch feedback must replace prior status with zero additions and the exact committed inventory count")
+        if len(re.findall(r'\bstatus\.textContent\s*(?:\+=|=)', reject_code)) != 1:
+            errors.append("Each rejected batch must publish exactly one replacement status, never append stale feedback")
+        if re.search(r'\b(?:incoming|additions|candidates)\b', reject_code):
+            errors.append("Rejected-batch feedback must not derive its count or claims from rejected candidate entries")
+
     if inline_script.count('rejectSelection("Selection rejected:') != 4:
         errors.append("Every file-selection rejection path must use the atomic rejection helper")
     if "const additions = incoming;" not in selection_code or "const candidates = [...selected, ...additions];" not in selection_code or "selected.splice(0, selected.length, ...candidates);" not in selection_code:

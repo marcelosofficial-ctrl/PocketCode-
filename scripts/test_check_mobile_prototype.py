@@ -239,9 +239,58 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("unread/unuploaded boundary" in error for error in module.check_html(html)))
 
     def test_rejected_batch_status_says_no_incoming_entries_were_added(self):
-        html = VALID.replace("No entries from this selection were added; existing inventory is unchanged.", "Existing inventory is unchanged.")
+        html = VALID.replace(
+            "No entries from this selection were added; inventory remains at ",
+            "Selection rejected; inventory remains at ",
+        )
         self.assertNotEqual(html, VALID)
-        self.assertTrue(any("report zero additions" in error for error in module.check_html(html)))
+        self.assertTrue(any("Rejected file batches must report zero additions" in error for error in module.check_html(html)))
+
+    def test_rejected_batch_feedback_uses_exact_committed_count(self):
+        html = VALID.replace(
+            'describeEntryCount(selected.length) + ".";',
+            'describeEntryCount(0) + ".";',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exact committed inventory count" in error for error in module.check_html(html)))
+
+    def test_rejected_batch_feedback_never_uses_candidate_count(self):
+        html = VALID.replace(
+            'describeEntryCount(selected.length) + ".";',
+            'describeEntryCount(candidates.length) + ".";',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exact committed inventory count" in error for error in module.check_html(html)))
+
+    def test_repeated_rejections_replace_instead_of_accumulating_status(self):
+        html = VALID.replace(
+            'status.textContent = message + " No entries from this selection were added;',
+            'status.textContent += message + " No entries from this selection were added;',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exactly one replacement status" in error for error in module.check_html(html)))
+
+    def test_rejection_helper_cannot_emit_a_second_status_update(self):
+        html = VALID.replace(
+            'status.textContent = message + " No entries from this selection were added;',
+            'status.textContent = message + " No entries from this selection were added;\\n    status.textContent = "Rejected."; ',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exactly one replacement status" in error for error in module.check_html(html)))
+
+    def test_every_rejection_path_must_use_the_atomic_helper(self):
+        html = VALID.replace(
+            'rejectSelection("Selection rejected: the combined inventory may contain no more than 5 entries.");',
+            'status.textContent = "Selection rejected: the combined inventory may contain no more than 5 entries."; ',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("atomic rejection helper" in error for error in module.check_html(html)))
+
 
     def test_requires_clipboard_fallback_feedback(self):
         html = VALID.replace('Clipboard unavailable. The sample text is selected for manual copying.', 'Clipboard failed.')
