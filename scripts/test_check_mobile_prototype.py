@@ -1169,5 +1169,75 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("five chooser outcomes" in error or "distinguish an already-empty no-op" in error
                             for error in module.check_html(html)))
 
+    def test_task_status_must_use_status_role(self):
+        html = VALID.replace(
+            'id="status" role="status" aria-live="polite" aria-atomic="true"',
+            'id="status" role="alert" aria-live="polite" aria-atomic="true"',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("explicitly polite, atomic status region" in error
+                            for error in module.check_html(html)))
+
+    def test_task_status_must_be_polite_not_assertive(self):
+        html = VALID.replace(
+            'id="status" role="status" aria-live="polite" aria-atomic="true"',
+            'id="status" role="status" aria-live="assertive" aria-atomic="true"',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("explicitly polite, atomic status region" in error
+                            for error in module.check_html(html)))
+
+    def test_task_status_must_remain_atomic(self):
+        html = VALID.replace(
+            'id="status" role="status" aria-live="polite" aria-atomic="true"',
+            'id="status" role="status" aria-live="polite" aria-atomic="false"',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("explicitly polite, atomic status region" in error
+                            for error in module.check_html(html)))
+
+    def test_task_status_must_not_be_hidden_from_accessibility_tree(self):
+        html = VALID.replace(
+            'id="status" role="status" aria-live="polite" aria-atomic="true"',
+            'id="status" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true"',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("remain exposed and available" in error
+                            for error in module.check_html(html)))
+
+    def test_task_status_must_have_truthful_initial_content(self):
+        html = VALID.replace(
+            'Your draft has not been submitted.',
+            'No task activity.',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("truthful initial message" in error
+                            for error in module.check_html(html)))
+
+    def test_clear_must_return_focus_to_picker_once(self):
+        html = VALID.replace(
+            '    picker.focus();\n    if (!inventoryWasEmpty) renderFiles();',
+            '    if (!inventoryWasEmpty) renderFiles();',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("return focus to the enabled picker once" in error
+                            for error in module.check_html(html)))
+
+    def test_clear_must_restore_picker_focus_before_render_and_announcement(self):
+        html = VALID.replace(
+            '    picker.focus();\n    if (!inventoryWasEmpty) renderFiles();',
+            '    if (!inventoryWasEmpty) renderFiles();\n    picker.focus();',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("return focus to the enabled picker once" in error
+                            for error in module.check_html(html)))
+
 if __name__ == "__main__":
     unittest.main()
