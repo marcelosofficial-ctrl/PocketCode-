@@ -1,8 +1,8 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 151. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-07 after Unit 152. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–150)
+## Current gates (Units 133–152)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
 - G2: Units 134–150 source-pinned reviews; Units 137–150 identify verdict scalar/sequence, file-cap, release authorization/progress, grant lookup, outbox authorization, report_fields wrapper, journal require_fence, coordinator observation, transfer-progress, artifact write_complete, dispatch-token and cancellation-reason gaps. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
@@ -55,7 +55,7 @@ Updated: 2026-12-07 after Unit 151. Current facts; see INDEX.md for sources/hist
 - Existing Pyodios artifact remains preserved; read-only saved-exception probe is not authorized until explicitly approved. No new tests or device actions were run.
 
 ## 2026-12-07 G2 current status
-- Units 134–151 refreshed exact-head pure-helper coverage. Units 142–150 propose outbox authorization, report_fields wrapper, projection sequence, journal require_fence, coordinator observation, transfer-progress, artifact write_complete, dispatch-token cancellation-reason and release-transfer grant-ID validation coverage. U151 found three methods missing the non-empty-string guard used by start_release_transfer; M151-01 is owner-gated. No tests or CI run; implementation unauthorized. Issue #1 remains OPEN.
+- Units 134–152 refreshed exact-head pure-helper coverage. U151 found three release-transfer methods missing a grant-ID guard. U152 found FakeOutboxStore.get treats empty explicit attempt_id as active selection, which mark_terminal can mutate. M151-01/M152-01 are owner-gated proposals. No tests or CI run; implementation unauthorized. Issue #1 remains OPEN.
 
 ## Next priorities
 1. Issue #1 remains OPEN. Indexed evidence includes the owner-run packet, acceptance crosswalk, finite-suite matrix, host audit/gate map, owner decision packet and security evidence matrix. Pyodios has an owner-reported oracle-matching success artifact, but Editor showed PythonError; full run remains INCONCLUSIVE. Preserve it; do not rerun. Native app/build and actual PocketCode host remain unestablished. Security controls remain NOT RUN / UNKNOWN; candidate-specific scoring is BLOCKED until exact candidate/build and enforcement boundary are known.
