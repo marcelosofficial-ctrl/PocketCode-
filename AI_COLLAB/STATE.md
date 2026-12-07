@@ -2,8 +2,9 @@
 
 Updated: 2026-12-07 after Unit 134. Current facts; see INDEX.md for sources/history.
 
-## Current execution decision gate (Unit 133)
-- Profile A (fixed task), B (user-submitted convenience) or D (defer) remains owner-open. C hostile-code execution requires a separately approved external OS/VM boundary and WP-08 evidence. Packet: CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md. No profile selected or execution authorized; WP-08/WP-09 BLOCKED / NOT RUN.
+## Current gates (Units 133–134)
+- Execution profile A/B/D remains owner-open; C needs a separately approved external OS/VM boundary. Packet: CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
+- G2 current-head audit: CHATGPT_G2_CURRENT_HEAD_PURE_HELPER_READINESS_AUDIT_20261207.md. G2 implementation unauthorized / NOT STARTED; tests NOT RUN. D-01..D-04 and schema/expiry semantics remain open; WP-08/WP-09 BLOCKED / NOT RUN.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
