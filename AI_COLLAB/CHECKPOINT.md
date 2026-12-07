@@ -2,16 +2,13 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 114.
+Updated: 2026-12-07 after Unit 115.
 
 ## Current resume point
 
-- Unit 114 DONE. Next Unit 115: audit status-region semantics, focus transitions and announcement timing across the five picker outcomes; distinguish static source guarantees from browser/assistive-technology behavior.
-- Unit 108 adds single-listener and exactly-once picker-reset invariants across empty/accepted/rejected/cancelled/clear paths; accepted feedback must precede reset. Eight regressions; 202 main + 12 handoff = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source/test commit f9a430f.
-- Unit 109: Clear snapshots whether committed inventory is empty. Empty Clear reports “Inventory is already empty; no entries were cleared.” and skips inventory mutation/rerender; populated Clear retains mutation, picker reset/focus, render and zero-remaining announcement. Six mutation regressions; 208 main + 12 handoff = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML Clear handler changed. Commits efaec43d845f7af660049c021f4088ab82138de5 and 925e6c4464415d0e09548b1541cec835f33ef8e7; follow-up checker-scope fix 2c7d7b65d6bbf7c6e7bc54a0ab3ab3de57d76624 uses the previously extracted Clear-handler block for the new guards.
-- Unit 110: rejection helper now replaces the task-status value exactly once with the validation message, explicit “No entries from this selection were added” wording and the count from committed selected.length. Checker also rejects candidate-derived counts, appended/duplicate status writes and missing shared-helper routing. Five mutation regressions; one stale fixture repaired. Main suite 213 + handoff 12 = 225 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits ${full1} and ${full2}.
-- Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
-- Issue #1 remains OPEN with all seven acceptance criteria unchecked.
+- Unit 115 DONE. Next Unit 116: audit live-region isolation between chooser status and copy/sample actions.
+- Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
+- Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
 ## Unit 112 source/test evidence
 
@@ -26,16 +23,12 @@ Updated: 2026-12-07 after Unit 114.
 - Two mutation regressions: append instead of replace; misleading removal claim. Main suite 215 + handoff 12 = 227 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
 - Commit: `57dcf9effbebfd3faecec3f5f81e12caf3b72996`.
 
-## Recent source-only units
+## Units 91–107 source-only history
 
-- 91: accepted batch delta versus resulting inventory count; unchanged counts for empty/rejected/cancelled; clear reports zero.
-- 92: checker fidelity and exact per-entry File.size rendering.
-- 93: empty chooser change is a no-op; explicit repeated selections append without deduplication.
-- 94: picker reset ordering for accepted/rejected/empty/cancelled/clear.
-- 95: focus continuity; chooser outcomes do not steal focus; Clear focuses enabled picker before rerender disables Clear.
-- 96: one polite/atomic task-status region, separate copy status, no live inventory list; accepted feedback follows update/render.
-- 97: stable named semantic list; empty and populated children are list items; exact filename/size reading order; Clear state follows render.
-- 98: Clear disabled derives once from committed inventory only inside renderFiles. Accepted status reports batch delta plus resulting count; rejected/empty/cancelled report unchanged count from selected inventory; Clear rerenders before zero-count feedback. Six mutation regressions; 123 methods by static count only.
+- 91–94: truthful accepted delta/current counts, exact file-size rendering, empty-change no-op, duplicate reselection and picker lifecycle.
+- 95–100: keyboard focus continuity, polite task status separate from copy feedback, semantic named inventory list, derived Clear state, accessible labels/IDREFs and generic read-only sample handoff.
+- 101–103: stale asynchronous clipboard completion protection, fixed sample provenance, checker regex and alias/global mutation repairs.
+- 104–107: draft/counter isolation, metadata-only file-picker provenance, committed inventory as sole authority, renderer/count projections from committed state only. Full commits and regression details remain in Git history and earlier handoffs.
 
 ## Slice 1 approved boundary
 
@@ -83,3 +76,10 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - The five chooser outcomes sharing `status` are empty change, accepted change, rejection helper, cancellation and Clear. Checker requires exactly five `status.textContent =` assignments and rejects any `status.textContent +=` anywhere in the inline script. Existing outcome-specific guards continue to enforce each branch's own message/count and ordering; together these ensure every outcome replaces prior feedback rather than retaining stale text.
 - Three mutation regressions: cancellation append, Clear append and duplicate Clear status update. HTML unchanged. Main suite 223 + handoff 12 = 235 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Static handler review only; synchronous source order does not establish browser event ordering or assistive-technology announcement timing.
 - Checker/test commit: `0fdedd71bcb8ae3c18ae5cff4ba9a24b7d507084`. Next Unit 115: audit status-region semantics, focus transitions and announcement timing against the five picker outcomes without claiming browser/AT behavior.
+
+## Unit 115 — task-status semantics and focus restoration
+
+- Task feedback is required to be one exposed role=status region with explicit aria-live=polite, aria-atomic=true and truthful initial text (“Your draft has not been submitted.”). Checker rejects role changes, assertive announcements, non-atomic updates, hidden/aria-hidden/inert state and missing initial content.
+- Clear must reset the native picker, return focus to the enabled picker exactly once, render the resulting inventory when populated, then announce its outcome. Existing accepted/rejected/empty/cancelled ordering remains pinned by prior guards; change/rejection/cancel paths must not force focus/blur.
+- Seven mutation regressions cover role, politeness, atomicity, aria-hidden, initial content, missing focus restoration and focus restoration after render. Main test module 230 + handoff 12 = 242 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged; no browser or assistive-technology behavior is claimed.
+- Checker commit: f01acd48e99438e62e4596faa77fce9730a4f992; test commit: e34e9b0fe985f081bc96f2fbbfc258aed0cc1bc4. Next Unit 116: live-region isolation between chooser status and copy/sample actions.

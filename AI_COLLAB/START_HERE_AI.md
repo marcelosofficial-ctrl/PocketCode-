@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 114; next 115.
+Updated 2026-12-07; through Unit 115; next 116.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -49,4 +49,5 @@ Updated 2026-12-07; through Unit 114; next 115.
 112. [DONE] Empty picker change replaces status once, preserves inventory and skips render; two regressions; validation NOT RUN. Commit 9123bbe.
 113. [DONE] Accepted status requires one exact replacement after commit/render and before reset; three mutation regressions reject append, duplicate and pre-commit success. Main 220 + handoff 12 = 232 methods (static count only); validation NOT RUN; HTML unchanged. Commits 5b54d55, f1d2758.
 114. [DONE] Page-wide checker requires all five chooser outcomes to replace shared task status; three regressions reject cancellation/Clear appends and duplicate Clear feedback. Main 223 + handoff 12 = 235 methods (static count); validation NOT RUN; HTML unchanged. Commit 0fdedd7.
-115. [NEXT] Audit status-region semantics, focus transitions and announcement timing across five picker outcomes without claiming browser/AT behavior.
+115. [DONE] Task status must be one exposed polite/atomic role=status region with truthful initial text; Clear resets, restores picker focus once, renders, then announces. Seven mutation regressions; main 230 + handoff 12 = 242 methods (static count); validation NOT RUN; HTML unchanged. Commits f01acd4, e34e9b0.
+116. [NEXT] Audit live-region isolation and ensure copy/sample activity cannot contaminate or suppress chooser status.
