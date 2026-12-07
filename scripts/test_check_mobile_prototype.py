@@ -1344,7 +1344,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_keyboard_picker_activation_invalidates_pending_copy(self):
         html = VALID.replace(
-            'picker.addEventListener("keydown", event => {\\n    if (event.key === " " || event.key === "Enter" || event.key === "Spacebar") {\\n      focusArbitrationSequence += 1;\\n    }\\n  });',
+            'picker.addEventListener("keydown", event => {\n    if (event.key === " " || event.key === "Enter" || event.key === "Spacebar") {\n      focusArbitrationSequence += 1;\n    }\n  });',
             'picker.addEventListener("keydown", event => {});',
             1,
         )
