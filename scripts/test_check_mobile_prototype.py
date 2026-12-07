@@ -1402,5 +1402,29 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Clipboard fallback must ignore stale work before focusing/selecting" in error
                             for error in module.check_html(html)))
 
+    def test_pointerdown_invalidates_pending_copy_before_target_handlers(self):
+        old = 'document.addEventListener("pointerdown", () => {\n    focusArbitrationSequence += 1;\n  }, true);'
+        html = VALID.replace(old, 'document.addEventListener("pointerdown", () => {}, true);', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Pointer interaction must invalidate" in error for error in module.check_html(html)))
+
+    def test_duplicate_pointerdown_arbitration_listener_is_rejected(self):
+        marker = 'document.addEventListener("pointerdown", () => {\n    focusArbitrationSequence += 1;\n  }, true);'
+        html = VALID.replace(marker, marker + "\n  " + marker, 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exactly one document-level focus-arbitration listener" in error for error in module.check_html(html)))
+
+    def test_focusin_invalidates_pending_copy_for_keyboard_focus_changes(self):
+        old = 'document.addEventListener("focusin", () => {\n    focusArbitrationSequence += 1;\n  }, true);'
+        html = VALID.replace(old, 'document.addEventListener("focusin", () => {}, true);', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Keyboard/programmatic focus change must invalidate" in error for error in module.check_html(html)))
+
+    def test_duplicate_focusin_arbitration_listener_is_rejected(self):
+        marker = 'document.addEventListener("focusin", () => {\n    focusArbitrationSequence += 1;\n  }, true);'
+        html = VALID.replace(marker, marker + "\n  " + marker, 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("exactly one document-level focus-arbitration listener" in error for error in module.check_html(html)))
+
 if __name__ == "__main__":
     unittest.main()

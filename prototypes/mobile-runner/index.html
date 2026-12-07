@@ -118,6 +118,14 @@ Review this intake-only example. Suggest what evidence a real execution report s
     }
     clearButton.disabled = selected.length === 0;
   }
+  // Any pointer interaction supersedes pending clipboard fallback, including non-focusable targets.
+  document.addEventListener("pointerdown", () => {
+    focusArbitrationSequence += 1;
+  }, true);
+  // Keyboard focus changes also supersede pending work, including Tab navigation to the draft/report.
+  document.addEventListener("focusin", () => {
+    focusArbitrationSequence += 1;
+  }, true);
   // Keyboard activation invalidates before the native file input's default action.
   picker.addEventListener("keydown", event => {
     if (event.key === " " || event.key === "Enter" || event.key === "Spacebar") {
