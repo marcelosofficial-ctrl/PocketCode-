@@ -4,7 +4,7 @@
 | Path | Purpose / status |
 |---|---|
 | BOOT.md, STATE.md, NEXT_TASK.md, CHECKPOINT.md | Startup, state, next task, checkpoint |
-| MAILBOX.md, INBOX_<name>.md, MOVES.tsv | AI coordination, messages, move log (live) |
+| MAILBOX.md, INBOX_<name>.md, MOVES.tsv | AI coordination and move log (live) |
 | kit/docs/WORK_PROTOCOL.md | Work rules (live) |
 | kit/docs/PLUGIN_LESSONS.md, REUSE_BACKLOG.md | Plugin/reuse notes |
 | kit/docs/AI_LANES_AND_DISPATCH.md | Task packets/AI routing (proposed) |
@@ -22,7 +22,7 @@
 | IPHONE_ONLY_APP_STORE_ROADMAP_20261108.md | Phone-only build/signing/submission; paid steps deferred by D-006 |
 | WEBSITE_AUDIT_AND_POCO_PAGE_PLAN_20261108.md | Portfolio audit/page plan; proposed |
 | GOVERNANCE_AUDIT_20261108.md | Governance review; proposed |
-| COMPETITOR_FLOW_HAPPY_20261122.md; COMPETITOR_FLOW_VIBE_KANBAN_20261123.md; COMPETITOR_FLOW_CLOUDCLI_20261123.md; COMPETITOR_FLOW_CLINE_AIDER_20261123.md | Five-tool flow comparison/roll-up; no PocketCode claims (S) |
+| COMPETITOR_FLOW_HAPPY_20261122.md; COMPETITOR_FLOW_VIBE_KANBAN_20261123.md; COMPETITOR_FLOW_CLOUDCLI_20261123.md; COMPETITOR_FLOW_CLINE_AIDER_20261123.md | Five-tool comparison; no PocketCode claims (S) |
 
 ../AGENTS.md decision rights; ../ARCHITECTURE.md architecture; ../DECISIONS.md D-IDs; ../ROADMAP.md; ../PRODUCT_SPEC.md; ../SECURITY.md; ../PROJECT_STATUS.md (XL history); ../CLAUDE.md; ../GEMINI.md.
 
