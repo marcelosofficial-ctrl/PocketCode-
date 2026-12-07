@@ -2,11 +2,11 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 115.
+Updated: 2026-12-07 after Unit 116.
 
 ## Current resume point
 
-- Unit 115 DONE. Next Unit 116: audit live-region isolation between chooser status and copy/sample actions.
+- Unit 116 DONE. Next Unit 117: audit focus arbitration when asynchronous clipboard fallback overlaps chooser interactions; prevent stale fallback from stealing picker focus.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
@@ -16,12 +16,11 @@ Updated: 2026-12-07 after Unit 115.
 - Two mutation regressions: append instead of replace; add a second status write. Main suite 217 + handoff 12 = 229 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
 - Source/test commit `9123bbe4a9c584eefb1bd101afc7d81f200d69c0`.
 
-## Unit 111 source/test evidence
+## Units 111–115 source/test evidence
 
-- Cancellation is an event-level no-op for empty and populated inventories: reset the picker exactly once, replace the task-status message once, derive the count from committed `selected.length`, and do not mutate or rerender inventory.
-- Checker pins the exact replacement feedback and rejects append-style `status.textContent +=` or wording that implies additions/removals. Existing single-listener, reset-once, inventory-preservation and no-focus-redirect guards remain.
-- Two mutation regressions: append instead of replace; misleading removal claim. Main suite 215 + handoff 12 = 227 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
-- Commit: `57dcf9effbebfd3faecec3f5f81e12caf3b72996`.
+- 111–112: cancellation and empty-picker changes preserve inventory and replace exact-count status; no-op paths avoid mutation/rerender. Commits 57dcf9e, 9123bbe.
+- 113–114: accepted and all five chooser outcomes require one replacement status after commit/render ordering. Commits 5b54d55, f1d2758, 0fdedd7.
+- 115: exposed polite/atomic task status, truthful initial text and Clear focus/render/announce order; seven regressions. Commits f01acd4, e34e9b0. Static count 242; validation NOT RUN.
 
 ## Units 91–107 source-only history
 
@@ -83,3 +82,11 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Clear must reset the native picker, return focus to the enabled picker exactly once, render the resulting inventory when populated, then announce its outcome. Existing accepted/rejected/empty/cancelled ordering remains pinned by prior guards; change/rejection/cancel paths must not force focus/blur.
 - Seven mutation regressions cover role, politeness, atomicity, aria-hidden, initial content, missing focus restoration and focus restoration after render. Main test module 230 + handoff 12 = 242 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged; no browser or assistive-technology behavior is claimed.
 - Checker commit: f01acd48e99438e62e4596faa77fce9730a4f992; test commit: e34e9b0fe985f081bc96f2fbbfc258aed0cc1bc4. Next Unit 116: live-region isolation between chooser status and copy/sample actions.
+
+## Unit 116 — chooser/copy channel isolation
+
+- Copy/select handlers cannot reference/address task status (including direct DOM lookup) or read picker, inventory, Clear, renderer or draft state. Chooser/file scopes prohibit copy-status/sample/clipboard references; regressions now cover accepted-selection and Clear cross-channel writes.
+- Checker requires distinct single task-status and copy-status bindings and truthful initial copy fallback guidance. Existing four copy-status writes and five chooser writes remain scoped to their respective actions; sample action-sequence guards remain.
+- Seven regressions cover copy/select task-status access, accepted/Clear copy-status writes, chooser inventory reads and copy-status initial content.
+- Main 237 + handoff 12 = 249 methods by static count. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged; no runtime/announcement claim.
+- Checker: 03843ae02075b0be3e0667b41adb6c0e4aff0a25; tests: bdc2175f138e11c5821cbdc6ae9bda68c9dd815a. Next Unit 117: audit focus arbitration when asynchronous clipboard fallback overlaps chooser interactions.

@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 115; next 116.
+Updated 2026-12-07; through Unit 116; next 117.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -50,4 +50,5 @@ Updated 2026-12-07; through Unit 115; next 116.
 113. [DONE] Accepted status requires one exact replacement after commit/render and before reset; three mutation regressions reject append, duplicate and pre-commit success. Main 220 + handoff 12 = 232 methods (static count only); validation NOT RUN; HTML unchanged. Commits 5b54d55, f1d2758.
 114. [DONE] Page-wide checker requires all five chooser outcomes to replace shared task status; three regressions reject cancellation/Clear appends and duplicate Clear feedback. Main 223 + handoff 12 = 235 methods (static count); validation NOT RUN; HTML unchanged. Commit 0fdedd7.
 115. [DONE] Task status must be one exposed polite/atomic role=status region with truthful initial text; Clear resets, restores picker focus once, renders, then announces. Seven mutation regressions; main 230 + handoff 12 = 242 methods (static count); validation NOT RUN; HTML unchanged. Commits f01acd4, e34e9b0.
-116. [NEXT] Audit live-region isolation and ensure copy/sample activity cannot contaminate or suppress chooser status.
+116. [DONE] Checker isolates chooser task status from copy/select actions and copy-status from picker/clear actions; rejects direct task-status access and chooser-state reads in sample handlers; enforces distinct status bindings and truthful initial copy guidance. Seven regressions; 237+12=249 methods (static count); validation NOT RUN; HTML unchanged. Commits 03843ae, bdc2175.
+117. [NEXT] Audit focus arbitration when asynchronous clipboard fallback overlaps chooser interactions; ensure stale fallback cannot steal focus from the picker.
