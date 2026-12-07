@@ -55,7 +55,7 @@ Updated: 2026-12-07 after Unit 155. Current facts; see INDEX.md for sources/hist
 - Existing Pyodios artifact remains preserved; read-only saved-exception probe is not authorized until explicitly approved. No new tests or device actions were run.
 
 ## 2026-12-07 G2 current status
-- Units 134–155 refreshed exact-head helper coverage. U151–155 identified grant-ID, outbox-selector and malformed report/verdict/rebuild JSON-shape gaps. M151-01 through M155-01 remain owner-gated. No tests/CI run; implementation unauthorized. Issue #1 OPEN.
+- Units 134–156 refreshed exact-head helper coverage. U151–155 identified grant-ID, outbox-selector and malformed projection/rebuild JSON-shape gaps; U156 audited snapshot identity guards. M151-01 through M156-01 remain owner-gated. No tests/CI run; implementation unauthorized. Issue #1 OPEN.
 
 ## Next priorities
 1. Issue #1 remains OPEN. Indexed evidence includes the owner-run packet, acceptance crosswalk, finite-suite matrix, host audit/gate map, owner decision packet and security evidence matrix. Pyodios has an owner-reported oracle-matching success artifact, but Editor showed PythonError; full run remains INCONCLUSIVE. Preserve it; do not rerun. Native app/build and actual PocketCode host remain unestablished. Security controls remain NOT RUN / UNKNOWN; candidate-specific scoring is BLOCKED until exact candidate/build and enforcement boundary are known.

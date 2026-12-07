@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 155; next 156.
+Updated 2026-12-07; through Unit 156; next 157.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -49,4 +49,4 @@ Updated 2026-12-07; through Unit 155; next 156.
 127. [DONE] WP-06 D-03/D-07 AR-01..14 source audit; in-memory release only, no trusted tenant/auth, durable read-back or safe HTTP delivery. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. Audit: CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md.
 128. [DONE] WP-07 device/canonical readiness audit; LOOP/CASE mapped, no host/device acceptance. WP-07 BLOCKED. Audit: CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md.
 129. [DONE] WP-08 PC-EXT-02/04/08/09 source audit; RES/TDN designs only, no host/provider evidence. WP-08 BLOCKED. Audit: CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md.
-130–155. [DONE] WP-09/G2 exact-head audits; see INDEX. U153/U154 found malformed JSON-shape crashes in report/verdict projections; U155 found the same class in rebuild_effect. Proposals owner-gated; no edits or runs. WP-09 BLOCKED; G2 implementation unauthorized. Next U156.
+130–156. [DONE] WP-09/G2 exact-head audits; see INDEX. U153–155 found malformed JSON-shape projection/rebuild crashes; U156 audited receipt_snapshot identity validation. Proposals owner-gated; no edits or runs. WP-09 BLOCKED; G2 implementation unauthorized. Next U157.
