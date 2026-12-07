@@ -1,6 +1,6 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 141. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-07 after Unit 142. Current facts; see INDEX.md for sources/history.
 
 ## Current gates (Units 133–141)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
