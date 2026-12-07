@@ -118,6 +118,5 @@ ISSUE1_DINT04_RECEIPT_REPORT_COMPOSITION_AUDIT_20261205.md — Unit 53 manifest�
 ISSUE1_DINT04_REPORT_PUBLICATION_ACK_AUDIT_20261205.md — Unit 54 call-site trace; idempotency exists, payload identity/receiver acknowledgement absent (S).
 ISSUE1_DINT04_CONTRACT_DECISION_REGISTER_CROSSCHECK_20261205.md — Unit 56 source-only cross-document audit; contract wording clarified, owner decisions and T7/T8 gates unchanged (S).
 
-CHATGPT_G2_M135_MATRIX_EXACT_CASE_REVIEW_20261207.md — refined cases; U137–143: verdict, file cap, release/grant, outbox and report_fields audits (S).
-CHATGPT_G2_VERDICT_PROJECTION_SEQUENCE_AUDIT_20261207.md — U144 project_verdict sequence guard (M144-01 NOT RUN).
-CHATGPT_G2_EVENT_JOURNAL_REQUIRE_FENCE_TYPE_AUDIT_20261207.md — U145 literal-bool require_fence guard (M145-01 NOT RUN).
+CHATGPT_G2_M135_MATRIX_EXACT_CASE_REVIEW_20261207.md — refined test matrix; Units 137–143 helper audits (S).
+CHATGPT_G2_VERDICT_PROJECTION_SEQUENCE_AUDIT_20261207.md — U144 sequence; CHATGPT_G2_EVENT_JOURNAL_REQUIRE_FENCE_TYPE_AUDIT_20261207.md — U145 require_fence bool; CHATGPT_G2_COORDINATOR_REPORT_OBSERVATION_STATE_AUDIT_20261207.md — U146 collection/cleanup guards (M146-01 NOT RUN).

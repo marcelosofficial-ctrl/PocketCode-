@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 145.
+Updated: 2026-12-07 after Unit 146.
 
 ## Current resume point
 
@@ -38,3 +38,5 @@ Updated: 2026-12-07 after Unit 145.
 
 ## Units 112–120 historical detail
 Unit-specific notes remain in prior Git history. These units were static-source work only; no browser, keyboard, screen-reader, device or CI validation was claimed.
+
+- Unit 146 DONE: exact-head FakeCoordinator collection/cleanup observation state audit. Source/test pins `6d1b82b9` / `bbfb8461`. M146-01 proposes unknown hashable state rejection and no-journal-mutation tests plus positive controls for all currently enumerated states. Non-string/unhashable semantics excluded. No source/test edits or tests run. Audit: `CHATGPT_G2_COORDINATOR_REPORT_OBSERVATION_STATE_AUDIT_20261207.md`. Next Unit 147: continue exact-head helper inventory.
