@@ -62,9 +62,9 @@ For each, show canonical wording, proposed default, counterexample, affected LOO
 
 ### WP-03 — Policy-at-dispatch barrier (D-05 / PBR-01..07 / PF-01..05)
 **Dependency:** selected execution boundary and explicit cost/account approval.  
-**State:** BLOCKED. WP-02 test inventory completed in Unit 123; no test execution or implementation authorization resulted.
+**State:** BLOCKED. WP-02 inventory completed (Unit 123); WP-03 source/evidence audit completed (Unit 124, CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md). No test execution or implementation authorization. Fake composition lacks required/applied policy revision binding; PBR/PF remain specification-only and COORD-06 is test design.
 
-- Define where policy revision is bound atomically or conditionally to start.
+- Define where policy revision is bound atomically or conditionally to start; current fake composition does not do this.
 - Define trusted evidence proving the applied policy for the specific attempt.
 - Include a stale-revision race test and assert zero dispatch when the barrier fails.
 - Separate request fingerprint evidence from applied-policy evidence.

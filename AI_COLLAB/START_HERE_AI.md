@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 123; next 124.
+Updated 2026-12-07; through Unit 124; next 125.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -42,4 +42,5 @@ Updated 2026-12-07; through Unit 123; next 124.
 120. [DONE] Document-capture pointerdown and focusin invalidation supersede pending clipboard fallback on any pointer interaction or focus change, not only picker actions. Four mutation regressions guard missing/duplicate listeners. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML changed.
 121. [DONE] WP-00 ChatGPT source-grounded implementation-readiness review: nine findings across tenant/event identity, applied policy, provider reconciliation, cross-store durability, authoritative time/high-waters, artifact release, report publication, retention and producer authentication. No tests/CI/integration run; no external reviewer responses or consensus claimed. Review: CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md.
 122. [DONE] WP-01 ChatGPT D-01..D-04 packet delta audit. All four remain OPEN; clarified CASE-04 timeout wording, D-03 case/output matrix gap, D-04 tenant/authentication/sequence boundary and distinct D-INT/OD namespaces. No owner decisions, schema freeze, tests or implementation. Audit: CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md.
-123. [DONE] WP-02 pure contract and reducer test inventory. Pinned existing manifest/report/projection/journal/receipt/dispatch/release model suites; separated independent validation candidates from D-01..D-04 BLOCKED expectations; identified schema-version, duplicate-name, expiry-boundary and authentication/durability gaps. No source/test edits or runs. Audit: CHATGPT_WP02_PURE_CONTRACT_REDUCER_TEST_INVENTORY_20261207.md. Next Unit 124: WP-03 policy-at-dispatch contract/evidence gap audit only; D-05 remains BLOCKED and no boundary/provider/cost selection.
+123. [DONE] WP-02 pure contract/reducer test inventory; source-pinned suites and validation gaps. No source/test edits or runs. Audit: CHATGPT_WP02_PURE_CONTRACT_REDUCER_TEST_INVENTORY_20261207.md.
+124. [DONE] WP-03 policy-at-dispatch audit. Fake coordinator/outbox/reconciliation do not bind authenticated required/applied policy revision to actual start; PBR/PF remain specification-only and COORD-06 is test design. D-05 remains BLOCKED; no boundary/provider/cost choice or tests. Audit: CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md. Next Unit 125: WP-04 D-06/DR-01..12 audit only; WP-04 remains BLOCKED.

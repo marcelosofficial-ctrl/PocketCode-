@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-07 after Unit 123. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-07 after Unit 124. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–123 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Unit 121 records WP-00; Unit 122 records the D-01..D-04 audit; Unit 123 records the source-pinned pure contract/reducer test inventory at CHATGPT_WP02_PURE_CONTRACT_REDUCER_TEST_INVENTORY_20261207.md. No tests ran; D-01..D-04 remain OPEN. Next Unit 124: WP-03 policy-at-dispatch contract/evidence gap audit only; D-05 remains BLOCKED pending selected boundary and explicit cost/account approval.
+Units 90–124 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Unit 121 records WP-00; 122 the D-01..D-04 audit; 123 the WP-02 test inventory; 124 the WP-03 audit at CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md. Fake dispatch composition lacks required/applied policy binding; PBR/PF are specification-only and D-05 remains BLOCKED. No tests ran. Next Unit 125: WP-04 D-06/DR-01..12 audit only; WP-04 remains BLOCKED.
 
 ## Slice 1 — approved scope and behavior
 

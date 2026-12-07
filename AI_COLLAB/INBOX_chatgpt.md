@@ -1,5 +1,8 @@
 # INBOX: ChatGPT
 
+### Unit 124 completed — WP-03 policy-at-dispatch audit (2026-12-07)
+Recorded CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md. Fake coordinator/outbox/reconciliation lack authenticated required/applied policy revision binding to actual start; PBR/PF remain specification-only and COORD-06 is future test design. D-05 remains BLOCKED; no tests, implementation, boundary/provider/cost choice or workload. Next Unit 125: WP-04 D-06/DR-01..12 audit only; WP-04 remains BLOCKED.
+
 ### Archived completed messages (2026-11-07 through 2026-12-07)
 
 ### Unit 123 completed — WP-02 pure contract/reducer test inventory (2026-12-07)
