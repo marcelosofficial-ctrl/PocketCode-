@@ -71,3 +71,9 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Each helper/handler is constrained to one reset. Accepted selection must announce its committed result before resetting; existing empty/rejection/cancel/Clear ordering and inventory preservation remain intact.
 - Eight mutation regressions cover duplicate listeners, duplicate/missing resets and accepted reset/announcement reordering. Main suite 202 + handoff 12 = 214 methods by static count only.
 - Commits: f9a430fbb115ce964552785285bee4bfe6210ef8 and 897f0ab1c034f1faa2b7c2f7a144104d2e9cf2af. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
+
+## Unit 113 — accepted status publication
+
+- Accepted picker status is pinned to one exact replacement expression; checker requires it after committed selected-array replacement and render, and before picker reset. This prevents success feedback from describing uncommitted candidates and prevents appending stale prior feedback.
+- Three mutation regressions: append-style accepted status, duplicate accepted status, and success status inserted before inventory commit. HTML unchanged. Main test module 220 + handoff 12 = 232 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN.
+- Source/test commit: `5b54d559033111bbebe125dde101bb215e67f772`. Next Unit 114: cross-handler stale-announcement ordering and replacement semantics across accepted/rejected/cancelled/empty outcomes.

@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 112; next 113.
+Updated 2026-12-07; through Unit 113; next 114.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -54,8 +54,9 @@ Updated 2026-12-07; through Unit 112; next 113.
 106. [DONE] Inventory state authority: only validated explicit picker selection may append the candidate snapshot and Clear may empty the page-session array; renderer/rejection/cancel are read-only. Checker rejects other mutator calls, indexed/length writes, reassignment, retained aliases and external escapes (global state, Object/Reflect mutation, unknown function arguments/returns). Fifteen mutation regressions added; main suite 185 + 12 handoff = 197 by static count only. Checker/tests/browser/device/CI NOT RUN; HTML unchanged. Commits 28bcf62 and 5fabd60.
 107. [DONE] Status/inventory projection provenance: renderer may project only committed selected entries; count sources are restricted to selected.length for current inventory and additions.length for accepted batch delta. Rejection/cancel preserve and report committed count; accepted feedback follows commit/render; Clear feedback follows empty render. Nine mutation regressions added (194 main + 12 handoff = 206 methods by static count only). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits recorded in CHECKPOINT.md.
 108. [DONE] Cross-handler picker lifecycle: exactly one change/cancel listener; one reset per empty, accepted, rejected, cancelled and cleared outcome; accepted feedback precedes reset; 8 mutation regressions added. Main 202 + handoff 12 = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits f9a430f and 897f0ab.
-109. [DONE] Empty Clear is an honest no-op; populated Clear retains zero-remaining result. Empty changes preserve count. Six regressions; 220 static methods. Validation NOT RUN; HTML changed. Commits efaec43, 925e6c4, 2c7d7b6.
-110. [DONE] Rejection feedback replaces status once, states zero additions and uses committed selected.length; all four paths share the helper. Five regressions; 225 static methods. Validation NOT RUN; HTML unchanged. Commits 261c43e, 9a6d240.
-111. [DONE] Cancellation preserves inventory/focus, resets once and replaces exact-count status. Two regressions; 227 static methods. Validation NOT RUN. Commit 57dcf9e.
-112. [DONE] Empty picker changes replace shared status exactly once; preserve inventory, skip render and reset once. Two mutation regressions reject append/duplicate status writes. Main 217 + handoff 12 = 229 static methods. Validation NOT RUN; HTML unchanged. Commit 9123bbe.
-113. [NEXT] Audit picker outcome status ordering and stale-feedback risks across accepted/rejected/cancelled/empty paths.
+109. [DONE] Empty Clear is a no-op; populated Clear empties and reports zero. Six regressions; validation NOT RUN. Commits efaec43, 925e6c4, 2c7d7b6.
+110. [DONE] Rejection reports zero additions and committed count via one replacement; all validation failures share helper. Five regressions; validation NOT RUN. Commits 261c43e, 9a6d240.
+111. [DONE] Cancellation preserves inventory/focus and replaces exact-count status; two regressions; validation NOT RUN. Commit 57dcf9e.
+112. [DONE] Empty picker change replaces status once, preserves inventory and skips render; two regressions; validation NOT RUN. Commit 9123bbe.
+113. [DONE] Accepted status requires one exact replacement after commit/render and before reset; three mutation regressions reject append, duplicate and pre-commit success. Main 220 + handoff 12 = 232 methods (static count only); validation NOT RUN; HTML unchanged. Commit 5b54d55.
+114. [NEXT] Audit cross-handler stale-announcement ordering across accepted/rejected/cancelled/empty outcomes.
