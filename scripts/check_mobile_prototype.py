@@ -448,17 +448,17 @@ def check_html(html: str) -> list[str]:
     clear_empty_guard = re.search(
         r'const inventoryWasEmpty = selected\.length === 0;\s*'
         r'if \(!inventoryWasEmpty\) \{\s*selected\.splice\(0, selected\.length\);\s*\}',
-        clear_code,
+        clear_block,
     )
     if not clear_empty_guard:
         errors.append("Clear must mutate committed inventory only when it was non-empty before the action")
-    if not re.search(r'if \(!inventoryWasEmpty\) renderFiles\(\);', clear_code):
+    if not re.search(r'if \(!inventoryWasEmpty\) renderFiles\(\);', clear_block):
         errors.append("A no-op Clear must not rerender or imply an inventory transition")
     if not re.search(
         r'status\.textContent = inventoryWasEmpty\s*'
         r'\? "Inventory is already empty; no entries were cleared\."\s*'
         r': "Selected-file inventory cleared; 0 entries remain\.";?',
-        clear_code,
+        clear_block,
     ):
         errors.append("Clear feedback must distinguish an already-empty no-op from clearing a populated inventory")
 
