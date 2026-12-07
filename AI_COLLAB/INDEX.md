@@ -79,7 +79,7 @@ ISSUE1_MOBILE_UI_PROCEED_NO_PROCEED_SYNTHESIS_20261204.md — defer broad UI; pr
 ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — $0 finite Pyodide/WASM vs native CPython run packet; prepared, not authorization/evidence (S).
 ISSUE1_FINITE_ERROR_FIXTURE_EXTENSION_20261204.md — separate deterministic finite syntax-error and runtime-exception fixture definitions; desk spec only, NOT RUN and not authorization (S).
 ISSUE1_INTEGRATED_FINITE_SUITE_MATRIX_20261204.md — finite four-case suite, separate workspaces and evidence ledger; desk-only, NOT RUN (S).
-FIRST_RUN_BACKEND_COMPARISON_20261203.md — bounded desk comparison of browser-local Pyodide/WASM and native embedded CPython against the same frozen task; NOT a hands-on backend pass (S).
+FIRST_RUN_BACKEND_COMPARISON_20261203.md — desk comparison of Pyodide/WASM and native CPython; not hands-on (S).
 
 CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md — A/B/D packet; C future capability.
 
@@ -119,4 +119,5 @@ ISSUE1_DINT04_REPORT_PUBLICATION_ACK_AUDIT_20261205.md — Unit 54 call-site tra
 ISSUE1_DINT04_CONTRACT_DECISION_REGISTER_CROSSCHECK_20261205.md — Unit 56 source-only cross-document audit; contract wording clarified, owner decisions and T7/T8 gates unchanged (S).
 
 CHATGPT_G2_M135_MATRIX_EXACT_CASE_REVIEW_20261207.md — exact-branch fixture review (S).
-CHATGPT_G2_DIRECT_VERDICT_HELPER_SCALAR_AUDIT_20261207.md — Unit 137 direct public-helper gap; proposed cases only (S).
+CHATGPT_G2_DIRECT_VERDICT_HELPER_SCALAR_AUDIT_20261207.md — Unit 137 verdict-helper cases (S).
+CHATGPT_G2_REPORT_FILE_LIST_CAP_AUDIT_20261207.md — Unit 138 output-file cap boundary (S).

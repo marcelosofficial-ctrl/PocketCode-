@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 137.
+Updated: 2026-12-07 after Unit 138.
 
 ## Current resume point
 
@@ -23,7 +23,8 @@ Updated: 2026-12-07 after Unit 137.
 - Unit 134 DONE: refreshed G2 pure contract/helper source and test pins at current HEAD; audit: CHATGPT_G2_CURRENT_HEAD_PURE_HELPER_READINESS_AUDIT_20261207.md. Candidate scalar/manifest/report gaps separated from D-01..D-04, schema-version, expiry and external-boundary blockers. No implementation authorization, source/test edits or test runs.
 - Unit 135 DONE: prepared CHATGPT_G2_PURE_HELPER_TEST_DELTA_MATRIX_20261207.md from current-head source/test pins. Four bounded rows cover projection scalar boundaries, dispatch literal booleans, report file-size scalar behavior and journal/receipt deduplication. Strict report flags, finite durations, manifest schema/canonicalization and expiry remain OPEN; D-01..D-04-dependent assertions remain BLOCKED. No source/test edits or test runs; G2 implementation remains unauthorized.
 - Unit 136 DONE: exact-branch review at CHATGPT_G2_M135_MATRIX_EXACT_CASE_REVIEW_20261207.md. Removed duplicate whitespace expected-attempt, bool exit-code and dispatch false-value cases; pinned expected reasons and fixture reuse. No source/test edits or tests run.
-- Unit 137 DONE: CHATGPT_G2_DIRECT_VERDICT_HELPER_SCALAR_AUDIT_20261207.md identifies three direct classify_verdict cases missing from VerdictTests: float/string exit values with succeeded status and non-string status with zero exit. Exact source/test pins verified; no edits or tests. Next Unit 138: continue exact-head helper inventory.
+- Unit 137 DONE: CHATGPT_G2_DIRECT_VERDICT_HELPER_SCALAR_AUDIT_20261207.md identifies three direct classify_verdict scalar cases. No edits/tests.
+- Unit 138 DONE: CHATGPT_G2_REPORT_FILE_LIST_CAP_AUDIT_20261207.md identifies missing direct MAX_FILES=50 boundary coverage and the 51st-entry marker. Exact pins verified; no edits/tests. Next Unit 139: continue exact-head helper inventory.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
