@@ -414,6 +414,9 @@ def check_html(html: str) -> list[str]:
         errors.append("Only the task-status and separate copy-status regions may be live announcement channels")
     if len(re.findall(r'\bstatus\.textContent\s*(?:\+=|=)', inline_script)) != 5:
         errors.append("All five chooser outcomes must announce once through the single task-status channel")
+    if (len(re.findall(r'\bstatus\.textContent\s*=', inline_script)) != 5
+            or re.search(r'\bstatus\.textContent\s*\+=', inline_script)):
+        errors.append("Every task-status update across all chooser outcomes must replace prior feedback; appending can preserve stale announcements")
     if len(re.findall(r'\bstatus\.textContent\s*(?:\+=|=)', selection_code)) != 2 or "copyStatus" in selection_code:
         errors.append("Accepted and empty selection feedback must use the task-status channel exactly once per outcome")
     if reject_selection and len(re.findall(r'\bstatus\.textContent\s*(?:\+=|=)', reject_selection.group(1))) != 1:

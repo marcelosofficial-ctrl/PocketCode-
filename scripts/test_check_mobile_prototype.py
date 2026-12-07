@@ -1144,5 +1144,30 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
                             for error in module.check_html(html)))
 
 
+    def test_cancellation_status_must_replace_feedback_from_prior_outcomes(self):
+        html = VALID.replace(
+            'status.textContent = "File selection cancelled; inventory remains at "',
+            'status.textContent += "File selection cancelled; inventory remains at "',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("replace prior feedback" in error for error in module.check_html(html)))
+
+    def test_clear_status_must_replace_feedback_from_prior_outcomes(self):
+        html = VALID.replace(
+            'status.textContent = inventoryWasEmpty',
+            'status.textContent += inventoryWasEmpty',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("replace prior feedback" in error for error in module.check_html(html)))
+
+    def test_clear_outcome_must_publish_only_one_task_status_update(self):
+        marker = ': "Selected-file inventory cleared; 0 entries remain.";'
+        html = VALID.replace(marker, marker + '\n    status.textContent = "Clear completed."; ', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("five chooser outcomes" in error or "distinguish an already-empty no-op" in error
+                            for error in module.check_html(html)))
+
 if __name__ == "__main__":
     unittest.main()
