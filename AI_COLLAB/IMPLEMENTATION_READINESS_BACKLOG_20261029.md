@@ -73,7 +73,7 @@ For each, show canonical wording, proposed default, counterexample, affected LOO
 
 ### WP-04 — Durable reservation and dispatch reconciliation (D-06 / DR-01..12)
 **Dependency:** WP-01 identity semantics, selected store, selected provider semantics, WP-03 policy barrier.  
-**State:** BLOCKED.
+**State:** BLOCKED. Unit 125 source audit recorded in CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md. Fake outbox/pure helper cover sequential model branches only; no tenant-scoped durable reservation, cross-process fencing, process restart, provider lookup/idempotency or tombstone proof. D-06 remains proposed/owner-review required. The 2026-11-20 timestamp-guard packet is stale against current source/tests; the active reconciliation branches reject missing/invalid observation times atomically.
 
 - Reserve tenant-scoped idempotency key atomically with versioned semantic fingerprint.
 - Persist dispatch intent before external start.

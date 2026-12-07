@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 124; next 125.
+Updated 2026-12-07; through Unit 125; next 126.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -43,4 +43,5 @@ Updated 2026-12-07; through Unit 124; next 125.
 121. [DONE] WP-00 ChatGPT source-grounded implementation-readiness review: nine findings across tenant/event identity, applied policy, provider reconciliation, cross-store durability, authoritative time/high-waters, artifact release, report publication, retention and producer authentication. No tests/CI/integration run; no external reviewer responses or consensus claimed. Review: CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md.
 122. [DONE] WP-01 ChatGPT D-01..D-04 packet delta audit. All four remain OPEN; clarified CASE-04 timeout wording, D-03 case/output matrix gap, D-04 tenant/authentication/sequence boundary and distinct D-INT/OD namespaces. No owner decisions, schema freeze, tests or implementation. Audit: CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md.
 123. [DONE] WP-02 pure contract/reducer test inventory; source-pinned suites and validation gaps. No source/test edits or runs. Audit: CHATGPT_WP02_PURE_CONTRACT_REDUCER_TEST_INVENTORY_20261207.md.
-124. [DONE] WP-03 policy-at-dispatch audit. Fake coordinator/outbox/reconciliation do not bind authenticated required/applied policy revision to actual start; PBR/PF remain specification-only and COORD-06 is test design. D-05 remains BLOCKED; no boundary/provider/cost choice or tests. Audit: CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md. Next Unit 125: WP-04 D-06/DR-01..12 audit only; WP-04 remains BLOCKED.
+124. [DONE] WP-03 policy-at-dispatch audit; fake dispatch has no required/applied revision binding; D-05 BLOCKED. Audit: CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md.
+125. [DONE] WP-04 D-06/DR-01..12 audit. Fake outbox and pure reconciliation helper cover model branches only; no tenant-scoped persistence, process restart/concurrency or provider proof. D-06 proposed/owner review required; WP-04 BLOCKED. Timestamp-gap packet is stale: active source/tests reject missing/invalid reconciliation times. Audit: CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md. Next Unit 126: WP-05 trusted evidence/report-history audit only; WP-05 BLOCKED.

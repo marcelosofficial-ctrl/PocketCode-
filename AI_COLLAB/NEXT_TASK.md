@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-07 after Unit 124. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-07 after Unit 125. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–124 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Unit 121 records WP-00; 122 the D-01..D-04 audit; 123 the WP-02 test inventory; 124 the WP-03 audit at CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md. Fake dispatch composition lacks required/applied policy binding; PBR/PF are specification-only and D-05 remains BLOCKED. No tests ran. Next Unit 125: WP-04 D-06/DR-01..12 audit only; WP-04 remains BLOCKED.
+Units 90–125 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–124 record WP-00 through WP-03 audits/inventory. Unit 125 records WP-04 at CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md: fake recovery branches only; durable tenant-scoped persistence, process restart/concurrency and provider guarantees absent. D-06 proposed/owner review required; WP-04 BLOCKED. Timestamp packet discrepancy reconciled against current source/tests. No tests ran. Next Unit 126: WP-05 trusted evidence/report-history audit only; WP-05 BLOCKED.
 
 ## Slice 1 — approved scope and behavior
 

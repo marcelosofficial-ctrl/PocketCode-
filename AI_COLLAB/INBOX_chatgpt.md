@@ -1,5 +1,8 @@
 # INBOX: ChatGPT
 
+### Unit 125 completed — WP-04 durable reservation/recovery audit (2026-12-07)
+Recorded CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md. DR-01..12 are not closed by the in-memory outbox/pure helper; tenant-scoped durable uniqueness, process concurrency/restart, provider semantics, terminal ingress binding and tombstones remain unproven. D-06 proposed/owner review required; WP-04 BLOCKED. Reconciled stale timestamp-guard packet against current source/tests: missing/invalid now is rejected atomically. No tests or external actions. Next Unit 126: WP-05 trusted evidence/report-history audit only; WP-05 BLOCKED.
+
 ### Unit 124 completed — WP-03 policy-at-dispatch audit (2026-12-07)
 Recorded CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md. Fake coordinator/outbox/reconciliation lack authenticated required/applied policy revision binding to actual start; PBR/PF remain specification-only and COORD-06 is future test design. D-05 remains BLOCKED; no tests, implementation, boundary/provider/cost choice or workload. Next Unit 125: WP-04 D-06/DR-01..12 audit only; WP-04 remains BLOCKED.
 

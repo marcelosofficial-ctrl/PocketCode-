@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 124.
+Updated: 2026-12-07 after Unit 125.
 
 ## Current resume point
 
@@ -11,7 +11,8 @@ Updated: 2026-12-07 after Unit 124.
 - Unit 122 DONE: WP-01 D-01..D-04 packet delta audit recorded in CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md. All four remain OPEN. D-01 preserves CASE-04 INCOMPLETE/timed_out; D-03 needs a case/output matrix; D-04 requires authenticated tenant/source scope and authoritative sequence definition. No owner choice/schema/tests/implementation.
 - Unit 123 DONE: WP-02 source-pinned pure contract/reducer test inventory recorded in CHATGPT_WP02_PURE_CONTRACT_REDUCER_TEST_INVENTORY_20261207.md. Existing manifest, report, projection, journal, receipt, dispatch and release-model suites catalogued. Independent validation candidates separated from D-01..D-04-dependent BLOCKED assertions. Gaps include schema-version binding, duplicate-name/path policy, exact expiry boundaries, and authentication/durability proof limits. No source/test edits or commands ran.
 - Unit 124 DONE: WP-03 audit at CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md. Fake coordinator/outbox/reconciliation lack required/applied policy revision binding; PBR/PF are specification-only, COORD-06 is test design, D-05 remains BLOCKED. No tests/CI/provider/device/workload ran.
-- Next Unit 125: WP-04 D-06/DR-01..12 evidence/readiness audit only; WP-04 remains BLOCKED on owner identity semantics, selected store/provider and WP-03.
+- Unit 125 DONE: WP-04 D-06/DR-01..12 audit at CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md. Fake outbox/pure helper cover sequential branches only; no tenant-scoped durable reservation, cross-process fencing, restart recovery, provider lookup/idempotency or tombstones. D-06 proposed/owner review required; WP-04 BLOCKED. Timestamp-guard packet is stale: active source/tests now reject missing/invalid reconciliation times. No tests/CI/provider/device/workload ran.
+- Next Unit 126: WP-05 D-04/D-08, COORD-04/05/11/12 and RH-01..14 trusted evidence/report-history audit only; WP-05 BLOCKED on identity decisions, authenticated producer boundary and selected store.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
