@@ -2,11 +2,11 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 112.
+Updated: 2026-12-07 after Unit 114.
 
 ## Current resume point
 
-- Unit 112 DONE. Next Unit 113: audit picker outcome status ordering and stale-feedback risks across accepted/rejected/cancelled/empty paths.
+- Unit 114 DONE. Next Unit 115: audit status-region semantics, focus transitions and announcement timing across the five picker outcomes; distinguish static source guarantees from browser/assistive-technology behavior.
 - Unit 108 adds single-listener and exactly-once picker-reset invariants across empty/accepted/rejected/cancelled/clear paths; accepted feedback must precede reset. Eight regressions; 202 main + 12 handoff = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source/test commit f9a430f.
 - Unit 109: Clear snapshots whether committed inventory is empty. Empty Clear reports “Inventory is already empty; no entries were cleared.” and skips inventory mutation/rerender; populated Clear retains mutation, picker reset/focus, render and zero-remaining announcement. Six mutation regressions; 208 main + 12 handoff = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML Clear handler changed. Commits efaec43d845f7af660049c021f4088ab82138de5 and 925e6c4464415d0e09548b1541cec835f33ef8e7; follow-up checker-scope fix 2c7d7b65d6bbf7c6e7bc54a0ab3ab3de57d76624 uses the previously extracted Clear-handler block for the new guards.
 - Unit 110: rejection helper now replaces the task-status value exactly once with the validation message, explicit “No entries from this selection were added” wording and the count from committed selected.length. Checker also rejects candidate-derived counts, appended/duplicate status writes and missing shared-helper routing. Five mutation regressions; one stale fixture repaired. Main suite 213 + handoff 12 = 225 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits ${full1} and ${full2}.
@@ -77,3 +77,9 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Accepted picker status is pinned to one exact replacement expression; checker requires it after committed selected-array replacement and render, and before picker reset. This prevents success feedback from describing uncommitted candidates and prevents appending stale prior feedback.
 - Three mutation regressions: append-style accepted status, duplicate accepted status, and success status inserted before inventory commit. HTML unchanged. Main test module 220 + handoff 12 = 232 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN.
 - Source/test commits: `5b54d559033111bbebe125dde101bb215e67f772` and `f1d2758e7c303ea599ad4e7ce4d2d3c7db8b6c0d` (aligned the pre-commit mutation test with the duplicate-write checker diagnostic). At the close of Unit 113, the next queued task was Unit 114: cross-handler stale-announcement ordering and replacement semantics across accepted/rejected/cancelled/empty outcomes.
+
+## Unit 114 — cross-handler task-status replacement
+
+- The five chooser outcomes sharing `status` are empty change, accepted change, rejection helper, cancellation and Clear. Checker requires exactly five `status.textContent =` assignments and rejects any `status.textContent +=` anywhere in the inline script. Existing outcome-specific guards continue to enforce each branch's own message/count and ordering; together these ensure every outcome replaces prior feedback rather than retaining stale text.
+- Three mutation regressions: cancellation append, Clear append and duplicate Clear status update. HTML unchanged. Main suite 223 + handoff 12 = 235 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Static handler review only; synchronous source order does not establish browser event ordering or assistive-technology announcement timing.
+- Checker/test commit: `0fdedd71bcb8ae3c18ae5cff4ba9a24b7d507084`. Next Unit 115: audit status-region semantics, focus transitions and announcement timing against the five picker outcomes without claiming browser/AT behavior.
