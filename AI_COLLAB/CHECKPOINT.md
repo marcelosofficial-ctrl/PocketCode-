@@ -6,7 +6,7 @@ Updated: 2026-12-07 after Unit 157.
 
 ## Current resume point
 
-- Units 140–141 DONE: release-progress scalar and grant-lookup identity audits; M140-01/M141-01 remain owner-gated. Exact pins and paths are indexed.
+- Units 140–141 DONE: release progress and grant lookup guard audits; owner-gated. See INDEX.
 
 - Unit 120 DONE: capture-phase pointerdown/focusin invalidate pending clipboard fallback on pointer and focus transitions; four mutation regressions. Validation NOT RUN.
 - Unit 121 DONE: ChatGPT WP-00 review pass recorded in CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. Nine findings; no code/tests/CI/integration run; no external reviewer responses or consensus claimed.
@@ -53,6 +53,7 @@ Unit-specific notes remain in prior Git history. These units were static-source 
 - Unit 154 DONE: verdict projection malformed JSON `kind`/`exit_kind` audit; M154-01 owner-gated. Audit `CHATGPT_G2_VERDICT_PROJECTION_MALFORMED_JSON_SHAPE_AUDIT_20261207.md`.
 - Unit 155 DONE: `FakeCoordinator.rebuild_effect` assumes decoded accepted event payloads are objects. JSON arrays/scalars can raise AttributeError; unhashable object `kind` values can raise TypeError. M155-01 proposes direct malformed-payload and valid/quarantine controls; handling policy owner-gated. No source/test edits or tests run. Audit `CHATGPT_G2_REBUILD_EFFECT_MALFORMED_PAYLOAD_AUDIT_20261207.md`. Next Unit 156.
 
-- Unit 156 DONE: `EventJournal.receipt_snapshot` requires nonblank string effect/attempt identities before snapshot construction. Existing tests cover snapshot values, immutability and scoped conflicts, but not malformed identity inputs directly. M156-01 proposes invalid identity vectors, exact ValueError and unchanged journal snapshot state. No source/test edits or runs. Audit `CHATGPT_G2_JOURNAL_RECEIPT_SNAPSHOT_IDENTITY_AUDIT_20261207.md`. Next Unit 158.
+- Unit 156 DONE: `EventJournal.receipt_snapshot` requires nonblank string effect/attempt identities before snapshot construction. Existing tests cover snapshot values, immutability and scoped conflicts, but not malformed identity inputs directly. M156-01 proposes invalid identity vectors, exact ValueError and unchanged journal snapshot state. No source/test edits or runs. Audit `CHATGPT_G2_JOURNAL_RECEIPT_SNAPSHOT_IDENTITY_AUDIT_20261207.md`. Next Unit 159.
 
-- Unit 157 DONE: `ResultReceiptStore.publish_report` supplied idempotency keys must be nonblank strings; `None` opts out; keys scope to receipt/destination and exact replay returns the original attempt. M157-01 proposes empty/non-string vectors and no-mutation controls; owner-gated. Pins: source `fb35c47e`, tests `5ddf77b5`. No edits or runs. Audit: `CHATGPT_G2_PUBLICATION_IDEMPOTENCY_KEY_AUDIT_20261207.md`. Next Unit 158.
+- Unit 157 DONE: `publish_report` supplied keys must be nonblank strings; `None` opts out; exact replay is scoped to receipt/destination. M157-01 owner-gated. Audit: `CHATGPT_G2_PUBLICATION_IDEMPOTENCY_KEY_AUDIT_20261207.md`.
+- Unit 158 DONE: `create_receipt` fingerprints live journal watermarks/conflicts. Same revision-key replay after journal advancement therefore conflicts; unchanged-snapshot replay is idempotent. M158-01 asks for contract tests/owner confirmation; no edits or runs. Audit: `CHATGPT_G2_RECEIPT_REPLAY_JOURNAL_DRIFT_AUDIT_20261207.md`. Next Unit 159.
