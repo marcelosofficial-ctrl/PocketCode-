@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 146.
+Updated: 2026-12-07 after Unit 147.
 
 ## Current resume point
 
@@ -32,7 +32,7 @@ Updated: 2026-12-07 after Unit 146.
 - Unit 142 DONE: CHATGPT_G2_OUTBOX_NEW_ATTEMPT_AUTHORIZATION_AUDIT_20261207.md. Exact-head review found a missing truthy-non-boolean rejection case for FakeOutboxStore.reserve's literal-True new-attempt guard; M142-01 includes state and sequence non-mutation controls. No source/test edits or tests run.
 - Unit 143 DONE: CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_20261207.md. Exact-head review found no direct focused tests for public report_fields; M143-01 proposes mapping-shape, source-privacy and ManifestRejected propagation coverage. No source/test edits or tests run.
 - Unit 144 DONE: CHATGPT_G2_VERDICT_PROJECTION_SEQUENCE_AUDIT_20261207.md. Exact pins: execution_projection.py f32237c8; test_execution_projection.py cbd756cc. M144-01 proposes invalid sequence coverage for lifecycle, exit and program-failure observations; retains existing lifecycle-bool test. No source/test edits or runs. 
-- Unit 145 DONE: CHATGPT_G2_EVENT_JOURNAL_REQUIRE_FENCE_TYPE_AUDIT_20261207.md. Exact pins: event_journal.py e64d18be; test_event_journal.py d30d95e2. M145-01 proposes non-boolean require_fence rejection, exact ValueError and no-mutation assertions; existing literal True/False paths retained. No source/test edits or runs. Next Unit 146: exact-head G2 public-helper inventory.
+- Unit 145 DONE: CHATGPT_G2_EVENT_JOURNAL_REQUIRE_FENCE_TYPE_AUDIT_20261207.md. Exact pins: event_journal.py e64d18be; test_event_journal.py d30d95e2. M145-01 proposes non-boolean require_fence rejection, exact ValueError and no-mutation assertions; existing literal True/False paths retained. No source/test edits or runs. Next Unit 147: exact-head G2 public-helper inventory.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
@@ -40,3 +40,5 @@ Updated: 2026-12-07 after Unit 146.
 Unit-specific notes remain in prior Git history. These units were static-source work only; no browser, keyboard, screen-reader, device or CI validation was claimed.
 
 - Unit 146 DONE: exact-head FakeCoordinator collection/cleanup observation state audit. Source/test pins `6d1b82b9` / `bbfb8461`. M146-01 proposes unknown hashable state rejection and no-journal-mutation tests plus positive controls for all currently enumerated states. Non-string/unhashable semantics excluded. No source/test edits or tests run. Audit: `CHATGPT_G2_COORDINATOR_REPORT_OBSERVATION_STATE_AUDIT_20261207.md`. Next Unit 147: continue exact-head helper inventory.
+
+- Unit 147 DONE: ResultReceiptStore.record_release_progress scalar audit. Source/test pins `fb35c47e` / `5ddf77b5`. M147-01 proposes bool/float/string/None/negative byte-count rejection with exact ReceiptConflict and unchanged release-grant/event snapshots; existing positive progress/replay/regression/overshoot controls retained. Distinct from Unit 140's ReleaseGrantContractModel helper. No source/test edits or tests run. Audit: `CHATGPT_G2_RELEASE_TRANSFER_PROGRESS_SCALAR_AUDIT_20261207.md`. Next Unit 148.
