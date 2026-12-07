@@ -43,12 +43,6 @@ Updated: 2026-12-07. Current facts only; use INDEX.md for source documents and o
 - Pages preview last successful run #17 / 39433670146 was static simulation from main SHA 90cc378df1f7c7f1b5f5535c322eddcfbfb9b26c, not app runtime. PocketCode and portfolio Pages share one github.io origin. No secrets, tokens, private source or authority there; live headers/scripts/device context UNKNOWN.
 - O-7: official Catrobat Pocket Code and POCO C++ naming/search collisions verified; Xiaomi POCO trademark scope UNKNOWN. No rename or PoCo publication pending direct clearance.
 
-## 2026-12-03 CI log mirror closure
-- **VERIFIED:** Issue #5 (CI log mirror, exact-head lane) closed as completed after inspecting the branch workflow, four historical bot-generated failure mirror comments, and exact-head Actions run #82 / 47030621343.
-- **VERIFIED:** Run #82 checked out triggering SHA 018be711580cbdaafd7d340a8b020fa86288014e and asserted it equaled GITHUB_SHA; Python 3.12.16; full scripts suite 284/284; both `unittest` and `unittest-head` succeeded. The mirror step was correctly skipped because the suite passed.
-- The branch HEAD at verification was 9e181394e703778d7a01a7458966d97ca6183eda, eight commits after the tested SHA. Compare confirmed those eight commits touched only AI_COLLAB documentation; the workflow file was unchanged. Do not describe the later docs-only HEAD as having its own CI run.
-- The workflow failure path is exercised by the four historical issue comments (runs 44914272442, 46006585240, 46006763418 and 46006805176). Issue closure comment: 7398098705. No workflow edit was needed.
-
 ## 2026-12-04 Issue #1 owner decision preparation
 - **VERIFIED (source review):** `AI_COLLAB/ISSUE1_OWNER_DECISION_PACKET_20261204.md` compares Pyodios/Pyodide, native CPython, future PocketCode local WASM/PWA, remote disposable execution, remote PC and static simulation. It explicitly separates backend-candidate proof, PocketCode product-host proof and arbitrary-untrusted-code safety proof.
 - No winner or architecture selected. D-004 remains active; D-005 remains $0. The packet is preparation only, not authorization. Exact device/browser/app build, intended proof claim, already-installed $0 candidates and separately authorized finite actions remain owner decisions.
