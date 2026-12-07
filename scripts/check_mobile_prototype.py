@@ -412,6 +412,20 @@ def check_html(html: str) -> list[str]:
         live_region_ids.append(match.group(1) if match else "")
     if sorted(live_region_ids) != ["copyStatus", "status"]:
         errors.append("Only the task-status and separate copy-status regions may be live announcement channels")
+    task_status_tag = re.search(r'<div\b(?=[^>]*\bid=["\']status["\'])[^>]*>', html, re.I)
+    if (not task_status_tag
+            or not re.search(r'\brole=["\']status["\']', task_status_tag.group(0), re.I)
+            or not re.search(r'\baria-live=["\']polite["\']', task_status_tag.group(0), re.I)
+            or not re.search(r'\baria-atomic=["\']true["\']', task_status_tag.group(0), re.I)):
+        errors.append("Task feedback must be one explicitly polite, atomic status region")
+    elif (re.search(r'\b(?:hidden|inert)\b', task_status_tag.group(0), re.I)
+            or re.search(r'\baria-hidden=["\']true["\']', task_status_tag.group(0), re.I)
+            or re.search(r'\bstyle=["\'][^"\']*display\s*:\s*none', task_status_tag.group(0), re.I)):
+        errors.append("Task status region must remain exposed and available for announcements")
+    if not re.search(
+            r'<div\b(?=[^>]*\bid=["\']status["\'])[^>]*>\s*Your draft has not been submitted\.\s*</div>',
+            html, re.I):
+        errors.append("Task status region must have a truthful initial message before any chooser outcome occurs")
     if len(re.findall(r'\bstatus\.textContent\s*(?:\+=|=)', inline_script)) != 5:
         errors.append("All five chooser outcomes must announce once through the single task-status channel")
     if (len(re.findall(r'\bstatus\.textContent\s*=', inline_script)) != 5
@@ -477,6 +491,17 @@ def check_html(html: str) -> list[str]:
     clear_order = [clear_block.find('selected.splice(0, selected.length);'), clear_block.find('picker.value = "";'), clear_block.find("renderFiles();"), clear_block.find('status.textContent = "Selected-file inventory cleared; 0 entries remain.";')]
     if clear_start < 0 or any(position < 0 for position in clear_order) or clear_order != sorted(clear_order):
         errors.append("Clear-selection must empty inventory, reset picker, render empty state, then announce the clear")
+    clear_focus_order = [
+        clear_block.find('picker.value = "";'),
+        clear_block.find("picker.focus();"),
+        clear_block.find("renderFiles();"),
+        clear_block.find("status.textContent = inventoryWasEmpty"),
+    ]
+    if (clear_block.count("picker.focus();") != 1
+            or inline_script.count("picker.focus();") != 1
+            or any(position < 0 for position in clear_focus_order)
+            or clear_focus_order != sorted(clear_focus_order)):
+        errors.append("Clear must reset the chooser, return focus to the enabled picker once, render the new inventory, then announce the outcome")
     clear_empty_guard = re.search(
         r'const inventoryWasEmpty = selected\.length === 0;\s*'
         r'if \(!inventoryWasEmpty\) \{\s*selected\.splice\(0, selected\.length\);\s*\}',
