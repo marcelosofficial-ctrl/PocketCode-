@@ -58,5 +58,5 @@ Updated 2026-12-07; through Unit 113; next 114.
 110. [DONE] Rejection reports zero additions and committed count via one replacement; all validation failures share helper. Five regressions; validation NOT RUN. Commits 261c43e, 9a6d240.
 111. [DONE] Cancellation preserves inventory/focus and replaces exact-count status; two regressions; validation NOT RUN. Commit 57dcf9e.
 112. [DONE] Empty picker change replaces status once, preserves inventory and skips render; two regressions; validation NOT RUN. Commit 9123bbe.
-113. [DONE] Accepted status requires one exact replacement after commit/render and before reset; three mutation regressions reject append, duplicate and pre-commit success. Main 220 + handoff 12 = 232 methods (static count only); validation NOT RUN; HTML unchanged. Commit 5b54d55.
+113. [DONE] Accepted status requires one exact replacement after commit/render and before reset; three mutation regressions reject append, duplicate and pre-commit success. Main 220 + handoff 12 = 232 methods (static count only); validation NOT RUN; HTML unchanged. Commits 5b54d55, f1d2758.
 114. [NEXT] Audit cross-handler stale-announcement ordering across accepted/rejected/cancelled/empty outcomes.
