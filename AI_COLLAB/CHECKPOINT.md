@@ -2,16 +2,22 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 111.
+Updated: 2026-12-07 after Unit 112.
 
 ## Current resume point
 
-- Unit 111 DONE. Next Unit 112: audit repeated empty picker changes and cancellation/change interleavings while preserving inventory no-op semantics.
+- Unit 112 DONE. Next Unit 113: audit picker outcome status ordering and stale-feedback risks across accepted/rejected/cancelled/empty paths.
 - Unit 108 adds single-listener and exactly-once picker-reset invariants across empty/accepted/rejected/cancelled/clear paths; accepted feedback must precede reset. Eight regressions; 202 main + 12 handoff = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source/test commit f9a430f.
 - Unit 109: Clear snapshots whether committed inventory is empty. Empty Clear reports “Inventory is already empty; no entries were cleared.” and skips inventory mutation/rerender; populated Clear retains mutation, picker reset/focus, render and zero-remaining announcement. Six mutation regressions; 208 main + 12 handoff = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML Clear handler changed. Commits efaec43d845f7af660049c021f4088ab82138de5 and 925e6c4464415d0e09548b1541cec835f33ef8e7; follow-up checker-scope fix 2c7d7b65d6bbf7c6e7bc54a0ab3ab3de57d76624 uses the previously extracted Clear-handler block for the new guards.
 - Unit 110: rejection helper now replaces the task-status value exactly once with the validation message, explicit “No entries from this selection were added” wording and the count from committed selected.length. Checker also rejects candidate-derived counts, appended/duplicate status writes and missing shared-helper routing. Five mutation regressions; one stale fixture repaired. Main suite 213 + handoff 12 = 225 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits ${full1} and ${full2}.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
+
+## Unit 112 source/test evidence
+
+- Repeated empty `change` events remain inventory no-ops: exact committed `selected.length` count, one picker reset, early return, no mutation or rerender. Checker requires exactly one replacement assignment to the shared `status.textContent` within the empty branch; append and duplicate announcements fail.
+- Two mutation regressions: append instead of replace; add a second status write. Main suite 217 + handoff 12 = 229 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
+- Source/test commit `9123bbe4a9c584eefb1bd101afc7d81f200d69c0`.
 
 ## Unit 111 source/test evidence
 
