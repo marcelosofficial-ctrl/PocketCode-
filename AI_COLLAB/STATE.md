@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 138. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-07 after Unit 139. Current facts; see INDEX.md for sources/history.
 
 ## Current gates (Units 133–138)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–137 source-pinned matrix/reviews; Units 137–138 identify direct verdict-helper and report output-file cap test gaps. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–139 source-pinned matrix/reviews; Units 137–139 identify direct verdict, output-file cap and release-authorization scalar test gaps. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
