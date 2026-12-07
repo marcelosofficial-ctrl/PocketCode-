@@ -600,6 +600,25 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("announce once" in error for error in module.check_html(html)))
 
+    def test_accepted_feedback_must_replace_not_append_prior_status(self):
+        html = VALID.replace('status.textContent = "Added " + describeEntryCount(additions.length)',
+                             'status.textContent += "Added " + describeEntryCount(additions.length)', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("replace task status exactly once" in error for error in module.check_html(html)))
+
+    def test_accepted_feedback_must_be_published_only_once(self):
+        marker = 'file contents were not read or uploaded.";'
+        html = VALID.replace(marker, marker + '\n    status.textContent = "Selection accepted."; ', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("replace task status exactly once" in error for error in module.check_html(html)))
+
+    def test_accepted_feedback_cannot_precede_inventory_commit(self):
+        old = '    selected.splice(0, selected.length, ...candidates);\n    renderFiles();\n    status.textContent = "Added "'
+        new = '    status.textContent = "Added " + describeEntryCount(additions.length) + "; inventory now contains " + describeEntryCount(selected.length) + ". Re-selecting a file adds another entry to the metadata-only inventory; file contents were not read or uploaded.";\n    selected.splice(0, selected.length, ...candidates);\n    renderFiles();\n    status.textContent = "Added "'
+        html = VALID.replace(old, new, 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("follow the committed inventory update" in error or "no success may be published" in error for error in module.check_html(html)))
+
     def test_rejects_copy_status_used_for_selection_feedback(self):
         html = VALID.replace('status.textContent = "Added " + describeEntryCount(additions.length)', 'document.getElementById("copyStatus").textContent = "Added " + describeEntryCount(additions.length)')
         self.assertNotEqual(html, VALID)

@@ -429,6 +429,15 @@ def check_html(html: str) -> list[str]:
     success_announce = selection_code.find("status.textContent =", success_mutation)
     if min(success_mutation, success_render, success_announce) < 0 or not success_mutation < success_render < success_announce:
         errors.append("Accepted selection feedback must follow the committed inventory update and rendered list")
+    accepted_feedback = 'status.textContent = "Added " + describeEntryCount(additions.length) + "; inventory now contains " + describeEntryCount(selected.length) + ". Re-selecting a file adds another entry to the metadata-only inventory; file contents were not read or uploaded.";'
+    accepted_reset = selection_code.find('picker.value = "";', success_announce)
+    if (selection_code.count("status.textContent =") != 2
+            or len(re.findall(r'\bstatus\.textContent\s*(?:\+=|=)', selection_code)) != 2
+            or re.search(r'\bstatus\.textContent\s*\+=', selection_code)
+            or selection_code.count(accepted_feedback) != 1):
+        errors.append("Accepted and empty outcomes must each replace task status exactly once with their own truthful feedback")
+    if min(success_mutation, success_render, success_announce, accepted_reset) < 0 or not success_mutation < success_render < success_announce < accepted_reset:
+        errors.append("Accepted feedback must follow commit and render, then reset the picker; no success may be published for uncommitted inventory")
 
     rejection = re.search(r"function rejectSelection\(message\)\s*\{(.*?)\}", inline_script, re.S)
     if not rejection or 'picker.value = "";' not in rejection.group(1) or "No entries from this selection were added" not in rejection.group(1) or "inventory remains at " not in rejection.group(1) or "describeEntryCount(selected.length)" not in rejection.group(1):
