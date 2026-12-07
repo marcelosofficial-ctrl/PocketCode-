@@ -92,7 +92,6 @@ COMPETITOR_FEATURE_AND_OPEN_SOURCE_REUSE_DEEP_DIVE_20261105.md; OPEN_SOURCE_REUS
 ## History
 RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_20261106.md; CHAT_CONTINUITY_AND_MULTI_CHAT_OPERATING_PROTOCOL_20261106.md (superseded start-up); kit/ (templates/work kit). History files (large; read selectively).
 
-
 ISSUE1_USER_DEMAND_VALIDATION_PLAN_20261204.md — exploratory behavioral validation protocol; NOT AUTHORIZED / NOT RUN (S).
 ISSUE1_TASK_ATTEMPT_RECEIPT_INTEROPERABILITY_CONTRACT_20261204.md — conceptual identity/evidence model with reconciled T1–T9 gates; unresolved D-INT choices explicitly remain owner-gated, NOT IMPLEMENTED / NOT RUN (S).
 ISSUE1_INTEROPERABILITY_CONFORMANCE_GAP_TEST_INVENTORY_20261204.md — source-pinned T1–T9 coverage/dependencies; Units 50/55 preserve T9 and clarify T7 payload/ack gaps; host proof separate (S).
@@ -118,3 +117,5 @@ ISSUE1_COORDINATOR_RECEIVER_COMPOSITION_TEST_COVERAGE_AUDIT_20261204.md — coor
 ISSUE1_DINT04_RECEIPT_REPORT_COMPOSITION_AUDIT_20261205.md — Unit 53 manifest→receipt→report trace; no end-to-end path (S).
 ISSUE1_DINT04_REPORT_PUBLICATION_ACK_AUDIT_20261205.md — Unit 54 call-site trace; idempotency exists, payload identity/receiver acknowledgement absent (S).
 ISSUE1_DINT04_CONTRACT_DECISION_REGISTER_CROSSCHECK_20261205.md — Unit 56 source-only cross-document audit; contract wording clarified, owner decisions and T7/T8 gates unchanged (S).
+
+CHATGPT_G2_M135_MATRIX_EXACT_CASE_REVIEW_20261207.md — Unit 136 exact-branch fixture audit; removes duplicate proposals and pins expected reasons; design only (S).

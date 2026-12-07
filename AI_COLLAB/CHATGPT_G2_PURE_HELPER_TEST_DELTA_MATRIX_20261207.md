@@ -1,10 +1,10 @@
 # G2 — pure-helper test-only delta matrix
 
-**Unit:** 135  
+**Units:** 135–136  
 **Date:** 2026-12-07  
 **Branch:** `pocketcode-ai-workflow-director-research-2026-10-28`  
 **Reviewed HEAD:** `f1f2f62fb1d13858b3aa2199b7eadb3321bcf2a1`  
-**Disposition:** design inventory only. No source/test edits, test execution or implementation authorization.
+**Disposition:** design inventory only, refined by Unit 136's exact-branch review. No source/test edits, test execution or implementation authorization.
 
 ## Purpose and boundary
 
@@ -35,9 +35,9 @@ All pins below were re-fetched from the active branch for this unit. They match 
 
 Existing coverage already includes an empty expected attempt ID, boolean child exit code, boolean sequence and literal-boolean failure confirmation. Do not duplicate those tests.
 
-- Proposed `test_whitespace_only_attempt_and_provenance_fields_are_rejected`: use whitespace-only expected attempt ID, lifecycle attempt ID, producer, status, exit kind and failure producer in otherwise valid observations. Expected projection remains INCOMPLETE with the corresponding existing validation reason; it must not raise.
-- Proposed `test_sequence_requires_positive_non_boolean_integer`: table-drive 0, -1, 1.0, `"1"` and `True` through lifecycle/exit/failure sequence positions; each invalid observation remains INCOMPLETE. A positive integer control remains accepted by the sequence validator.
-- Proposed `test_child_exit_code_accepts_integer_but_not_boolean_or_non_integer`: table-drive `True`, `False`, 1.0 and `"1"` against natural-child exit; invalid values remain INCOMPLETE, while integer 0/1 retain the current projection behavior for their otherwise valid context.
+- Proposed `test_whitespace_only_observation_fields_are_rejected`: whitespace-only lifecycle attempt ID, producer/status, exit attempt ID/producer/kind and failure attempt ID/producer; assert exact existing branch reasons. Existing `test_empty_attempt_id_is_rejected` already covers whitespace-only expected attempt ID; do not duplicate.
+- Proposed `test_sequence_requires_positive_non_boolean_integer`: table-drive 0, -1, 1.0, `"1"` and `True` through lifecycle, exit and program-failure sequence fields; assert the three corresponding `*_sequence_invalid` reasons. Positive integer controls retain current behavior.
+- Proposed `test_child_exit_code_rejects_non_integer_scalars`: table-drive 1.0 and `"1"` against natural-child exit; assert `natural_exit_fields_invalid`. Existing `test_bool_is_not_a_valid_child_exit_code` already covers booleans. Integer 0/1 controls remain valid in otherwise valid PASS/FAIL fixtures.
 
 Keep expected reasons tied to the exact branch under test; do not infer producer authentication or change verdict precedence. The existing bool-only tests remain useful and may be retained rather than rewritten.
 
@@ -48,8 +48,9 @@ Keep expected reasons tied to the exact branch under test; do not infer producer
 
 The helper explicitly uses identity checks against `True` for lookup authority, final absence and all affirmative idempotency-contract flags. Existing tests cover false values and positive valid fixtures, but do not explicitly pin truthy non-booleans.
 
-- Proposed `test_lookup_authority_and_final_absence_require_literal_true`: vary `authoritative` and `absence_final` independently across 1, `"true"`, nonempty list and `False`; none may authorize adopt/retry. Retain literal `True` positive controls.
-- Proposed `test_idempotency_contract_flags_require_literal_true`: independently set `documented`, `retention_active`, `same_request_replay_deduplicated` and `changed_parameters_rejected` to 1 or `"true"`; each must fail contract matching and leave the ambiguous request held. Keep the all-literal-True control.
+- Proposed `test_lookup_authority_requires_literal_true`: for complete `found(...)` and `authoritative_not_found(...)` fixtures, vary `authoritative` across 1, `"true"` and a nonempty list. Each returns `hold_unknown` / `provider_lookup_not_authoritative`. Existing false-value coverage is not repeated.
+- Proposed `test_final_absence_requires_literal_true`: on matching authoritative not-found fixtures, vary `absence_final` across 1, `"true"` and a nonempty list. Each returns `hold_unknown` / `provider_absence_not_proven_final_under_consistency_contract`. Existing `False` coverage is not repeated.
+- Proposed `test_idempotency_contract_flags_require_literal_true`: independently set `documented`, `retention_active`, `same_request_replay_deduplicated` and `changed_parameters_rejected` to 1 or `"true"`; each returns `hold_unknown` / `lookup_unknown_and_no_exact_idempotency_contract`. Existing false-value cases for retention and changed-parameters are not repeated.
 
 Do not broaden this into provider lookup authenticity or retention proof; these remain caller-supplied model inputs.
 
@@ -98,4 +99,4 @@ Existing tests already cover journal timestamp rejection for bool, negative and 
 - **BLOCKED:** D-01..D-04-dependent expectations and external trust/durability/provider/store/HTTP claims.
 - **NOT RUN:** every test, CI, integration, browser, runtime and device check.
 
-**Unit 135 result:** bounded test-only design matrix prepared. No source/test files changed; G2 remains NOT STARTED / NOT AUTHORIZED and tests NOT RUN. Issue #1 remains OPEN with seven unchecked acceptance criteria.
+**Unit 135–136 result:** bounded test-only design matrix prepared and audited against exact current helper branches. Unit 136 removed duplicate expected-attempt/boolean/false-value cases and added exact rejection reasons and fixture recipes. No source/test files changed; G2 remains NOT STARTED / NOT AUTHORIZED and tests NOT RUN. Issue #1 remains OPEN with seven unchecked acceptance criteria.
