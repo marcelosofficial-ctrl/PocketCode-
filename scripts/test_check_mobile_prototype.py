@@ -275,8 +275,8 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_rejection_helper_cannot_emit_a_second_status_update(self):
         html = VALID.replace(
-            'status.textContent = message + " No entries from this selection were added;',
-            'status.textContent = message + " No entries from this selection were added;\\n    status.textContent = "Rejected."; ',
+            'describeEntryCount(selected.length) + ".";',
+            'describeEntryCount(selected.length) + ".";\n    status.textContent = "Rejected."; ',
             1,
         )
         self.assertNotEqual(html, VALID)
