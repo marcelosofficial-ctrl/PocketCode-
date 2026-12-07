@@ -2,9 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 139.
+Updated: 2026-12-07 after Unit 140.
 
 ## Current resume point
+
+- Unit 140 DONE: G2 direct release-grant `record_progress` scalar audit. Source/test pins `8d41c205` / `3764e975`; M140-01 proposes boolean, float, string and negative progress-value rejection coverage while preserving existing monotonic/upper-bound tests. No source/test edits or runs. Audit: `CHATGPT_G2_RELEASE_GRANT_PROGRESS_SCALAR_AUDIT_20261207.md`. Next Unit 141: exact-head G2 helper inventory.
+
 
 - Unit 120 DONE: capture-phase pointerdown/focusin invalidate pending clipboard fallback on pointer and focus transitions; four mutation regressions. Validation NOT RUN.
 - Unit 121 DONE: ChatGPT WP-00 review pass recorded in CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. Nine findings; no code/tests/CI/integration run; no external reviewer responses or consensus claimed.

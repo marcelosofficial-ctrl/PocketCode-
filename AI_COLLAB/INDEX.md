@@ -119,4 +119,4 @@ ISSUE1_DINT04_REPORT_PUBLICATION_ACK_AUDIT_20261205.md — Unit 54 call-site tra
 ISSUE1_DINT04_CONTRACT_DECISION_REGISTER_CROSSCHECK_20261205.md — Unit 56 source-only cross-document audit; contract wording clarified, owner decisions and T7/T8 gates unchanged (S).
 
 CHATGPT_G2_M135_MATRIX_EXACT_CASE_REVIEW_20261207.md — exact-branch fixture review (S).
-CHATGPT_G2_DIRECT_VERDICT_HELPER_SCALAR_AUDIT_20261207.md; CHATGPT_G2_REPORT_FILE_LIST_CAP_AUDIT_20261207.md; CHATGPT_G2_DIRECT_RELEASE_AUTHORIZATION_SCALAR_AUDIT_20261207.md — Units 137–139 direct-helper coverage candidates: verdict scalars, output-file cap and release authorization scalars (S).
+CHATGPT_G2_DIRECT_VERDICT_HELPER_SCALAR_AUDIT_20261207.md; CHATGPT_G2_REPORT_FILE_LIST_CAP_AUDIT_20261207.md; CHATGPT_G2_DIRECT_RELEASE_AUTHORIZATION_SCALAR_AUDIT_20261207.md — Units 137–139 direct-helper coverage candidates: verdict scalars, output-file cap and release authorization scalars (S). CHATGPT_G2_RELEASE_GRANT_PROGRESS_SCALAR_AUDIT_20261207.md — Unit 140 `record_progress` scalar gap (S).
