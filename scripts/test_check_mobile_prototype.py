@@ -554,6 +554,17 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("Empty selection" in error for error in module.check_html(html)))
 
+    def test_empty_change_replaces_status_instead_of_appending(self):
+        html = VALID.replace('status.textContent = "No new entries added; inventory remains at "', 'status.textContent += "No new entries added; inventory remains at "', 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("replace the shared task-status message exactly once" in error for error in module.check_html(html)))
+
+    def test_empty_change_publishes_only_one_status_update(self):
+        old = 'status.textContent = "No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";'
+        html = VALID.replace(old, old + '\n      status.textContent = "Still empty.";' , 1)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("replace the shared task-status message exactly once" in error for error in module.check_html(html)))
+
     def test_repeated_selection_appends_without_deduplication(self):
         html = VALID.replace("const candidates = [...selected, ...additions];", "const candidates = [...new Set([...selected, ...additions])];")
         self.assertNotEqual(html, VALID)

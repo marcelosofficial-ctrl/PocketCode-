@@ -313,6 +313,8 @@ def check_html(html: str) -> list[str]:
     candidates_at = selection_code.find("const candidates = [...selected, ...additions];")
     if empty_start < 0 or empty_end < 0 or any(position < 0 for position in empty_order) or empty_order != sorted(empty_order) or any(token in empty_block for token in ("selected.splice", "renderFiles()", "fileList.")) or candidates_at < 0 or empty_start > candidates_at:
         errors.append("Empty selection must report the unchanged count, reset the chooser and return before inventory mutation or rendering")
+    if empty_block and (len(re.findall(r'\bstatus\.textContent\s*=', empty_block)) != 1 or re.search(r'\bstatus\.textContent\s*\+=', empty_block)):
+        errors.append("Each empty picker change must replace the shared task-status message exactly once")
     if "Selected-file inventory cleared; 0 entries remain." not in inline_script:
         errors.append("Clear action must announce that zero inventory entries remain")
     if "Clipboard unavailable. The sample text is selected for manual copying." not in inline_script:
