@@ -48,7 +48,7 @@ For each, show canonical wording, proposed default, counterexample, affected LOO
 
 ### WP-02 — Pure contract and reducer test inventory
 **Dependency:** WP-01 must settle any semantics that affect expected verdict/event identity.  
-**State:** Unit 123 completed the inventory; Unit 134 refreshed its source/test pins at current branch HEAD and classified remaining independent validation candidates versus owner/boundary blockers (CHATGPT_G2_CURRENT_HEAD_PURE_HELPER_READINESS_AUDIT_20261207.md). G2 implementation remains NOT STARTED / NOT AUTHORIZED; tests NOT RUN. The backlog permits inventory/design only until explicit implementation authorization.
+**State:** Unit 123 completed the inventory; Unit 134 refreshed source/test pins; Unit 135 prepared a bounded test-only delta matrix (CHATGPT_G2_PURE_HELPER_TEST_DELTA_MATRIX_20261207.md). G2 implementation remains NOT STARTED / NOT AUTHORIZED; tests NOT RUN. Design inventory only until explicit implementation authorization.
 
 - Strict boolean/integer/string validation; reject truthiness coercion and invalid caps.
 - Canonical request/fingerprint determinism and schema-version binding.

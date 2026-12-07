@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 134. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-07 after Unit 135. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–134)
-- Execution profile A/B/D remains owner-open; C needs a separately approved external OS/VM boundary. Packet: CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2 current-head audit: CHATGPT_G2_CURRENT_HEAD_PURE_HELPER_READINESS_AUDIT_20261207.md. G2 implementation unauthorized / NOT STARTED; tests NOT RUN. D-01..D-04 and schema/expiry semantics remain open; WP-08/WP-09 BLOCKED / NOT RUN.
+## Current gates (Units 133–135)
+- WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
+- G2 matrix: CHATGPT_G2_PURE_HELPER_TEST_DELTA_MATRIX_20261207.md. Design only; implementation unauthorized, tests NOT RUN. Report flags, finite durations, manifest schema and expiry remain OPEN; D-01..D-04-dependent assertions BLOCKED. WP-08/WP-09 remain BLOCKED / NOT RUN.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.

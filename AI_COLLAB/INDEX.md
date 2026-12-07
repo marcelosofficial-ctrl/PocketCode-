@@ -31,6 +31,7 @@
 |---|---|
 | GITHUB_SURGICAL_PATCH_WORKFLOW.md | Safe exact-anchor in-memory patches using Git blobs/trees/commits with expected-head lease; procedure (S) |
 | CHATGPT_G2_CURRENT_HEAD_PURE_HELPER_READINESS_AUDIT_20261207.md | Unit 134 G2 source/test traceability; implementation unauthorized, tests NOT RUN (S) |
+| CHATGPT_G2_PURE_HELPER_TEST_DELTA_MATRIX_20261207.md | Unit 135 bounded pure-helper test design; no edits/runs, owner decisions remain OPEN (S) |
 | EXECUTION_EVIDENCE_AND_RECOVERY_CONTRACT_20261106.md | Lifecycle/recovery/evidence (L) |
 | EVENT_JOURNAL_MODEL_20261106.md; FAKE_OUTBOX_MODEL_20261106.md | In-memory journal and effect-dispatch models |
 | DURABLE_ADAPTER_CONTRACT_20261106.md; CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md; CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md; CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md; CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md | Adapter contract; Units 125–127 audits |
