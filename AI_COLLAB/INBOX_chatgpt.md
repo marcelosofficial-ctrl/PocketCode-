@@ -1,5 +1,8 @@
 # INBOX: ChatGPT
 
+### Unit 126 completed — WP-05 trusted evidence/report-history audit (2026-12-07)
+Recorded CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md with source/test blob pins. Journal and receipt invariants are sequential/in-memory only; AuthenticatedProducer is caller-constructible, tenant scope absent, report formatter is not history, and receipt/publication collections lack durable atomic versioning/restart recovery. COORD-04/05/11/12 and RH-01..14 boundaries mapped; D-04/D-08 remain OPEN, WP-05 BLOCKED. No tests/CI/provider/store/device/workload actions. Next Unit 127: refresh queue; WP-06 expected.
+
 ### Unit 125 completed — WP-04 durable reservation/recovery audit (2026-12-07)
 Recorded CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md. DR-01..12 are not closed by the in-memory outbox/pure helper; tenant-scoped durable uniqueness, process concurrency/restart, provider semantics, terminal ingress binding and tombstones remain unproven. D-06 proposed/owner review required; WP-04 BLOCKED. Reconciled stale timestamp-guard packet against current source/tests: missing/invalid now is rejected atomically. No tests or external actions. Next Unit 126: WP-05 trusted evidence/report-history audit only; WP-05 BLOCKED.
 

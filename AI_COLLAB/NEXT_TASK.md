@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-07 after Unit 125. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-07 after Unit 126. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–125 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–124 record WP-00 through WP-03 audits/inventory. Unit 125 records WP-04 at CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md: fake recovery branches only; durable tenant-scoped persistence, process restart/concurrency and provider guarantees absent. D-06 proposed/owner review required; WP-04 BLOCKED. Timestamp packet discrepancy reconciled against current source/tests. No tests ran. Next Unit 126: WP-05 trusted evidence/report-history audit only; WP-05 BLOCKED.
+Units 90–125 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–124 record WP-00 through WP-03 audits/inventory. Unit 125 records WP-04 at CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md: fake recovery branches only; durable tenant-scoped persistence, process restart/concurrency and provider guarantees absent. D-06 proposed/owner review required; WP-04 BLOCKED. Timestamp packet discrepancy reconciled against current source/tests. No tests ran. Unit 126 completed: WP-05 source audit at CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md. Sequential journal/reducer/receipt controls exist, but producer values are not authentication, tenant scope is absent, and durable history/concurrency/restart/cross-store publication are unproven. D-04/D-08 remain OPEN; WP-05 BLOCKED. Next Unit 127: refresh START_HERE_AI.md and backlog, then take first unfinished item (WP-06 expected).
 
 ## Slice 1 — approved scope and behavior
 

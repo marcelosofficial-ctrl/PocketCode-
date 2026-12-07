@@ -86,7 +86,7 @@ For each, show canonical wording, proposed default, counterexample, affected LOO
 
 ### WP-05 — Trusted evidence and durable report history (D-04/D-08 / COORD-04/05/11/12 / RH-01..14)
 **Dependency:** WP-01 D-04, authenticated producer boundary, selected store.  
-**State:** BLOCKED for durability claims.
+**State:** BLOCKED for durability claims. Unit 126 source audit: `CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md`. Sequential in-memory event/receipt controls exist, but no authenticated ingress, tenant scope, durable history, concurrent atomic versions, restart recovery or cross-store publication proof. RH-01..14 remain NOT RUN; D-04/D-08 remain OPEN.
 
 - Authenticate and bind tenant/job/attempt/source/policy before reduction.
 - Deduplicate exact replay; preserve conflicting reuse as contradiction evidence.
