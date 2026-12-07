@@ -2,16 +2,23 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-06 after Unit 110.
+Updated: 2026-12-07 after Unit 111.
 
 ## Current resume point
 
-- Unit 110 DONE. Next Unit 111: audit repeated chooser cancellation no-op transitions for empty and populated inventory; preserve inventory, avoid rerender and keep exact count feedback.
+- Unit 111 DONE. Next Unit 112: audit repeated empty picker changes and cancellation/change interleavings while preserving inventory no-op semantics.
 - Unit 108 adds single-listener and exactly-once picker-reset invariants across empty/accepted/rejected/cancelled/clear paths; accepted feedback must precede reset. Eight regressions; 202 main + 12 handoff = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source/test commit f9a430f.
 - Unit 109: Clear snapshots whether committed inventory is empty. Empty Clear reports “Inventory is already empty; no entries were cleared.” and skips inventory mutation/rerender; populated Clear retains mutation, picker reset/focus, render and zero-remaining announcement. Six mutation regressions; 208 main + 12 handoff = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML Clear handler changed. Commits efaec43d845f7af660049c021f4088ab82138de5 and 925e6c4464415d0e09548b1541cec835f33ef8e7; follow-up checker-scope fix 2c7d7b65d6bbf7c6e7bc54a0ab3ab3de57d76624 uses the previously extracted Clear-handler block for the new guards.
 - Unit 110: rejection helper now replaces the task-status value exactly once with the validation message, explicit “No entries from this selection were added” wording and the count from committed selected.length. Checker also rejects candidate-derived counts, appended/duplicate status writes and missing shared-helper routing. Five mutation regressions; one stale fixture repaired. Main suite 213 + handoff 12 = 225 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits ${full1} and ${full2}.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
+
+## Unit 111 source/test evidence
+
+- Cancellation is an event-level no-op for empty and populated inventories: reset the picker exactly once, replace the task-status message once, derive the count from committed `selected.length`, and do not mutate or rerender inventory.
+- Checker pins the exact replacement feedback and rejects append-style `status.textContent +=` or wording that implies additions/removals. Existing single-listener, reset-once, inventory-preservation and no-focus-redirect guards remain.
+- Two mutation regressions: append instead of replace; misleading removal claim. Main suite 215 + handoff 12 = 227 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
+- Commit: `57dcf9effbebfd3faecec3f5f81e12caf3b72996`.
 
 ## Recent source-only units
 

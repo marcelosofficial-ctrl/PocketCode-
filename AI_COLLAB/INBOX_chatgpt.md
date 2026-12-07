@@ -1,6 +1,6 @@
 # INBOX: ChatGPT
 
-### Archived completed messages (2026-11-07 through 2026-12-06)
+### Archived completed messages (2026-11-07 through 2026-12-07)
 Earlier reviewer reconciliations, CI triage and Slice 1 unit records are preserved in Git history, CHECKPOINT.md and NEXT_TASK.md. This inbox retains the latest handoff records to stay within the 1,500-word limit.
 
 ### Earlier completed Slice 1 handoffs (Units 94–100)
@@ -43,3 +43,7 @@ Unit 109 audited repeated empty-selection and Clear no-op transitions. Clear now
 
 ### MSG 2026-12-06-110 | ChatGPT continuity record | Status: DONE
 Unit 110 audited repeated rejected-batch no-op feedback. The current shared rejection helper already resets the picker, does not mutate or rerender committed inventory, explicitly says no entries from the rejected selection were added, and derives the unchanged count from selected.length. Checker coverage now requires exactly one replacement status write (not += or duplicate announcements), exact zero-additions wording, the committed count source, and no candidate/additions/incoming references in the helper. All four validation failures remain routed through the atomic helper. Five mutation regressions added; an older regression fixture was repaired because it targeted obsolete wording and did not mutate the current source. Main suite 213 + handoff 12 = 225 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged. Commits 261c43e7d73048ec1e42cc11075b3891da5230d4 and 9a6d240c8bbaf345d0d0ab13105b68e57d0c5abb. Next Unit 111: repeated chooser cancellation no-op transitions for empty and populated inventory; preserve inventory, avoid rerender and keep exact count feedback.
+
+
+### MSG 2026-12-07-111 | ChatGPT continuity record | Status: DONE
+Unit 111 audited chooser-cancellation no-op behavior. For empty and populated inventories, cancellation resets the picker exactly once and replaces the single task-status message using the committed `selected.length`; it does not mutate/rerender inventory or redirect focus. The checker pins the exact replacement expression and rejects `status.textContent +=` or feedback claiming additions/removals. Existing one-listener and one-reset guards remain. Added two mutation regressions (append instead of replace; misleading removal claim). Main suite 215 + handoff 12 = 227 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commit `57dcf9effbebfd3faecec3f5f81e12caf3b72996`. Next Unit 112: repeated empty picker changes and cancellation/change interleavings.

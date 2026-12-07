@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 110; next 111.
+Updated 2026-12-06; through Unit 111; next 112.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -11,7 +11,7 @@ Updated 2026-12-06; through Unit 110; next 111.
 6. No locks/threading; leave PR #2/#3/#4 untouched; files under 1,500 words; no secrets.
 7. Finish first unfinished unit.
 
-## APPROVED QUEUE (first unfinished unit; then first BACKLOG item)
+## APPROVED QUEUE
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs passed and mirror skipped. Later docs-only commits are not covered.
 
@@ -56,4 +56,5 @@ Updated 2026-12-06; through Unit 110; next 111.
 108. [DONE] Cross-handler picker lifecycle: exactly one change/cancel listener; one reset per empty, accepted, rejected, cancelled and cleared outcome; accepted feedback precedes reset; 8 mutation regressions added. Main 202 + handoff 12 = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits f9a430f and 897f0ab.
 109. [DONE] Empty-inventory Clear is an honest no-op: it reports that no entries were cleared and avoids mutation/rerender; populated Clear retains the zero-remaining result. Empty picker changes remain unchanged-count no-ops. Six mutation regressions added; main 208 + handoff 12 = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML Clear handler changed. Commits efaec43, 925e6c4 and 2c7d7b6.
 110. [DONE] Rejection feedback replaces status once, states zero additions and derives the unchanged count from committed selected.length; all four rejection paths use the shared helper. Five mutation regressions; stale fixture repaired. Main 213 + handoff 12 = 225 static methods. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits 261c43e and 9a6d240.
-111. [NEXT] Audit repeated chooser cancellation no-op transitions and ensure feedback remains truthful for empty and populated inventories without resetting, mutating or rerendering committed state.
+111. [DONE] Cancellation preserves inventory, resets once and replaces exact-count status; no mutation, rerender, focus steal or misleading claim. Two regressions; 227 static methods. Validation NOT RUN. Commit 57dcf9e.
+112. [NEXT] Audit repeated empty changes and cancellation/change interleavings; preserve no-op inventory semantics.
