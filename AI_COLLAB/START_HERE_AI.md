@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 158; next 159.
+Updated 2026-12-07; through Unit 159; next 160.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -16,7 +16,7 @@ Updated 2026-12-07; through Unit 158; next 159.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs passed and mirror skipped. Later docs-only commits are not covered.
 
 ## BACKLOG (the project continues here when the list above is all DONE)
-1–72. [DONE] Historical research, security/$0, provenance, D-INT and T1–T9; see INDEX and Issue #1.
+1–72. [DONE] Historical gates; see INDEX and Issue #1.
 
 73–84. [DONE] Slice 1 planning, preview implementation, validation and accessibility foundations.
 85–100. [DONE] Preview disclosure, inventory, safe rendering, metadata, picker/status/accessibility.
@@ -49,4 +49,4 @@ Updated 2026-12-07; through Unit 158; next 159.
 127. [DONE] WP-06 D-03/D-07 AR-01..14 source audit; in-memory release only, no trusted tenant/auth, durable read-back or safe HTTP delivery. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. Audit: CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md.
 128. [DONE] WP-07 device/canonical readiness audit; LOOP/CASE mapped, no host/device acceptance. WP-07 BLOCKED. Audit: CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md.
 129. [DONE] WP-08 PC-EXT-02/04/08/09 source audit; RES/TDN designs only, no host/provider evidence. WP-08 BLOCKED. Audit: CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md.
-130–158. [DONE] WP-09/G2 exact-head audits; see INDEX. U153–155 malformed JSON-shape projections; U156 snapshot identity; U157 publication key; U158 receipt replay vs journal drift. Proposals owner-gated; no edits or runs. WP-09 BLOCKED; G2 implementation unauthorized. Next U159.
+130–159. [DONE] WP-09/G2 exact-head audits; see INDEX. U153–155 malformed projections; U156 snapshot identity; U157 publication key; U158 journal-drift replay; U159 manifest public-view coverage. Proposals owner-gated; no edits or runs. WP-09 BLOCKED; G2 implementation unauthorized. Next U160.

@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 158. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-07 after Unit 159. Current facts; see INDEX.md for sources/history.
 
 ## Current gates (Units 133–158)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–158 source-pinned reviews cover verdict guards, file cap, release/grant/outbox helpers, report_fields, journal/coordinator guards, malformed projections, snapshot identity, publication keys and receipt replay under journal drift. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–159 source-pinned reviews cover verdict guards, file cap, release/grant/outbox helpers, report_fields, journal/coordinator guards, malformed projections, snapshot identity, publication keys, journal-drift replay and manifest public-view output shape. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -56,6 +56,8 @@ Updated: 2026-12-07 after Unit 158. Current facts; see INDEX.md for sources/hist
 
 ## 2026-12-07 G2 current status
 - Units 134–156 refreshed exact-head helper coverage. U151–155 identified grant-ID, outbox-selector and malformed projection/rebuild JSON-shape gaps; U156 audited snapshot identity guards. M151-01 through M156-01 remain owner-gated. No tests/CI run; implementation unauthorized. Issue #1 OPEN.
+
+- U159: `RequestManifest.public_view()` has no direct call in the three inspected focused suites. M159-01 proposes shape/order, metadata-only, detached-container and empty-input tests; no edits or runs. G2 implementation remains unauthorized.
 
 ## Next priorities
 1. Issue #1 remains OPEN. Indexed evidence includes the owner-run packet, acceptance crosswalk, finite-suite matrix, host audit/gate map, owner decision packet and security evidence matrix. Pyodios has an owner-reported oracle-matching success artifact, but Editor showed PythonError; full run remains INCONCLUSIVE. Preserve it; do not rerun. Native app/build and actual PocketCode host remain unestablished. Security controls remain NOT RUN / UNKNOWN; candidate-specific scoring is BLOCKED until exact candidate/build and enforcement boundary are known.

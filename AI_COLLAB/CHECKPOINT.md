@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 157.
+Updated: 2026-12-07 after Unit 159.
 
 ## Current resume point
 
@@ -57,3 +57,5 @@ Unit-specific notes remain in prior Git history. These units were static-source 
 
 - Unit 157 DONE: `publish_report` supplied keys must be nonblank strings; `None` opts out; exact replay is scoped to receipt/destination. M157-01 owner-gated. Audit: `CHATGPT_G2_PUBLICATION_IDEMPOTENCY_KEY_AUDIT_20261207.md`.
 - Unit 158 DONE: `create_receipt` fingerprints live journal watermarks/conflicts. Same revision-key replay after journal advancement therefore conflicts; unchanged-snapshot replay is idempotent. M158-01 asks for contract tests/owner confirmation; no edits or runs. Audit: `CHATGPT_G2_RECEIPT_REPLAY_JOURNAL_DRIFT_AUDIT_20261207.md`. Next Unit 159.
+
+- Unit 159 DONE: `RequestManifest.public_view()` audit. Pins: source `134546e1`; tests `e58becce`, `e89733c2`, `645ccc22`. Fresh metadata-only containers are explicit; no direct test found. M159-01: shape/order, detached-mutation and empty-input tests. No edits/runs. Audit: `CHATGPT_G2_REQUEST_MANIFEST_PUBLIC_VIEW_AUDIT_20261207.md`. Next U160.
