@@ -1029,8 +1029,8 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_populated_clear_keeps_zero_remaining_feedback(self):
         html = VALID.replace(
-            ': "Selected-file inventory cleared; 0 entries remain."; ',
-            ': "Inventory is already empty; no entries were cleared.";'
+            ': "Selected-file inventory cleared; 0 entries remain.";',
+            ': "Inventory is already empty; no entries were cleared."'
         )
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("distinguish an already-empty no-op" in error for error in module.check_html(html)))
