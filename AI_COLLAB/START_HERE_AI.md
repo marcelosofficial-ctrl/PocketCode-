@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 117; next 118.
+Updated 2026-12-07; through Unit 118; next 119.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -19,22 +19,7 @@ Updated 2026-12-07; through Unit 117; next 118.
 1–72. [DONE] Historical research, backend/security/$0 evidence, provenance, D-INT, T1–T9 and T7/T8 audits; no runtime/provider/host choice inferred. Details in NEXT_TASK.md, INDEX.md and Issue #1.
 
 73–84. [DONE] Slice 1 intake planning, repository/workflow audit, owner-approved preview implementation, validation and accessibility foundations; no runtime or host choice.
-85. [DONE] Session disclosure, header/picker/file-name wrapping and small-screen rows; six regressions (67 total), NOT RUN. Commits 1bd1870, a22ab03, e406a63.
-86. [DONE] Corrected attachment/type-validation copy, repaired a stale handoff mutation, and added two semantic-copy regressions (69 total); NOT RUN. Unit commits recorded in CHECKPOINT.md.
-87. [DONE] Safe filename rendering: untrusted names remain text, invisible controls/bidi formatting are escaped for display, direction is isolated, original filename remains the extension-validation input; four regression tests added (73 total), NOT RUN.
-88. [DONE] Inventory clarity: exact labelled byte counts, no filename ellipsis, preserve valid Unicode code points; three regressions (76 methods), NOT RUN.
-89. [DONE] Selection/inventory status now reports exact accepted counts, zero rejected additions and the metadata-only content boundary; checker guards rejection/clear ordering and four regressions added (80 methods), NOT RUN.
-90. [DONE] Enforced deterministic rejection precedence and accurate combined/per-file limits; six regressions (86 methods), NOT RUN.
-91. [DONE] Corrected accepted-delta versus resulting-inventory and unchanged-count feedback across empty/rejected/cancelled/clear paths; five regressions (91 methods), NOT RUN.
-92. [DONE] Repaired checker fidelity and exact per-entry File.size rendering; 92 methods, NOT RUN.
-93. [DONE] Empty picker changes are no-ops; explicit reselection appends duplicates; four regressions (96 methods), NOT RUN.
-94. [DONE] Audited picker reset/reselection lifecycle across accepted, rejected, empty, cancelled and cleared paths; four regressions (100 methods), NOT RUN.
-95. [DONE] Preserved keyboard focus continuity and Clear-to-picker focus ordering; six regressions (106 methods), NOT RUN.
-96. [DONE] Unified polite task-status feedback while keeping copy feedback separate and inventory non-live; five regressions (111 methods), NOT RUN.
-97. [DONE] Preserved named list semantics, atomic empty/populated rendering, exact filename/size order and derived Clear state; six regressions (117 methods), NOT RUN.
-98. [DONE] Clear availability and count feedback derive only from committed inventory; six regressions (123 methods), NOT RUN.
-99. [DONE] Resolved accessible IDREFs/labels and retained visible Clear name/native disabled state; six regressions (129 methods), NOT RUN.
-100. [DONE] Audited sample accessible name/readonly, visible Copy/Select names and isolated polite copy-status feedback; ten regressions (139 methods), NOT RUN.
+85–100. [DONE] Preview disclosure, responsive inventory, safe filename rendering, exact metadata/counts, picker lifecycle/focus, status semantics and accessible sample handoff; detailed evidence and commit pins in CHECKPOINT.md.
 101. [DONE] Fixed stale async clipboard completions with a shared action sequence; eleven regressions (150 methods), NOT RUN.
 102. [DONE] Added fixed-generic-sample provenance checker: clipboard payload is sample.value only; Copy/Select cannot read task/file state or submit; nine regressions (159 methods), NOT RUN. Source commit 9ad81ee; continuity fix 947874c.
 103. [DONE] Repaired checker regex and guarded global/direct/alias sample mutation; three added regressions (162 combined methods), NOT RUN. Commits 70f70d9, c440bad and e34d145.
@@ -51,4 +36,5 @@ Updated 2026-12-07; through Unit 117; next 118.
 114. [DONE] Page-wide checker requires all five chooser outcomes to replace shared task status; three regressions reject cancellation/Clear appends and duplicate Clear feedback. Main 223 + handoff 12 = 235 methods (static count); validation NOT RUN; HTML unchanged. Commit 0fdedd7.
 115. [DONE] Task status must be one exposed polite/atomic role=status region with truthful initial text; Clear resets, restores picker focus once, renders, then announces. Seven mutation regressions; main 230 + handoff 12 = 242 methods (static count); validation NOT RUN; HTML unchanged. Commits f01acd4, e34e9b0.
 116. [DONE] Checker isolates chooser task status from copy/select actions and copy-status from picker/clear actions; rejects direct task-status access and chooser-state reads in sample handlers; enforces distinct status bindings and truthful initial copy guidance. Seven regressions; 237+12=249 methods (static count); validation NOT RUN; HTML unchanged. Commits 03843ae, bdc2175.
-117. [DONE] Shared focus token invalidated by picker activation/change/cancel and Clear; stale clipboard fallback cannot focus the sample. Five regressions; validation NOT RUN. Next Unit 118: sample-action focus/selection boundaries.
+117. [DONE] Shared focus token invalidated by picker activation/change/cancel and Clear; stale clipboard fallback cannot focus the sample. Five regressions; validation NOT RUN.
+118. [DONE] Copy may focus/select only in its guarded failure fallback; explicit Select focuses/selects exactly once after invalidating pending work. Four regressions; validation NOT RUN. Next Unit 119: keyboard-triggered picker activation audit.

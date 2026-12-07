@@ -278,6 +278,8 @@ def check_html(html: str) -> list[str]:
     select_order = [select_code.find(token) for token in ("focusArbitrationSequence += 1;", "sample.focus();", "sample.select();", "copyStatus.textContent =")]
     if not select_handler or any(position < 0 for position in select_order) or select_order != sorted(select_order):
         errors.append("Select-text action must invalidate pending work before focus, selection and feedback")
+    if select_code and (select_code.count("sample.focus();") != 1 or select_code.count("sample.select();") != 1):
+        errors.append("Explicit Select action must focus and select the sample exactly once")
     if select_code and ("status.textContent" in select_code or "navigator.clipboard" in select_code):
         errors.append("Select-text feedback must stay in the copy-status channel without claiming clipboard success")
     if inline_script.count("let focusArbitrationSequence = 0;") != 1:
@@ -303,6 +305,8 @@ def check_html(html: str) -> list[str]:
         failure_status = copy_code.find("copyStatus.textContent = \"Clipboard unavailable.", catch_start)
         if min(catch_start, failure_guard, failure_focus, failure_select, failure_status) < 0 or not (catch_start < failure_guard < failure_focus < failure_select < failure_status):
             errors.append("Clipboard fallback must ignore stale work before focusing/selecting and reporting manual copy")
+        if copy_code.count("sample.focus();") != 1 or copy_code.count("sample.select();") != 1:
+            errors.append("Clipboard fallback must be the only Copy-path focus and selection operation")
         if len(re.findall(r'copyStatus\.textContent\s*=', copy_code)) != 3 or "status.textContent" in copy_code:
             errors.append("Copy pending, success and fallback must update only the separate copy-status channel")
         if "Illustrative sample copied. No task was submitted." not in copy_code or "Clipboard unavailable. The sample text is selected for manual copying." not in copy_code:

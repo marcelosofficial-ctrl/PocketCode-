@@ -2,11 +2,11 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 116.
+Updated: 2026-12-07 after Unit 118.
 
 ## Current resume point
 
-- Unit 117 DONE. Next Unit 118: audit remaining sample-action focus and selection boundaries. Shared focus token is invalidated by picker activation/change/cancel and Clear before stale clipboard fallback can focus/select the sample.
+- Unit 118 DONE. Next Unit 119: audit keyboard-triggered picker activation and alternate activation paths. Copy-path focus/selection is limited to its guarded failure fallback; explicit Select performs one focus and one selection after invalidating pending async work.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
@@ -68,3 +68,11 @@ Updated: 2026-12-07 after Unit 116.
 - Native picker activation advances the sequence synchronously in its click handler, before the chooser's default action. Change and cancel handlers also advance it at entry; Clear advances it before resetting/focusing the picker. This closes the delayed clipboard-rejection path without chooser handlers reading or mutating sample content/status.
 - Checker requires one activation invalidation listener and entry invalidation for change, cancel and Clear. Five mutation regressions cover missing invalidation at each entry point and removal of the fallback guard before focus.
 - HTML changed. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Static source contract only; native dialog scheduling and actual focus behavior remain unverified.
+
+
+## Unit 118 — sample-action focus and selection boundaries
+
+- Copy may focus/select the sample only in its stale-sequence-guarded clipboard-failure fallback. Clipboard success and pending paths must not move focus or alter selection.
+- Explicit Select advances the shared focus-arbitration sequence before exactly one sample.focus() and one sample.select(), then reports only through copy-status.
+- Checker enforces exact Copy-path and Select-path focus/selection call counts. Four mutation regressions reject focus/select leakage into Copy success and duplicate focus/selection in explicit Select.
+- HTML unchanged. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Static source contract only; no actual focus/selection behavior is claimed.

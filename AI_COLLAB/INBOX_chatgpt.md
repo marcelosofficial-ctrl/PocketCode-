@@ -1,6 +1,9 @@
 # INBOX: ChatGPT
 
 ### Archived completed messages (2026-11-07 through 2026-12-07)
+
+### Unit 118 completed — sample-action focus/selection boundaries (2026-12-07)
+Copy may focus/select only inside its sequence-guarded clipboard-failure fallback; success/pending paths cannot redirect focus or selection. Explicit Select invalidates pending copy, then focuses/selects exactly once. Four mutation regressions added. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Next Unit 119: keyboard-triggered picker activation audit.
 Earlier reviewer reconciliations, CI triage and Slice 1 unit records are preserved in Git history, CHECKPOINT.md and NEXT_TASK.md. This inbox retains the latest handoff records to stay within the 1,500-word limit.
 
 ### Earlier completed Slice 1 handoffs (Units 94–100)
