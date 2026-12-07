@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 127.
+Updated: 2026-12-07 after Unit 129.
 
 ## Current resume point
 
@@ -15,7 +15,8 @@ Updated: 2026-12-07 after Unit 127.
 - Unit 126 DONE: WP-05 source audit at CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md. Event journal/reducer/receipt store provide sequential in-memory controls only; caller-constructible producer identity is not authentication, tenant scope is absent, and durable restart/concurrent version/cross-store publication proof is missing. D-04/D-08 remain OPEN; RH-01..14 NOT RUN; WP-05 BLOCKED.
 - Unit 127 DONE: WP-06 audit at CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md. In-memory artifact/release predicates and grant reference model have source/test coverage; no trusted tenant ownership/authentication, independent object read-back, durable head transaction, HTTP/stream limits, revocation enforcement during transfer or client receipt proof. D-03/D-07/D-INT-05 OPEN; AR-01..14 store/API/HTTP/device proof NOT RUN; WP-06 BLOCKED.
 - Unit 128 DONE: WP-07 device/canonical readiness audit at CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md. LOOP-01..14 and CASE-01..16 mapped. Slice 1/source/model evidence is not browser/device acceptance; no executable host/build is present. Pyodios remains partial owner-reported artifact success with unresolved Editor PythonError; full run INCONCLUSIVE. WP-07 BLOCKED; all device/canonical acceptance NOT RUN.
-- Next Unit 129: refresh active queue and begin first unfinished WP-08/backlog item; do not repeat WP-07 or perform device actions without host and explicit authorization.
+- Unit 129 DONE: WP-08 source/readiness audit at CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md. RES-01..10 and TDN-01..08 remain proposed test design; PC-EXT-02/04/08/09 BLOCKED/NOT RUN. No provider/host/account/workload/test/CI activity.
+- Next Unit 130: WP-09 browser-local execution boundary audit; keep separate from hosted WP-08 and preserve all implementation/device hard stops.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 

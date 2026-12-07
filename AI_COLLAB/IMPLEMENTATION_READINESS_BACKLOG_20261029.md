@@ -201,7 +201,7 @@ Implementation-level clarifications are in [G01_G08_EDGE_CASES_AND_PATCH_REVIEW_
 
 ## WP-08 — Provider resource containment and teardown reconciliation (PC-EXT-02 / PC-EXT-04 / PC-EXT-08 / PC-EXT-09)
 
-**Status:** BLOCKED. Research/test design only. No provider, runtime or account selected.
+**Status:** BLOCKED. Research/test design only. No provider, runtime or account selected. Unit 129 source/readiness audit: [CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md](CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md); RES-01..10 and TDN-01..08 remain design-only, PC-EXT-02/04/08/09 NOT RUN. No gate closed.
 
 **Dependencies:** Owner decisions D-01..D-04; a selected and approved provider/runtime; an approved resource budget and test environment; WP-03 policy barrier; trusted evidence identity model; durable reconciliation/report persistence under WP-05. A fake adapter alone is insufficient.
 
@@ -243,7 +243,7 @@ The WP-08 evidence scope now includes PC-EXT-08 (provider API generation and res
 - Firecracker production guidance warns that guest-influenced serial output and log generation can cause unbounded host memory/storage use without bounded/rate-limited sinks. Include host logger and VMM paths, not only PocketCode stdout capture.
 - `cgroup.events: populated=0` is scoped to the observed subtree and observation time. Prevent workload-controlled cgroup migration out of the subtree before treating it as process-tree emptiness evidence.
 
-**Status remains BLOCKED / SPECIFIED ONLY / NOT RUN.** No provider selection, budget change, account, workload, host test or implementation is approved.
+**Status remains BLOCKED / SPECIFIED ONLY / NOT RUN.** Unit 129 audit: CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md. No provider selection, budget change, account, workload, host test or implementation is approved.
 
 
 ## WP-09 — Browser-local execution boundary proof (Pyodide / iOS Safari)

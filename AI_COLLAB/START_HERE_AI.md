@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 128; next 129.
+Updated 2026-12-07; through Unit 129; next 130.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -16,10 +16,10 @@ Updated 2026-12-07; through Unit 128; next 129.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs passed and mirror skipped. Later docs-only commits are not covered.
 
 ## BACKLOG (the project continues here when the list above is all DONE)
-1–72. [DONE] Historical research, backend/security/$0 evidence, provenance, D-INT, T1–T9 and T7/T8 audits; no runtime/provider/host choice inferred. Details in NEXT_TASK.md, INDEX.md and Issue #1.
+1–72. [DONE] Historical research, backend/security/$0, provenance, D-INT, T1–T9 and T7/T8; no boundary choice.
 
-73–84. [DONE] Slice 1 intake planning, repository/workflow audit, owner-approved preview implementation, validation and accessibility foundations; no runtime or host choice.
-85–100. [DONE] Preview disclosure, responsive inventory, safe filename rendering, exact metadata/counts, picker lifecycle/focus, status semantics and accessible sample handoff; detailed evidence and commit pins in CHECKPOINT.md.
+73–84. [DONE] Slice 1 planning, repo audit, approved preview, validation/accessibility; no runtime choice.
+85–100. [DONE] Preview disclosure, responsive/safe inventory, picker lifecycle/focus, status and sample handoff; pins in CHECKPOINT.md.
 101. [DONE] Fixed stale async clipboard completions with a shared action sequence; eleven regressions (150 methods), NOT RUN.
 102. [DONE] Added fixed-generic-sample provenance checker: clipboard payload is sample.value only; Copy/Select cannot read task/file state or submit; nine regressions (159 methods), NOT RUN. Source commit 9ad81ee; continuity fix 947874c.
 103. [DONE] Repaired checker regex and guarded global/direct/alias sample mutation; three added regressions (162 combined methods), NOT RUN. Commits 70f70d9, c440bad and e34d145.
@@ -47,4 +47,5 @@ Updated 2026-12-07; through Unit 128; next 129.
 125. [DONE] WP-04 D-06/DR-01..12 audit. Fake outbox and pure reconciliation helper cover model branches only; no tenant-scoped persistence, process restart/concurrency or provider proof. D-06 proposed/owner review required; WP-04 BLOCKED. Timestamp-gap packet is stale: active source/tests reject missing/invalid reconciliation times. Audit: CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md.
 126. [DONE] WP-05 trusted evidence/report-history audit: producer identity is caller-supplied, tenant scope absent and report history is in-memory only. D-04/D-08 OPEN; WP-05 BLOCKED. Audit: CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md.
 127. [DONE] WP-06 D-03/D-07 AR-01..14 source audit; in-memory release only, no trusted tenant/auth, durable read-back or safe HTTP delivery. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. Audit: CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md.
-128. [DONE] WP-07 device/canonical readiness audit. LOOP-01..14 and CASE-01..16 mapped; no executable host/device acceptance, Pyodios evidence remains partial third-party/inconclusive. WP-07 BLOCKED; Issue #1 OPEN. Audit: CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md. Next Unit 129: refresh queue and select first unfinished WP-08/backlog item.
+128. [DONE] WP-07 device/canonical readiness audit; LOOP/CASE mapped, no host/device acceptance. WP-07 BLOCKED. Audit: CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md.
+129. [DONE] WP-08 resource containment/teardown audit; RES-01..10 and TDN-01..08 source-designed, no host/provider evidence. PC-EXT-02/04/08/09 remain BLOCKED/NOT RUN. Audit: CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md. Next Unit 130: WP-09 browser-local execution boundary audit.
