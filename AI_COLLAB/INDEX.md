@@ -1,6 +1,5 @@
 # INDEX
 
- History: live.
 
 | Path | Purpose / status |
 |---|---|
@@ -10,7 +9,7 @@
 | kit/docs/PLUGIN_LESSONS.md, REUSE_BACKLOG.md | Plugin/reuse notes |
 | kit/docs/AI_LANES_AND_DISPATCH.md | Task packets/AI routing (proposed) |
 
-## Product program
+## Product
 | Path | Purpose / status |
 |---|---|
 | STRATEGY_PROGRAM_20261108.md | Strategy tracker (live) |
@@ -27,7 +26,7 @@
 
 ../AGENTS.md decision rights; ../ARCHITECTURE.md architecture; ../DECISIONS.md D-IDs; ../ROADMAP.md; ../PRODUCT_SPEC.md; ../SECURITY.md; ../PROJECT_STATUS.md (XL history); ../CLAUDE.md; ../GEMINI.md.
 
-## Contracts and recovery
+## Contracts
 | Path | Purpose / status |
 |---|---|
 | GITHUB_SURGICAL_PATCH_WORKFLOW.md | Safe exact-anchor in-memory patches using Git blobs/trees/commits with expected-head lease; procedure (S) |
@@ -82,7 +81,9 @@ ISSUE1_FINITE_ERROR_FIXTURE_EXTENSION_20261204.md — separate deterministic fin
 ISSUE1_INTEGRATED_FINITE_SUITE_MATRIX_20261204.md — finite four-case suite, separate workspaces and evidence ledger; desk-only, NOT RUN (S).
 FIRST_RUN_BACKEND_COMPARISON_20261203.md — bounded desk comparison of browser-local Pyodide/WASM and native embedded CPython against the same frozen task; NOT a hands-on backend pass (S).
 
-Unit 133 profile packet.\n\n## Device evidence
+CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md — A/B/D packet; C future capability.
+
+## Device evidence
 Device: PYODIOS_DEVICE_BASELINE_AND_HANDS_ON_PROTOCOL_20261106.md; PHONE_DEVICE_VALIDATION_RUNBOOK_20261112.md; Unit 128 audit. WP-09 Units 130–133 CHATGPT_WP09_BROWSER_EXECUTION_BOUNDARY_READINESS_AUDIT_20261207.md; CHATGPT_WP09_PRIVATE_MESSAGEPORT_PROTOCOL_CONSISTENCY_AUDIT_20261207.md; CHATGPT_WP09_EXECUTION_TRUST_MODEL_SCOPE_AUDIT_20261207.md.
 
 ## Research and review
