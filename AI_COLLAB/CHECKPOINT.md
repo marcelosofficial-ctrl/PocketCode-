@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 148.
+Updated: 2026-12-07 after Unit 149.
 
 ## Current resume point
 
@@ -42,4 +42,5 @@ Unit-specific notes remain in prior Git history. These units were static-source 
 - Unit 146 DONE: exact-head FakeCoordinator collection/cleanup observation state audit. Source/test pins `6d1b82b9` / `bbfb8461`. M146-01 proposes unknown hashable state rejection and no-journal-mutation tests plus positive controls for all currently enumerated states. Non-string/unhashable semantics excluded. No source/test edits or tests run. Audit: `CHATGPT_G2_COORDINATOR_REPORT_OBSERVATION_STATE_AUDIT_20261207.md`. Next Unit 147: continue exact-head helper inventory.
 
 - Unit 147 DONE: ResultReceiptStore.record_release_progress scalar audit. Source/test pins `fb35c47e` / `5ddf77b5`. M147-01 proposes malformed byte-count rejection and unchanged grant/event snapshots; positive progress/replay/regression/overshoot controls retained. No source/test edits or tests run. Audit: `CHATGPT_G2_RELEASE_TRANSFER_PROGRESS_SCALAR_AUDIT_20261207.md`.
-- Unit 148 DONE: ResultReceiptStore.stage_artifact literal-boolean audit. Same exact source/test pins. M148-01 proposes rejecting non-bool `write_complete` values with exact ReceiptConflict and unchanged `store.artifacts`; existing True/False paths remain controls. No source/test edits or tests run. Audit: `CHATGPT_G2_ARTIFACT_WRITE_COMPLETE_BOOLEAN_AUDIT_20261207.md`. Next Unit 149.
+- Unit 148 DONE: ResultReceiptStore.stage_artifact literal-boolean audit. Same exact source/test pins. M148-01 proposes rejecting non-bool `write_complete` values with exact ReceiptConflict and unchanged `store.artifacts`; existing True/False paths remain controls. No source/test edits or tests run. Audit: `CHATGPT_G2_ARTIFACT_WRITE_COMPLETE_BOOLEAN_AUDIT_20261207.md`.
+- Unit 149 DONE: pure `decide_ambiguous_dispatch` optional-token validation audit. Source/test pins `165d141b` / `7bcfa95c`. M149-01 proposes empty, whitespace and non-string supplied token cases returning `conflict/dispatch_context_invalid` with token reuse false; preserve `None` as a valid tokenless path and existing exact lookup adoption. No source/test edits or tests run. Audit: `CHATGPT_G2_DISPATCH_CONTEXT_IDEMPOTENCY_TOKEN_AUDIT_20261207.md`. Next Unit 150.
