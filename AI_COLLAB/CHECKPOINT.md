@@ -76,3 +76,4 @@ Updated: 2026-12-07 after Unit 118.
 - Explicit Select advances the shared focus-arbitration sequence before exactly one sample.focus() and one sample.select(), then reports only through copy-status.
 - Checker enforces exact Copy-path and Select-path focus/selection call counts. Four mutation regressions reject focus/select leakage into Copy success and duplicate focus/selection in explicit Select.
 - HTML unchanged. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Static source contract only; no actual focus/selection behavior is claimed.
+- Commits: checker/tests `9f4a2a9680c8cf9a7b17a26368503dc3414a77ae`; mutation-fixture correction `1ebe1c91f4fbc3b86dba6ee25a20256d55e0731e`.
