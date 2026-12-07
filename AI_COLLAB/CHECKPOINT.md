@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 152.
+Updated: 2026-12-07 after Unit 153.
 
 ## Current resume point
 
@@ -49,3 +49,5 @@ Unit-specific notes remain in prior Git history. These units were static-source 
 - Unit 151 DONE: exact-head release-transfer grant-ID guard inventory. Source/test pins `fb35c47e` / `5ddf77b5`. `start_release_transfer` validates a non-empty string, but `record_release_progress`, `complete_release_transfer` and `cancel_release_transfer` do not validate `grant_id` before dictionary lookup; unhashable values can raise `TypeError`. M151-01 proposes consistent validation and grant/event snapshot tests, pending separate implementation authorization. No source/test edits or runs. Audit: `CHATGPT_G2_RELEASE_TRANSFER_GRANT_ID_GUARD_INVENTORY_AUDIT_20261207.md`. Next Unit 152.
 
 - Unit 152 DONE: FakeOutboxStore explicit attempt-selector audit. Pins `fake_outbox.py` `bc31c2c2` / `test_fake_outbox.py` `a99bf569`. `get` uses `attempt_id or active_attempt`; empty explicit ID falls back to active attempt. `mark_terminal` delegates to `get`, so this can affect state. M152-01 is owner-gated: preserve None as default, define malformed explicit-ID error, cover historical selection and no mutation. No edits or runs. Audit: `CHATGPT_G2_OUTBOX_EXPLICIT_ATTEMPT_SELECTOR_AUDIT_20261207.md`. Next Unit 153.
+
+- Unit 153 DONE: exact-head `FakeCoordinator.project_attempt_report_state` malformed-JSON-shape audit. Pins `fake_coordinator.py` `6d1b82b9`, `test_fake_coordinator.py` `bbfb8461`, and supporting `event_journal.py` `e64d18be`. JSON-valid list/object values in report `kind` or `state` can reach set-membership expressions and raise `TypeError`; existing recording helpers reject normal invalid states, but raw accepted fenced journal payloads are not schema-validated. M153-01 proposes direct projection tests; reason/handling policy remains owner-gated. No source/test edits or tests run. Audit: `CHATGPT_G2_REPORT_PROJECTION_MALFORMED_JSON_SHAPE_AUDIT_20261207.md`. Next Unit 154.
