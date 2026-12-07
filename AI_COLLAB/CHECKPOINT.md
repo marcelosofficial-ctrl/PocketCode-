@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 130.
+Updated: 2026-12-07 after Unit 131.
 
 ## Current resume point
 
@@ -16,8 +16,9 @@ Updated: 2026-12-07 after Unit 130.
 - Unit 127 DONE: WP-06 audit at CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md. In-memory artifact/release predicates and grant reference model have source/test coverage; no trusted tenant ownership/authentication, independent object read-back, durable head transaction, HTTP/stream limits, revocation enforcement during transfer or client receipt proof. D-03/D-07/D-INT-05 OPEN; AR-01..14 store/API/HTTP/device proof NOT RUN; WP-06 BLOCKED.
 - Unit 128 DONE: WP-07 device/canonical readiness audit at CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md. LOOP-01..14 and CASE-01..16 mapped. Slice 1/source/model evidence is not browser/device acceptance; no executable host/build is present. Pyodios remains partial owner-reported artifact success with unresolved Editor PythonError; full run INCONCLUSIVE. WP-07 BLOCKED; all device/canonical acceptance NOT RUN.
 - Unit 129 DONE: WP-08 source/readiness audit at CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md. RES-01..10 and TDN-01..08 remain proposed test design; PC-EXT-02/04/08/09 BLOCKED/NOT RUN. No provider/host/account/workload/test/CI activity.
-- Unit 130 DONE: WP-09 readiness audit at CHATGPT_WP09_BROWSER_EXECUTION_BOUNDARY_READINESS_AUDIT_20261207.md. Static preview only; Pyodide capability/CSP/origin/private-channel/storage/lifecycle designs are not implemented or observed. No hostile-code sandbox, hard CPU/memory/disk quotas or trusted deadline established. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN; no runtime/origin/host/storage selection or browser/device/build action.
-- Next Unit 131: focused WP-09 private-MessagePort protocol consistency audit against Pyodide 314.0.5/314.0.7 findings and canonical termination semantics.
+- Unit 130 DONE: WP-09 browser-local execution-boundary readiness audit at CHATGPT_WP09_BROWSER_EXECUTION_BOUNDARY_READINESS_AUDIT_20261207.md. Static preview only; no runner, worker, runtime loader, API or persistence implementation. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN.
+- Unit 131 DONE: WP-09 private MessagePort protocol consistency audit at CHATGPT_WP09_PRIVATE_MESSAGEPORT_PROTOCOL_CONSISTENCY_AUDIT_20261207.md. Reconciled two distinct channels, untrusted default Worker messages, private capability reachability, 314.0.5/314.0.7 version boundaries, state/sequence gaps and narrow termination acknowledgements. Source-only; no implementation or browser/device tests. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN.
+- Next Unit 132: refresh queue and perform the first unfinished backlog item.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 

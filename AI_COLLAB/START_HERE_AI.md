@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 130; next 131.
+Updated 2026-12-07; through Unit 131; next 132.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -49,4 +49,4 @@ Updated 2026-12-07; through Unit 130; next 131.
 127. [DONE] WP-06 D-03/D-07 AR-01..14 source audit; in-memory release only, no trusted tenant/auth, durable read-back or safe HTTP delivery. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. Audit: CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md.
 128. [DONE] WP-07 device/canonical readiness audit; LOOP/CASE mapped, no host/device acceptance. WP-07 BLOCKED. Audit: CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md.
 129. [DONE] WP-08 PC-EXT-02/04/08/09 source audit; RES/TDN designs only, no host/provider evidence. WP-08 BLOCKED. Audit: CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md.
-130. [DONE] WP-09 browser-local execution-boundary readiness audit; Pyodide remains trusted-code convenience only, no hostile-code boundary, hard quotas or implemented runner. WP-09 BLOCKED/NOT RUN. Audit: CHATGPT_WP09_BROWSER_EXECUTION_BOUNDARY_READINESS_AUDIT_20261207.md. Next Unit 131: WP-09 private-channel protocol consistency audit.
+130–131. [DONE] WP-09 browser boundary and private-MessagePort protocol audits; static preview only, no runner/channel implementation or browser/device proof. WP-09 BLOCKED/NOT RUN. See audits in INDEX. Next Unit 132: first unfinished backlog item.

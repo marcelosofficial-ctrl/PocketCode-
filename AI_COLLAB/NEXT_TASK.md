@@ -1,12 +1,12 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-07 after Unit 130. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-07 after Unit 131. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–130 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–124 cover WP-00 through WP-03. Unit 125 audited WP-04: in-memory dispatch recovery only; D-06 proposed and WP-04 BLOCKED. Unit 126 audited WP-05: producer identity is not authentication and durable report history is absent; D-04/D-08 OPEN. Unit 127 audited WP-06: in-memory artifact release only; D-03/D-07/D-INT-05 OPEN. Unit 128 audited WP-07: LOOP/CASE mapped but no executable host/device proof; Pyodios full run INCONCLUSIVE. Unit 129 audited WP-08: PC-EXT-02/04/08/09 remain BLOCKED/NOT RUN; no enforcement adapter or teardown controller. Unit 130 audited WP-09 at CHATGPT_WP09_BROWSER_EXECUTION_BOUNDARY_READINESS_AUDIT_20261207.md: current branch is static preview only; Pyodide capability, CSP, origin, private-channel, storage and lifecycle controls are design/source research, not implemented or observed. Stock Pyodide is not an arbitrary-hostile-code sandbox; no hard CPU/memory/disk quotas or trusted deadline. No runtime/origin/host/storage choice, code/test/browser/device/build/deployment/provider action. Next Unit 131: focused WP-09 private-MessagePort protocol consistency audit.
+Units 90–131 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–129 audited WP-00 through WP-08. Unit 130 found only a static preview and unimplemented browser-boundary designs; stock Pyodide is not a hostile-code sandbox and has no hard quotas/deadline. Unit 131 reconciled two separate channels (parent↔supervisor; supervisor↔worker bootstrap), untrusted default Worker messages, private-capability reachability, protocol state/sequence gaps and narrow termination acknowledgements. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN. No runtime/origin/host/storage choice or browser/device action. Next Unit 132: refresh queue and do the first unfinished backlog item.
 
-## Slice 1 — approved scope and behavior
+## Slice 1/ — approved scope and behavior
 
 The owner approved bounded source/test changes for a dependency-free, static, phone-first task-intake preview. It provides:
 - Editable Python draft with illustrative starter text only; 65,536 UTF-16 code-unit limit.
