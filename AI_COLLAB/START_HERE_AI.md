@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 132; next 133.
+Updated 2026-12-07; through Unit 133; next 134.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -9,7 +9,7 @@ Updated 2026-12-07; through Unit 132; next 133.
 4. CI claims need run IDs; label VERIFIED/INFERRED/UNKNOWN/NOT RUN.
 5. Ignore empty sources/ and .codex/.chatgpt-projects; retry once, then Contents API; verify branch.
 6. No locks/threading; leave PR #2/#3/#4 untouched; files under 1,500 words; no secrets.
-7. Finish first unfinished unit.
+7. Finish first unfinished unit; owner-open decisions remain gates, not permission to guess.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
@@ -49,4 +49,4 @@ Updated 2026-12-07; through Unit 132; next 133.
 127. [DONE] WP-06 D-03/D-07 AR-01..14 source audit; in-memory release only, no trusted tenant/auth, durable read-back or safe HTTP delivery. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. Audit: CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md.
 128. [DONE] WP-07 device/canonical readiness audit; LOOP/CASE mapped, no host/device acceptance. WP-07 BLOCKED. Audit: CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md.
 129. [DONE] WP-08 PC-EXT-02/04/08/09 source audit; RES/TDN designs only, no host/provider evidence. WP-08 BLOCKED. Audit: CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md.
-130–132. [DONE] WP-09 browser-boundary, private-MessagePort and execution trust-scope audits. No runner or browser/device proof; first executable profile remains owner-open. WP-09 BLOCKED/NOT RUN. See INDEX. Next Unit 133: first unfinished backlog item.
+130–133. [DONE] WP-09 browser-boundary, private-MessagePort, execution trust-scope and first-profile owner decision packet. No profile selected or runner/browser/device proof; WP-09 BLOCKED/NOT RUN. See INDEX. Next Unit 134: refresh queue and select the next unfinished backlog item.

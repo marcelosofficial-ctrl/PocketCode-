@@ -1,8 +1,8 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 132. Current facts only; use INDEX.md for source documents and older evidence.
+Updated: 2026-12-07 after Unit 133. Current facts only; use INDEX.md for source documents and older evidence.
 
-## Product and hard constraints
+## Current execution decision gate (Unit 133)\n- Profile A (fixed task), B (user-submitted convenience) or D (defer) remains owner-open. C hostile-code execution requires a separately approved external OS/VM boundary and WP-08 evidence. Packet: CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md. No profile selected or execution authorized; WP-08/WP-09 BLOCKED / NOT RUN.\n\n## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
 - $0 only (D-005/D-006). No paid API/provider/host/workload, Apple Developer Program, TestFlight or App Store.
 - No runtime/provider/database/transport/storage/new host selected. GitHub Pages is an owner-approved no-spend preview only.
@@ -14,7 +14,7 @@ Updated: 2026-12-07 after Unit 132. Current facts only; use INDEX.md for source 
 - Repo marcelosofficial-ctrl/PocketCode-; active branch pocketcode-ai-workflow-director-research-2026-10-28. Always fetch live HEAD and latest five commits.
 - Latest grant-model source/test commit: 018be711580cbdaafd7d340a8b020fa86288014e (outbox delivery semantics tests); exact-head Actions run #82 / 47030621343 passed 284 tests on that SHA. Earlier model commits remain historical context: 45cb200, ed4d821, 9f0ade8, af0c770, 91c0d12 and a4e27bb. Parent recovery commit 10274bd updated BOOT/recovery rules and confirmed PocketCode naming. The previous 15ea602 IN PROGRESS marker is superseded by completed continuity commits; current branch HEAD is recorded in the latest CHECKPOINT and must be fetched live.
 - ed4d821 corrects the stale future-event fixture to use a canonical event, makes changed-payload test use a valid recomputed digest with same event identity, and adds malformed-envelope rejection coverage. Focused grant test file has 30 test methods (static count only).
-- Actions run #63 (43627174644) associated with source commit 9f0ade8 completed SUCCESS, 266/266, Python 3.12.16 / Ubuntu, but workflow step Check out immutable P40 target checked out fixed historical SHA 319cffef121e327331aeaff59522ae279b112ecc. This verifies only historical tree; not 9f0ade8, af0c770, 91c0d12 or a4e27bb. Exact-tree tests for snapshot changes remain NOT RUN. Workflow edits unauthorized.
+- Historical run #63 used pinned SHA 319cffef; it does not verify later model changes. Exact-tree tests NOT RUN.
 - Historical Actions run #59 (43126974602) passed 266/266 on same pinned historical SHA; not current-head CI or adapter proof.
 - **VERIFIED: exact-head Actions run #77 / 46007181395 for commit 208a9ee2aedc1396754578164f01a8770cb9d109 succeeded.** Both unittest and unittest-head checks completed success. The exact-head log confirms full scripts suite: 280 tests, OK (0.431s), Python 3.12.16 / Ubuntu. This verifies the tree at 208a9ee only; it is not adapter/device/CASE acceptance.
 
