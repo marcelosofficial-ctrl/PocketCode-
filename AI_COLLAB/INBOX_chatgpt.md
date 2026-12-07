@@ -2,6 +2,9 @@
 
 ### Archived completed messages (2026-11-07 through 2026-12-07)
 
+### Unit 122 completed — WP-01 D-01..D-04 owner-decision packet delta audit (2026-12-07)
+Recorded CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md. All four decisions remain OPEN. Clarified CASE-04 timeout mapping, D-03 output matrix gap, D-04 tenant/authentication/sequence boundary, and separation from D-INT/OD decisions. No owner choice, schema freeze, tests, implementation or Issue #1 acceptance. Next Unit 123: WP-02 pure contract and reducer test inventory; dependent assertions remain BLOCKED.
+
 ### Unit 121 completed — WP-00 ChatGPT implementation-readiness review (2026-12-07)
 Recorded nine source-grounded findings: tenant/event identity scope; absent applied-policy dispatch proof; caller-asserted provider reconciliation; separate outbox/journal crash gaps; non-authoritative time and in-memory high-waters; caller-supplied release authorization and missing resource tenant binding; formatter/publication/client-ack separation; undefined operational retention; and producer-value versus authentication. Review artifact: CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. No tests/CI/integration or implementation ran. No external reviewer responses or multi-review consensus claimed. Next Unit 122: WP-01 D-01..D-04 owner-decision packet delta audit only; no decisions inferred.
 

@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 121; next 122.
+Updated 2026-12-07; through Unit 122; next 123.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -40,4 +40,5 @@ Updated 2026-12-07; through Unit 121; next 122.
 118. [DONE] Copy may focus/select only in its guarded failure fallback; explicit Select focuses/selects exactly once after invalidating pending work. Four regressions; validation NOT RUN.
 119. [DONE] Keyboard Space/Enter activation invalidates pending clipboard fallback before native picker default action; pointer/label activation retains input-click invalidation. Two mutation regressions; checker/tests/browser/keyboard/device/CI NOT RUN. HTML changed.
 120. [DONE] Document-capture pointerdown and focusin invalidation supersede pending clipboard fallback on any pointer interaction or focus change, not only picker actions. Four mutation regressions guard missing/duplicate listeners. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML changed.
-121. [DONE] WP-00 ChatGPT source-grounded implementation-readiness review: nine findings across tenant/event identity, applied policy, provider reconciliation, cross-store durability, authoritative time/high-waters, artifact release, report publication, retention and producer authentication. No tests/CI/integration run; no external reviewer responses or consensus claimed. Review: CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. Next Unit 122: WP-01 D-01..D-04 owner-decision packet delta audit; prepare evidence only, make no owner decisions.
+121. [DONE] WP-00 ChatGPT source-grounded implementation-readiness review: nine findings across tenant/event identity, applied policy, provider reconciliation, cross-store durability, authoritative time/high-waters, artifact release, report publication, retention and producer authentication. No tests/CI/integration run; no external reviewer responses or consensus claimed. Review: CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md.
+122. [DONE] WP-01 ChatGPT D-01..D-04 packet delta audit. All four remain OPEN; clarified CASE-04 timeout wording, D-03 case/output matrix gap, D-04 tenant/authentication/sequence boundary and distinct D-INT/OD namespaces. No owner decisions, schema freeze, tests or implementation. Audit: CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md. Next Unit 123: WP-02 pure contract and reducer test inventory; keep semantics-dependent assertions BLOCKED.

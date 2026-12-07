@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-07. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-07 after Unit 122. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–121 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Unit 121 records a source-grounded ChatGPT WP-00 review with nine trust/durability findings; no code/tests/CI/integration ran and no external reviewer consensus is claimed. Review: CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. Next Unit 122: WP-01 D-01..D-04 owner-decision packet delta audit only; no owner choices may be inferred.
+Units 90–122 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Unit 121 records the WP-00 review; Unit 122 records the D-01..D-04 packet delta audit at CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md. D-01..D-04 remain OPEN; no owner choice or schema freeze is inferred. Next Unit 123: WP-02 pure contract and reducer test inventory; prepare inventory only and keep assertions dependent on OPEN semantics BLOCKED.
 
 ## Slice 1 — approved scope and behavior
 

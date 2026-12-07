@@ -2,12 +2,13 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 121.
+Updated: 2026-12-07 after Unit 122.
 
 ## Current resume point
 
 - Unit 120 DONE: capture-phase pointerdown/focusin invalidate pending clipboard fallback on pointer and focus transitions; four mutation regressions. Validation NOT RUN.
-- Unit 121 DONE: ChatGPT WP-00 review pass recorded in CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. Nine findings; no code/tests/CI/integration run; no external reviewer responses or consensus claimed. WP-01 is next (Unit 122).
+- Unit 121 DONE: ChatGPT WP-00 review pass recorded in CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. Nine findings; no code/tests/CI/integration run; no external reviewer responses or consensus claimed.
+- Unit 122 DONE: WP-01 D-01..D-04 packet delta audit recorded in CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md. All four remain OPEN. D-01 preserves CASE-04 INCOMPLETE/timed_out; D-03 needs a case/output matrix; D-04 requires authenticated tenant/source scope and authoritative sequence definition. No owner choice/schema/tests/implementation. Next Unit 123: WP-02 pure contract and reducer test inventory; separate independent properties from semantics-dependent BLOCKED assertions.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 

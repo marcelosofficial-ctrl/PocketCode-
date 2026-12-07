@@ -34,7 +34,7 @@ Convert the existing boundary research into a short dependency-ordered backlog s
 - **Stop:** do not treat a reviewer assertion as proof without checking it against source and evidence boundaries.
 
 ### WP-01 — Owner decision packet (D-01..D-04)
-**State:** BLOCKING semantic/schema freeze; owner confirmation not recorded.
+**State:** ChatGPT source-grounded packet delta audit recorded (Unit 122); all four owner decisions remain OPEN and continue to block dependent semantic/schema freeze. See [WP-01 D-01..D-04 decision packet delta audit](CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md). No owner response or approval is inferred.
 
 Prepare a compact decision table, not a unilateral decision:
 - D-01: verdict for trusted limit-caused termination vs collection-only cap vs display truncation.
@@ -42,7 +42,7 @@ Prepare a compact decision table, not a unilateral decision:
 - D-03: required output streams/artifacts per canonical case and acceptable partial collection.
 - D-04: event identity scope, exact replay vs conflict, sequence collision behavior, immutable payload snapshot.
 
-For each, show canonical wording, proposed default, counterexample, affected LOOP/CASE cases, and tests that distinguish alternatives.
+For each, show canonical wording, proposed default, counterexample, affected LOOP/CASE cases, and tests that distinguish alternatives. Unit 122 clarifies D-01 CASE-04 wording, D-03's missing case/output matrix and D-04's authenticated tenant/source and sequence boundary; these are audit findings, not decisions.
 
 **Exit:** explicit owner-approved choice for each item, or a clearly marked unresolved choice with dependent tasks blocked. Never change canonical acceptance to fit a proposed implementation.
 
