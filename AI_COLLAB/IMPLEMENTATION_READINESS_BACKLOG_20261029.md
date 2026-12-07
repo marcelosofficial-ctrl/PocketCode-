@@ -62,7 +62,7 @@ For each, show canonical wording, proposed default, counterexample, affected LOO
 
 ### WP-03 — Policy-at-dispatch barrier (D-05 / PBR-01..07 / PF-01..05)
 **Dependency:** selected execution boundary and explicit cost/account approval.  
-**State:** BLOCKED.
+**State:** BLOCKED. WP-02 test inventory completed in Unit 123; no test execution or implementation authorization resulted.
 
 - Define where policy revision is bound atomically or conditionally to start.
 - Define trusted evidence proving the applied policy for the specific attempt.

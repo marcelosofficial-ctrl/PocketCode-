@@ -2,6 +2,9 @@
 
 ### Archived completed messages (2026-11-07 through 2026-12-07)
 
+### Unit 123 completed — WP-02 pure contract/reducer test inventory (2026-12-07)
+Recorded CHATGPT_WP02_PURE_CONTRACT_REDUCER_TEST_INVENTORY_20261207.md with exact source/test blob pins. Existing suites mapped; independent validation candidates separated from D-01..D-04-dependent BLOCKED expectations. Gaps noted: schema-version binding, duplicate-name/path policy, exact expiry boundaries, and proof limits for auth/durability/provider/store. No source/test edits or runs. Next Unit 124: WP-03 policy-at-dispatch contract/evidence gap audit; D-05 remains BLOCKED.
+
 ### Unit 122 completed — WP-01 D-01..D-04 owner-decision packet delta audit (2026-12-07)
 Recorded CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md. All four decisions remain OPEN. Clarified CASE-04 timeout mapping, D-03 output matrix gap, D-04 tenant/authentication/sequence boundary, and separation from D-INT/OD decisions. No owner choice, schema freeze, tests, implementation or Issue #1 acceptance. Next Unit 123: WP-02 pure contract and reducer test inventory; dependent assertions remain BLOCKED.
 

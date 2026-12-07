@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-07 after Unit 122. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-07 after Unit 123. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–122 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Unit 121 records the WP-00 review; Unit 122 records the D-01..D-04 packet delta audit at CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md. D-01..D-04 remain OPEN; no owner choice or schema freeze is inferred. Next Unit 123: WP-02 pure contract and reducer test inventory; prepare inventory only and keep assertions dependent on OPEN semantics BLOCKED.
+Units 90–123 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Unit 121 records WP-00; Unit 122 records the D-01..D-04 audit; Unit 123 records the source-pinned pure contract/reducer test inventory at CHATGPT_WP02_PURE_CONTRACT_REDUCER_TEST_INVENTORY_20261207.md. No tests ran; D-01..D-04 remain OPEN. Next Unit 124: WP-03 policy-at-dispatch contract/evidence gap audit only; D-05 remains BLOCKED pending selected boundary and explicit cost/account approval.
 
 ## Slice 1 — approved scope and behavior
 
