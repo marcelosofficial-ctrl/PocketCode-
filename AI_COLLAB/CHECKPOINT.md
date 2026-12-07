@@ -29,6 +29,7 @@ Updated: 2026-12-07 after Unit 141.
 - Unit 137 DONE: CHATGPT_G2_DIRECT_VERDICT_HELPER_SCALAR_AUDIT_20261207.md identifies three direct classify_verdict scalar cases. No edits/tests.
 - Unit 138 DONE: CHATGPT_G2_REPORT_FILE_LIST_CAP_AUDIT_20261207.md identifies missing direct MAX_FILES=50 boundary coverage and the 51st-entry marker. Exact pins verified; no edits/tests.
 - Unit 139 DONE: CHATGPT_G2_DIRECT_RELEASE_AUTHORIZATION_SCALAR_AUDIT_20261207.md identifies missing direct release_artifact coverage for non-literal authorization flags and malformed authorization/now timestamps. Exact pins verified; no edits/tests. Next Unit 140: continue exact-head helper inventory.
+- Unit 142 DONE: CHATGPT_G2_OUTBOX_NEW_ATTEMPT_AUTHORIZATION_AUDIT_20261207.md. Exact-head review found a missing truthy-non-boolean rejection case for FakeOutboxStore.reserve's literal-True new-attempt guard; M142-01 includes state and sequence non-mutation controls. No source/test edits or tests run.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 

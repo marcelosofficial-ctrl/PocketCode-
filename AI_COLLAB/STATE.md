@@ -54,6 +54,9 @@ Updated: 2026-12-07 after Unit 141. Current facts; see INDEX.md for sources/hist
 - No winner or architecture selected. D-004 remains active; D-005 remains $0. The packet is preparation only, not authorization. Exact device/browser/app build, intended proof claim, already-installed $0 candidates and separately authorized finite actions remain owner decisions.
 - Existing Pyodios artifact remains preserved; read-only saved-exception probe is not authorized until explicitly approved. No new tests or device actions were run.
 
+## 2026-12-07 G2 current status
+- Units 134–142 refreshed exact-head pure-helper coverage. Unit 142 M142-01 proposes truthy non-boolean rejection and non-mutation/sequence controls for FakeOutboxStore.reserve. No tests or CI run; implementation unauthorized. Issue #1 remains OPEN.
+
 ## Next priorities
 1. Issue #1 remains OPEN. Indexed evidence includes the owner-run packet, acceptance crosswalk, finite-suite matrix, host audit/gate map, owner decision packet and security evidence matrix. Pyodios has an owner-reported oracle-matching success artifact, but Editor showed PythonError; full run remains INCONCLUSIVE. Preserve it; do not rerun. Native app/build and actual PocketCode host remain unestablished. Security controls remain NOT RUN / UNKNOWN; candidate-specific scoring is BLOCKED until exact candidate/build and enforcement boundary are known.
 2. No device action is authorized by preparation alone. Preserve D-005/D-006 $0; no runtime/provider/storage selection, public untrusted-code endpoint, installation, account, hosted workload or deployment.
@@ -61,9 +64,6 @@ Updated: 2026-12-07 after Unit 141. Current facts; see INDEX.md for sources/hist
 
 Evidence: VERIFIED / INFERRED / UNKNOWN / NOT RUN. Tests: PASS / FAIL / NOT RUN. Chat assertions are not proof.
 
-## 2026-11-14 journal snapshot update
-- JournalReceiptSnapshot now derives journal-global watermarks and conflict sequences scoped to exact effect/attempt. ResultReceiptStore.create_receipt consumes it, checks scope, rejects legacy scalar claims and fingerprints derived evidence. Added private seal and tests for matching scope, immutable successor evidence, rejection of caller-supplied values, mixed inputs and ordinary unsealed construction.
-- Source/test commits: 9f0ade8, af0c770, 91c0d12, a4e27bb. Static review only; NOT RUN. Actions #63 associated with 9f0ade8 checked out pinned historical 319cffef, not the later code.
-## 2026-11-15 research corrections
-- Frozen dataclasses/module-private sentinels are not security boundaries; snapshot capture may lag later journal state; #63 was historical-checkout PASS, not current-source CI. Recovered stale checkpoint chain and removed escaped newline debris.
-- PocketCode remains project name per owner decision in 10274bd. No workflow, adapter, provider, device, PR or canonical acceptance changes.
+## Historical journal/research corrections
+- Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
+- PocketCode remains the owner-selected project name (10274bd); no adapter/provider/device/PR or canonical acceptance follows from that decision.
