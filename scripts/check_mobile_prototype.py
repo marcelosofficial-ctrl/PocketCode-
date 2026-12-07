@@ -253,6 +253,26 @@ def check_html(html: str) -> list[str]:
         errors.append("Copy feedback must retain its own polite, atomic status region")
     select_handler = re.search(r'document.getElementById\("selectSample"\)\.addEventListener\("click",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
     select_code = select_handler.group(1) if select_handler else ""
+    sample_action_code = "\n".join((copy_handler.group(1) if copy_handler else "", select_code))
+    task_status_access = re.compile(
+        r"\bstatus\b|document\.getElementById\([\"']status[\"']\)|"
+        r"document\.querySelector\([\"'][^\"']*#status"
+    )
+    if task_status_access.search(sample_action_code):
+        errors.append("Copy/select actions must not read, mutate or address the chooser task-status channel")
+    if re.search(r"\b(?:picker|selected|clearButton|fileList|editor|sourceCount|renderFiles|rejectSelection)\b", sample_action_code):
+        errors.append("Copy/select actions must remain isolated from chooser, inventory and draft state")
+    if select_handler and len(re.findall(r"\bcopyStatus\.textContent\s*=", select_code)) != 1:
+        errors.append("Select-text action must publish exactly one update through copy-status")
+    task_status_binding = bool(re.search(r'const status = document\.getElementById\("status"\);', inline_script))
+    if not task_status_binding or inline_script.count('document.getElementById("status")') != 1:
+        errors.append("Chooser feedback must use its single dedicated task-status element reference")
+    if inline_script.count('document.getElementById("copyStatus")') != 1:
+        errors.append("Sample feedback must use its own single dedicated copy-status element reference")
+    if not re.search(
+            r'<div\b(?=[^>]*\bid=["\']copyStatus["\'])[^>]*>\s*The sample remains selectable if clipboard access is unavailable\.\s*</div>',
+            html, re.I):
+        errors.append("Copy-status region must retain truthful initial fallback guidance distinct from chooser status")
     if not select_handler or not all(token in select_code for token in ("sampleActionSequence += 1;", "sample.focus();", "sample.select();", 'copyStatus.textContent = "Select and copy the illustrative sample text."')):
         errors.append("Select-text action must invalidate pending copy work, focus/select the handoff and report through copy-status")
     select_order = [select_code.find(token) for token in ("sampleActionSequence += 1;", "sample.focus();", "sample.select();", "copyStatus.textContent =")]
