@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 126.
+Updated: 2026-12-07 after Unit 127.
 
 ## Current resume point
 
@@ -13,7 +13,8 @@ Updated: 2026-12-07 after Unit 126.
 - Unit 124 DONE: WP-03 audit at CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md. Fake coordinator/outbox/reconciliation lack required/applied policy revision binding; PBR/PF are specification-only, COORD-06 is test design, D-05 remains BLOCKED. No tests/CI/provider/device/workload ran.
 - Unit 125 DONE: WP-04 D-06/DR-01..12 audit at CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md. Fake outbox/pure helper cover sequential branches only; no tenant-scoped durable reservation, cross-process fencing, restart recovery, provider lookup/idempotency or tombstones. D-06 proposed/owner review required; WP-04 BLOCKED. Timestamp-guard packet is stale: active source/tests now reject missing/invalid reconciliation times. No tests/CI/provider/device/workload ran.
 - Unit 126 DONE: WP-05 source audit at CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md. Event journal/reducer/receipt store provide sequential in-memory controls only; caller-constructible producer identity is not authentication, tenant scope is absent, and durable restart/concurrent version/cross-store publication proof is missing. D-04/D-08 remain OPEN; RH-01..14 NOT RUN; WP-05 BLOCKED.
-- Next Unit 127: refresh active queue/backlog and take first unfinished item (WP-06 expected; confirm live).
+- Unit 127 DONE: WP-06 audit at CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md. In-memory artifact/release predicates and grant reference model have source/test coverage; no trusted tenant ownership/authentication, independent object read-back, durable head transaction, HTTP/stream limits, revocation enforcement during transfer or client receipt proof. D-03/D-07/D-INT-05 OPEN; AR-01..14 store/API/HTTP/device proof NOT RUN; WP-06 BLOCKED.
+- Next Unit 128: WP-07 device workflow/canonical acceptance readiness audit; no device run authorized or claimed.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 

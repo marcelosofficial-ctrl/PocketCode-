@@ -1,6 +1,6 @@
 # STATE: PocketCode
 
-Updated: 2026-12-04. Current facts only; use INDEX.md for source documents and older evidence.
+Updated: 2026-12-07. Current facts only; use INDEX.md for source documents and older evidence.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane for iOS and Android. MVP: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report for any AI -> corrected rerun as a distinct attempt.
@@ -25,6 +25,11 @@ Updated: 2026-12-04. Current facts only; use INDEX.md for source documents and o
 - CASE-04 remains INCOMPLETE / timed_out. Model PASS never closes adapter or canonical CASE acceptance.
 
 ## Current known gaps (model/design evidence, not production proof)
+
+### 2026-12-07 WP-05/WP-06 audits
+- WP-05 Unit 126: journal/reducer/receipt controls are sequential and in-memory; caller-constructible producer identity is not authentication, tenant scope is absent, and durable report-history/restart/concurrent-version/cross-store publication proof is missing. D-04/D-08 OPEN; RH-01..14 NOT RUN.
+- WP-06 Unit 127: artifact/release predicates and grant CAS/fencing reference model are in-memory. Artifact/receipt ownership has no trusted tenant binding; authorization is caller-supplied; independent object read-back, durable transaction, HTTP/stream/range controls, concurrent revocation/race and client receipt are unproven. D-03/D-07/D-INT-05 OPEN; AR-01..14 store/API/HTTP/device proof NOT RUN.
+- Audits: CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md; CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md. No tests, CI, storage, provider, host, workload or device actions were performed.
 - Grant model (VERIFIED in source at 45cb200, regression tests corrected at ed4d821): identical progress is a semantic no-op; changed progress advances aggregate and appends matching versioned event/outbox records at one in-memory commit point; consumer recomputes canonical event digest and validates source/event identity/version before accepting. Tests cover valid-digest identity collisions and malformed envelope rejection; CI status for these later changes must be pinned to exact SHA. Model is not durable/atomic across processes; producer authentication, relay leases/fences, stale acknowledgements and consumer inbox/restore remain adapter obligations.
 - Journal/receipt model: conflicts retain attempted producer issuer/subject/key ID, effect/attempt/fence and timestamps. EventJournal emits immutable effect/attempt-scoped JournalReceiptSnapshot containing journal-global observation/accepted-event high-waters and matching conflict sequence references. Receipt creation derives from journal snapshot, checks identity and binds derived values into fingerprint. A private module-global sentinel is not authenticity boundary; frozen dataclasses only emulate immutability. Live-journal receipt API closes detached stale-snapshot input path; single-owner synchronous append/fence/snapshot ordering is covered by deterministic tests. Host-thread adapters must provide their own lock outside this model. In-memory model only.
 - Lifecycle/receipt: execution_projection.py and result_receipts.py are pure/in-memory. Child verdict, job/evidence disposition and artifact disposition remain separate; no integrated authenticated policy/egress barrier, authoritative termination proof or client-generated acknowledgement bound to exact artifact digest/version/range.

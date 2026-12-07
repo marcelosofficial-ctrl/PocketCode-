@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 126; next 127.
+Updated 2026-12-07; through Unit 127; next 128.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -45,4 +45,5 @@ Updated 2026-12-07; through Unit 126; next 127.
 123. [DONE] WP-02 pure contract/reducer test inventory; source-pinned suites and validation gaps. No source/test edits or runs. Audit: CHATGPT_WP02_PURE_CONTRACT_REDUCER_TEST_INVENTORY_20261207.md.
 124. [DONE] WP-03 policy-at-dispatch audit; fake dispatch has no required/applied revision binding; D-05 BLOCKED. Audit: CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md.
 125. [DONE] WP-04 D-06/DR-01..12 audit. Fake outbox and pure reconciliation helper cover model branches only; no tenant-scoped persistence, process restart/concurrency or provider proof. D-06 proposed/owner review required; WP-04 BLOCKED. Timestamp-gap packet is stale: active source/tests reject missing/invalid reconciliation times. Audit: CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md.
-126. [DONE] WP-05 D-04/D-08, COORD-04/05/11/12 and RH-01..14 source audit. Journal/receipt models have useful sequential in-memory invariants, but producer identity is caller-supplied, tenant scope absent, and report history is not durable or cross-process atomic. D-04/D-08 remain OPEN; WP-05 BLOCKED. Audit: CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md. Next Unit 127: refresh queue and take first unfinished WP-06/backlog item.
+126. [DONE] WP-05 trusted evidence/report-history audit: producer identity is caller-supplied, tenant scope absent and report history is in-memory only. D-04/D-08 OPEN; WP-05 BLOCKED. Audit: CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md.
+127. [DONE] WP-06 D-03/D-07 AR-01..14 source audit. In-memory release predicates exist, but trusted tenant ownership/authentication, object read-back, HTTP/stream limits and race-safe delivery are unproven. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. Audit: CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md. Next Unit 128: WP-07 readiness audit; no device acceptance implied.

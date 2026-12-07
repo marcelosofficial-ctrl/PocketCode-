@@ -100,7 +100,7 @@ For each, show canonical wording, proposed default, counterexample, affected LOO
 
 ### WP-06 — Artifact publication and release (D-03/D-07 / AR-01..14)
 **Dependency:** required-artifact decisions, report/evidence contract, selected artifact store and release API.  
-**State:** BLOCKED for real release claims.
+**State:** BLOCKED for real release claims. Unit 127 source audit: `CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md`. In-memory predicates cover digest/length, quarantine, receipt membership/supersession and caller-supplied authorization; the grant reference model adds sequential CAS/fencing/outbox behavior. No trusted tenant ownership/authentication, independent durable read-back, bounded HTTP/stream/range controls, race-safe revocation or client receipt proof. D-03/D-07/D-INT-05 remain OPEN; AR-01..14 storage/API/HTTP/device proof NOT RUN.
 
 - Bind manifest to tenant/job/attempt, accepted evidence, immutable object version, digest and exact size.
 - Define cross-store publication/reconciliation states and when availability can be exposed.
