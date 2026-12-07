@@ -1239,5 +1239,75 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("return focus to the enabled picker once" in error
                             for error in module.check_html(html)))
 
+    def test_copy_action_cannot_write_chooser_status(self):
+        html = VALID.replace(
+            'copyStatus.textContent = "Copying illustrative sample…";',
+            'status.textContent = "Copying illustrative sample…";',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("must not read, mutate or address the chooser task-status channel" in error
+                            for error in module.check_html(html)))
+
+    def test_copy_action_cannot_address_chooser_status_by_dom_lookup(self):
+        html = VALID.replace(
+            'copyStatus.textContent = "Copying illustrative sample…";',
+            'document.getElementById("status").textContent = "Copying illustrative sample…";',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("must not read, mutate or address the chooser task-status channel" in error
+                            for error in module.check_html(html)))
+
+    def test_select_action_cannot_write_chooser_status(self):
+        html = VALID.replace(
+            'copyStatus.textContent = "Select and copy the illustrative sample text.";',
+            'status.textContent = "Select and copy the illustrative sample text.";',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("must not read, mutate or address the chooser task-status channel" in error
+                            for error in module.check_html(html)))
+
+    def test_accepted_picker_action_cannot_write_copy_status(self):
+        html = VALID.replace(
+            'status.textContent = "Added " + describeEntryCount(additions.length)',
+            'copyStatus.textContent = "Wrong channel";\\n    status.textContent = "Added " + describeEntryCount(additions.length)',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("must not read or mutate the draft editor or generic sample" in error
+                            for error in module.check_html(html)))
+
+    def test_clear_action_cannot_write_copy_status(self):
+        html = VALID.replace(
+            'picker.focus();\\n    if (!inventoryWasEmpty) renderFiles();',
+            'picker.focus();\\n    copyStatus.textContent = "Wrong channel";\\n    if (!inventoryWasEmpty) renderFiles();',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("must not read or mutate the draft editor or generic sample" in error
+                            for error in module.check_html(html)))
+
+    def test_copy_action_cannot_read_chooser_inventory(self):
+        html = VALID.replace(
+            'const actionSequence = ++sampleActionSequence;',
+            'const actionSequence = ++sampleActionSequence;\\n    const inventoryCount = selected.length;',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("must remain isolated from chooser, inventory and draft state" in error
+                            for error in module.check_html(html)))
+
+    def test_copy_status_must_keep_distinct_initial_guidance(self):
+        html = VALID.replace(
+            'The sample remains selectable if clipboard access is unavailable.',
+            'Your draft has not been submitted.',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("truthful initial fallback guidance distinct from chooser status" in error
+                            for error in module.check_html(html)))
+
 if __name__ == "__main__":
     unittest.main()
