@@ -1,6 +1,6 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 159. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-07 after Unit 160. Current facts; see INDEX.md for sources/history.
 
 ## Current gates (Units 133–158)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
@@ -50,19 +50,17 @@ Updated: 2026-12-07 after Unit 159. Current facts; see INDEX.md for sources/hist
 - O-7: official Catrobat Pocket Code and POCO C++ naming/search collisions verified; Xiaomi POCO trademark scope UNKNOWN. No rename or PoCo publication pending direct clearance.
 
 ## 2026-12-04 Issue #1 owner decision preparation
-- **VERIFIED (source review):** `AI_COLLAB/ISSUE1_OWNER_DECISION_PACKET_20261204.md` compares Pyodios/Pyodide, native CPython, future PocketCode local WASM/PWA, remote disposable execution, remote PC and static simulation. It explicitly separates backend-candidate proof, PocketCode product-host proof and arbitrary-untrusted-code safety proof.
-- No winner or architecture selected. D-004 remains active; D-005 remains $0. The packet is preparation only, not authorization. Exact device/browser/app build, intended proof claim, already-installed $0 candidates and separately authorized finite actions remain owner decisions.
-- Existing Pyodios artifact remains preserved; read-only saved-exception probe is not authorized until explicitly approved. No new tests or device actions were run.
+Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-07 G2 current status
 - Units 134–156 refreshed exact-head helper coverage. U151–155 identified grant-ID, outbox-selector and malformed projection/rebuild JSON-shape gaps; U156 audited snapshot identity guards. M151-01 through M156-01 remain owner-gated. No tests/CI run; implementation unauthorized. Issue #1 OPEN.
 
-- U159: `RequestManifest.public_view()` has no direct call in the three inspected focused suites. M159-01 proposes shape/order, metadata-only, detached-container and empty-input tests; no edits or runs. G2 implementation remains unauthorized.
+- U159: `RequestManifest.public_view()` lacks direct focused coverage; M159-01 proposes shape/order, metadata-only, detached-container and empty-input tests.
+- U160: `ReleaseGrantContractModel.seed_head()` performs tuple-key membership before its explicit nonblank-string identity guard; unhashable effect/attempt values can raise TypeError first. M160-01 proposes malformed identity/no-mutation tests. No edits or runs. G2 implementation remains unauthorized.
 
 ## Next priorities
-1. Issue #1 remains OPEN. Indexed evidence includes the owner-run packet, acceptance crosswalk, finite-suite matrix, host audit/gate map, owner decision packet and security evidence matrix. Pyodios has an owner-reported oracle-matching success artifact, but Editor showed PythonError; full run remains INCONCLUSIVE. Preserve it; do not rerun. Native app/build and actual PocketCode host remain unestablished. Security controls remain NOT RUN / UNKNOWN; candidate-specific scoring is BLOCKED until exact candidate/build and enforcement boundary are known.
-2. No device action is authorized by preparation alone. Preserve D-005/D-006 $0; no runtime/provider/storage selection, public untrusted-code endpoint, installation, account, hosted workload or deployment.
-3. Keep report-v2 migration gated; preserve format 1 and CASE-04 status. Resolve shared-origin threat boundary before sensitive persistence.
+1. Issue #1 OPEN: preserve the owner-reported Pyodios artifact (Editor PythonError; full run INCONCLUSIVE); do not rerun. Native app/build and actual host remain unestablished; security controls NOT RUN/UNKNOWN.
+2. D-005/D-006 $0; no device action, runtime/provider/storage selection, public execution endpoint, account, workload or deployment without explicit authorization. Keep report-v2 gated, format 1 and CASE-04 status; resolve shared-origin boundary before sensitive persistence.
 
 Evidence: VERIFIED / INFERRED / UNKNOWN / NOT RUN. Tests: PASS / FAIL / NOT RUN. Chat assertions are not proof.
 

@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 159.
+Updated: 2026-12-07 after Unit 160.
 
 ## Current resume point
 
@@ -35,27 +35,10 @@ Updated: 2026-12-07 after Unit 159.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
-## Units 112–120 historical detail
-Unit-specific notes remain in prior Git history. These units were static-source work only; no browser, keyboard, screen-reader, device or CI validation was claimed.
+## Recent G2 audit sequence (Units 112–160)
 
-- Unit 146 DONE: exact-head FakeCoordinator collection/cleanup observation state audit. Source/test pins `6d1b82b9` / `bbfb8461`. M146-01 proposes unknown hashable state rejection and no-journal-mutation tests plus positive controls for all currently enumerated states. Non-string/unhashable semantics excluded. No source/test edits or tests run. Audit: `CHATGPT_G2_COORDINATOR_REPORT_OBSERVATION_STATE_AUDIT_20261207.md`. Next Unit 147: continue exact-head helper inventory.
+Units 112–159 are DONE; detailed source pins, findings and owner-gated proposals remain in individual audit files and Git history. Themes include journal/coordinator/outbox/receipt guards, malformed projection payloads, snapshot identity, publication idempotency, receipt replay/journal drift and manifest public-view coverage.
 
-- Unit 147 DONE: ResultReceiptStore.record_release_progress scalar audit. Source/test pins `fb35c47e` / `5ddf77b5`. M147-01 proposes malformed byte-count rejection and unchanged grant/event snapshots; positive progress/replay/regression/overshoot controls retained. No source/test edits or tests run. Audit: `CHATGPT_G2_RELEASE_TRANSFER_PROGRESS_SCALAR_AUDIT_20261207.md`.
-- Unit 148 DONE: ResultReceiptStore.stage_artifact literal-boolean audit. Same exact source/test pins. M148-01 proposes rejecting non-bool `write_complete` values with exact ReceiptConflict and unchanged `store.artifacts`; existing True/False paths remain controls. No source/test edits or tests run. Audit: `CHATGPT_G2_ARTIFACT_WRITE_COMPLETE_BOOLEAN_AUDIT_20261207.md`.
-- Unit 149 DONE: pure `decide_ambiguous_dispatch` optional-token validation audit. Source/test pins `165d141b` / `7bcfa95c`. M149-01 proposes empty, whitespace and non-string supplied token cases returning `conflict/dispatch_context_invalid` with token reuse false; preserve `None` as a valid tokenless path and existing exact lookup adoption. No source/test edits or tests run. Audit: `CHATGPT_G2_DISPATCH_CONTEXT_IDEMPOTENCY_TOKEN_AUDIT_20261207.md`.
-- Unit 150 DONE: ResultReceiptStore.cancel_release_transfer required-reason guard audit. Source/test pins `fb35c47e` / `5ddf77b5`. M150-01 proposes invalid non-string/blank reason vectors, exact ReceiptConflict and unchanged grant/event snapshots; valid cancellation/replay/completed/stale-time controls retained. No source/test edits or tests run. Audit: `CHATGPT_G2_RELEASE_CANCELLATION_REASON_GUARD_AUDIT_20261207.md`. Next Unit 151.
+**U160 exact pins:** `release_grant_conformance.py` `8d41c2052570383eb9388a81fd8d16e38d43dc62`; `test_release_grant_conformance.py` `3764e975b2bee7a0d16e777f9f7fdbf9106015da`. `seed_head` checks the tuple key before validating nonblank string identity fields, so unhashable effect/attempt values can raise TypeError before the existing invalid-head ValueError. M160-01 proposes invalid identity/no-mutation tests. No source/test edits or runs. Audit: `CHATGPT_G2_RELEASE_GRANT_SEED_HEAD_IDENTITY_ORDER_AUDIT_20261207.md`.
 
-- Unit 151 DONE: exact-head release-transfer grant-ID guard inventory. Source/test pins `fb35c47e` / `5ddf77b5`. `start_release_transfer` validates a non-empty string, but `record_release_progress`, `complete_release_transfer` and `cancel_release_transfer` do not validate `grant_id` before dictionary lookup; unhashable values can raise `TypeError`. M151-01 proposes consistent validation and grant/event snapshot tests, pending separate implementation authorization. No source/test edits or runs. Audit: `CHATGPT_G2_RELEASE_TRANSFER_GRANT_ID_GUARD_INVENTORY_AUDIT_20261207.md`. Next Unit 152.
-
-- Unit 152 DONE: FakeOutboxStore explicit attempt-selector audit. Pins `fake_outbox.py` `bc31c2c2` / `test_fake_outbox.py` `a99bf569`. `get` uses `attempt_id or active_attempt`; empty explicit ID falls back to active attempt. `mark_terminal` delegates to `get`, so this can affect state. M152-01 is owner-gated: preserve None as default, define malformed explicit-ID error, cover historical selection and no mutation. No edits or runs. Audit: `CHATGPT_G2_OUTBOX_EXPLICIT_ATTEMPT_SELECTOR_AUDIT_20261207.md`. Next Unit 153.
-
-- Unit 153 DONE: report-state projection malformed JSON shape audit; M153-01 owner-gated. Audit `CHATGPT_G2_REPORT_PROJECTION_MALFORMED_JSON_SHAPE_AUDIT_20261207.md`.
-- Unit 154 DONE: verdict projection malformed JSON `kind`/`exit_kind` audit; M154-01 owner-gated. Audit `CHATGPT_G2_VERDICT_PROJECTION_MALFORMED_JSON_SHAPE_AUDIT_20261207.md`.
-- Unit 155 DONE: `FakeCoordinator.rebuild_effect` assumes decoded accepted event payloads are objects. JSON arrays/scalars can raise AttributeError; unhashable object `kind` values can raise TypeError. M155-01 proposes direct malformed-payload and valid/quarantine controls; handling policy owner-gated. No source/test edits or tests run. Audit `CHATGPT_G2_REBUILD_EFFECT_MALFORMED_PAYLOAD_AUDIT_20261207.md`. Next Unit 156.
-
-- Unit 156 DONE: `EventJournal.receipt_snapshot` requires nonblank string effect/attempt identities before snapshot construction. Existing tests cover snapshot values, immutability and scoped conflicts, but not malformed identity inputs directly. M156-01 proposes invalid identity vectors, exact ValueError and unchanged journal snapshot state. No source/test edits or runs. Audit `CHATGPT_G2_JOURNAL_RECEIPT_SNAPSHOT_IDENTITY_AUDIT_20261207.md`. Next Unit 159.
-
-- Unit 157 DONE: `publish_report` supplied keys must be nonblank strings; `None` opts out; exact replay is scoped to receipt/destination. M157-01 owner-gated. Audit: `CHATGPT_G2_PUBLICATION_IDEMPOTENCY_KEY_AUDIT_20261207.md`.
-- Unit 158 DONE: `create_receipt` fingerprints live journal watermarks/conflicts. Same revision-key replay after journal advancement therefore conflicts; unchanged-snapshot replay is idempotent. M158-01 asks for contract tests/owner confirmation; no edits or runs. Audit: `CHATGPT_G2_RECEIPT_REPLAY_JOURNAL_DRIFT_AUDIT_20261207.md`. Next Unit 159.
-
-- Unit 159 DONE: `RequestManifest.public_view()` audit. Pins: source `134546e1`; tests `e58becce`, `e89733c2`, `645ccc22`. Fresh metadata-only containers are explicit; no direct test found. M159-01: shape/order, detached-mutation and empty-input tests. No edits/runs. Audit: `CHATGPT_G2_REQUEST_MANIFEST_PUBLIC_VIEW_AUDIT_20261207.md`. Next U160.
+Next: Unit 161, exact-head inventory. G2 implementation remains unauthorized; Issue #1 OPEN with seven unchecked criteria; WP-09 BLOCKED.
