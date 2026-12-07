@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 150.
+Updated: 2026-12-07 after Unit 151.
 
 ## Current resume point
 
@@ -45,3 +45,5 @@ Unit-specific notes remain in prior Git history. These units were static-source 
 - Unit 148 DONE: ResultReceiptStore.stage_artifact literal-boolean audit. Same exact source/test pins. M148-01 proposes rejecting non-bool `write_complete` values with exact ReceiptConflict and unchanged `store.artifacts`; existing True/False paths remain controls. No source/test edits or tests run. Audit: `CHATGPT_G2_ARTIFACT_WRITE_COMPLETE_BOOLEAN_AUDIT_20261207.md`.
 - Unit 149 DONE: pure `decide_ambiguous_dispatch` optional-token validation audit. Source/test pins `165d141b` / `7bcfa95c`. M149-01 proposes empty, whitespace and non-string supplied token cases returning `conflict/dispatch_context_invalid` with token reuse false; preserve `None` as a valid tokenless path and existing exact lookup adoption. No source/test edits or tests run. Audit: `CHATGPT_G2_DISPATCH_CONTEXT_IDEMPOTENCY_TOKEN_AUDIT_20261207.md`.
 - Unit 150 DONE: ResultReceiptStore.cancel_release_transfer required-reason guard audit. Source/test pins `fb35c47e` / `5ddf77b5`. M150-01 proposes invalid non-string/blank reason vectors, exact ReceiptConflict and unchanged grant/event snapshots; valid cancellation/replay/completed/stale-time controls retained. No source/test edits or tests run. Audit: `CHATGPT_G2_RELEASE_CANCELLATION_REASON_GUARD_AUDIT_20261207.md`. Next Unit 151.
+
+- Unit 151 DONE: exact-head release-transfer grant-ID guard inventory. Source/test pins `fb35c47e` / `5ddf77b5`. `start_release_transfer` validates a non-empty string, but `record_release_progress`, `complete_release_transfer` and `cancel_release_transfer` do not validate `grant_id` before dictionary lookup; unhashable values can raise `TypeError`. M151-01 proposes consistent validation and grant/event snapshot tests, pending separate implementation authorization. No source/test edits or runs. Audit: `CHATGPT_G2_RELEASE_TRANSFER_GRANT_ID_GUARD_INVENTORY_AUDIT_20261207.md`. Next Unit 152.
