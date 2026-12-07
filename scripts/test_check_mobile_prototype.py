@@ -1311,7 +1311,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_picker_activation_invalidates_pending_copy_before_opening_chooser(self):
         html = VALID.replace(
-            'picker.addEventListener("click", () => {\\n    focusArbitrationSequence += 1;\\n  });',
+            'picker.addEventListener("click", () => {\n    focusArbitrationSequence += 1;\n  });',
             'picker.addEventListener("click", () => {});',
             1,
         )
@@ -1321,7 +1321,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_picker_change_invalidates_pending_copy_before_reading_files(self):
         html = VALID.replace(
-            'picker.addEventListener("change", () => {\\n    focusArbitrationSequence += 1;',
+            'picker.addEventListener("change", () => {\n    focusArbitrationSequence += 1;',
             'picker.addEventListener("change", () => {',
             1,
         )
@@ -1331,7 +1331,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_picker_cancel_invalidates_pending_copy_before_reset(self):
         html = VALID.replace(
-            'picker.addEventListener("cancel", () => {\\n    focusArbitrationSequence += 1;',
+            'picker.addEventListener("cancel", () => {\n    focusArbitrationSequence += 1;',
             'picker.addEventListener("cancel", () => {',
             1,
         )
@@ -1341,7 +1341,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_clear_invalidates_pending_copy_before_picker_focus(self):
         html = VALID.replace(
-            'clearButton.addEventListener("click", () => {\\n    focusArbitrationSequence += 1;',
+            'clearButton.addEventListener("click", () => {\n    focusArbitrationSequence += 1;',
             'clearButton.addEventListener("click", () => {',
             1,
         )
@@ -1351,7 +1351,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_clipboard_fallback_must_check_sequence_before_focus(self):
         html = VALID.replace(
-            'if (actionSequence !== focusArbitrationSequence) return;\\n      sample.focus();',
+            'if (actionSequence !== focusArbitrationSequence) return;\n      sample.focus();',
             'sample.focus();',
             1,
         )
