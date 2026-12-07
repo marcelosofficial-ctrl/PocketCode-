@@ -523,6 +523,16 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("Chooser cancellation must report the unchanged inventory count" in error for error in module.check_html(html)))
 
+    def test_cancellation_feedback_replaces_instead_of_appending(self):
+        html = VALID.replace('status.textContent = "File selection cancelled; inventory remains at "', 'status.textContent += "File selection cancelled; inventory remains at "')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("replace feedback with an unchanged committed-inventory count" in error for error in module.check_html(html)))
+
+    def test_cancellation_feedback_does_not_claim_inventory_was_added_or_removed(self):
+        html = VALID.replace('File selection cancelled; inventory remains at ', 'File selection cancelled; 0 entries were removed; inventory remains at ')
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("replace feedback with an unchanged committed-inventory count" in error for error in module.check_html(html)))
+
     def test_empty_change_returns_without_mutating_or_rendering_inventory(self):
         old = '      picker.value = "";\n      return;\n    }\n    // Keep each explicit selection entry;'
         replacement = '      renderFiles();\n      picker.value = "";\n      return;\n    }\n    // Keep each explicit selection entry;'

@@ -418,6 +418,10 @@ def check_html(html: str) -> list[str]:
         errors.append("Rejected selection must update the task-status channel exactly once")
     if cancel_handler and len(re.findall(r'\bstatus\.textContent\s*(?:\+=|=)', cancel_handler.group(1))) != 1:
         errors.append("Chooser cancellation must update the task-status channel exactly once")
+    if cancel_handler:
+        cancel_feedback = 'status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";'
+        if cancel_feedback not in cancel_handler.group(1) or re.search(r'\bstatus\.textContent\s*\+=', cancel_handler.group(1)):
+            errors.append("Chooser cancellation must replace feedback with an unchanged committed-inventory count, without implying additions or removals")
     success_mutation = selection_code.find("selected.splice(0, selected.length, ...candidates);")
     success_render = selection_code.find("renderFiles();", success_mutation)
     success_announce = selection_code.find("status.textContent =", success_mutation)
