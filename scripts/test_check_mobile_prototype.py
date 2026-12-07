@@ -1311,24 +1311,24 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_copy_success_path_must_not_focus_sample(self):
         marker = 'copyStatus.textContent = "Illustrative sample copied. No task was submitted.";'
-        html = VALID.replace(marker, marker + '\\n      sample.focus();', 1)
+        html = VALID.replace(marker, marker + '\n      sample.focus();', 1)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("only Copy-path focus and selection operation" in error for error in module.check_html(html)))
 
     def test_copy_success_path_must_not_select_sample(self):
         marker = 'copyStatus.textContent = "Illustrative sample copied. No task was submitted.";'
-        html = VALID.replace(marker, marker + '\\n      sample.select();', 1)
+        html = VALID.replace(marker, marker + '\n      sample.select();', 1)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("only Copy-path focus and selection operation" in error for error in module.check_html(html)))
 
     def test_explicit_select_must_not_focus_sample_twice(self):
-        html = VALID.replace('    sample.focus();\\n    sample.select();', '    sample.focus();\\n    sample.focus();\\n    sample.select();', 1)
+        html = VALID.replace('    sample.focus();\n    sample.select();', '    sample.focus();\n    sample.focus();\n    sample.select();', 1)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("exactly once" in error for error in module.check_html(html)))
 
     def test_explicit_select_must_not_select_sample_twice(self):
-        marker = '    sample.select();\\n    copyStatus.textContent = "Select and copy the illustrative sample text.";'
-        html = VALID.replace(marker, '    sample.select();\\n    sample.select();\\n    copyStatus.textContent = "Select and copy the illustrative sample text."; ', 1)
+        marker = '    sample.select();\n    copyStatus.textContent = "Select and copy the illustrative sample text.";'
+        html = VALID.replace(marker, '    sample.select();\n    sample.select();\n    copyStatus.textContent = "Select and copy the illustrative sample text."; ', 1)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("exactly once" in error for error in module.check_html(html)))
 
