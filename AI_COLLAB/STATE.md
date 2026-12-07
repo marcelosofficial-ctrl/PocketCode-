@@ -4,7 +4,7 @@ Updated: 2026-12-07 after Unit 147. Current facts; see INDEX.md for sources/hist
 
 ## Current gates (Units 133–147)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–147 source-pinned reviews; Units 137–147 identify verdict scalar/sequence, file-cap, release authorization/progress, grant lookup, outbox authorization, report_fields wrapper, journal require_fence, coordinator collection/cleanup and ResultReceiptStore transfer-progress scalar gaps. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–148 source-pinned reviews; Units 137–148 identify verdict scalar/sequence, file-cap, release authorization/progress, grant lookup, outbox authorization, report_fields wrapper, journal require_fence, coordinator observation, transfer-progress and artifact write_complete gaps. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -55,7 +55,7 @@ Updated: 2026-12-07 after Unit 147. Current facts; see INDEX.md for sources/hist
 - Existing Pyodios artifact remains preserved; read-only saved-exception probe is not authorized until explicitly approved. No new tests or device actions were run.
 
 ## 2026-12-07 G2 current status
-- Units 134–147 refreshed exact-head pure-helper coverage. Units 142–147 propose FakeOutboxStore.reserve literal-True guard, report_fields wrapper contract, project_verdict sequence validation, EventJournal.append require_fence, coordinator observation-state and ResultReceiptStore transfer-progress scalar coverage. No tests or CI run; implementation unauthorized. Issue #1 remains OPEN.
+- Units 134–147 refreshed exact-head pure-helper coverage. Units 142–148 propose outbox authorization, report_fields wrapper, projection sequence, journal require_fence, coordinator observation, transfer-progress and artifact write_complete coverage. No tests or CI run; implementation unauthorized. Issue #1 remains OPEN.
 
 ## Next priorities
 1. Issue #1 remains OPEN. Indexed evidence includes the owner-run packet, acceptance crosswalk, finite-suite matrix, host audit/gate map, owner decision packet and security evidence matrix. Pyodios has an owner-reported oracle-matching success artifact, but Editor showed PythonError; full run remains INCONCLUSIVE. Preserve it; do not rerun. Native app/build and actual PocketCode host remain unestablished. Security controls remain NOT RUN / UNKNOWN; candidate-specific scoring is BLOCKED until exact candidate/build and enforcement boundary are known.
