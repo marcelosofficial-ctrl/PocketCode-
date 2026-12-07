@@ -158,11 +158,16 @@ Review this intake-only example. Suggest what evidence a real execution report s
   });
   // Clear disables its own button; focus the enabled picker before rerendering.
   clearButton.addEventListener("click", () => {
-    selected.splice(0, selected.length);
+    const inventoryWasEmpty = selected.length === 0;
+    if (!inventoryWasEmpty) {
+      selected.splice(0, selected.length);
+    }
     picker.value = "";
     picker.focus();
-    renderFiles();
-    status.textContent = "Selected-file inventory cleared; 0 entries remain.";
+    if (!inventoryWasEmpty) renderFiles();
+    status.textContent = inventoryWasEmpty
+      ? "Inventory is already empty; no entries were cleared."
+      : "Selected-file inventory cleared; 0 entries remain.";
   });
   editor.addEventListener("input", () => {
     updateSourceCount();

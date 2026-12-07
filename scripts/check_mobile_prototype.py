@@ -445,6 +445,23 @@ def check_html(html: str) -> list[str]:
     clear_order = [clear_block.find('selected.splice(0, selected.length);'), clear_block.find('picker.value = "";'), clear_block.find("renderFiles();"), clear_block.find('status.textContent = "Selected-file inventory cleared; 0 entries remain.";')]
     if clear_start < 0 or any(position < 0 for position in clear_order) or clear_order != sorted(clear_order):
         errors.append("Clear-selection must empty inventory, reset picker, render empty state, then announce the clear")
+    clear_empty_guard = re.search(
+        r'const inventoryWasEmpty = selected\.length === 0;\s*'
+        r'if \(!inventoryWasEmpty\) \{\s*selected\.splice\(0, selected\.length\);\s*\}',
+        clear_code,
+    )
+    if not clear_empty_guard:
+        errors.append("Clear must mutate committed inventory only when it was non-empty before the action")
+    if not re.search(r'if \(!inventoryWasEmpty\) renderFiles\(\);', clear_code):
+        errors.append("A no-op Clear must not rerender or imply an inventory transition")
+    if not re.search(
+        r'status\.textContent = inventoryWasEmpty\s*'
+        r'\? "Inventory is already empty; no entries were cleared\."\s*'
+        r': "Selected-file inventory cleared; 0 entries remain\.";?',
+        clear_code,
+    ):
+        errors.append("Clear feedback must distinguish an already-empty no-op from clearing a populated inventory")
+
     # Clear availability is a projection of committed inventory, never a second state.
     disabled_writes = re.findall(r'\bclearButton\.disabled\s*=', inline_script)
     if len(disabled_writes) != 1 or not render_match or "clearButton.disabled = selected.length === 0;" not in render_match.group(1):

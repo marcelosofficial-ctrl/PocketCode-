@@ -1003,5 +1003,57 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
                             for error in module.check_html(html)))
 
 
+    def test_clear_noop_announces_inventory_was_already_empty(self):
+        html = VALID.replace(
+            '? "Inventory is already empty; no entries were cleared."',
+            '? "Selected-file inventory cleared; 0 entries remain."',
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("distinguish an already-empty no-op" in error for error in module.check_html(html)))
+
+    def test_clear_noop_must_not_mutate_inventory(self):
+        html = VALID.replace(
+            '    if (!inventoryWasEmpty) {\n      selected.splice(0, selected.length);\n    }',
+            '    selected.splice(0, selected.length);',
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("only when it was non-empty" in error for error in module.check_html(html)))
+
+    def test_clear_noop_must_not_rerender_inventory(self):
+        html = VALID.replace(
+            'if (!inventoryWasEmpty) renderFiles();',
+            'renderFiles();',
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("no-op Clear must not rerender" in error for error in module.check_html(html)))
+
+    def test_populated_clear_keeps_zero_remaining_feedback(self):
+        html = VALID.replace(
+            ': "Selected-file inventory cleared; 0 entries remain."; ',
+            ': "Inventory is already empty; no entries were cleared.";'
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("distinguish an already-empty no-op" in error for error in module.check_html(html)))
+
+    def test_repeated_empty_picker_changes_remain_inventory_noops(self):
+        html = VALID.replace(
+            'status.textContent = "No new entries added; inventory remains at "',
+            'selected.splice(0, selected.length);\n      status.textContent = "No new entries added; inventory remains at "',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Empty selection must report the unchanged count" in error for error in module.check_html(html)))
+
+    def test_empty_picker_feedback_cannot_use_a_stale_zero_count(self):
+        html = VALID.replace(
+            '"No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";',
+            '"No new entries added; inventory remains at " + describeEntryCount(0) + ".";',
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Inventory entry counts must use committed" in error
+                            or "Empty selection must report the unchanged count" in error
+                            for error in module.check_html(html)))
+
+
 if __name__ == "__main__":
     unittest.main()
