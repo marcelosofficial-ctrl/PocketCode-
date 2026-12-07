@@ -2,11 +2,11 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 118.
+Updated: 2026-12-07 after Unit 119.
 
 ## Current resume point
 
-- Unit 118 DONE. Next Unit 119: audit keyboard-triggered picker activation and alternate activation paths. Copy-path focus/selection is limited to its guarded failure fallback; explicit Select performs one focus and one selection after invalidating pending async work.
+- Unit 119 DONE. Space/Enter keydown on the native file input invalidates pending clipboard fallback before default activation. Existing input click invalidation remains for pointer, label-forwarded and programmatic click activation; change/cancel remain terminal invalidation safeguards.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
@@ -77,3 +77,11 @@ Updated: 2026-12-07 after Unit 118.
 - Checker enforces exact Copy-path and Select-path focus/selection call counts. Four mutation regressions reject focus/select leakage into Copy success and duplicate focus/selection in explicit Select.
 - HTML unchanged. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Static source contract only; no actual focus/selection behavior is claimed.
 - Commits: checker/tests `9f4a2a9680c8cf9a7b17a26368503dc3414a77ae`; mutation-fixture correction `1ebe1c91f4fbc3b86dba6ee25a20256d55e0731e`.
+
+
+## Unit 119 — keyboard-triggered picker activation
+
+- Added a native file-input keydown listener that invalidates pending clipboard fallback on Space, Enter and the legacy Spacebar key value before the browser's default activation behavior. It does not prevent default or replace the existing click listener.
+- Existing click invalidation remains the shared path for pointer activation and label-forwarded input activation; the visible label remains associated with the native file input. Change/cancel continue to invalidate at outcome entry.
+- Checker requires exactly one keyboard listener and the exact activation-key guard. Two mutation regressions reject removal of keydown invalidation and replacement of an activation key with Tab.
+- HTML changed. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Native keyboard/dialog behavior is not runtime-verified. Next Unit 120: first unfinished queue/backlog item.

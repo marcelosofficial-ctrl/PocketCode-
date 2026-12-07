@@ -6,11 +6,8 @@
 Copy may focus/select only inside its sequence-guarded clipboard-failure fallback; success/pending paths cannot redirect focus or selection. Explicit Select invalidates pending copy, then focuses/selects exactly once. Four mutation regressions added. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Next Unit 119: keyboard-triggered picker activation audit.
 Earlier reviewer reconciliations, CI triage and Slice 1 unit records are preserved in Git history, CHECKPOINT.md and NEXT_TASK.md. This inbox retains the latest handoff records to stay within the 1,500-word limit.
 
-### Earlier completed Slice 1 handoffs (Units 94–100)
-These audits covered picker reset/cancellation, keyboard focus continuity, single-channel live feedback, semantic inventory list and Clear state, accessible names/IDREFs, and fixed generic handoff copy/select behavior. Details and exact regression history remain in Git history and CHECKPOINT.md.
-
-### Archived MSG 101–105
-These completed units covered stale clipboard completion protection, fixed generic handoff provenance, checker fixture repair, source-counter isolation, and file-picker metadata-only provenance. Detailed implementation, regression and commit evidence remains in branch history and CHECKPOINT.md.
+### Archived Slice 1 handoffs (Units 94–105)
+Picker lifecycle/focus, status semantics, semantic inventory/accessibility, sample provenance, stale clipboard completion, draft-counter isolation and metadata-only file handling are complete; details remain in Git history and CHECKPOINT.md.
 
 ### MSG 2026-12-06-106 | ChatGPT continuity record | Status: DONE
 Unit 106 enforced inventory mutation authority. The page-session selected array is the sole source of truth; only the validated picker selection may commit a candidate snapshot, and only Clear may empty it. Renderer, rejection and cancellation are read-only. Checker rejects other mutators, indexed/length writes, reassignment, writable aliases and escapes via global state, Object/Reflect mutation, unknown function arguments or return/yield. Fifteen mutation regressions added. Main suite 185 methods + 12 handoff = 197 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits 28bcf6225f39e11188f3fbbfe2b57f412024e927 and 5fabd602e549f060154edec52e9b883583c713e1. Next Unit 107: audit status and inventory projection provenance under malformed/reordered transitions; all non-acceptance paths must preserve prior inventory.
@@ -57,3 +54,7 @@ Unit 116 isolates copy/select from task status and chooser state, and chooser/fi
 
 ### Unit 117 completed — clipboard/chooser focus arbitration (2026-12-07)
 The shared focus-arbitration sequence advances on native picker activation (before its default action), picker change/cancel entry and Clear entry. Copy fallback checks the captured sequence before focus/select; Select also invalidates pending copy. Five static mutation regressions added. HTML changed; checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. No runtime/native-dialog focus behavior claimed. Next: Unit 118, remaining sample-action focus and selection boundaries.
+
+
+### Unit 119 completed — keyboard picker activation (2026-12-07)
+Space/Enter (plus legacy Spacebar) keydown on the native file input now invalidates pending clipboard fallback before default activation; click invalidation remains for pointer and label-forwarded activation. Two mutation regressions cover missing keydown invalidation and incorrect key filtering. HTML changed. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; no native dialog behavior claimed. Next Unit 120.

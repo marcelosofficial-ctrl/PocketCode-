@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 118; next 119.
+Updated 2026-12-07; through Unit 119; next 120.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -37,4 +37,5 @@ Updated 2026-12-07; through Unit 118; next 119.
 115. [DONE] Task status must be one exposed polite/atomic role=status region with truthful initial text; Clear resets, restores picker focus once, renders, then announces. Seven mutation regressions; main 230 + handoff 12 = 242 methods (static count); validation NOT RUN; HTML unchanged. Commits f01acd4, e34e9b0.
 116. [DONE] Checker isolates chooser task status from copy/select actions and copy-status from picker/clear actions; rejects direct task-status access and chooser-state reads in sample handlers; enforces distinct status bindings and truthful initial copy guidance. Seven regressions; 237+12=249 methods (static count); validation NOT RUN; HTML unchanged. Commits 03843ae, bdc2175.
 117. [DONE] Shared focus token invalidated by picker activation/change/cancel and Clear; stale clipboard fallback cannot focus the sample. Five regressions; validation NOT RUN.
-118. [DONE] Copy may focus/select only in its guarded failure fallback; explicit Select focuses/selects exactly once after invalidating pending work. Four regressions; validation NOT RUN. Next Unit 119: keyboard-triggered picker activation audit.
+118. [DONE] Copy may focus/select only in its guarded failure fallback; explicit Select focuses/selects exactly once after invalidating pending work. Four regressions; validation NOT RUN.
+119. [DONE] Keyboard Space/Enter activation invalidates pending clipboard fallback before native picker default action; pointer/label activation retains input-click invalidation. Two mutation regressions; checker/tests/browser/keyboard/device/CI NOT RUN. HTML changed. Next Unit 120: first unfinished queue/backlog item.

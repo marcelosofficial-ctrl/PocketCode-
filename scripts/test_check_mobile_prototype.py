@@ -1342,6 +1342,26 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("activation must invalidate pending clipboard fallback" in error
                             for error in module.check_html(html)))
 
+    def test_keyboard_picker_activation_invalidates_pending_copy(self):
+        html = VALID.replace(
+            'picker.addEventListener("keydown", event => {\\n    if (event.key === " " || event.key === "Enter" || event.key === "Spacebar") {\\n      focusArbitrationSequence += 1;\\n    }\\n  });',
+            'picker.addEventListener("keydown", event => {});',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("keyboard activation must invalidate pending clipboard fallback" in error
+                            for error in module.check_html(html)))
+
+    def test_keyboard_picker_activation_guard_covers_space_and_enter_only(self):
+        html = VALID.replace(
+            'event.key === "Enter"',
+            'event.key === "Tab"',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Space/Enter keyboard activation must invalidate pending clipboard fallback" in error
+                            for error in module.check_html(html)))
+
     def test_picker_change_invalidates_pending_copy_before_reading_files(self):
         html = VALID.replace(
             'picker.addEventListener("change", () => {\n    focusArbitrationSequence += 1;',

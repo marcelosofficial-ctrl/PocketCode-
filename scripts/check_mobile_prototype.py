@@ -313,6 +313,11 @@ def check_html(html: str) -> list[str]:
             errors.append("Clipboard success and fallback messages must remain distinct and truthful")
     if len(re.findall(r'copyStatus\.textContent\s*=', inline_script)) != 4:
         errors.append("Copy/select actions must have one pending state and exactly three terminal copy-status outcomes")
+    picker_keydown_handler = re.search(r'picker.addEventListener\("keydown",\s*event\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
+    if len(re.findall(r'picker\.addEventListener\("keydown"', inline_script)) != 1:
+        errors.append("Native picker keyboard activation must have exactly one focus-arbitration listener")
+    elif not picker_keydown_handler or re.sub(r"\s+", "", picker_keydown_handler.group(1)) != 'if(event.key===" "||event.key==="Enter"||event.key==="Spacebar"){focusArbitrationSequence+=1;}':
+        errors.append("Space/Enter keyboard activation must invalidate pending clipboard fallback before the native picker default action")
     picker_click_handler = re.search(r'picker.addEventListener\("click",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
     if len(re.findall(r'picker\.addEventListener\("click"', inline_script)) != 1:
         errors.append("Native picker activation must have exactly one focus-arbitration invalidation listener")

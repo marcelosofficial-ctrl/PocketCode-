@@ -4,7 +4,7 @@ Updated 2026-12-07. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–118 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 117 shares focus arbitration across sample actions and chooser interactions. Unit 118 limits Copy focus/selection to its guarded failure fallback and explicit Select to exactly one focus/select after invalidation; four regressions. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged; no runtime focus claim. Next Unit 119: keyboard-triggered picker activation audit.
+Units 90–119 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 117 arbitrates stale clipboard fallback against chooser interaction; Unit 118 confines sample focus/selection to the guarded Copy fallback and explicit Select. Unit 119 adds pre-default Space/Enter invalidation while retaining click invalidation for pointer/label activation; two mutation regressions. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML changed; no runtime focus claim. Next Unit 120: first unfinished queue/backlog item.
 
 ## Slice 1 — approved scope and behavior
 

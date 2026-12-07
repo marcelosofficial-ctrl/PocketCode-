@@ -118,6 +118,12 @@ Review this intake-only example. Suggest what evidence a real execution report s
     }
     clearButton.disabled = selected.length === 0;
   }
+  // Keyboard activation invalidates before the native file input's default action.
+  picker.addEventListener("keydown", event => {
+    if (event.key === " " || event.key === "Enter" || event.key === "Spacebar") {
+      focusArbitrationSequence += 1;
+    }
+  });
   // Invalidate a pending clipboard fallback before the native chooser opens.
   picker.addEventListener("click", () => {
     focusArbitrationSequence += 1;
