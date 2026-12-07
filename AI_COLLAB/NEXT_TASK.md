@@ -4,7 +4,7 @@ Updated 2026-12-07. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–120 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Units 117–119 cover chooser, sample-selection and keyboard activation arbitration. Unit 120 adds capture-phase document pointerdown and focusin invalidation so any pointer interaction or focus transition supersedes pending clipboard fallback; four mutation regressions reject missing/duplicate listeners. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML changed; no runtime focus claim. Next Unit 121: first unfinished queue/backlog item.
+Units 90–121 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Unit 121 records a source-grounded ChatGPT WP-00 review with nine trust/durability findings; no code/tests/CI/integration ran and no external reviewer consensus is claimed. Review: CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. Next Unit 122: WP-01 D-01..D-04 owner-decision packet delta audit only; no owner choices may be inferred.
 
 ## Slice 1 — approved scope and behavior
 

@@ -2,7 +2,7 @@
 
 ### Archived completed messages (2026-11-07 through 2026-12-07)
 
-### Unit 120 completed — document-wide focus-transition arbitration (2026-12-07)
-Capture-phase document pointerdown and focusin listeners now invalidate pending clipboard fallback for all pointer interactions and focus transitions, including non-focusable targets and keyboard navigation. Existing picker-specific keydown/click/change/cancel plus Clear/Select guards remain. Four mutation regressions reject missing/duplicate listeners. Source commit `3d62e6fe610d2ffb8e7c9317e2b46df609012478`. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; no runtime focus claim. Next Unit 121: refresh the active queue and choose its first unfinished item.
+### Unit 121 completed — WP-00 ChatGPT implementation-readiness review (2026-12-07)
+Recorded nine source-grounded findings: tenant/event identity scope; absent applied-policy dispatch proof; caller-asserted provider reconciliation; separate outbox/journal crash gaps; non-authoritative time and in-memory high-waters; caller-supplied release authorization and missing resource tenant binding; formatter/publication/client-ack separation; undefined operational retention; and producer-value versus authentication. Review artifact: CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. No tests/CI/integration or implementation ran. No external reviewer responses or multi-review consensus claimed. Next Unit 122: WP-01 D-01..D-04 owner-decision packet delta audit only; no decisions inferred.
 
-Units 106–119 and earlier handoff records are archived in Git history and CHECKPOINT.md; NEXT_TASK.md and START_HERE_AI.md carry the current resume pointer. No runtime/provider/host decisions or Issue #1 acceptance are implied.
+Units 106–120 and earlier handoff records remain in Git history and CHECKPOINT.md. No runtime/provider/host decision or Issue #1 acceptance is implied.

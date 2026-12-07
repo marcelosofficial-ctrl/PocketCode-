@@ -2,11 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 120.
+Updated: 2026-12-07 after Unit 121.
 
 ## Current resume point
 
-- Unit 120 DONE. Capture-phase document pointerdown invalidates pending clipboard fallback for every pointer interaction, including non-focusable targets. Capture-phase document focusin invalidates pending work when keyboard navigation or another focus transition moves to a different control. Existing picker keydown/click/change/cancel and Clear/Select invalidation remain.
+- Unit 120 DONE: capture-phase pointerdown/focusin invalidate pending clipboard fallback on pointer and focus transitions; four mutation regressions. Validation NOT RUN.
+- Unit 121 DONE: ChatGPT WP-00 review pass recorded in CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. Nine findings; no code/tests/CI/integration run; no external reviewer responses or consensus claimed. WP-01 is next (Unit 122).
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
@@ -15,12 +16,6 @@ Updated: 2026-12-07 after Unit 120.
 - Repeated empty `change` events remain inventory no-ops: exact committed `selected.length` count, one picker reset, early return, no mutation or rerender. Checker requires exactly one replacement assignment to the shared `status.textContent` within the empty branch; append and duplicate announcements fail.
 - Two mutation regressions: append instead of replace; add a second status write. Main suite 217 + handoff 12 = 229 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
 - Source/test commit `9123bbe4a9c584eefb1bd101afc7d81f200d69c0`.
-
-## Units 111–115 source/test evidence
-
-- 111–112: cancellation and empty-picker changes preserve inventory and replace exact-count status; no-op paths avoid mutation/rerender. Commits 57dcf9e, 9123bbe.
-- 113–114: accepted and all five chooser outcomes require one replacement status after commit/render ordering. Commits 5b54d55, f1d2758, 0fdedd7.
-- 115: exposed polite/atomic task status, truthful initial text and Clear focus/render/announce order; seven regressions. Commits f01acd4, e34e9b0. Static count 242; validation NOT RUN.
 
 ## Units 91–107 source-only history
 
