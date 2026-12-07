@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 144. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-07 after Unit 145. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–144)
+## Current gates (Units 133–145)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–144 source-pinned reviews; Units 137–144 identify verdict scalar/sequence, file-cap, release authorization/progress, grant lookup, outbox authorization and report_fields wrapper gaps. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–145 source-pinned reviews; Units 137–145 identify verdict scalar/sequence, file-cap, release authorization/progress, grant lookup, outbox authorization, report_fields wrapper and journal require_fence gaps. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -55,7 +55,7 @@ Updated: 2026-12-07 after Unit 144. Current facts; see INDEX.md for sources/hist
 - Existing Pyodios artifact remains preserved; read-only saved-exception probe is not authorized until explicitly approved. No new tests or device actions were run.
 
 ## 2026-12-07 G2 current status
-- Units 134–143 refreshed exact-head pure-helper coverage. Unit 142 M142-01 covers FakeOutboxStore.reserve literal-boolean rejection/state controls; Unit 143 M143-01 covers report_fields mapping/privacy/error propagation. No tests or CI run; implementation unauthorized. Issue #1 remains OPEN.
+- Units 134–145 refreshed exact-head pure-helper coverage. Units 142–145 propose FakeOutboxStore.reserve literal-True guard, report_fields wrapper contract, project_verdict sequence validation and EventJournal.append require_fence literal-bool guard coverage. No tests or CI run; implementation unauthorized. Issue #1 remains OPEN.
 
 ## Next priorities
 1. Issue #1 remains OPEN. Indexed evidence includes the owner-run packet, acceptance crosswalk, finite-suite matrix, host audit/gate map, owner decision packet and security evidence matrix. Pyodios has an owner-reported oracle-matching success artifact, but Editor showed PythonError; full run remains INCONCLUSIVE. Preserve it; do not rerun. Native app/build and actual PocketCode host remain unestablished. Security controls remain NOT RUN / UNKNOWN; candidate-specific scoring is BLOCKED until exact candidate/build and enforcement boundary are known.
