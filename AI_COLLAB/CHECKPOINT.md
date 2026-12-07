@@ -2,13 +2,14 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-06 after Unit 108.
+Updated: 2026-12-06 after Unit 110.
 
 ## Current resume point
 
-- Unit 109 DONE. Next Unit 110: audit repeated rejected-batch no-op transitions against empty and populated inventory; feedback must preserve exact committed count and never imply candidate additions.
+- Unit 110 DONE. Next Unit 111: audit repeated chooser cancellation no-op transitions for empty and populated inventory; preserve inventory, avoid rerender and keep exact count feedback.
 - Unit 108 adds single-listener and exactly-once picker-reset invariants across empty/accepted/rejected/cancelled/clear paths; accepted feedback must precede reset. Eight regressions; 202 main + 12 handoff = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source/test commit f9a430f.
 - Unit 109: Clear snapshots whether committed inventory is empty. Empty Clear reports “Inventory is already empty; no entries were cleared.” and skips inventory mutation/rerender; populated Clear retains mutation, picker reset/focus, render and zero-remaining announcement. Six mutation regressions; 208 main + 12 handoff = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML Clear handler changed. Commits efaec43d845f7af660049c021f4088ab82138de5 and 925e6c4464415d0e09548b1541cec835f33ef8e7; follow-up checker-scope fix 2c7d7b65d6bbf7c6e7bc54a0ab3ab3de57d76624 uses the previously extracted Clear-handler block for the new guards.
+- Unit 110: rejection helper now replaces the task-status value exactly once with the validation message, explicit “No entries from this selection were added” wording and the count from committed selected.length. Checker also rejects candidate-derived counts, appended/duplicate status writes and missing shared-helper routing. Five mutation regressions; one stale fixture repaired. Main suite 213 + handoff 12 = 225 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits ${full1} and ${full2}.
 - Fetch live HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INBOX_chatgpt.md and Issue #1 before next work. START_HERE_AI.md is active queue authority.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked.
 
@@ -49,7 +50,7 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Unit 105: file-selection, inventory-render, Clear, rejection and cancellation scopes cannot access draft/generic sample or recognized aliases; file objects are limited to name/size metadata. Ten regressions; 170 main + 12 handoff = 182 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
 - Unit 106: selected array is sole inventory authority; only validated selection and Clear may mutate. Renderer/rejection/cancel are read-only; aliases, indexed/length writes, reassignment and external escapes are rejected. Fifteen regressions; 185 main + 12 handoff = 197 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
 
-- Unit 107: renderer is forbidden from incoming/additions/candidates and must project committed selected entries only; count helper calls are exactly four selected.length current-state projections plus one additions.length accepted delta. Rejection/cancel preserve current count; accepted feedback follows commit/render; Clear feedback follows empty render. Nine mutation regressions. Commits: checker/test pins recorded in the latest commit list. Next Unit 109: repeated empty/clear no-op transitions and truthful empty-inventory status.
+- Unit 107: renderer is forbidden from incoming/additions/candidates and must project committed selected entries only; count helper calls are exactly four selected.length current-state projections plus one additions.length accepted delta. Rejection/cancel preserve current count; accepted feedback follows commit/render; Clear feedback follows empty render. Nine mutation regressions. Commits: checker/test pins recorded in the latest commit list. At that historical point, next Unit 108: picker lifecycle and reset semantics.
 
 ## Unit 108 source/test evidence
 

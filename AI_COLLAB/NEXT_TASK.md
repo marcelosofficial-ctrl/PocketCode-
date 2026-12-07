@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–109 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 109 distinguishes Clear on an already-empty inventory from clearing populated inventory; empty no-op reports no entries cleared and performs no mutation/rerender, while populated Clear still renders and reports zero remaining. Six mutation regressions; 208 main + 12 handoff = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML Clear handler changed. Unit 110 next: repeated rejected-batch no-op transitions against empty and populated inventory.
+Units 90–110 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 109 distinguishes Clear on an already-empty inventory from clearing populated inventory; empty no-op reports no entries cleared and performs no mutation/rerender, while populated Clear still renders and reports zero remaining. Six mutation regressions; 208 main + 12 handoff = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML Clear handler changed. Unit 110 tightened repeated rejection no-op feedback/checker coverage; HTML unchanged. Unit 111 next: repeated chooser cancellation no-op transitions for empty and populated inventory.
 
 ## Slice 1 — approved scope and behavior
 
@@ -40,5 +40,6 @@ T7/T8 source and evidence reconciliation is recorded in INDEX and historical che
 - 106–107: selected array is sole inventory authority; renderer/counts derive from committed state; only validated selection and Clear mutate.
 - 108: one picker change and cancel listener; exactly one reset for each terminal outcome (empty, accepted, rejected, cancelled, cleared); accepted feedback precedes reset. Eight mutation regressions; 202 main + 12 handoff = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Source/test commits f9a430f and 897f0ab.
 - 109: Clear snapshots whether committed inventory is empty. Empty Clear reports no entries cleared and skips mutation/rerender; populated Clear empties, resets/focuses picker, rerenders and reports zero remaining. Six regressions; 208 main + 12 handoff = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML changed. Commits efaec43, 925e6c4 and checker-scope fix 2c7d7b6.
-- Next Unit 110: audit repeated rejected-batch no-op transitions against empty and populated inventory; feedback must preserve exact committed count and never imply candidate additions.
+- 110: rejection feedback is now guarded as one replacement status update, explicit zero additions, and exact committed selected.length; all four validation failures must use the shared helper. Five mutation regressions; main 213 + handoff 12 = 225 static methods. A stale fixture was corrected. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits 261c43e7d73048ec1e42cc11075b3891da5230d4 and 9a6d240c8bbaf345d0d0ab13105b68e57d0c5abb.
+- Next Unit 111: audit repeated chooser cancellation no-op transitions for empty and populated inventory; preserve inventory, avoid rerender and keep exact count feedback.
 
