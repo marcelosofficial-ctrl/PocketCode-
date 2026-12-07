@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 119; next 120.
+Updated 2026-12-07; through Unit 120; next 121.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -38,4 +38,4 @@ Updated 2026-12-07; through Unit 119; next 120.
 116. [DONE] Checker isolates chooser task status from copy/select actions and copy-status from picker/clear actions; rejects direct task-status access and chooser-state reads in sample handlers; enforces distinct status bindings and truthful initial copy guidance. Seven regressions; 237+12=249 methods (static count); validation NOT RUN; HTML unchanged. Commits 03843ae, bdc2175.
 117. [DONE] Shared focus token invalidated by picker activation/change/cancel and Clear; stale clipboard fallback cannot focus the sample. Five regressions; validation NOT RUN.
 118. [DONE] Copy may focus/select only in its guarded failure fallback; explicit Select focuses/selects exactly once after invalidating pending work. Four regressions; validation NOT RUN.
-119. [DONE] Keyboard Space/Enter activation invalidates pending clipboard fallback before native picker default action; pointer/label activation retains input-click invalidation. Two mutation regressions; checker/tests/browser/keyboard/device/CI NOT RUN. HTML changed. Next Unit 120: first unfinished queue/backlog item.
+119. [DONE] Keyboard Space/Enter activation invalidates pending clipboard fallback before native picker default action; pointer/label activation retains input-click invalidation. Two mutation regressions; checker/tests/browser/keyboard/device/CI NOT RUN. HTML changed.\n120. [DONE] Document-capture pointerdown and focusin invalidation supersede pending clipboard fallback on any pointer interaction or focus change, not only picker actions. Four mutation regressions guard missing/duplicate listeners. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML changed. Next Unit 121: first unfinished queue/backlog item.

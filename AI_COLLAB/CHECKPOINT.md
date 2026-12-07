@@ -2,11 +2,11 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 119.
+Updated: 2026-12-07 after Unit 120.
 
 ## Current resume point
 
-- Unit 119 DONE. Space/Enter keydown on the native file input invalidates pending clipboard fallback before default activation. Existing input click invalidation remains for pointer, label-forwarded and programmatic click activation; change/cancel remain terminal invalidation safeguards.
+- Unit 120 DONE. Capture-phase document pointerdown invalidates pending clipboard fallback for every pointer interaction, including non-focusable targets. Capture-phase document focusin invalidates pending work when keyboard navigation or another focus transition moves to a different control. Existing picker keydown/click/change/cancel and Clear/Select invalidation remain.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
@@ -85,3 +85,12 @@ Updated: 2026-12-07 after Unit 119.
 - Existing click invalidation remains the shared path for pointer activation and label-forwarded input activation; the visible label remains associated with the native file input. Change/cancel continue to invalidate at outcome entry.
 - Checker requires exactly one keyboard listener and the exact activation-key guard. Two mutation regressions reject removal of keydown invalidation and replacement of an activation key with Tab.
 - HTML changed. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Native keyboard/dialog behavior is not runtime-verified. Next Unit 120: first unfinished queue/backlog item.
+
+
+## Unit 120 — document-wide focus-transition arbitration
+
+- Added capture-phase document listeners for pointerdown and focusin. Any pointer interaction, including one on a non-focusable target, and any keyboard/programmatic focus transition advances the shared focus-arbitration sequence before target handlers run.
+- Existing picker-specific keydown/click/change/cancel and Clear/Select invalidation remains. Copy's async success/failure sequence checks remain the final stale-completion guard; the fallback's own sample.focus() occurs only after that guard.
+- Checker requires exactly one document-level listener for each event, capture-phase registration and a single sequence increment. Four mutation regressions reject missing or duplicate pointerdown/focusin listeners.
+- Source commit: `3d62e6fe610d2ffb8e7c9317e2b46df609012478`. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Static source contract only; no runtime focus behavior is claimed.
+- Next Unit 121: first unfinished queue/backlog item; refresh active queue and issue before choosing the next bounded task.
