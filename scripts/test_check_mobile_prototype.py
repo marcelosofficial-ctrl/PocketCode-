@@ -762,23 +762,23 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("pending state" in error for error in module.check_html(html)))
 
     def test_copy_request_must_advance_action_sequence(self):
-        html = VALID.replace('const actionSequence = ++sampleActionSequence;', 'const actionSequence = sampleActionSequence;')
+        html = VALID.replace('const actionSequence = ++focusArbitrationSequence;', 'const actionSequence = focusArbitrationSequence;')
         self.assertTrue(any("pending state" in error for error in module.check_html(html)))
 
     def test_copy_success_must_ignore_stale_completion(self):
-        html = VALID.replace('if (actionSequence !== sampleActionSequence) return;\n      copyStatus.textContent = "Illustrative sample copied.', 'copyStatus.textContent = "Illustrative sample copied.')
+        html = VALID.replace('if (actionSequence !== focusArbitrationSequence) return;\n      copyStatus.textContent = "Illustrative sample copied.', 'copyStatus.textContent = "Illustrative sample copied.')
         self.assertTrue(any("stale completion" in error for error in module.check_html(html)))
 
     def test_copy_failure_must_ignore_stale_completion_before_focus(self):
-        html = VALID.replace('if (actionSequence !== sampleActionSequence) return;\n      sample.focus();', 'sample.focus();')
+        html = VALID.replace('if (actionSequence !== focusArbitrationSequence) return;\n      sample.focus();', 'sample.focus();')
         self.assertTrue(any("ignore stale work before focusing" in error for error in module.check_html(html)))
 
     def test_select_action_must_invalidate_pending_copy(self):
-        html = VALID.replace('sampleActionSequence += 1;\n    sample.focus();', 'sample.focus();')
+        html = VALID.replace('focusArbitrationSequence += 1;\n    sample.focus();', 'sample.focus();')
         self.assertTrue(any("invalidate pending copy work" in error for error in module.check_html(html)))
 
     def test_select_action_must_invalidate_before_moving_focus(self):
-        html = VALID.replace('sampleActionSequence += 1;\n    sample.focus();', 'sample.focus();\n    sampleActionSequence += 1;')
+        html = VALID.replace('focusArbitrationSequence += 1;\n    sample.focus();', 'sample.focus();\n    focusArbitrationSequence += 1;')
         self.assertTrue(any("invalidate pending work before focus" in error for error in module.check_html(html)))
 
     def test_copy_pending_feedback_must_precede_clipboard_await(self):
@@ -800,7 +800,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
 
     def test_sample_actions_must_share_one_initialized_sequence(self):
-        html = VALID.replace("let sampleActionSequence = 0;", "let sampleActionSequence;")
+        html = VALID.replace("let focusArbitrationSequence = 0;", "let focusArbitrationSequence;")
         self.assertTrue(any("one initialized sequence" in error for error in module.check_html(html)))
 
 
@@ -1291,8 +1291,8 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_copy_action_cannot_read_chooser_inventory(self):
         html = VALID.replace(
-            'const actionSequence = ++sampleActionSequence;',
-            'const actionSequence = ++sampleActionSequence;\\n    const inventoryCount = selected.length;',
+            'const actionSequence = ++focusArbitrationSequence;',
+            'const actionSequence = ++focusArbitrationSequence;\\n    const inventoryCount = selected.length;',
             1,
         )
         self.assertNotEqual(html, VALID)
@@ -1307,6 +1307,56 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         )
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("truthful initial fallback guidance distinct from chooser status" in error
+                            for error in module.check_html(html)))
+
+    def test_picker_activation_invalidates_pending_copy_before_opening_chooser(self):
+        html = VALID.replace(
+            'picker.addEventListener("click", () => {\\n    focusArbitrationSequence += 1;\\n  });',
+            'picker.addEventListener("click", () => {});',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("activation must invalidate pending clipboard fallback" in error
+                            for error in module.check_html(html)))
+
+    def test_picker_change_invalidates_pending_copy_before_reading_files(self):
+        html = VALID.replace(
+            'picker.addEventListener("change", () => {\\n    focusArbitrationSequence += 1;',
+            'picker.addEventListener("change", () => {',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("change must invalidate pending clipboard fallback" in error
+                            for error in module.check_html(html)))
+
+    def test_picker_cancel_invalidates_pending_copy_before_reset(self):
+        html = VALID.replace(
+            'picker.addEventListener("cancel", () => {\\n    focusArbitrationSequence += 1;',
+            'picker.addEventListener("cancel", () => {',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("cancellation must invalidate pending clipboard fallback" in error
+                            for error in module.check_html(html)))
+
+    def test_clear_invalidates_pending_copy_before_picker_focus(self):
+        html = VALID.replace(
+            'clearButton.addEventListener("click", () => {\\n    focusArbitrationSequence += 1;',
+            'clearButton.addEventListener("click", () => {',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Clear must invalidate pending clipboard fallback" in error
+                            for error in module.check_html(html)))
+
+    def test_clipboard_fallback_must_check_sequence_before_focus(self):
+        html = VALID.replace(
+            'if (actionSequence !== focusArbitrationSequence) return;\\n      sample.focus();',
+            'sample.focus();',
+            1,
+        )
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Clipboard fallback must ignore stale work before focusing/selecting" in error
                             for error in module.check_html(html)))
 
 if __name__ == "__main__":

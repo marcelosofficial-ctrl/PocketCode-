@@ -6,7 +6,7 @@ Updated: 2026-12-07 after Unit 116.
 
 ## Current resume point
 
-- Unit 116 DONE. Next Unit 117: audit focus arbitration when asynchronous clipboard fallback overlaps chooser interactions; prevent stale fallback from stealing picker focus.
+- Unit 117 DONE. Next Unit 118: audit remaining sample-action focus and selection boundaries. Shared focus token is invalidated by picker activation/change/cancel and Clear before stale clipboard fallback can focus/select the sample.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
@@ -24,38 +24,8 @@ Updated: 2026-12-07 after Unit 116.
 
 ## Units 91–107 source-only history
 
-- 91–94: truthful accepted delta/current counts, exact file-size rendering, empty-change no-op, duplicate reselection and picker lifecycle.
-- 95–100: keyboard focus continuity, polite task status separate from copy feedback, semantic named inventory list, derived Clear state, accessible labels/IDREFs and generic read-only sample handoff.
-- 101–103: stale asynchronous clipboard completion protection, fixed sample provenance, checker regex and alias/global mutation repairs.
-- 104–107: draft/counter isolation, metadata-only file-picker provenance, committed inventory as sole authority, renderer/count projections from committed state only. Full commits and regression details remain in Git history and earlier handoffs.
-
-## Slice 1 approved boundary
-
-Dependency-free static phone-first intake preview only: editable Python draft; explicit .txt/.csv selection; metadata-only filename/byte-size inventory; limits five entries, 256 KiB each, 1 MiB aggregate; explicit re-selection appends duplicates; Run permanently disabled; generic handoff independent of current draft/files. No file-content reads, uploads, network, persistence, execution, IDs/results/artifacts, runtime/provider/framework/API/storage/transport/host choice, deployment, Actions, spend or device action. Source and metadata are page-session only. Later slices require separate owner decision.
-
-## Durable gates and validation truth
-
-- $0 only; no paid accounts/trials/billing/provider workloads/public execution endpoint.
-- Issue #1 OPEN; seven acceptance criteria unchecked. Slice 1 does not prove an executable PocketCode host/runtime adapter.
-- Preserve Pyodios artifact; do not rerun. Native comparator and actual PocketCode host remain unestablished.
-- D-INT-04 OPEN; T7 BLOCKED; T8 rendered bytes NOT CAPTURED; golden acceptance BLOCKED.
-- Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. PR #2/#3/#4 untouched.
-- Static assertions/mutation fixtures are not execution, browser, keyboard, assistive-technology, device, runtime, accessibility or security proof. Units 91–105 checker/tests NOT RUN; no browser/device/CI validation.
-- No runtime/provider/host decision is inferred. Keep VERIFIED / INFERRED / UNKNOWN / NOT RUN distinctions exact.
-
-- Unit 99: checker resolves all static aria-labelledby/aria-describedby IDREFs and rejects unresolved, hidden/inert/aria-hidden, empty and ID-selector-hidden targets; associated labels require visible text; Clear retains visible name and native disabled state (not aria-disabled). Six mutation regressions; 129 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
-
-
-- Unit 100: sample handoff has a meaningful accessible name and native readonly state; copy/select buttons retain visible names without ARIA overrides; copy feedback is isolated to its polite/atomic copyStatus region across success, failure/manual fallback and select outcomes. Success follows awaited clipboard write; fallback focuses/selects the sample and does not claim success. Ten mutation regressions; 139 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
-
-
-- Unit 101: copy/select actions now share one initialized monotonic sequence. Copy announces pending before clipboard access; after await, both success and failure ignore stale completions. Select invalidates pending copy before focus/selection, preventing stale results from overwriting feedback or stealing focus. Eleven mutation regressions; 150 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Sample handoff HTML changed; task intake/execution boundaries unchanged.
-
-
-- Unit 105: file-selection, inventory-render, Clear, rejection and cancellation scopes cannot access draft/generic sample or recognized aliases; file objects are limited to name/size metadata. Ten regressions; 170 main + 12 handoff = 182 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
-- Unit 106: selected array is sole inventory authority; only validated selection and Clear may mutate. Renderer/rejection/cancel are read-only; aliases, indexed/length writes, reassignment and external escapes are rejected. Fifteen regressions; 185 main + 12 handoff = 197 by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged.
-
-- Unit 107: renderer is forbidden from incoming/additions/candidates and must project committed selected entries only; count helper calls are exactly four selected.length current-state projections plus one additions.length accepted delta. Rejection/cancel preserve current count; accepted feedback follows commit/render; Clear feedback follows empty render. Nine mutation regressions. Commits: checker/test pins recorded in the latest commit list. At that historical point, next Unit 108: picker lifecycle and reset semantics.
+- 91–100: truthful picker counts/lifecycle, focus continuity, separate status channels, semantic inventory, accessible controls and fixed generic handoff.
+- 101–107: stale clipboard completion guards, fixed-sample provenance, draft/counter isolation, metadata-only picker boundaries and committed inventory as sole authority. Exact commits remain in Git history.
 
 ## Unit 108 source/test evidence
 
@@ -90,3 +60,11 @@ Dependency-free static phone-first intake preview only: editable Python draft; e
 - Seven regressions cover copy/select task-status access, accepted/Clear copy-status writes, chooser inventory reads and copy-status initial content.
 - Main 237 + handoff 12 = 249 methods by static count. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML unchanged; no runtime/announcement claim.
 - Checker: 03843ae02075b0be3e0667b41adb6c0e4aff0a25; tests: bdc2175f138e11c5821cbdc6ae9bda68c9dd815a. Next Unit 117: audit focus arbitration when asynchronous clipboard fallback overlaps chooser interactions.
+
+
+## Unit 117 — asynchronous clipboard / chooser focus arbitration
+
+- Replaced the sample-only action token with a shared focus-arbitration sequence. Copy captures it and both clipboard success/failure paths reject stale completion; Select advances it before focus/selection.
+- Native picker activation advances the sequence synchronously in its click handler, before the chooser's default action. Change and cancel handlers also advance it at entry; Clear advances it before resetting/focusing the picker. This closes the delayed clipboard-rejection path without chooser handlers reading or mutating sample content/status.
+- Checker requires one activation invalidation listener and entry invalidation for change, cancel and Clear. Five mutation regressions cover missing invalidation at each entry point and removal of the fallback guard before focus.
+- HTML changed. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. Static source contract only; native dialog scheduling and actual focus behavior remain unverified.

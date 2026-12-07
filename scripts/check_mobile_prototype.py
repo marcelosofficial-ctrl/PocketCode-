@@ -273,31 +273,31 @@ def check_html(html: str) -> list[str]:
             r'<div\b(?=[^>]*\bid=["\']copyStatus["\'])[^>]*>\s*The sample remains selectable if clipboard access is unavailable\.\s*</div>',
             html, re.I):
         errors.append("Copy-status region must retain truthful initial fallback guidance distinct from chooser status")
-    if not select_handler or not all(token in select_code for token in ("sampleActionSequence += 1;", "sample.focus();", "sample.select();", 'copyStatus.textContent = "Select and copy the illustrative sample text."')):
+    if not select_handler or not all(token in select_code for token in ("focusArbitrationSequence += 1;", "sample.focus();", "sample.select();", 'copyStatus.textContent = "Select and copy the illustrative sample text."')):
         errors.append("Select-text action must invalidate pending copy work, focus/select the handoff and report through copy-status")
-    select_order = [select_code.find(token) for token in ("sampleActionSequence += 1;", "sample.focus();", "sample.select();", "copyStatus.textContent =")]
+    select_order = [select_code.find(token) for token in ("focusArbitrationSequence += 1;", "sample.focus();", "sample.select();", "copyStatus.textContent =")]
     if not select_handler or any(position < 0 for position in select_order) or select_order != sorted(select_order):
         errors.append("Select-text action must invalidate pending work before focus, selection and feedback")
     if select_code and ("status.textContent" in select_code or "navigator.clipboard" in select_code):
         errors.append("Select-text feedback must stay in the copy-status channel without claiming clipboard success")
-    if inline_script.count("let sampleActionSequence = 0;") != 1:
-        errors.append("Sample actions must share one initialized sequence for stale asynchronous completion protection")
+    if inline_script.count("let focusArbitrationSequence = 0;") != 1:
+        errors.append("Focus-sensitive actions must share one initialized sequence for stale asynchronous completion protection")
     copy_status_declared = bool(re.search(r'const copyStatus = document.getElementById\("copyStatus"\);', inline_script))
     if not copy_status_declared:
         errors.append("Copy status must be held as the dedicated status-region reference")
     if copy_handler:
         copy_code = copy_handler.group(1)
         copy_order = [
-            copy_code.find("const actionSequence = ++sampleActionSequence;"),
+            copy_code.find("const actionSequence = ++focusArbitrationSequence;"),
             copy_code.find('copyStatus.textContent = "Copying illustrative sample…";'),
             copy_code.find("await navigator.clipboard.writeText(sample.value);"),
-            copy_code.find("if (actionSequence !== sampleActionSequence) return;", copy_code.find("await navigator.clipboard.writeText(sample.value);")),
+            copy_code.find("if (actionSequence !== focusArbitrationSequence) return;", copy_code.find("await navigator.clipboard.writeText(sample.value);")),
             copy_code.find("copyStatus.textContent = \"Illustrative sample copied. No task was submitted.\";"),
         ]
         if any(position < 0 for position in copy_order) or copy_order != sorted(copy_order):
             errors.append("Copy must announce pending state, await clipboard, ignore stale completion and only then announce success")
         catch_start = copy_code.find("} catch {")
-        failure_guard = copy_code.find("if (actionSequence !== sampleActionSequence) return;", catch_start)
+        failure_guard = copy_code.find("if (actionSequence !== focusArbitrationSequence) return;", catch_start)
         failure_focus = copy_code.find("sample.focus();", catch_start)
         failure_select = copy_code.find("sample.select();", catch_start)
         failure_status = copy_code.find("copyStatus.textContent = \"Clipboard unavailable.", catch_start)
@@ -309,6 +309,11 @@ def check_html(html: str) -> list[str]:
             errors.append("Clipboard success and fallback messages must remain distinct and truthful")
     if len(re.findall(r'copyStatus\.textContent\s*=', inline_script)) != 4:
         errors.append("Copy/select actions must have one pending state and exactly three terminal copy-status outcomes")
+    picker_click_handler = re.search(r'picker.addEventListener\("click",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
+    if len(re.findall(r'picker\.addEventListener\("click"', inline_script)) != 1:
+        errors.append("Native picker activation must have exactly one focus-arbitration invalidation listener")
+    elif not picker_click_handler or picker_click_handler.group(1).strip() != "focusArbitrationSequence += 1;":
+        errors.append("Native picker activation must invalidate pending clipboard fallback before the chooser opens")
     selection_handler = re.search(r'picker.addEventListener\("change",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
     reject_selection = re.search(r'function rejectSelection\(message\)\s*\{(.*?)\n  \}', inline_script, re.S)
     focus_sensitive_handlers = (
@@ -322,6 +327,10 @@ def check_html(html: str) -> list[str]:
         elif re.search(r'\b(?:focus|blur)\s*\(', handler_code):
             errors.append(handler_name + " outcomes must not forcibly redirect keyboard focus from the file picker")
     selection_code = selection_handler.group(1) if selection_handler else ""
+    if not selection_code.strip().startswith("focusArbitrationSequence += 1;"):
+        errors.append("Picker change must invalidate pending clipboard fallback before reading selection state")
+    if cancel_handler and not cancel_handler.group(1).strip().startswith("focusArbitrationSequence += 1;"):
+        errors.append("Picker cancellation must invalidate pending clipboard fallback before resetting the chooser")
     empty_start = selection_code.find("if (incoming.length === 0) {")
     empty_end = selection_code.find("\n    }", empty_start) if empty_start >= 0 else -1
     empty_block = selection_code[empty_start:empty_end] if empty_end >= 0 else ""
@@ -584,6 +593,8 @@ def check_html(html: str) -> list[str]:
     render_code = render_match.group(1) if render_match else ""
     clear_match = re.search(r'clearButton.addEventListener\("click",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
     clear_code = clear_match.group(1) if clear_match else ""
+    if not clear_code.strip().startswith("focusArbitrationSequence += 1;"):
+        errors.append("Clear must invalidate pending clipboard fallback before returning focus to the picker")
     reject_code = reject_selection.group(1) if reject_selection else ""
     cancel_code = cancel_handler.group(1) if cancel_handler else ""
     file_scopes = {
@@ -599,7 +610,7 @@ def check_html(html: str) -> list[str]:
         inline_script,
     )
     forbidden_file_scope = re.compile(
-        r"\b(?:editor|sourceEditor|sourceCount|sample|sampleReport|copySample|selectSample|copyStatus|sampleActionSequence|navigator|FileReader|Blob)\b"
+        r"\b(?:editor|sourceEditor|sourceCount|sample|sampleReport|copySample|selectSample|copyStatus|navigator|FileReader|Blob)\b"
         + ("|" + "|".join(re.escape(alias) for alias in draft_aliases + sample_aliases) if draft_aliases or sample_aliases else ""),
         re.I,
     )

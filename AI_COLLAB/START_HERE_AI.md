@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 116; next 117.
+Updated 2026-12-07; through Unit 117; next 118.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -16,7 +16,7 @@ Updated 2026-12-07; through Unit 116; next 117.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs passed and mirror skipped. Later docs-only commits are not covered.
 
 ## BACKLOG (the project continues here when the list above is all DONE)
-1–72. [DONE] Historical research and evidence: backend/runtime comparisons, error fixtures, host/security and $0 gates, manifest/receipt/report provenance, D-INT-01..05 decisions/contracts/tests, T1–T9, T7 publication and T8 golden-byte audits. No runtime/provider/host choice inferred. Detailed records remain in NEXT_TASK.md, INDEX.md and indexed issue-1 documents.
+1–72. [DONE] Historical research, backend/security/$0 evidence, provenance, D-INT, T1–T9 and T7/T8 audits; no runtime/provider/host choice inferred. Details in NEXT_TASK.md, INDEX.md and Issue #1.
 
 73–84. [DONE] Slice 1 intake planning, repository/workflow audit, owner-approved preview implementation, validation and accessibility foundations; no runtime or host choice.
 85. [DONE] Session disclosure, header/picker/file-name wrapping and small-screen rows; six regressions (67 total), NOT RUN. Commits 1bd1870, a22ab03, e406a63.
@@ -51,4 +51,4 @@ Updated 2026-12-07; through Unit 116; next 117.
 114. [DONE] Page-wide checker requires all five chooser outcomes to replace shared task status; three regressions reject cancellation/Clear appends and duplicate Clear feedback. Main 223 + handoff 12 = 235 methods (static count); validation NOT RUN; HTML unchanged. Commit 0fdedd7.
 115. [DONE] Task status must be one exposed polite/atomic role=status region with truthful initial text; Clear resets, restores picker focus once, renders, then announces. Seven mutation regressions; main 230 + handoff 12 = 242 methods (static count); validation NOT RUN; HTML unchanged. Commits f01acd4, e34e9b0.
 116. [DONE] Checker isolates chooser task status from copy/select actions and copy-status from picker/clear actions; rejects direct task-status access and chooser-state reads in sample handlers; enforces distinct status bindings and truthful initial copy guidance. Seven regressions; 237+12=249 methods (static count); validation NOT RUN; HTML unchanged. Commits 03843ae, bdc2175.
-117. [NEXT] Audit focus arbitration when asynchronous clipboard fallback overlaps chooser interactions; ensure stale fallback cannot steal focus from the picker.
+117. [DONE] Shared focus token invalidated by picker activation/change/cancel and Clear; stale clipboard fallback cannot focus the sample. Five regressions; validation NOT RUN. Next Unit 118: sample-action focus/selection boundaries.

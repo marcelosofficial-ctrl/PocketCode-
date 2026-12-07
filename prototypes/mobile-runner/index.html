@@ -75,7 +75,7 @@ Review this intake-only example. Suggest what evidence a real execution report s
   const status = document.getElementById("status");
   const copyStatus = document.getElementById("copyStatus");
   const selected = [];
-  let sampleActionSequence = 0;
+  let focusArbitrationSequence = 0;
   const formatBytes = bytes => "Size: " + bytes.toLocaleString("en-US") + " bytes";
   function displayFileName(name) {
     return name.replace(/[\u0000-\u001F\u007F-\u009F\u061C\u200B\u200E\u200F\u2028\u2029\u202A-\u202E\u2060-\u206F\uFEFF]/gu, character =>
@@ -118,8 +118,13 @@ Review this intake-only example. Suggest what evidence a real execution report s
     }
     clearButton.disabled = selected.length === 0;
   }
+  // Invalidate a pending clipboard fallback before the native chooser opens.
+  picker.addEventListener("click", () => {
+    focusArbitrationSequence += 1;
+  });
   // Keep native picker focus after accepted, rejected, empty and cancelled selections.
   picker.addEventListener("change", () => {
+    focusArbitrationSequence += 1;
     const incoming = Array.from(picker.files || []);
     if (incoming.length === 0) {
       status.textContent = "No new entries added; inventory remains at " + describeEntryCount(selected.length) + ".";
@@ -153,11 +158,13 @@ Review this intake-only example. Suggest what evidence a real execution report s
     picker.value = "";
   });
   picker.addEventListener("cancel", () => {
+    focusArbitrationSequence += 1;
     picker.value = "";
     status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";
   });
   // Clear disables its own button; focus the enabled picker before rerendering.
   clearButton.addEventListener("click", () => {
+    focusArbitrationSequence += 1;
     const inventoryWasEmpty = selected.length === 0;
     if (!inventoryWasEmpty) {
       selected.splice(0, selected.length);
@@ -174,15 +181,15 @@ Review this intake-only example. Suggest what evidence a real execution report s
   });
   document.getElementById("copySample").addEventListener("click", async () => {
     const sample = document.getElementById("sampleReport");
-    const actionSequence = ++sampleActionSequence;
+    const actionSequence = ++focusArbitrationSequence;
     copyStatus.textContent = "Copying illustrative sample…";
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(sample.value);
-      if (actionSequence !== sampleActionSequence) return;
+      if (actionSequence !== focusArbitrationSequence) return;
       copyStatus.textContent = "Illustrative sample copied. No task was submitted.";
     } catch {
-      if (actionSequence !== sampleActionSequence) return;
+      if (actionSequence !== focusArbitrationSequence) return;
       sample.focus();
       sample.select();
       copyStatus.textContent = "Clipboard unavailable. The sample text is selected for manual copying.";
@@ -190,7 +197,7 @@ Review this intake-only example. Suggest what evidence a real execution report s
   });
   document.getElementById("selectSample").addEventListener("click", () => {
     const sample = document.getElementById("sampleReport");
-    sampleActionSequence += 1;
+    focusArbitrationSequence += 1;
     sample.focus();
     sample.select();
     copyStatus.textContent = "Select and copy the illustrative sample text.";

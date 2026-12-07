@@ -4,7 +4,7 @@ Updated 2026-12-07. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–116 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Units 109–114 tightened chooser outcome truth, ordering and replacement. Unit 115 requires exposed polite/atomic task status and truthful initial content; Clear focus/render/announce order is enforced. Unit 116 isolates copy/select from task status and chooser state, and picker/clear from copy status. Seven regressions; 237+12=249 methods by static count. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Next Unit 117: audit focus arbitration when asynchronous clipboard fallback overlaps chooser interactions; prevent stale fallback from stealing picker focus.
+Units 90–117 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 117 shares a focus-arbitration sequence across sample actions and chooser interactions; picker activation/change/cancel and Clear invalidate pending clipboard fallback before it can focus/select the sample. Five mutation regressions. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML changed; no runtime focus claim. Next Unit 118: audit remaining sample-action focus/selection boundaries.
 
 ## Slice 1 — approved scope and behavior
 

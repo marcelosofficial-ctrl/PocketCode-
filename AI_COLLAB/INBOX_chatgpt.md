@@ -50,3 +50,7 @@ Unit 115 tightened task-status semantics and Clear focus restoration. Checker re
 
 ### MSG 2026-12-07-116 | ChatGPT continuity record | Status: DONE
 Unit 116 isolates copy/select from task status and chooser state, and chooser/file scopes from copy status/sample/clipboard. Seven mutation regressions cover copy/select task-status access, accepted/Clear cross-channel writes, chooser-state reads and copy-status initial guidance. Distinct single status bindings required. Main 237 + handoff 12 = 249 methods by static count. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits: checker 03843ae02075b0be3e0667b41adb6c0e4aff0a25; tests bdc2175f138e11c5821cbdc6ae9bda68c9dd815a. Next Unit 117: audit focus arbitration when asynchronous clipboard fallback overlaps chooser interactions.
+
+
+### Unit 117 completed — clipboard/chooser focus arbitration (2026-12-07)
+The shared focus-arbitration sequence advances on native picker activation (before its default action), picker change/cancel entry and Clear entry. Copy fallback checks the captured sequence before focus/select; Select also invalidates pending copy. Five static mutation regressions added. HTML changed; checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. No runtime/native-dialog focus behavior claimed. Next: Unit 118, remaining sample-action focus and selection boundaries.
