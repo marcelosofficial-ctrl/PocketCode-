@@ -6,7 +6,7 @@ Updated: 2026-12-07 after Unit 143.
 
 ## Current resume point
 
-- Unit 140 DONE: G2 direct release-grant `record_progress` scalar audit. Source/test pins `8d41c205` / `3764e975`; M140-01 proposes boolean, float, string and negative progress-value rejection coverage while preserving existing monotonic/upper-bound tests. No source/test edits or runs. Audit: `CHATGPT_G2_RELEASE_GRANT_PROGRESS_SCALAR_AUDIT_20261207.md`. Next Unit 143: exact-head G2 helper inventory.
+- Unit 140 DONE: G2 direct release-grant `record_progress` scalar audit. Source/test pins `8d41c205` / `3764e975`; M140-01 proposes boolean, float, string and negative progress-value rejection coverage while preserving existing monotonic/upper-bound tests. No source/test edits or runs. Audit: `CHATGPT_G2_RELEASE_GRANT_PROGRESS_SCALAR_AUDIT_20261207.md`. Next Unit 144: exact-head G2 helper inventory.
 - Unit 141 DONE: G2 direct `get_release_grant` lookup identity audit. Source/test pins `fb35c47e` / `5ddf77b5`; M141-01 proposes invalid-value coverage for request key, principal and tenant arguments. Existing valid lookup and scope controls retained. No source/test edits or tests. Audit: `CHATGPT_G2_RELEASE_GRANT_LOOKUP_IDENTITY_AUDIT_20261207.md`.
 
 - Unit 120 DONE: capture-phase pointerdown/focusin invalidate pending clipboard fallback on pointer and focus transitions; four mutation regressions. Validation NOT RUN.
