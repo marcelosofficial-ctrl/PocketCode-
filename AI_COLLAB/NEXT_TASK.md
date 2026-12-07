@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-07 after Unit 133. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-07 after Unit 134. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–133 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–129 audited WP-00 through WP-08; Units 130–132 audited WP-09 browser boundary, private protocol and trust scope. Unit 133 prepared CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md. Options A (fixed task), B (user-submitted convenience) and D (defer) remain unselected; C (hostile-code execution) is a distinct future capability requiring external OS/VM evidence. No runtime/origin/host/storage choice, execution, tests or browser/device action. WP-08/WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN. Next Unit 134: refresh queue and select the next unfinished backlog item.
+Units 90–134 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–129 audited WP-00 through WP-08; Units 130–132 audited WP-09 browser boundary, private protocol and trust scope. Unit 133 prepared CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md. Options A (fixed task), B (user-submitted convenience) and D (defer) remain unselected; C (hostile-code execution) is a distinct future capability requiring external OS/VM evidence. No runtime/origin/host/storage choice, execution, tests or browser/device action. WP-08/WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN. Unit 134 refreshed G2 pure-helper source/test pins at current HEAD; gaps are classified in CHATGPT_G2_CURRENT_HEAD_PURE_HELPER_READINESS_AUDIT_20261207.md. G2 implementation remains unauthorized and tests NOT RUN. Next Unit 135: refresh queue and select the next unfinished backlog item.
 
 ## Slice 1/ — approved scope and behavior
 

@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-07; through Unit 133; next 134.
+Updated 2026-12-07; through Unit 134; next 135.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -49,4 +49,4 @@ Updated 2026-12-07; through Unit 133; next 134.
 127. [DONE] WP-06 D-03/D-07 AR-01..14 source audit; in-memory release only, no trusted tenant/auth, durable read-back or safe HTTP delivery. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. Audit: CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md.
 128. [DONE] WP-07 device/canonical readiness audit; LOOP/CASE mapped, no host/device acceptance. WP-07 BLOCKED. Audit: CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md.
 129. [DONE] WP-08 PC-EXT-02/04/08/09 source audit; RES/TDN designs only, no host/provider evidence. WP-08 BLOCKED. Audit: CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md.
-130–133. [DONE] WP-09 browser-boundary, private-MessagePort, execution trust-scope and first-profile owner decision packet. No profile selected or runner/browser/device proof; WP-09 BLOCKED/NOT RUN. See INDEX. Next Unit 134: refresh queue and select the next unfinished backlog item.
+130–134. [DONE] WP-09 audits/profile packet and G2 current-head source/test traceability. No profile selected or runner; WP-09 BLOCKED. G2 implementation unauthorized/NOT RUN. Next Unit 135: refresh queue and select next unfinished item.

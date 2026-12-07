@@ -1,6 +1,6 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 133. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-07 after Unit 134. Current facts; see INDEX.md for sources/history.
 
 ## Current execution decision gate (Unit 133)
 - Profile A (fixed task), B (user-submitted convenience) or D (defer) remains owner-open. C hostile-code execution requires a separately approved external OS/VM boundary and WP-08 evidence. Packet: CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md. No profile selected or execution authorized; WP-08/WP-09 BLOCKED / NOT RUN.
