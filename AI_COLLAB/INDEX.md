@@ -3,7 +3,7 @@
 
 | Path | Purpose / status |
 |---|---|
-| BOOT.md, STATE.md, NEXT_TASK.md, CHECKPOINT.md | Startup, state, next task, checkpoint |
+| BOOT.md, STATE.md, NEXT_TASK.md, CHECKPOINT.md | Startup/state/task/checkpoint |
 | MAILBOX.md, INBOX_<name>.md, MOVES.tsv | AI coordination and move log (live) |
 | kit/docs/WORK_PROTOCOL.md | Work rules (live) |
 | kit/docs/PLUGIN_LESSONS.md, REUSE_BACKLOG.md | Plugin/reuse notes |
@@ -13,7 +13,7 @@
 | Path | Purpose / status |
 |---|---|
 | STRATEGY_PROGRAM_20261108.md | Strategy tracker (live) |
-| APPLE_DESIGN_ENGINEERING_SPEC_20261108.md | PoCo web design proposal; corrected 2026-11-10; unimplemented |
+| APPLE_DESIGN_ENGINEERING_SPEC_20261108.md | PoCo web proposal; corrected 2026-11-10; unimplemented |
 | APPLE_HIG_ADDENDUM_20261123.md | HIG review and spec-token contrast; proposed addendum (S) |
 | PHONE_ONLY_CI_VISIBILITY_20261124.md | CI visibility without Actions access; evidence-branch proposal (S) |
 | PROVIDER_CACHING_AND_CONTEXT_ENGINEERING_20261110.md; CLAUDE_PROVIDER_AND_LANES_INDEPENDENT_AUDIT_20261111.md | Provider cache/context proposal/audit; none selected |
