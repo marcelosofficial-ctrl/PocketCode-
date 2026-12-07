@@ -1,5 +1,8 @@
 # INBOX: ChatGPT
 
+### Unit 128 completed — WP-07 device/canonical acceptance readiness audit (2026-12-07)
+Recorded CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md with exact canonical, runbook, Pyodios and source pins. LOOP-01..14 and CASE-01..16 classified. Current Slice 1/static checker/model evidence is not browser/device acceptance; no executable PocketCode host/build found. Pyodios remains partial owner-reported artifact-level success with unresolved Editor PythonError; full run INCONCLUSIVE. WP-07 BLOCKED; Issue #1 OPEN, seven criteria unchecked. No device/browser/build/test/CI/installation/deployment/provider action. Next Unit 129: refresh queue and start first unfinished WP-08/backlog item.
+
 ### Unit 127 completed — WP-06 artifact publication/release audit (2026-12-07)
 Recorded CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md with current source/test blob pins. Existing artifact/receipt/release predicates and grant CAS/fencing reference model are in-memory only. Artifact/receipt ownership lacks tenant binding; authorization is caller-supplied; no independent durable read-back, bounded HTTP/stream/range controls, concurrent race/restart or client receipt proof. AR-01..14 classified. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. No tests/CI/host/storage/provider/device/workload actions. Next Unit 128: WP-07 readiness audit.
 
