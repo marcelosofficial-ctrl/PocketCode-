@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-07 after Unit 143.
+Updated: 2026-12-07 after Unit 144.
 
 ## Current resume point
 
@@ -30,7 +30,8 @@ Updated: 2026-12-07 after Unit 143.
 - Unit 138 DONE: CHATGPT_G2_REPORT_FILE_LIST_CAP_AUDIT_20261207.md identifies missing direct MAX_FILES=50 boundary coverage and the 51st-entry marker. Exact pins verified; no edits/tests.
 - Unit 139 DONE: CHATGPT_G2_DIRECT_RELEASE_AUTHORIZATION_SCALAR_AUDIT_20261207.md identifies missing direct release_artifact coverage for non-literal authorization flags and malformed authorization/now timestamps. Exact pins verified; no edits/tests.
 - Unit 142 DONE: CHATGPT_G2_OUTBOX_NEW_ATTEMPT_AUTHORIZATION_AUDIT_20261207.md. Exact-head review found a missing truthy-non-boolean rejection case for FakeOutboxStore.reserve's literal-True new-attempt guard; M142-01 includes state and sequence non-mutation controls. No source/test edits or tests run.
-- Unit 143 DONE: CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_20261207.md. Exact-head review found no direct focused tests for public report_fields; M143-01 proposes mapping-shape, source-privacy and ManifestRejected propagation coverage. No source/test edits or tests run. Next Unit 144: exact-head G2 helper inventory.
+- Unit 143 DONE: CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_20261207.md. Exact-head review found no direct focused tests for public report_fields; M143-01 proposes mapping-shape, source-privacy and ManifestRejected propagation coverage. No source/test edits or tests run.
+- Unit 144 DONE: CHATGPT_G2_VERDICT_PROJECTION_SEQUENCE_AUDIT_20261207.md. Exact pins: execution_projection.py f32237c8; test_execution_projection.py cbd756cc. M144-01 proposes invalid sequence coverage for lifecycle, exit and program-failure observations; retains existing lifecycle-bool test. No source/test edits or runs. Next Unit 145: exact-head G2 public-helper inventory.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 

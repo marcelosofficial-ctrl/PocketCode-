@@ -119,3 +119,4 @@ ISSUE1_DINT04_REPORT_PUBLICATION_ACK_AUDIT_20261205.md — Unit 54 call-site tra
 ISSUE1_DINT04_CONTRACT_DECISION_REGISTER_CROSSCHECK_20261205.md — Unit 56 source-only cross-document audit; contract wording clarified, owner decisions and T7/T8 gates unchanged (S).
 
 CHATGPT_G2_M135_MATRIX_EXACT_CASE_REVIEW_20261207.md — exact-case review; Units 141–143: lookup identity, outbox authorization and request-manifest report_fields audits (S). Units 137–140: verdict, file cap and release authorization/progress (S).
+CHATGPT_G2_VERDICT_PROJECTION_SEQUENCE_AUDIT_20261207.md — project_verdict sequence audit; M144-01 NOT RUN.
