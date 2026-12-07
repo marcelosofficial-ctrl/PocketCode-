@@ -4,7 +4,7 @@ Updated: 2026-12-07 after Unit 150. Current facts; see INDEX.md for sources/hist
 
 ## Current gates (Units 133–150)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–149 source-pinned reviews; Units 137–149 identify verdict scalar/sequence, file-cap, release authorization/progress, grant lookup, outbox authorization, report_fields wrapper, journal require_fence, coordinator observation, transfer-progress, artifact write_complete and dispatch-context token-validation gaps. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–150 source-pinned reviews; Units 137–150 identify verdict scalar/sequence, file-cap, release authorization/progress, grant lookup, outbox authorization, report_fields wrapper, journal require_fence, coordinator observation, transfer-progress, artifact write_complete, dispatch-token and cancellation-reason gaps. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
