@@ -118,4 +118,5 @@ ISSUE1_DINT04_RECEIPT_REPORT_COMPOSITION_AUDIT_20261205.md — Unit 53 manifest�
 ISSUE1_DINT04_REPORT_PUBLICATION_ACK_AUDIT_20261205.md — Unit 54 call-site trace; idempotency exists, payload identity/receiver acknowledgement absent (S).
 ISSUE1_DINT04_CONTRACT_DECISION_REGISTER_CROSSCHECK_20261205.md — Unit 56 source-only cross-document audit; contract wording clarified, owner decisions and T7/T8 gates unchanged (S).
 
-CHATGPT_G2_M135_MATRIX_EXACT_CASE_REVIEW_20261207.md — fixture review (S).
+CHATGPT_G2_M135_MATRIX_EXACT_CASE_REVIEW_20261207.md — exact-branch fixture review (S).
+CHATGPT_G2_DIRECT_VERDICT_HELPER_SCALAR_AUDIT_20261207.md — Unit 137 direct public-helper gap; proposed cases only (S).

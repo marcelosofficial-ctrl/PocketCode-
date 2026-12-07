@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 136. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-07 after Unit 137. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–136)
+## Current gates (Units 133–137)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: matrix and Unit 136 audit; design only, implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–137 source-pinned matrix/reviews; Unit 137 identifies direct `classify_verdict` scalar gaps. Design only; implementation unauthorized, tests NOT RUN. Report flags, non-finite durations, manifest schema and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -67,6 +67,3 @@ Evidence: VERIFIED / INFERRED / UNKNOWN / NOT RUN. Tests: PASS / FAIL / NOT RUN.
 ## 2026-11-15 research corrections
 - Frozen dataclasses/module-private sentinels are not security boundaries; snapshot capture may lag later journal state; #63 was historical-checkout PASS, not current-source CI. Recovered stale checkpoint chain and removed escaped newline debris.
 - PocketCode remains project name per owner decision in 10274bd. No workflow, adapter, provider, device, PR or canonical acceptance changes.
-
-## Historical CI note
-- Run #72 had one assertion failure; exact-head Run #77 later passed 280/280 on SHA 208a9ee. Neither proves runtime, adapter or device acceptance.
