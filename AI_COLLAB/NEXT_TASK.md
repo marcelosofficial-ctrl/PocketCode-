@@ -4,7 +4,7 @@ Updated 2026-12-06. Active branch: `pocketcode-ai-workflow-director-research-202
 
 ## Current state
 
-Units 90–107 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 107 tightened projection provenance: renderer is limited to committed selected entries; displayed counts are selected.length except accepted batch delta additions.length. Nine mutation regressions; 194 main + 12 handoff = 206 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Unit 108 next: cross-handler event lifecycle and picker reset/reselection semantics.
+Units 90–109 are DONE; see START_HERE_AI.md and CHECKPOINT.md for queue and commit pins. Unit 109 distinguishes Clear on an already-empty inventory from clearing populated inventory; empty no-op reports no entries cleared and performs no mutation/rerender, while populated Clear still renders and reports zero remaining. Six mutation regressions; 208 main + 12 handoff = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML Clear handler changed. Unit 110 next: repeated rejected-batch no-op transitions against empty and populated inventory.
 
 ## Slice 1 — approved scope and behavior
 

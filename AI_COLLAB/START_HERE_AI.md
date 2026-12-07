@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-06; through Unit 108; next 109.
+Updated 2026-12-06; through Unit 109; next 110.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -54,4 +54,5 @@ Updated 2026-12-06; through Unit 108; next 109.
 106. [DONE] Inventory state authority: only validated explicit picker selection may append the candidate snapshot and Clear may empty the page-session array; renderer/rejection/cancel are read-only. Checker rejects other mutator calls, indexed/length writes, reassignment, retained aliases and external escapes (global state, Object/Reflect mutation, unknown function arguments/returns). Fifteen mutation regressions added; main suite 185 + 12 handoff = 197 by static count only. Checker/tests/browser/device/CI NOT RUN; HTML unchanged. Commits 28bcf62 and 5fabd60.
 107. [DONE] Status/inventory projection provenance: renderer may project only committed selected entries; count sources are restricted to selected.length for current inventory and additions.length for accepted batch delta. Rejection/cancel preserve and report committed count; accepted feedback follows commit/render; Clear feedback follows empty render. Nine mutation regressions added (194 main + 12 handoff = 206 methods by static count only). Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits recorded in CHECKPOINT.md.
 108. [DONE] Cross-handler picker lifecycle: exactly one change/cancel listener; one reset per empty, accepted, rejected, cancelled and cleared outcome; accepted feedback precedes reset; 8 mutation regressions added. Main 202 + handoff 12 = 214 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN; HTML unchanged. Commits f9a430f and 897f0ab.
-109. [NEXT] Audit repeated empty/clear no-op transitions and ensure status feedback remains truthful when the committed inventory is already empty; source/test only.
+109. [DONE] Empty-inventory Clear is an honest no-op: it reports that no entries were cleared and avoids mutation/rerender; populated Clear retains the zero-remaining result. Empty picker changes remain unchanged-count no-ops. Six mutation regressions added; main 208 + handoff 12 = 220 methods by static count only. Checker/tests/browser/keyboard/screen-reader/device/CI NOT RUN. HTML Clear handler changed. Commits efaec43 and 925e6c4.
+110. [NEXT] Audit repeated rejected-batch no-op transitions against empty and populated inventories; feedback must preserve exact committed count and never imply candidate additions.
