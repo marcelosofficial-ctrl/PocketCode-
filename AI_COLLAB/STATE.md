@@ -2,7 +2,10 @@
 
 Updated: 2026-12-07 after Unit 133. Current facts only; use INDEX.md for source documents and older evidence.
 
-## Current execution decision gate (Unit 133)\n- Profile A (fixed task), B (user-submitted convenience) or D (defer) remains owner-open. C hostile-code execution requires a separately approved external OS/VM boundary and WP-08 evidence. Packet: CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md. No profile selected or execution authorized; WP-08/WP-09 BLOCKED / NOT RUN.\n\n## Product and hard constraints
+## Current execution decision gate (Unit 133)
+- Profile A (fixed task), B (user-submitted convenience) or D (defer) remains owner-open. C hostile-code execution requires a separately approved external OS/VM boundary and WP-08 evidence. Packet: CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md. No profile selected or execution authorized; WP-08/WP-09 BLOCKED / NOT RUN.
+
+## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
 - $0 only (D-005/D-006). No paid API/provider/host/workload, Apple Developer Program, TestFlight or App Store.
 - No runtime/provider/database/transport/storage/new host selected. GitHub Pages is an owner-approved no-spend preview only.
