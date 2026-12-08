@@ -131,3 +131,12 @@ Audit: `CHATGPT_G2_MOBILE_PREVIEW_WINDOW_NAME_PERSISTENCE_GUARD_AUDIT_20261208.m
 Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946.
 
 Finding: the inline-script persistence guard and focused mutation test omit `window.name`. Current HTML has no such reference, but same-origin reload can retain this browsing-context string, so a future write could violate the page-session-only disclosure. M178-01 proposes a direct-write mutation regression. No source/test/HTML edits or checker/test/CI/browser/device runs; G2 remains unauthorized.
+
+
+## Unit 179 — EventJournal.advance_fence identity and rejection atomicity
+
+Audit: `CHATGPT_G2_EVENT_JOURNAL_ADVANCE_FENCE_IDENTITY_AUDIT_20261208.md`.
+
+Pins: `event_journal.py` e64d18be2821a595fa417c1d61a15e6d7674cb8b; `test_event_journal.py` d30d95e2b9ea0e994f286903777f9bde17d07300.
+
+Finding: `advance_fence` validates nonblank string effect/attempt IDs and positive non-boolean integer fences before lookup/update. Tests cover repeated/zero/bool/string fence rejection but not invalid identities or post-rejection fence preservation. M179-01 proposes focused regression cases. No source/test edits or tests run; G2 remains unauthorized.

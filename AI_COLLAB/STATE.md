@@ -2,9 +2,9 @@
 
 Updated: 2026-12-08 after Unit 175. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–175)
+## Current gates (Units 133–179)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–175 source-pinned helper audits; M135–M175 remain design proposals only. Latest U175 covers dispatch lookup authority/finality and idempotency-contract exact-boolean gates. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–179 source-pinned helper/checker audits; M135–M179 remain design proposals only. Latest U179 covers EventJournal.advance_fence identity validation and rejection atomicity. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -58,21 +58,22 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## Units 174–178 — checker and dispatch audits
-- U174 found indirect sample-handoff textarea mutation forms; U175 found missing truthy-nonboolean dispatch-gate cases; U176–178 found browser-persistence guard gaps for cookies, CacheStorage/OPFS and same-context `window.name`. M174-01..M178-01 are owner-gated. Individual audits carry exact pins. No G2 source/test edits or execution.
+## Units 174–179 — checker, dispatch and journal audits
+- U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate cases; U176–178 found browser-persistence guard gaps for cookies, CacheStorage/OPFS and same-context `window.name`; U179 found missing direct `advance_fence` identity and rejection-atomicity tests. M174-01..M179-01 are owner-gated. Individual audits carry exact pins. No G2 source/test edits or execution.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
 - PocketCode remains the owner-selected project name (10274bd); no adapter/provider/device/PR or canonical acceptance follows from that decision.
 
-## Unit 177 — mobile preview CacheStorage/OPFS persistence guard
-- Exact pins: check_mobile_prototype.py c001976cca4e243d762e4fc3274d3f0cc6556890; test_check_mobile_prototype.py 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; index.html ea4715d92c53825e835a54dda21828206e8f2946.
-- FORBIDDEN_SCRIPT omits CacheStorage (e.g. caches.open()) and OPFS (navigator.storage.getDirectory()); current HTML has no such references. M177-01 proposes focused mutations. No source/test/HTML edits or checker/tests/CI/browser/device runs. G2 implementation unauthorized. Next U178.
-
 ## Owner research authorization
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
 
-## Unit 178 — mobile preview `window.name` persistence guard
+## Unit 178–179 — mobile preview and journal guards
 - Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946.
 - The persistence guard and focused fixture omit `window.name`; current HTML has no reference. Same-origin reload can retain the browsing-context name string. M178-01 proposes a direct-write mutation test. No source/test/HTML edits or checker/test/CI/browser/device runs. G2 implementation unauthorized. Next U179.
+
+
+## Unit 179 — EventJournal.advance_fence
+- Exact pins: event_journal.py e64d18be2821a595fa417c1d61a15e6d7674cb8b; test_event_journal.py d30d95e2b9ea0e994f286903777f9bde17d07300.
+- The helper checks nonblank string effect/attempt identities and positive non-boolean integer fence before update. Existing tests cover malformed/non-increasing fence values but not malformed identities or preservation of the prior fence after rejection. M179-01 proposes narrow regression tests. No source/test edits or tests run. G2 implementation unauthorized. Next U180.

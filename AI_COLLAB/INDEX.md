@@ -105,3 +105,6 @@ CHATGPT_G2_MOBILE_PREVIEW_CACHE_OPFS_PERSISTENCE_GUARD_AUDIT_20261208.md — Uni
 
 
 `CHATGPT_G2_MOBILE_PREVIEW_WINDOW_NAME_PERSISTENCE_GUARD_AUDIT_20261208.md` — Unit 178: same-context `window.name` reload-persistence checker gap; M178-01 owner-gated, no edits/runs.
+
+
+`CHATGPT_G2_EVENT_JOURNAL_ADVANCE_FENCE_IDENTITY_AUDIT_20261208.md` — Unit 179: direct `advance_fence` identity-guard and rejection-atomicity coverage gap; M179-01 owner-gated, no edits/runs.

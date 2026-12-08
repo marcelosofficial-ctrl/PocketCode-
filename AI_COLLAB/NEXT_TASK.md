@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-08 after Unit 178. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-08 after Unit 179. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–178 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–178 refreshed the exact-head G2 helper/checker inventory. U135–143 established the test-delta matrix and scalar/helper gaps; U144–152 audited sequence, journal, coordinator, receipt, dispatch and outbox guards; U153–155 identified malformed projection/rebuild gaps; U156–173 covered snapshot identity, publication keys, replay, public views, validation and lease/digest/identity guards. U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate tests; U176–178 found checker gaps for cookies, CacheStorage/OPFS and same-context `window.name` persistence. M135–M178 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 179: continue exact-head public-helper inventory without duplication.
+Units 90–179 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–179 refreshed the exact-head G2 helper/checker inventory. U135–143 established the test-delta matrix and scalar/helper gaps; U144–152 audited sequence, journal, coordinator, receipt, dispatch and outbox guards; U153–155 identified malformed projection/rebuild gaps; U156–173 covered snapshot identity, publication keys, replay, public views, validation and lease/digest/identity guards. U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate tests; U176–178 found checker gaps for cookies, CacheStorage/OPFS and same-context `window.name` persistence; U179 audited EventJournal.advance_fence identity validation and rejection atomicity. M135–M179 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 180: continue exact-head public-helper inventory without duplication.
 
 ## Unit 174 — sample handoff checker
 
@@ -13,6 +13,10 @@ Audit: CHATGPT_G2_SAMPLE_HANDOFF_CHECKER_INDIRECT_MUTATION_AUDIT_20261208.md. Ex
 ## Unit 175 — dispatch authority flags
 
 Audit: CHATGPT_G2_DISPATCH_AUTHORITY_EXACT_BOOLEAN_AUDIT_20261208.md. Exact pins: dispatch_reconciliation.py 165d141bc6ab47ad9d19d1ba537ab0e3e39aa16d; test_dispatch_reconciliation.py 7bcfa95c5a077b3a5d31825f0db73f593ac4d6a9. The helper requires literal True for lookup authority/finality and four idempotency-contract flags. Existing tests lack truthy-nonboolean rejection coverage. M175-01 is owner-gated; no edits/runs.
+
+## Unit 179 — EventJournal.advance_fence identity and rejection atomicity
+
+Audit: `CHATGPT_G2_EVENT_JOURNAL_ADVANCE_FENCE_IDENTITY_AUDIT_20261208.md`. Exact pins: `event_journal.py` e64d18be2821a595fa417c1d61a15e6d7674cb8b; `test_event_journal.py` d30d95e2b9ea0e994f286903777f9bde17d07300. The helper validates nonblank string effect/attempt IDs and a positive non-boolean integer fence before key lookup/update. Tests cover repeated/zero/bool/string fence rejection but not invalid identities or post-rejection fence preservation. M179-01 proposes targeted identity and rejection-atomicity regressions. No source/test edits or tests run; G2 implementation remains unauthorized.
 
 ## Unit 178 — mobile preview window.name persistence guard
 
