@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 172.
-Verified HEAD: ccc82aef3a0416849dfab6e589466a3b1f90190b
+Updated: 2026-12-08 after Unit 173.
+Verified HEAD: be78bdbba8a7df5bf261d3905ea778cebf65a9dc
 
 ## Resume point
 
-Units 90–172 are DONE. Next: Unit 173, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 172 review.
+Units 90–173 are DONE. Next: Unit 174, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 173 review.
 
 ## Unit 169 — completed audit
 
@@ -40,6 +40,14 @@ Audit: CHATGPT_G2_RELEASE_GRANT_RECORD_PROGRESS_LEASE_TOKEN_AUDIT_20261208.md
 Exact pins: scripts/release_grant_conformance.py `8d41c2052570383eb9388a81fd8d16e38d43dc62`; scripts/test_release_grant_conformance.py `3764e975b2bee7a0d16e777f9f7fdbf9106015da`.
 
 Finding: `ReleaseGrantContractModel.record_progress()` validates time then dereferences `lease.grant_id` without checking WorkerLease type/runtime identity fields. Non-token inputs can raise AttributeError; an unhashable typed `grant_id` can raise TypeError. Existing tests cover valid/expired/superseded leases and progress no-op/atomicity, not malformed tokens. M172-01 proposes fail-closed/no-mutation tests; desired exception contract remains owner-gated. No source/test edits or tests/CI/runtime/device actions.
+
+## Unit 173 — completed audit
+
+Audit: CHATGPT_G2_MARK_OUTBOX_DELIVERED_IDENTITY_GUARD_AUDIT_20261208.md
+
+Exact pins: scripts/release_grant_conformance.py `8d41c2052570383eb9388a81fd8d16e38d43dc62`; scripts/test_release_grant_conformance.py `3764e975b2bee7a0d16e777f9f7fdbf9106015da`.
+
+Finding: `mark_outbox_delivered(source, event_id)` forms a dictionary key without explicit type/nonblank validation. Unhashable components can raise TypeError; hashable malformed values take the unknown-identity path. Existing tests cover valid/repeated delivery and unknown identity but not malformed types or full no-mutation snapshots. M173-01 proposes malformed identity tests; exact identity namespace/exception contract owner-gated. No source/test edits or tests/CI/runtime/device actions.
 
 ## Recent G2 sequence
 
