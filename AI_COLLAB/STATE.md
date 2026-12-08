@@ -52,24 +52,22 @@ Updated: 2026-12-08 after Unit 175. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–176 refreshed exact-head helper coverage. M135–M176 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–177 refreshed exact-head helper coverage. M135–M177 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
-- U169 exact pins: fake_outbox.py bc31c2c241ce898374cbb145963e9fd12150c194; test_fake_outbox.py a99bf56978931af92f8823b6301cdd1ca195cf00. acknowledge() omits negative-time validation and dereferences non-Lease tokens before validation, unlike _require_current_lease(). M169-01 proposes fail-closed/no-mutation tests; no edits/runs.
-- U170 exact pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. complete_release_transfer() has a leading SHA-256 fullmatch guard; focused tests lack malformed type/shape and rejection-state snapshot assertions. M170-01 proposes a malformed digest matrix; no edits/runs. Next Unit 171.
+- U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## Unit 174 — sample handoff checker
-- Exact pins: check_sample_handoff.py 9468e650f5f26562b8c4f11e3002d608193e0c24; test_check_sample_handoff.py ca80450e18f8f0137ee2834bd1f3287cc2ee29b9; index.html ea4715d92c53825e835a54dda21828206e8f2946.
-- Direct writes/simple alias covered; Object.assign, Reflect.set and setRangeText indirect value writes are not matched. M174-01 proposes mutation regressions; no source/test/HTML edits or tests/CI/JS/browser runs. G2 implementation unauthorized. Next U175.
-
-## Unit 175 — dispatch exact-boolean gates
-- Exact pins: dispatch_reconciliation.py 165d141bc6ab47ad9d19d1ba537ab0e3e39aa16d; test_dispatch_reconciliation.py 7bcfa95c5a077b3a5d31825f0db73f593ac4d6a9. Six flags require literal True; false cases and positive defaults exist, but truthy-nonboolean rejection coverage is incomplete. M175-01 proposes isolated regression matrix; no source/test edits or tests/CI/provider/browser/device runs. G2 implementation unauthorized. Next U176.
-
-## Unit 176 — mobile preview cookie-persistence guard
-- Exact pins: check_mobile_prototype.py c001976cca4e243d762e4fc3274d3f0cc6556890; test_check_mobile_prototype.py 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; index.html ea4715d92c53825e835a54dda21828206e8f2946.
-- FORBIDDEN_SCRIPT and the focused persistence test omit document.cookie writes and cookieStore.set(). Current HTML has no cookie API references; M176-01 proposes narrow mutation regressions. Source/test/HTML unchanged; checker/tests/CI/browser/device NOT RUN. G2 implementation unauthorized. Next U177.
+## Units 174–176 — checker and dispatch audits
+- U174 found indirect sample-handoff textarea mutation forms not covered by the checker regexes; U175 found truthy-nonboolean cases missing from exact-True dispatch-gate tests; U176 found cookie-write APIs missing from the browser-persistence guard. M174-01..M176-01 are owner-gated proposals. Individual audits carry exact pins. No G2 source/test edits or execution.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
 - PocketCode remains the owner-selected project name (10274bd); no adapter/provider/device/PR or canonical acceptance follows from that decision.
+
+## Unit 177 — mobile preview CacheStorage/OPFS persistence guard
+- Exact pins: check_mobile_prototype.py c001976cca4e243d762e4fc3274d3f0cc6556890; test_check_mobile_prototype.py 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; index.html ea4715d92c53825e835a54dda21828206e8f2946.
+- FORBIDDEN_SCRIPT omits CacheStorage (e.g. caches.open()) and OPFS (navigator.storage.getDirectory()); current HTML has no such references. M177-01 proposes focused mutations. No source/test/HTML edits or checker/tests/CI/browser/device runs. G2 implementation unauthorized. Next U178.
+
+## Owner research authorization
+- Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.

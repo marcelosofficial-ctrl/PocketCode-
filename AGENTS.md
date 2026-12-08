@@ -76,3 +76,8 @@ Inspect relevant files and the current branch before claiming knowledge of proje
 - Do not implement a public code runner without reviewed isolation and abuse controls.
 - Do not promise broad runtime support before a tested execution contract exists.
 - Favor exportability, honest limitations, mobile usability, and verifiable execution evidence.
+
+
+## Owner standing authorization — public web research (2026-12-08)
+
+The owner has pre-authorized public web searches whenever they materially help a task. Do not ask for this permission again. This is research authorization only: it does not authorize spending, paid services, account creation, provider workloads, external submissions, sharing private data, or bypassing task-specific source/tool boundaries. Use GitHub as the source of truth for repository contents and commits.

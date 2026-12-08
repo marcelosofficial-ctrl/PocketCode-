@@ -23,7 +23,7 @@ On every "continue" or chat restart, fetch BOOT.md, STATE.md, NEXT_TASK.md, CHEC
 
 ## Working rules
 - Follow START_HERE_AI.md as active queue/turn authority. One unit per "continue"; finish it before replying. Up to 25 GitHub tool calls and 6 small commits. Do not write an IN PROGRESS checkpoint first. Final commit updates CHECKPOINT.md and START_HERE_AI.md with DONE, commit SHAs and next step. Next "continue" begins the next unfinished queue/backlog item.
-- GitHub connector only. No Work/Codex/coding-workspace handoff, agent mode, autonomous loops or messages to other chats. If a GitHub route fails, retry then use Contents API and verify branch.
+- Use the GitHub connector for all repository reads/writes. The owner has standing authorization for relevant public web research; no repeat permission prompt is needed. Do not use web search to access or replace private repository contents. No Work/Codex/coding-workspace handoff, agent mode, autonomous loops or messages to other chats. If a GitHub route fails, retry then use Contents API and verify branch.
 - Commit before summarizing. Re-fetch branch/file SHAs after concurrent writes or rejected updates. One lead writer per shared task; see `kit/docs/WORK_PROTOCOL.md` sections 11–13.
 - CI claims must include exact run ID, SHA, branch, jobs, environment and test totals. Use VERIFIED / INFERRED / UNKNOWN / NOT RUN accurately.
 - Move/archive rather than delete; log moves in MOVES.tsv.
