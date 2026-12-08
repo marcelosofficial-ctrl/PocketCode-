@@ -52,14 +52,14 @@ Updated: 2026-12-08 after Unit 181. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–180 refreshed exact-head helper/checker coverage. M135–M180 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–182 refreshed exact-head helper/checker coverage. M135–M180 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
 ## Units 174–181 — checker, dispatch and projection audits
-- U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate cases; U176–178 found browser-persistence guard gaps for cookies, CacheStorage/OPFS and same-context `window.name`; U179 found missing direct `advance_fence` identity and rejection-atomicity tests; U180 found missing History API session-state guard coverage; U181 found missing malformed signal-number and signal-exit-code rejection tests in project_verdict(). M174-01..M181-01 are owner-gated. Individual audits carry exact pins. No G2 source/test edits or execution.
+- U174 sample-handoff indirect mutations; U175 dispatch truthy-nonboolean gates; U176–178 browser persistence (cookies, CacheStorage/OPFS, window.name); U179 advance_fence identity/atomicity; U180 History API session-state; U181 signal-field tests. M174-01..M182-01 remain owner-gated; no G2 edits or runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -72,3 +72,8 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 ## Unit 181 — execution-projection signal-number guard
 - Exact pins: execution_projection.py f32237c8c5ee5d62b0416b3dd867515ce567c21b; test_execution_projection.py cbd756cce1bc42a6aab0d5c48d8fac6f56cce7c1.
 - signal_terminated validates a positive non-bool integer signal number and requires exit_code=None. Existing tests cover valid signal 9 but not malformed signal values or explicit exit-code exclusion. M181-01 proposes narrow regressions. No source/test edits or tests run. G2 remains unauthorized. Next U182.
+
+
+## Unit 182 — execution-projection exit provenance text guards
+- Pins: execution_projection.py f32237c8c5ee5d62b0416b3dd867515ce567c21b; test_execution_projection.py cbd756cce1bc42a6aab0d5c48d8fac6f56cce7c1.
+- project_verdict() rejects blank/non-string exit-observation producer or kind with INCOMPLETE / exit_provenance_fields_invalid; tests do not directly exercise malformed values. M182-01 proposes a bounded malformed-value matrix and semantic controls. No source/test edits or runs; G2 remains unauthorized. Next U183.

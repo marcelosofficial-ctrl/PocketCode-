@@ -113,3 +113,6 @@ CHATGPT_G2_MOBILE_PREVIEW_HISTORY_STATE_PERSISTENCE_GUARD_AUDIT_20261208.md — 
 
 
 CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md — Unit 181: direct `signal_terminated` malformed-signal and exit-code exclusion test gap; M181-01 owner-gated, no edits/runs.
+
+
+CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md — Unit 182: missing malformed ExitObservation.producer/.kind text-guard regressions; M182-01 owner-gated, no edits/runs.
