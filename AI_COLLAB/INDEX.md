@@ -108,3 +108,5 @@ CHATGPT_G2_RELEASE_GRANT_PUBLIC_VIEW_SNAPSHOT_AUDIT_20261208.md (Unit 165): conf
 CHATGPT_G2_EVENT_JOURNAL_PUBLIC_COLLECTION_SNAPSHOT_AUDIT_20261208.md (Unit 166): `EventJournal.events`/`conflicts` fresh tuple views; no direct retained-view stability test across accepted append and quarantine. M166-01 proposes a focused snapshot-isolation regression; no edits/runs.
 
 CHATGPT_G2_FAKE_OUTBOX_PUBLIC_COLLECTION_SNAPSHOT_AUDIT_20261208.md (Unit 167): `FakeOutboxStore.records` fresh tuple of frozen records; direct tests only assert collection length. M167-01 proposes retained-view stability across pending→leased→dispatching replacement; no edits/runs, G2 implementation remains unauthorized.
+
+CHATGPT_G2_ADVANCE_RECEIPT_HEAD_VALIDATION_AUDIT_20261208.md (Unit 168): `advance_receipt_head()` identity/revision/successor/artifact-length guards; existing tests cover valid successor/CAS paths but omit malformed-input guard matrix. M168-01 proposes direct rejection/no-mutation tests; no edits/runs.

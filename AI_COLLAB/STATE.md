@@ -52,11 +52,11 @@ Updated: 2026-12-08 after Unit 166. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–167 refreshed exact-head helper coverage. M135–M167 remain owner-gated proposals; no source/test edits or test/CI runs. Issue #1 OPEN.
-- U159–160: manifest public-view shape and seed-head identity ordering; U161–162: consumer identity and release-operation allowlist; U163–164: bytearray snapshot and report check-list boundaries.
-- U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each property returns fresh tuples of frozen records; the new proposals test old-view stability across later replacement/appends. No changes authorized.
-- U167 exact pins: fake_outbox.py `bc31c2c241ce898374cbb145963e9fd12150c194`; test_fake_outbox.py `a99bf56978931af92f8823b6301cdd1ca195cf00`. M167-01 proposes pending→leased→dispatching retained-view assertions; no source/test edits or runs. Next Unit 168.
- 
+- Units 134–168 refreshed exact-head helper coverage. M135–M168 remain owner-gated proposals; no source/test edits or test/CI runs. Issue #1 OPEN.
+- U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
+- U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
+- U168 exact pins: release_grant_conformance.py `8d41c2052570383eb9388a81fd8d16e38d43dc62`; test_release_grant_conformance.py `3764e975b2bee7a0d16e777f9f7fdbf9106015da`. M168-01 proposes malformed identity/revision/successor/artifact-length guard tests and no-mutation checks for `advance_receipt_head()`. Artifact length guard follows successful lookup/CAS; no precedence policy inferred. No edits/runs. Next Unit 169.
+
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
 - PocketCode remains the owner-selected project name (10274bd); no adapter/provider/device/PR or canonical acceptance follows from that decision.
