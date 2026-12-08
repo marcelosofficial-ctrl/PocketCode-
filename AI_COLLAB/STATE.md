@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-08 after Unit 173. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-08 after Unit 174. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–173)
+## Current gates (Units 133–174)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–172 source-pinned helper audits; M135–M173 remain design proposals only. Latest U173 covers ReleaseGrantContractModel.mark_outbox_delivered identity guards. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–174 source-pinned helper audits; M135–M174 remain design proposals only. Latest U174 covers check_sample_handoff() indirect textarea mutation coverage. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -58,6 +58,10 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169 exact pins: fake_outbox.py bc31c2c241ce898374cbb145963e9fd12150c194; test_fake_outbox.py a99bf56978931af92f8823b6301cdd1ca195cf00. acknowledge() omits negative-time validation and dereferences non-Lease tokens before validation, unlike _require_current_lease(). M169-01 proposes fail-closed/no-mutation tests; no edits/runs.
 - U170 exact pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. complete_release_transfer() has a leading SHA-256 fullmatch guard; focused tests lack malformed type/shape and rejection-state snapshot assertions. M170-01 proposes a malformed digest matrix; no edits/runs. Next Unit 171.
+
+## Unit 174 — sample handoff checker
+- Exact pins: check_sample_handoff.py 9468e650f5f26562b8c4f11e3002d608193e0c24; test_check_sample_handoff.py ca80450e18f8f0137ee2834bd1f3287cc2ee29b9; index.html ea4715d92c53825e835a54dda21828206e8f2946.
+- Direct writes/simple alias covered; Object.assign, Reflect.set and setRangeText indirect value writes are not matched. M174-01 proposes mutation regressions; no source/test/HTML edits or tests/CI/JS/browser runs. G2 implementation unauthorized. Next U175.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.

@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 173.
-Verified HEAD: 67687e08ffa88db515d01cb183d6513b8be5de3f
+Updated: 2026-12-08 after Unit 174.
+Verified HEAD: cc5e19062a43126f45aa4282d8950538351b11a0
 
 ## Resume point
 
-Units 90–173 are DONE. Next: Unit 174, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 173 review.
+Units 90–174 are DONE. Next: Unit 175, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 173 review.
 
 ## Unit 169 — completed audit
 
@@ -48,6 +48,17 @@ Audit: CHATGPT_G2_MARK_OUTBOX_DELIVERED_IDENTITY_GUARD_AUDIT_20261208.md
 Exact pins: scripts/release_grant_conformance.py `8d41c2052570383eb9388a81fd8d16e38d43dc62`; scripts/test_release_grant_conformance.py `3764e975b2bee7a0d16e777f9f7fdbf9106015da`.
 
 Finding: `mark_outbox_delivered(source, event_id)` forms a dictionary key without explicit type/nonblank validation. Unhashable components can raise TypeError; hashable malformed values take the unknown-identity path. Existing tests cover valid/repeated delivery and unknown identity but not malformed types or full no-mutation snapshots. M173-01 proposes malformed identity tests; exact identity namespace/exception contract owner-gated. No source/test edits or tests/CI/runtime/device actions.
+
+## Unit 174 — completed audit
+
+Audit: AI_COLLAB/CHATGPT_G2_SAMPLE_HANDOFF_CHECKER_INDIRECT_MUTATION_AUDIT_20261208.md
+
+Exact pins:
+- scripts/check_sample_handoff.py: 9468e650f5f26562b8c4f11e3002d608193e0c24
+- scripts/test_check_sample_handoff.py: ca80450e18f8f0137ee2834bd1f3287cc2ee29b9
+- prototypes/mobile-runner/index.html: ea4715d92c53825e835a54dda21828206e8f2946
+
+Finding: check_sample_handoff() enforces the fixed literal, readonly textarea, isolated Copy/Select handlers, direct-write checks and simple alias assignment checks. Its regexes do not cover indirect textarea value writes such as Object.assign(sample, {value: ...}), Reflect.set(sample, "value", ...) or sample.setRangeText(...). Existing focused suite has 12 methods; direct writes and a simple alias are covered, indirect forms are not. M174-01 proposes narrow mutation regressions. These are inferred static-checker gaps, not evidence that current HTML uses such forms. No source/test/HTML edits; tests, CI, JS and browser NOT RUN; G2 implementation remains unauthorized.
 
 ## Recent G2 sequence
 
