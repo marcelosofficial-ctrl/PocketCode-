@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-08 after Unit 169. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-08 after Unit 171. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–169)
+## Current gates (Units 133–171)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–169 source-pinned helper audits; M135–M169 remain design proposals only. Latest U169 covers FakeOutboxStore.acknowledge lease/time guards. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–171 source-pinned helper audits; M135–M171 remain design proposals only. Latest U169 covers FakeOutboxStore.acknowledge lease/time guards. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.

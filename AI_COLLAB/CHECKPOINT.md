@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 170.
-Verified HEAD: 9f2d55b3a728e127c788c6a4afde66d5b34a4590
+Updated: 2026-12-08 after Unit 171.
+Verified HEAD: 7ebba8533b07e3269f7399db07f62bf6d0dc2b4c
 
 ## Resume point
 
-Units 90–170 are DONE. Next: Unit 171, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 170 review.
+Units 90–171 are DONE. Next: Unit 172, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 170 review.
 
 ## Unit 169 — completed audit
 
@@ -25,6 +25,14 @@ Audit: AI_COLLAB/CHATGPT_G2_COMPLETE_RELEASE_TRANSFER_DIGEST_GUARD_AUDIT_2026120
 
 Pins: scripts/result_receipts.py `fb35c47e5b423f2b56b6631095b24a595b0a8a18`; scripts/test_result_receipts.py `5ddf77b52c3e8419c13e99210a327e0a87d3405e`. `complete_release_transfer()` rejects malformed SHA-256 type/shape before lookup or mutation; focused tests cover a valid-shape wrong digest and successful completion/replay, but not malformed inputs or grant/event non-mutation. M170-01 proposes a malformed type/shape matrix with fully prepared transfer fixtures and snapshot assertions. No source/test edits or tests/CI/runtime/device actions.
 
+## Unit 171 — completed audit
+
+Audit: AI_COLLAB/CHATGPT_G2_STAGE_ARTIFACT_REPORTED_DIGEST_GUARD_AUDIT_20261208.md
+
+Exact pins: scripts/result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; scripts/test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e.
+
+Finding: stage_artifact() permits reported_sha256=None, rejects malformed non-None values with a strict lowercase SHA-256 fullmatch before artifact-map mutation, and quarantines a well-formed mismatch. Tests cover matching and mismatching valid digests but not malformed types/shapes or no-mutation. M171-01 proposes focused cases and artifact snapshot assertions. No source/test edits or tests/CI/runtime/device actions.
+
 ## Recent G2 sequence
 
 - U134–135: refreshed source/test pins and prepared bounded helper test-delta matrix.
@@ -34,7 +42,8 @@ Pins: scripts/result_receipts.py `fb35c47e5b423f2b56b6631095b24a595b0a8a18`; scr
 - U161–164: outbox consumer identity, release operation allowlist, manifest bytearray snapshot, report check-list boundaries.
 - U165–168: release-grant public-view snapshots, EventJournal collection snapshots, FakeOutboxStore record snapshots, and advance_receipt_head validation.
 - U169: FakeOutboxStore acknowledgement lease/time guard audit.
-- U170: complete_release_transfer malformed digest guard audit. M135–M170 proposals remain owner-gated. No G2 implementation authorization.
+- U170: complete_release_transfer malformed digest guard audit.
+- U171: stage_artifact reported-digest guard audit. M135–M171 proposals remain owner-gated. No G2 implementation authorization.
 
 ## Product gates and non-negotiable boundaries
 
