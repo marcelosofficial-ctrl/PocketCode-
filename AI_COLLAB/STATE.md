@@ -52,7 +52,7 @@ Updated: 2026-12-08 after Unit 175. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–177 refreshed exact-head helper coverage. M135–M177 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–180 refreshed exact-head helper/checker coverage. M135–M180 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
@@ -69,11 +69,11 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
 
-## Unit 178–179 — mobile preview and journal guards
-- Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946.
-- The persistence guard and focused fixture omit `window.name`; current HTML has no reference. Same-origin reload can retain the browsing-context name string. M178-01 proposes a direct-write mutation test. No source/test/HTML edits or checker/test/CI/browser/device runs. G2 implementation unauthorized. Next U179.
-
-
 ## Unit 179 — EventJournal.advance_fence
 - Exact pins: event_journal.py e64d18be2821a595fa417c1d61a15e6d7674cb8b; test_event_journal.py d30d95e2b9ea0e994f286903777f9bde17d07300.
 - The helper checks nonblank string effect/attempt identities and positive non-boolean integer fence before update. Existing tests cover malformed/non-increasing fence values but not malformed identities or preservation of the prior fence after rejection. M179-01 proposes narrow regression tests. No source/test edits or tests run. G2 implementation unauthorized. Next U180.
+
+
+## Unit 180 — mobile preview History API persistence guard
+- Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946.
+- Checker/test omit `history.pushState` and `history.replaceState`; current HTML contains neither. M180-01 proposes two narrow mutation regressions. No source/test/HTML edits or tests run; G2 remains unauthorized. Next U181.

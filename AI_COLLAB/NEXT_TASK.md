@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-08 after Unit 179. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-08 after Unit 180. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–179 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–179 refreshed the exact-head G2 helper/checker inventory. U135–143 established the test-delta matrix and scalar/helper gaps; U144–152 audited sequence, journal, coordinator, receipt, dispatch and outbox guards; U153–155 identified malformed projection/rebuild gaps; U156–173 covered snapshot identity, publication keys, replay, public views, validation and lease/digest/identity guards. U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate tests; U176–178 found checker gaps for cookies, CacheStorage/OPFS and same-context `window.name` persistence; U179 audited EventJournal.advance_fence identity validation and rejection atomicity. M135–M179 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 180: continue exact-head public-helper inventory without duplication.
+Units 90–180 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–179 refreshed the exact-head G2 helper/checker inventory. U135–143 established the test-delta matrix and scalar/helper gaps; U144–152 audited sequence, journal, coordinator, receipt, dispatch and outbox guards; U153–155 identified malformed projection/rebuild gaps; U156–173 covered snapshot identity, publication keys, replay, public views, validation and lease/digest/identity guards. U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate tests; U176–178 found checker gaps for cookies, CacheStorage/OPFS and same-context `window.name` persistence; U179 audited EventJournal.advance_fence identity validation and rejection atomicity; U180 found that the mobile-preview checker/test omit History API session-state writes (`pushState`/`replaceState`) although current HTML has no such calls. M135–M180 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 181: continue exact-head public-helper inventory without duplication.
 
 ## Unit 174 — sample handoff checker
 
@@ -13,6 +13,10 @@ Audit: CHATGPT_G2_SAMPLE_HANDOFF_CHECKER_INDIRECT_MUTATION_AUDIT_20261208.md. Ex
 ## Unit 175 — dispatch authority flags
 
 Audit: CHATGPT_G2_DISPATCH_AUTHORITY_EXACT_BOOLEAN_AUDIT_20261208.md. Exact pins: dispatch_reconciliation.py 165d141bc6ab47ad9d19d1ba537ab0e3e39aa16d; test_dispatch_reconciliation.py 7bcfa95c5a077b3a5d31825f0db73f593ac4d6a9. The helper requires literal True for lookup authority/finality and four idempotency-contract flags. Existing tests lack truthy-nonboolean rejection coverage. M175-01 is owner-gated; no edits/runs.
+
+## Unit 180 — mobile preview History API session-state persistence guard
+
+Audit: `CHATGPT_G2_MOBILE_PREVIEW_HISTORY_STATE_PERSISTENCE_GUARD_AUDIT_20261208.md`. Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. The checker has no `history.pushState`/`replaceState` persistence pattern and its focused test injects only localStorage; current HTML has neither API. M180-01 proposes two inline-script mutation regressions. Source/test/HTML unchanged; no checker/test/CI/browser/device runs; G2 remains unauthorized.
 
 ## Unit 179 — EventJournal.advance_fence identity and rejection atomicity
 

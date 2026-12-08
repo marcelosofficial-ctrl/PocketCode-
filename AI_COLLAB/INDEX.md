@@ -108,3 +108,5 @@ CHATGPT_G2_MOBILE_PREVIEW_CACHE_OPFS_PERSISTENCE_GUARD_AUDIT_20261208.md — Uni
 
 
 `CHATGPT_G2_EVENT_JOURNAL_ADVANCE_FENCE_IDENTITY_AUDIT_20261208.md` — Unit 179: direct `advance_fence` identity-guard and rejection-atomicity coverage gap; M179-01 owner-gated, no edits/runs.
+
+CHATGPT_G2_MOBILE_PREVIEW_HISTORY_STATE_PERSISTENCE_GUARD_AUDIT_20261208.md — Unit 180: History API session-history state persistence is outside the mobile-preview inline-script guard; M180-01 owner-gated, no edits/runs.
