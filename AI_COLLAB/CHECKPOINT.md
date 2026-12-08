@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 171.
-Verified HEAD: e6586dce0192c44f8be5cb67f79f0db8b7ee2a72
+Updated: 2026-12-08 after Unit 172.
+Verified HEAD: 19467235d292a287ad34b2c8144b42024784c4af
 
 ## Resume point
 
-Units 90–171 are DONE. Next: Unit 172, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 170 review.
+Units 90–172 are DONE. Next: Unit 173, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 170 review.
 
 ## Unit 169 — completed audit
 
@@ -32,6 +32,14 @@ Audit: AI_COLLAB/CHATGPT_G2_STAGE_ARTIFACT_REPORTED_DIGEST_GUARD_AUDIT_20261208.
 Exact pins: scripts/result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; scripts/test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e.
 
 Finding: stage_artifact() permits reported_sha256=None, rejects malformed non-None values with a strict lowercase SHA-256 fullmatch before artifact-map mutation, and quarantines a well-formed mismatch. Tests cover matching and mismatching valid digests but not malformed types/shapes or no-mutation. M171-01 proposes focused cases and artifact snapshot assertions. No source/test edits or tests/CI/runtime/device actions.
+
+## Unit 172 — completed audit
+
+Audit: CHATGPT_G2_RELEASE_GRANT_RECORD_PROGRESS_LEASE_TOKEN_AUDIT_20261208.md
+
+Exact pins: scripts/release_grant_conformance.py `8d41c2052570383eb9388a81fd8d16e38d43dc62`; scripts/test_release_grant_conformance.py `3764e975b2bee7a0d16e777f9f7fdbf9106015da`.
+
+Finding: `ReleaseGrantContractModel.record_progress()` validates time then dereferences `lease.grant_id` without checking WorkerLease type/runtime identity fields. Non-token inputs can raise AttributeError; an unhashable typed `grant_id` can raise TypeError. Existing tests cover valid/expired/superseded leases and progress no-op/atomicity, not malformed tokens. M172-01 proposes fail-closed/no-mutation tests; desired exception contract remains owner-gated. No source/test edits or tests/CI/runtime/device actions.
 
 ## Recent G2 sequence
 
