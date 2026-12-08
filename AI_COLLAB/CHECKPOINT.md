@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 163.
+Updated: 2026-12-08 after Unit 164.
 
 ## Current resume point
 
@@ -43,6 +43,8 @@ Units 112–159 are DONE; detailed source pins, findings and owner-gated proposa
 
 **U160 exact pins:** `release_grant_conformance.py` `8d41c2052570383eb9388a81fd8d16e38d43dc62`; `test_release_grant_conformance.py` `3764e975b2bee7a0d16e777f9f7fdbf9106015da`. `seed_head` checks the tuple key before validating nonblank string identity fields, so unhashable effect/attempt values can raise TypeError before the existing invalid-head ValueError. M160-01 proposes invalid identity/no-mutation tests. No source/test edits or runs. Audit: `CHATGPT_G2_RELEASE_GRANT_SEED_HEAD_IDENTITY_ORDER_AUDIT_20261207.md`.
 
-Next: Unit 164, exact-head public-helper inventory; exclude M135–M163. G2 implementation remains unauthorized; Issue #1 OPEN with seven unchecked criteria; WP-09 BLOCKED.
+Next: Unit 165, exact-head public-helper inventory; exclude M135–M164. G2 implementation remains unauthorized; Issue #1 OPEN with seven unchecked criteria; WP-09 BLOCKED.
 
 - Unit 163 DONE: exact-head `build_request_manifest()` bytearray input audit recorded in `CHATGPT_G2_REQUEST_MANIFEST_BYTEARRAY_SNAPSHOT_AUDIT_20261208.md`. Source explicitly accepts `bytes`/`bytearray` for source and input contents, copies bytearrays to immutable bytes before hashing, and emits metadata-only immutable records. Focused tests lack direct bytearray acceptance and post-call mutation-isolation coverage. M163-01 proposes narrow tests for bytes-equivalent digests and caller mutation after construction; no source/test edits or tests run. G2 remains implementation-unauthorized.
+
+- Unit 164 DONE: exact-head `format_report()` check-list audit recorded in `CHATGPT_G2_REPORT_CHECK_LIST_BOUNDARY_AUDIT_20261208.md`. Source normalizes non-list checks to empty, skips non-Mapping entries, examines at most 100 list positions and reports the excess count. Existing large-report test checks marker presence but not exact 100/101 behavior or malformed-entry branches. M164-01 proposes four narrow tests; no source/test edits or runs. G2 implementation remains unauthorized.

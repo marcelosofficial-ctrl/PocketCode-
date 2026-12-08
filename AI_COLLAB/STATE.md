@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-08 after Unit 163. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-08 after Unit 164. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–163)
+## Current gates (Units 133–164)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–163 source-pinned helper audits; M135–M163 remain design proposals only. Latest U163 covers `build_request_manifest()` bytearray snapshots. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–164 source-pinned helper audits; M135–M164 remain design proposals only. Latest U164 covers `format_report()` check-list shape and cap. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -52,13 +52,15 @@ Updated: 2026-12-08 after Unit 163. Current facts; see INDEX.md for sources/hist
 ## 2026-12-04 Issue #1 owner decision preparation
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
-## 2026-12-07 G2 current status
-- Units 134–156 refreshed exact-head helper coverage. U151–155 identified grant-ID, outbox-selector and malformed projection/rebuild JSON-shape gaps; U156 audited snapshot identity guards. M151-01 through M156-01 remain owner-gated. No tests/CI run; implementation unauthorized. Issue #1 OPEN.
+## 2026-12-08 G2 current status
+- Units 134–164 refreshed exact-head helper coverage. M135–M164 remain owner-gated proposals; no source/test edits or tests/CI runs. Issue #1 OPEN.
 
 - U159: `RequestManifest.public_view()` lacks direct focused coverage; M159-01 proposes shape/order, metadata-only, detached-container and empty-input tests.
 - U160: `ReleaseGrantContractModel.seed_head()` performs tuple-key membership before its explicit nonblank-string identity guard; unhashable effect/attempt values can raise TypeError first. M160-01 proposes malformed identity/no-mutation tests. No edits or runs. G2 implementation remains unauthorized.
 - U161: `FakeOutboxStore.consume()` guards all three consumer identity fields before receipt lookup; focused tests cover accepted/duplicate/conflict but omit malformed identities. M161-01 proposes per-field invalid vectors and unchanged receipt-map checks. No edits or runs.
 - U162: `release_artifact()` permits only download/share; focused tests omit unsupported hashable operation strings. M162-01 proposes denial/no-mutation controls. No edits or runs.
+- U163: `build_request_manifest()` explicitly snapshots bytearray source/input buffers as bytes before digesting; M163-01 proposes equivalence and post-build mutation-isolation tests.
+- U164: `format_report()` normalizes non-list checks, skips non-mapping entries and caps examined entries at 100; M164-01 proposes direct shape and exact-boundary tests.
 
 ## Next priorities
 1. Issue #1 OPEN: preserve the owner-reported Pyodios artifact (Editor PythonError; full run INCONCLUSIVE); do not rerun. Native app/build and actual host remain unestablished; security controls NOT RUN/UNKNOWN.

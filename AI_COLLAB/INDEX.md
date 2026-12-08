@@ -100,3 +100,5 @@ CHATGPT_G2_FAKE_OUTBOX_CONSUME_IDENTITY_GUARD_AUDIT_20261208.md (Unit 161): nonb
 CHATGPT_G2_RELEASE_ARTIFACT_OPERATION_ALLOWLIST_AUDIT_20261208.md (Unit 162): release_artifact permits only download/share; M162-01 unsupported/empty operation string and no-mutation tests proposed; no edits/runs.
 
 CHATGPT_G2_REQUEST_MANIFEST_BYTEARRAY_SNAPSHOT_AUDIT_20261208.md (Unit 163): `build_request_manifest()` explicitly accepts and snapshots bytearray source/input data; M163-01 proposes bytes-equivalence and post-build mutation-isolation tests. No edits/runs; G2 implementation remains unauthorized.
+
+CHATGPT_G2_REPORT_CHECK_LIST_BOUNDARY_AUDIT_20261208.md (Unit 164): `format_report()` non-list normalization, non-Mapping skip and 100-entry check-list cap; M164-01 proposes exact-shape/boundary tests. No edits/runs; G2 implementation remains unauthorized.
