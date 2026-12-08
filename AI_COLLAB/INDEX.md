@@ -112,3 +112,5 @@ CHATGPT_G2_FAKE_OUTBOX_PUBLIC_COLLECTION_SNAPSHOT_AUDIT_20261208.md (Unit 167): 
 CHATGPT_G2_ADVANCE_RECEIPT_HEAD_VALIDATION_AUDIT_20261208.md (Unit 168): `advance_receipt_head()` identity/revision/successor/artifact-length guards; existing tests cover valid successor/CAS paths but omit malformed-input guard matrix. M168-01 proposes direct rejection/no-mutation tests; no edits/runs.
 
 CHATGPT_G2_FAKE_OUTBOX_ACKNOWLEDGEMENT_LEASE_TIME_AUDIT_20261208.md (Unit 169): acknowledge() duplicates a partial lease/time predicate, omits the negative-time guard and dereferences non-Lease tokens before validation; M169-01 proposes fail-closed/no-mutation regressions. Exact source/test pins verified; no edits/runs.
+
+CHATGPT_G2_COMPLETE_RELEASE_TRANSFER_DIGEST_GUARD_AUDIT_20261208.md (Unit 170): complete_release_transfer() has a source-level SHA-256 fullmatch guard; existing transfer tests cover valid-shape mismatch and successful replay but not malformed digest types/shapes or no-mutation assertions. M170-01 proposes focused malformed-input regressions; no edits/runs.

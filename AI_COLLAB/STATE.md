@@ -52,11 +52,12 @@ Updated: 2026-12-08 after Unit 169. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–169 refreshed exact-head helper coverage. M135–M169 remain owner-gated proposals; no source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–170 refreshed exact-head helper coverage. M135–M169 remain owner-gated proposals; no source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
-- U169 exact pins: fake_outbox.py bc31c2c241ce898374cbb145963e9fd12150c194; test_fake_outbox.py a99bf56978931af92f8823b6301cdd1ca195cf00. acknowledge() omits negative-time validation and dereferences non-Lease tokens before validation, unlike _require_current_lease(). M169-01 proposes fail-closed/no-mutation tests; no edits/runs. Next Unit 170.
+- U169 exact pins: fake_outbox.py bc31c2c241ce898374cbb145963e9fd12150c194; test_fake_outbox.py a99bf56978931af92f8823b6301cdd1ca195cf00. acknowledge() omits negative-time validation and dereferences non-Lease tokens before validation, unlike _require_current_lease(). M169-01 proposes fail-closed/no-mutation tests; no edits/runs.
+- U170 exact pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. complete_release_transfer() has a leading SHA-256 fullmatch guard; focused tests lack malformed type/shape and rejection-state snapshot assertions. M170-01 proposes a malformed digest matrix; no edits/runs. Next Unit 171.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.

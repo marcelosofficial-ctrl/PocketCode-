@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 169.
-Verified HEAD: 94d0403f1084cff7ec68eac90aaf759c6eddb5e3
+Updated: 2026-12-08 after Unit 170.
+Verified HEAD: 34748e7d0786732016f2763f8ab59479cafbab73
 
 ## Resume point
 
-Units 90–169 are DONE. Next: Unit 170, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 169 review.
+Units 90–170 are DONE. Next: Unit 171, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 170 review.
 
 ## Unit 169 — completed audit
 
@@ -19,6 +19,12 @@ Exact pins:
 
 Finding: FakeOutboxStore._require_current_lease() rejects non-Lease tokens and negative/non-integer/bool times; mark_dispatching() delegates to it. acknowledge() duplicates a partial predicate, dereferences token attributes before type-checking and omits now < 0. A negative integer timestamp can therefore pass with a valid dispatching lease and positive expiry, then be stored as acknowledged_at; a non-Lease token can raise AttributeError. Existing focused tests cover success, expiry and repeated acknowledgement but not these boundaries. M169-01 proposes fail-closed/no-mutation tests for negative time and invalid token. This is a consistency proposal, not an approved API/error-contract change. No source/test edits or tests/CI/runtime/device actions.
 
+## Unit 170 — completed audit
+
+Audit: AI_COLLAB/CHATGPT_G2_COMPLETE_RELEASE_TRANSFER_DIGEST_GUARD_AUDIT_20261208.md
+
+Pins: scripts/result_receipts.py `fb35c47e5b423f2b56b6631095b24a595b0a8a18`; scripts/test_result_receipts.py `5ddf77b52c3e8419c13e99210a327e0a87d3405e`. `complete_release_transfer()` rejects malformed SHA-256 type/shape before lookup or mutation; focused tests cover a valid-shape wrong digest and successful completion/replay, but not malformed inputs or grant/event non-mutation. M170-01 proposes a malformed type/shape matrix with fully prepared transfer fixtures and snapshot assertions. No source/test edits or tests/CI/runtime/device actions.
+
 ## Recent G2 sequence
 
 - U134–135: refreshed source/test pins and prepared bounded helper test-delta matrix.
@@ -27,7 +33,8 @@ Finding: FakeOutboxStore._require_current_lease() rejects non-Lease tokens and n
 - U156–160: receipt-snapshot identity, publication key, journal-drift replay, manifest public view, release-grant seed-head identity ordering.
 - U161–164: outbox consumer identity, release operation allowlist, manifest bytearray snapshot, report check-list boundaries.
 - U165–168: release-grant public-view snapshots, EventJournal collection snapshots, FakeOutboxStore record snapshots, and advance_receipt_head validation.
-- U169: FakeOutboxStore acknowledgement lease/time guard audit. M135–M169 proposals remain owner-gated. No G2 implementation authorization.
+- U169: FakeOutboxStore acknowledgement lease/time guard audit.
+- U170: complete_release_transfer malformed digest guard audit. M135–M170 proposals remain owner-gated. No G2 implementation authorization.
 
 ## Product gates and non-negotiable boundaries
 
