@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-08 after Unit 161. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-08 after Unit 162. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–161 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–161 refreshed exact-head G2 helper coverage. U135–143 established the test-delta matrix and scalar/helper gaps; U144–152 audited sequence, journal, coordinator, receipt, dispatch and outbox guards; U153–155 identified malformed JSON projection/rebuild gaps. U156 audited receipt-snapshot identity; U157 publication idempotency keys; U158 journal-drift receipt replay; U159 manifest public-view coverage; U160 seed-head identity-guard ordering; U161 FakeOutboxStore.consume identity-guard coverage. M135–M161 proposals remain owner-gated; no source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN. Next Unit 162: continue exact-head public-helper inventory without duplicating M135–M161.
+Units 90–162 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–162 refreshed exact-head G2 helper coverage. U135–143 established the test-delta matrix and scalar/helper gaps; U144–152 audited sequence, journal, coordinator, receipt, dispatch and outbox guards; U153–155 identified malformed JSON projection/rebuild gaps. U156 audited receipt-snapshot identity; U157 publication idempotency keys; U158 journal-drift receipt replay; U159 manifest public-view coverage; U160 seed-head identity ordering; U161 consumer identity guard; U162 release_artifact operation allowlist. M135–M162 proposals remain owner-gated; no source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN. Next Unit 163: continue exact-head public-helper inventory without duplicating M135–M162.
 ## Slice 1/ — approved scope and behavior
 
 The owner approved bounded source/test changes for a dependency-free, static, phone-first task-intake preview. It provides:

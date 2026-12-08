@@ -33,6 +33,7 @@ Updated: 2026-12-07 after Unit 160.
 - Unit 144 DONE: CHATGPT_G2_VERDICT_PROJECTION_SEQUENCE_AUDIT_20261207.md. Exact pins: execution_projection.py f32237c8; test_execution_projection.py cbd756cc. M144-01 proposes invalid sequence coverage for lifecycle, exit and program-failure observations; retains existing lifecycle-bool test. No source/test edits or runs. 
 - Unit 145 DONE: CHATGPT_G2_EVENT_JOURNAL_REQUIRE_FENCE_TYPE_AUDIT_20261207.md. Exact pins: event_journal.py e64d18be; test_event_journal.py d30d95e2. M145-01 proposes non-boolean require_fence rejection, exact ValueError and no-mutation assertions; existing literal True/False paths retained. No source/test edits or runs. Next Unit 146: exact-head G2 public-helper inventory.
 - Unit 161 DONE: exact-head audit `CHATGPT_G2_FAKE_OUTBOX_CONSUME_IDENTITY_GUARD_AUDIT_20261208.md`. `FakeOutboxStore.consume` guards all three identity fields as nonblank strings before receipt lookup; accepted/duplicate/conflict controls exist, but malformed identity vectors are not directly tested. M161-01 proposes per-field invalid vectors and unchanged receipt-map assertions. No source/test edits or runs.
+- Unit 162 DONE: exact-head audit `CHATGPT_G2_RELEASE_ARTIFACT_OPERATION_ALLOWLIST_AUDIT_20261208.md`. `release_artifact` permits only `download`/`share`; unsupported strings return `denied_scope_mismatch`. Focused tests cover wrong scope and unhashable input, not unsupported hashable strings. M162-01 proposes unsupported/empty-string denial and no-grant/event-mutation controls. No source/test edits or runs.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
 - Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
 
@@ -42,4 +43,4 @@ Units 112–159 are DONE; detailed source pins, findings and owner-gated proposa
 
 **U160 exact pins:** `release_grant_conformance.py` `8d41c2052570383eb9388a81fd8d16e38d43dc62`; `test_release_grant_conformance.py` `3764e975b2bee7a0d16e777f9f7fdbf9106015da`. `seed_head` checks the tuple key before validating nonblank string identity fields, so unhashable effect/attempt values can raise TypeError before the existing invalid-head ValueError. M160-01 proposes invalid identity/no-mutation tests. No source/test edits or runs. Audit: `CHATGPT_G2_RELEASE_GRANT_SEED_HEAD_IDENTITY_ORDER_AUDIT_20261207.md`.
 
-Next: Unit 162, exact-head inventory. G2 implementation remains unauthorized; Issue #1 OPEN with seven unchecked criteria; WP-09 BLOCKED.
+Next: Unit 163, exact-head inventory. G2 implementation remains unauthorized; Issue #1 OPEN with seven unchecked criteria; WP-09 BLOCKED.

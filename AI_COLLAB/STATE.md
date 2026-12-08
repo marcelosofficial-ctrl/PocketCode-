@@ -1,6 +1,6 @@
 # STATE: PocketCode
 
-Updated: 2026-12-07 after Unit 160. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-08 after Unit 162. Current facts; see INDEX.md for sources/history.
 
 ## Current gates (Units 133–158)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
@@ -58,6 +58,7 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - U159: `RequestManifest.public_view()` lacks direct focused coverage; M159-01 proposes shape/order, metadata-only, detached-container and empty-input tests.
 - U160: `ReleaseGrantContractModel.seed_head()` performs tuple-key membership before its explicit nonblank-string identity guard; unhashable effect/attempt values can raise TypeError first. M160-01 proposes malformed identity/no-mutation tests. No edits or runs. G2 implementation remains unauthorized.
 - U161: `FakeOutboxStore.consume()` guards all three consumer identity fields before receipt lookup; focused tests cover accepted/duplicate/conflict but omit malformed identities. M161-01 proposes per-field invalid vectors and unchanged receipt-map checks. No edits or runs.
+- U162: `release_artifact()` permits only download/share; focused tests omit unsupported hashable operation strings. M162-01 proposes denial/no-mutation controls. No edits or runs.
 
 ## Next priorities
 1. Issue #1 OPEN: preserve the owner-reported Pyodios artifact (Editor PythonError; full run INCONCLUSIVE); do not rerun. Native app/build and actual host remain unestablished; security controls NOT RUN/UNKNOWN.
