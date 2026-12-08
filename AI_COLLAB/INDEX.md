@@ -106,3 +106,5 @@ CHATGPT_G2_REPORT_CHECK_LIST_BOUNDARY_AUDIT_20261208.md (Unit 164): `format_repo
 CHATGPT_G2_RELEASE_GRANT_PUBLIC_VIEW_SNAPSHOT_AUDIT_20261208.md (Unit 165): confirmed direct latest-state `get_release_grant()` recovery coverage already exists; identifies a distinct retained tuple-view snapshot test candidate for `release_grants`/`release_grant_events`. M165-01 only; no edits/runs.
 
 CHATGPT_G2_EVENT_JOURNAL_PUBLIC_COLLECTION_SNAPSHOT_AUDIT_20261208.md (Unit 166): `EventJournal.events`/`conflicts` fresh tuple views; no direct retained-view stability test across accepted append and quarantine. M166-01 proposes a focused snapshot-isolation regression; no edits/runs.
+
+CHATGPT_G2_FAKE_OUTBOX_PUBLIC_COLLECTION_SNAPSHOT_AUDIT_20261208.md (Unit 167): `FakeOutboxStore.records` fresh tuple of frozen records; direct tests only assert collection length. M167-01 proposes retained-view stability across pending→leased→dispatching replacement; no edits/runs, G2 implementation remains unauthorized.

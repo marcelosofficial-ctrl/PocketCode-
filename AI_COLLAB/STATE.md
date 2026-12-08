@@ -52,23 +52,11 @@ Updated: 2026-12-08 after Unit 166. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–166 refreshed exact-head helper coverage. M135–M166 remain owner-gated proposals; no source/test edits or tests/CI runs. Issue #1 OPEN.
-
-- U159: `RequestManifest.public_view()` lacks direct focused coverage; M159-01 proposes shape/order, metadata-only, detached-container and empty-input tests.
-- U160: `ReleaseGrantContractModel.seed_head()` performs tuple-key membership before its explicit nonblank-string identity guard; unhashable effect/attempt values can raise TypeError first. M160-01 proposes malformed identity/no-mutation tests. No edits or runs. G2 implementation remains unauthorized.
-- U161: `FakeOutboxStore.consume()` guards all three consumer identity fields before receipt lookup; focused tests cover accepted/duplicate/conflict but omit malformed identities. M161-01 proposes per-field invalid vectors and unchanged receipt-map checks. No edits or runs.
-- U162: `release_artifact()` permits only download/share; focused tests omit unsupported hashable operation strings. M162-01 proposes denial/no-mutation controls. No edits or runs.
-- U163: `build_request_manifest()` explicitly snapshots bytearray source/input buffers as bytes before digesting; M163-01 proposes equivalence and post-build mutation-isolation tests.
-- U164: `format_report()` normalizes non-list checks, skips non-mapping entries and caps examined entries at 100; M164-01 proposes direct shape and exact-boundary tests.
-- U165: `ResultReceiptStore` release-grant/event tuple properties return fresh views; direct latest-state lookup is tested. M165-01 proposes retained-view stability across transfer.
-- U166: `EventJournal.events`/`conflicts` return fresh tuples of frozen records. Existing tests omit retained tuple views across later accepted/quarantined appends; M166-01 proposes snapshot-isolation coverage. No edits/runs.
-
-## Next priorities
-1. Issue #1 OPEN: preserve the owner-reported Pyodios artifact (Editor PythonError; full run INCONCLUSIVE); do not rerun. Native app/build and actual host remain unestablished; security controls NOT RUN/UNKNOWN.
-2. D-005/D-006 $0; no device action, runtime/provider/storage selection, public execution endpoint, account, workload or deployment without explicit authorization. Keep report-v2 gated, format 1 and CASE-04 status; resolve shared-origin boundary before sensitive persistence.
-
-Evidence: VERIFIED / INFERRED / UNKNOWN / NOT RUN. Tests: PASS / FAIL / NOT RUN. Chat assertions are not proof.
-
+- Units 134–167 refreshed exact-head helper coverage. M135–M167 remain owner-gated proposals; no source/test edits or test/CI runs. Issue #1 OPEN.
+- U159–160: manifest public-view shape and seed-head identity ordering; U161–162: consumer identity and release-operation allowlist; U163–164: bytearray snapshot and report check-list boundaries.
+- U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each property returns fresh tuples of frozen records; the new proposals test old-view stability across later replacement/appends. No changes authorized.
+- U167 exact pins: fake_outbox.py `bc31c2c241ce898374cbb145963e9fd12150c194`; test_fake_outbox.py `a99bf56978931af92f8823b6301cdd1ca195cf00`. M167-01 proposes pending→leased→dispatching retained-view assertions; no source/test edits or runs. Next Unit 168.
+ 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
 - PocketCode remains the owner-selected project name (10274bd); no adapter/provider/device/PR or canonical acceptance follows from that decision.
