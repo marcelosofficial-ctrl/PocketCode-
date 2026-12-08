@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-08 after Unit 180. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-08 after Unit 181. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–180 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–180 refreshed the exact-head G2 helper/checker inventory. U135–143 established the test-delta matrix and scalar/helper gaps; U144–152 audited sequence, journal, coordinator, receipt, dispatch and outbox guards; U153–155 identified malformed projection/rebuild gaps; U156–173 covered snapshot identity, publication keys, replay, public views, validation and lease/digest/identity guards. U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate tests; U176–178 found checker gaps for cookies, CacheStorage/OPFS and same-context `window.name` persistence; U179 audited EventJournal.advance_fence identity validation and rejection atomicity; U180 found that the mobile-preview checker/test omit History API session-state writes (`pushState`/`replaceState`) although current HTML has no such calls. M135–M180 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 181: continue exact-head public-helper inventory without duplication.
+Units 90–181 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–180 refreshed the exact-head G2 helper/checker inventory. U135–143 established the test-delta matrix and scalar/helper gaps; U144–152 audited sequence, journal, coordinator, receipt, dispatch and outbox guards; U153–155 identified malformed projection/rebuild gaps; U156–173 covered snapshot identity, publication keys, replay, public views, validation and lease/digest/identity guards. U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate tests; U176–178 found checker gaps for cookies, CacheStorage/OPFS and same-context `window.name` persistence; U179 audited EventJournal.advance_fence identity validation and rejection atomicity; U180 found that the mobile-preview checker/test omit History API session-state writes (`pushState`/`replaceState`) although current HTML has no such calls; U181 audited `project_verdict()` signal-termination field validation and found missing malformed-`signal_number` regressions despite a positive-integer/non-bool source guard. M135–M181 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 182: continue exact-head public-helper inventory without duplication.
 
 ## Unit 174 — sample handoff checker
 
@@ -73,3 +73,8 @@ T7/T8 source and evidence reconciliation is recorded in INDEX and historical che
 ## Owner research authorization
 
 Public web searches are pre-authorized whenever useful; no further permission request is needed. This does not authorize spend, account creation, provider workloads, external submissions or private-data disclosure. Repository state must still be read and changed through GitHub.
+
+
+## Unit 181 — execution-projection signal-number guard
+
+Audit: `CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md`. Exact pins: `execution_projection.py` f32237c8c5ee5d62b0416b3dd867515ce567c21b; `test_execution_projection.py` cbd756cce1bc42a6aab0d5c48d8fac6f56cce7c1. `signal_terminated` requires a positive non-bool integer signal number and no exit code; invalid values return INCOMPLETE. Existing tests cover valid signal 9 but omit malformed signal values and the exit-code exclusion. M181-01 proposes focused cases only. No source/test edits or runs; G2 remains unauthorized. Next U182.

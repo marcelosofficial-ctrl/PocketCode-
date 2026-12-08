@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-08 after Unit 175. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-08 after Unit 181. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–179)
+## Current gates (Units 133–181)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–179 source-pinned helper/checker audits; M135–M179 remain design proposals only. Latest U179 covers EventJournal.advance_fence identity validation and rejection atomicity. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–181 source-pinned helper/checker audits; M135–M181 remain design proposals only. Latest U181 covers execution-projection signal-number validation tests; U179 covers EventJournal.advance_fence identity validation and rejection atomicity. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -58,8 +58,8 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## Units 174–179 — checker, dispatch and journal audits
-- U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate cases; U176–178 found browser-persistence guard gaps for cookies, CacheStorage/OPFS and same-context `window.name`; U179 found missing direct `advance_fence` identity and rejection-atomicity tests; U180 found missing History API session-state guard coverage. M174-01..M180-01 are owner-gated. Individual audits carry exact pins. No G2 source/test edits or execution.
+## Units 174–181 — checker, dispatch and projection audits
+- U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate cases; U176–178 found browser-persistence guard gaps for cookies, CacheStorage/OPFS and same-context `window.name`; U179 found missing direct `advance_fence` identity and rejection-atomicity tests; U180 found missing History API session-state guard coverage; U181 found missing malformed signal-number and signal-exit-code rejection tests in project_verdict(). M174-01..M181-01 are owner-gated. Individual audits carry exact pins. No G2 source/test edits or execution.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -69,11 +69,6 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
 
-## Unit 179 — EventJournal.advance_fence
-- Exact pins: event_journal.py e64d18be2821a595fa417c1d61a15e6d7674cb8b; test_event_journal.py d30d95e2b9ea0e994f286903777f9bde17d07300.
-- The helper checks nonblank string effect/attempt identities and positive non-boolean integer fence before update. Existing tests cover malformed/non-increasing fence values but not malformed identities or preservation of the prior fence after rejection. M179-01 proposes narrow regression tests. No source/test edits or tests run. G2 implementation unauthorized. Next U180.
-
-
-## Unit 180 — mobile preview History API persistence guard
-- Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946.
-- Checker/test omit `history.pushState` and `history.replaceState`; current HTML contains neither. M180-01 proposes two narrow mutation regressions. No source/test/HTML edits or tests run; G2 remains unauthorized. Next U181.
+## Unit 181 — execution-projection signal-number guard
+- Exact pins: execution_projection.py f32237c8c5ee5d62b0416b3dd867515ce567c21b; test_execution_projection.py cbd756cce1bc42a6aab0d5c48d8fac6f56cce7c1.
+- signal_terminated validates a positive non-bool integer signal number and requires exit_code=None. Existing tests cover valid signal 9 but not malformed signal values or explicit exit-code exclusion. M181-01 proposes narrow regressions. No source/test edits or tests run. G2 remains unauthorized. Next U182.

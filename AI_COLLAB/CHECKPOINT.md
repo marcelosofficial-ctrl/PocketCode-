@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 180.
+Updated: 2026-12-08 after Unit 181.
 Verified HEAD: 6d3b0b7066924fa33a09733153f93d66dced204d
 
 ## Resume point
 
-Units 90–180 are DONE. Next: Unit 181, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 180 review.
+Units 90–181 are DONE. Next: Unit 182, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 181 review.
 
 ## Unit 169 — completed audit
 
@@ -149,3 +149,12 @@ Audit: `CHATGPT_G2_MOBILE_PREVIEW_HISTORY_STATE_PERSISTENCE_GUARD_AUDIT_20261208
 Exact pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`; preview `ea4715d92c53825e835a54dda21828206e8f2946`.
 
 Finding: the checker and focused persistence fixture omit `history.pushState` and `history.replaceState`; the current preview HTML contains neither call. Session-history state can retain draft/inventory values in the browsing context. M180-01 proposes two narrow inline-script mutation cases. No source/test/HTML edits, checker/test/CI/browser/device runs or external actions. G2 implementation remains unauthorized. Next U181.
+
+
+## Unit 181 — execution-projection signal-number guard
+
+Audit: `AI_COLLAB/CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md`.
+
+Exact pins: `scripts/execution_projection.py` `f32237c8c5ee5d62b0416b3dd867515ce567c21b`; `scripts/test_execution_projection.py` `cbd756cce1bc42a6aab0d5c48d8fac6f56cce7c1`.
+
+Finding: `signal_terminated` accepts only a positive non-boolean integer signal number and requires `exit_code=None`; invalid fields return INCOMPLETE. Tests cover valid signal 9 but omit malformed signal values and explicit exit-code rejection. M181-01 proposes those narrow regressions. No source/test edits or tests run; G2 remains unauthorized. Next U182.
