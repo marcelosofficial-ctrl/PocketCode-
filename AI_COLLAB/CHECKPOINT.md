@@ -3,11 +3,11 @@
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
 Updated: 2026-12-08 after Unit 172.
-Verified HEAD: 19467235d292a287ad34b2c8144b42024784c4af
+Verified HEAD: ccc82aef3a0416849dfab6e589466a3b1f90190b
 
 ## Resume point
 
-Units 90–172 are DONE. Next: Unit 173, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 170 review.
+Units 90–172 are DONE. Next: Unit 173, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 172 review.
 
 ## Unit 169 — completed audit
 
