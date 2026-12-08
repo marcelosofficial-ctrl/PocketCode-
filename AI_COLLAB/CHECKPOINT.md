@@ -122,3 +122,12 @@ Audit: `CHATGPT_G2_MOBILE_PREVIEW_CACHE_OPFS_PERSISTENCE_GUARD_AUDIT_20261208.md
 Pins: `check_mobile_prototype.py` c001976cca4e243d762e4fc3274d3f0cc6556890; `test_check_mobile_prototype.py` 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview `index.html` ea4715d92c53825e835a54dda21828206e8f2946.
 
 Finding: persistence patterns omit CacheStorage calls such as `caches.open()` and OPFS access through `navigator.storage.getDirectory()`; focused persistence regression only injects localStorage. Current HTML has no such references. M177-01 proposes targeted mutation regressions. No source/test/HTML edits or checker/test/CI/browser/device runs; G2 implementation remains unauthorized.
+
+
+## Unit 178 — mobile preview window.name persistence guard
+
+Audit: `CHATGPT_G2_MOBILE_PREVIEW_WINDOW_NAME_PERSISTENCE_GUARD_AUDIT_20261208.md`.
+
+Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946.
+
+Finding: the inline-script persistence guard and focused mutation test omit `window.name`. Current HTML has no such reference, but same-origin reload can retain this browsing-context string, so a future write could violate the page-session-only disclosure. M178-01 proposes a direct-write mutation regression. No source/test/HTML edits or checker/test/CI/browser/device runs; G2 remains unauthorized.

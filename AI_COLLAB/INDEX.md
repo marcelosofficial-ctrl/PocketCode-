@@ -102,3 +102,6 @@ Units 161–176 audits: CHATGPT_G2_FAKE_OUTBOX_CONSUME_IDENTITY_GUARD_AUDIT_2026
 CHATGPT_G2_MOBILE_PREVIEW_COOKIE_PERSISTENCE_GUARD_AUDIT_20261208.md — Unit 176: cookie-write persistence gap in mobile preview static checker; M176-01 owner-gated, no edits/runs.
 
 CHATGPT_G2_MOBILE_PREVIEW_CACHE_OPFS_PERSISTENCE_GUARD_AUDIT_20261208.md — Unit 177: CacheStorage/OPFS persistence APIs are outside the mobile preview checker guard; M177-01 owner-gated, no edits/runs.
+
+
+`CHATGPT_G2_MOBILE_PREVIEW_WINDOW_NAME_PERSISTENCE_GUARD_AUDIT_20261208.md` — Unit 178: same-context `window.name` reload-persistence checker gap; M178-01 owner-gated, no edits/runs.
