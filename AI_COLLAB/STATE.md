@@ -52,7 +52,7 @@ Updated: 2026-12-08 after Unit 175. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–170 refreshed exact-head helper coverage. M135–M170 remain owner-gated proposals; no source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–176 refreshed exact-head helper coverage. M135–M176 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
@@ -65,6 +65,10 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 
 ## Unit 175 — dispatch exact-boolean gates
 - Exact pins: dispatch_reconciliation.py 165d141bc6ab47ad9d19d1ba537ab0e3e39aa16d; test_dispatch_reconciliation.py 7bcfa95c5a077b3a5d31825f0db73f593ac4d6a9. Six flags require literal True; false cases and positive defaults exist, but truthy-nonboolean rejection coverage is incomplete. M175-01 proposes isolated regression matrix; no source/test edits or tests/CI/provider/browser/device runs. G2 implementation unauthorized. Next U176.
+
+## Unit 176 — mobile preview cookie-persistence guard
+- Exact pins: check_mobile_prototype.py c001976cca4e243d762e4fc3274d3f0cc6556890; test_check_mobile_prototype.py 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; index.html ea4715d92c53825e835a54dda21828206e8f2946.
+- FORBIDDEN_SCRIPT and the focused persistence test omit document.cookie writes and cookieStore.set(). Current HTML has no cookie API references; M176-01 proposes narrow mutation regressions. Source/test/HTML unchanged; checker/tests/CI/browser/device NOT RUN. G2 implementation unauthorized. Next U177.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.

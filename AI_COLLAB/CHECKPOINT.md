@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 175.
-Verified HEAD: da314190f8f76b1f72b6e8cc714ca3a019ec9ae9
+Updated: 2026-12-08 after Unit 176.
+Verified HEAD: b3ffa15d96bb23b6f2afb0bcfae74bca8bbcfcf3
 
 ## Resume point
 
-Units 90–175 are DONE. Next: Unit 176, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 173 review.
+Units 90–176 are DONE. Next: Unit 177, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 173 review.
 
 ## Unit 169 — completed audit
 
@@ -106,3 +106,11 @@ The owner approved bounded source/test changes for the dependency-free static ph
 ## Historical evidence cautions
 
 Source-only/static checks do not prove browser, accessibility, runtime, security, adapter, provider, device or production behavior. Model producer/auth inputs are caller-supplied, stores are in-memory, and frozen dataclasses are not durable/security boundaries. Historical Actions results apply only to their exact pinned SHAs, not later commits. Keep VERIFIED, INFERRED, UNKNOWN, BLOCKED and NOT RUN claims distinct.
+
+## Unit 176 — mobile preview cookie-persistence guard
+
+Audit: `CHATGPT_G2_MOBILE_PREVIEW_COOKIE_PERSISTENCE_GUARD_AUDIT_20261208.md`.
+
+Exact pins: `check_mobile_prototype.py` c001976cca4e243d762e4fc3274d3f0cc6556890; `test_check_mobile_prototype.py` 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; `index.html` ea4715d92c53825e835a54dda21828206e8f2946.
+
+Finding: FORBIDDEN_SCRIPT and the persistence test cover local/session storage and IndexedDB but omit direct `document.cookie` writes and `cookieStore.set()`. Current HTML has no cookie API references; this is a static-checker regression gap, not active storage behavior. M176-01 proposes two mutation tests and guard coverage. No source/test/HTML edits; checker, tests, CI, browser and device NOT RUN; G2 implementation remains unauthorized.
