@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-08 after Unit 165. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-08 after Unit 166. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–165)
+## Current gates (Units 133–166)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–165 source-pinned helper audits; M135–M165 remain design proposals only. Latest U165 covers release-grant public-view snapshot semantics. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–166 source-pinned helper audits; M135–M166 remain design proposals only. Latest U166 covers EventJournal public collection snapshots. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -31,7 +31,7 @@ Updated: 2026-12-08 after Unit 165. Current facts; see INDEX.md for sources/hist
 ## Current known gaps (model/design evidence, not production proof)
 
 ### 2026-12-07 WP-05/WP-06 audits
-- U126/U127: journal, receipt, artifact and release models are sequential/in-memory only; trusted tenant/auth, durable history/read-back/transaction, HTTP/stream controls and client receipt remain unproven. D-03/D-04/D-07/D-08/D-INT-05 OPEN; RH-01..14 and AR-01..14 NOT RUN.
+- U126/U127: journal, receipt, artifact and release models are sequential/in-memory only; trusted tenant/auth, durable history/read-back, HTTP/stream controls and client receipt remain unproven. D-03/D-04/D-07/D-08/D-INT-05 OPEN; RH/AR suites NOT RUN.
 - WP-09 Units 130–132: static preview only; no runner/worker/API/persistence implementation. Unit 131 separates parent↔supervisor and supervisor↔worker channels; default Worker messages are untrusted. Unit 132 confirms submitted code/data remain untrusted, unrestricted arbitrary-code execution is an MVP non-goal, and the first executable profile remains owner-open (fixed task recommended for proof only). Port reachability, capability graph, state/sequence, crash/queue races and termination remain unproven. Pyodide 314.0.5/314.0.7 are separate version evidence; stock Pyodide is not a hostile-code sandbox. BLOCKED / NOT IMPLEMENTED / NOT RUN.
 - WP-08 Unit 129: resource-limit taxonomy, kill-domain/host log containment, async teardown, provider-generation inventory and orphan-recovery test design reconciled in CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md. RES-01..10/TDN-01..08 are design labels only; no host/provider observations or tests. PC-EXT-02/04/08/09 BLOCKED; $0/owner gate unchanged.
 - Audits: CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md; CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md. No tests, CI, storage, provider, host, workload or device actions were performed.
@@ -52,7 +52,7 @@ Updated: 2026-12-08 after Unit 165. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–165 refreshed exact-head helper coverage. M135–M165 remain owner-gated proposals; no source/test edits or tests/CI runs. Issue #1 OPEN.
+- Units 134–166 refreshed exact-head helper coverage. M135–M166 remain owner-gated proposals; no source/test edits or tests/CI runs. Issue #1 OPEN.
 
 - U159: `RequestManifest.public_view()` lacks direct focused coverage; M159-01 proposes shape/order, metadata-only, detached-container and empty-input tests.
 - U160: `ReleaseGrantContractModel.seed_head()` performs tuple-key membership before its explicit nonblank-string identity guard; unhashable effect/attempt values can raise TypeError first. M160-01 proposes malformed identity/no-mutation tests. No edits or runs. G2 implementation remains unauthorized.
@@ -60,7 +60,8 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - U162: `release_artifact()` permits only download/share; focused tests omit unsupported hashable operation strings. M162-01 proposes denial/no-mutation controls. No edits or runs.
 - U163: `build_request_manifest()` explicitly snapshots bytearray source/input buffers as bytes before digesting; M163-01 proposes equivalence and post-build mutation-isolation tests.
 - U164: `format_report()` normalizes non-list checks, skips non-mapping entries and caps examined entries at 100; M164-01 proposes direct shape and exact-boundary tests.
-- U165: `ResultReceiptStore` release-grant/event tuple properties return fresh views of frozen records. Direct `get_release_grant()` latest-state recovery is already tested; M165-01 proposes retained-view snapshot stability across a later transfer transition. No edits/runs.
+- U165: `ResultReceiptStore` release-grant/event tuple properties return fresh views; direct latest-state lookup is tested. M165-01 proposes retained-view stability across transfer.
+- U166: `EventJournal.events`/`conflicts` return fresh tuples of frozen records. Existing tests omit retained tuple views across later accepted/quarantined appends; M166-01 proposes snapshot-isolation coverage. No edits/runs.
 
 ## Next priorities
 1. Issue #1 OPEN: preserve the owner-reported Pyodios artifact (Editor PythonError; full run INCONCLUSIVE); do not rerun. Native app/build and actual host remain unestablished; security controls NOT RUN/UNKNOWN.
