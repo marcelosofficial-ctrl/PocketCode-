@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 174.
-Verified HEAD: cc5e19062a43126f45aa4282d8950538351b11a0
+Updated: 2026-12-08 after Unit 175.
+Verified HEAD: da314190f8f76b1f72b6e8cc714ca3a019ec9ae9
 
 ## Resume point
 
-Units 90–174 are DONE. Next: Unit 175, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 173 review.
+Units 90–175 are DONE. Next: Unit 176, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 173 review.
 
 ## Unit 169 — completed audit
 
@@ -59,6 +59,16 @@ Exact pins:
 - prototypes/mobile-runner/index.html: ea4715d92c53825e835a54dda21828206e8f2946
 
 Finding: check_sample_handoff() enforces the fixed literal, readonly textarea, isolated Copy/Select handlers, direct-write checks and simple alias assignment checks. Its regexes do not cover indirect textarea value writes such as Object.assign(sample, {value: ...}), Reflect.set(sample, "value", ...) or sample.setRangeText(...). Existing focused suite has 12 methods; direct writes and a simple alias are covered, indirect forms are not. M174-01 proposes narrow mutation regressions. These are inferred static-checker gaps, not evidence that current HTML uses such forms. No source/test/HTML edits; tests, CI, JS and browser NOT RUN; G2 implementation remains unauthorized.
+
+## Unit 175 — completed audit
+
+Audit: AI_COLLAB/CHATGPT_G2_DISPATCH_AUTHORITY_EXACT_BOOLEAN_AUDIT_20261208.md
+
+Exact pins:
+- scripts/dispatch_reconciliation.py: 165d141bc6ab47ad9d19d1ba537ab0e3e39aa16d
+- scripts/test_dispatch_reconciliation.py: 7bcfa95c5a077b3a5d31825f0db73f593ac4d6a9
+
+Finding: decide_ambiguous_dispatch() requires literal True for ProviderLookup.authoritative and absence_final, plus IdempotencyContract.documented, retention_active, same_request_replay_deduplicated and changed_parameters_rejected. Existing tests cover false values for some flags and positive defaults, but do not cover truthy non-boolean values across the six exact-True gates. M175-01 proposes truthy-nonbool regression cases. Source/test edits and tests/CI/provider/browser/device runs NOT performed; G2 implementation unauthorized.
 
 ## Recent G2 sequence
 

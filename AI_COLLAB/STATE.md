@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-08 after Unit 174. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-08 after Unit 175. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–174)
+## Current gates (Units 133–175)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–174 source-pinned helper audits; M135–M174 remain design proposals only. Latest U174 covers check_sample_handoff() indirect textarea mutation coverage. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–175 source-pinned helper audits; M135–M175 remain design proposals only. Latest U175 covers dispatch lookup authority/finality and idempotency-contract exact-boolean gates. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -62,6 +62,9 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 ## Unit 174 — sample handoff checker
 - Exact pins: check_sample_handoff.py 9468e650f5f26562b8c4f11e3002d608193e0c24; test_check_sample_handoff.py ca80450e18f8f0137ee2834bd1f3287cc2ee29b9; index.html ea4715d92c53825e835a54dda21828206e8f2946.
 - Direct writes/simple alias covered; Object.assign, Reflect.set and setRangeText indirect value writes are not matched. M174-01 proposes mutation regressions; no source/test/HTML edits or tests/CI/JS/browser runs. G2 implementation unauthorized. Next U175.
+
+## Unit 175 — dispatch exact-boolean gates
+- Exact pins: dispatch_reconciliation.py 165d141bc6ab47ad9d19d1ba537ab0e3e39aa16d; test_dispatch_reconciliation.py 7bcfa95c5a077b3a5d31825f0db73f593ac4d6a9. Six flags require literal True; false cases and positive defaults exist, but truthy-nonboolean rejection coverage is incomplete. M175-01 proposes isolated regression matrix; no source/test edits or tests/CI/provider/browser/device runs. G2 implementation unauthorized. Next U176.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
