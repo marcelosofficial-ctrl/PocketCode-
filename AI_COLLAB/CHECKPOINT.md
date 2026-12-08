@@ -2,57 +2,54 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 166.
+Updated: 2026-12-08 after Unit 169.
+Verified HEAD: 94d0403f1084cff7ec68eac90aaf759c6eddb5e3
 
-## Current resume point
+## Resume point
 
-- Units 140–141 DONE: release progress and grant lookup guard audits; owner-gated. See INDEX.
+Units 90–169 are DONE. Next: Unit 170, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 169 review.
 
-- Unit 120 DONE: capture-phase pointerdown/focusin invalidate pending clipboard fallback on pointer and focus transitions; four mutation regressions. Validation NOT RUN.
-- Unit 121 DONE: ChatGPT WP-00 review pass recorded in CHATGPT_WP00_IMPLEMENTATION_READINESS_REVIEW_20261207.md. Nine findings; no code/tests/CI/integration run; no external reviewer responses or consensus claimed.
-- Unit 122 DONE: WP-01 D-01..D-04 packet delta audit recorded in CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md. All four remain OPEN. D-01 preserves CASE-04 INCOMPLETE/timed_out; D-03 needs a case/output matrix; D-04 requires authenticated tenant/source scope and authoritative sequence definition. No owner choice/schema/tests/implementation.
-- Unit 123 DONE: WP-02 source-pinned pure contract/reducer test inventory recorded in CHATGPT_WP02_PURE_CONTRACT_REDUCER_TEST_INVENTORY_20261207.md. Existing manifest, report, projection, journal, receipt, dispatch and release-model suites catalogued. Independent validation candidates separated from D-01..D-04-dependent BLOCKED assertions. Gaps include schema-version binding, duplicate-name/path policy, exact expiry boundaries, and authentication/durability proof limits. No source/test edits or commands ran.
-- Unit 124 DONE: WP-03 audit at CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md. Fake coordinator/outbox/reconciliation lack required/applied policy revision binding; PBR/PF are specification-only, COORD-06 is test design, D-05 remains BLOCKED. No tests/CI/provider/device/workload ran.
-- Unit 125 DONE: WP-04 D-06/DR-01..12 audit at CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md. Fake outbox/pure helper cover sequential branches only; no tenant-scoped durable reservation, cross-process fencing, restart recovery, provider lookup/idempotency or tombstones. D-06 proposed/owner review required; WP-04 BLOCKED. Timestamp-guard packet is stale: active source/tests now reject missing/invalid reconciliation times. No tests/CI/provider/device/workload ran.
-- Unit 126 DONE: WP-05 source audit at CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md. Event journal/reducer/receipt store provide sequential in-memory controls only; caller-constructible producer identity is not authentication, tenant scope is absent, and durable restart/concurrent version/cross-store publication proof is missing. D-04/D-08 remain OPEN; RH-01..14 NOT RUN; WP-05 BLOCKED.
-- Unit 127 DONE: WP-06 audit at CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md. In-memory artifact/release predicates and grant reference model have source/test coverage; no trusted tenant ownership/authentication, independent object read-back, durable head transaction, HTTP/stream limits, revocation enforcement during transfer or client receipt proof. D-03/D-07/D-INT-05 OPEN; AR-01..14 store/API/HTTP/device proof NOT RUN; WP-06 BLOCKED.
-- Unit 128 DONE: WP-07 device/canonical readiness audit at CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md. LOOP-01..14 and CASE-01..16 mapped. Slice 1/source/model evidence is not browser/device acceptance; no executable host/build is present. Pyodios remains partial owner-reported artifact success with unresolved Editor PythonError; full run INCONCLUSIVE. WP-07 BLOCKED; all device/canonical acceptance NOT RUN.
-- Unit 129 DONE: WP-08 source/readiness audit at CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md. RES-01..10 and TDN-01..08 remain proposed test design; PC-EXT-02/04/08/09 BLOCKED/NOT RUN. No provider/host/account/workload/test/CI activity.
-- Unit 130 DONE: WP-09 browser-local execution-boundary readiness audit at CHATGPT_WP09_BROWSER_EXECUTION_BOUNDARY_READINESS_AUDIT_20261207.md. Static preview only; no runner, worker, runtime loader, API or persistence implementation. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN.
-- Unit 131 DONE: WP-09 private MessagePort protocol consistency audit at CHATGPT_WP09_PRIVATE_MESSAGEPORT_PROTOCOL_CONSISTENCY_AUDIT_20261207.md. Reconciled two distinct channels, untrusted default Worker messages, private capability reachability, 314.0.5/314.0.7 version boundaries, state/sequence gaps and narrow termination acknowledgements. Source-only; no implementation or browser/device tests. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN.
-- Unit 132 DONE: WP-09 execution trust-model scope reconciliation at CHATGPT_WP09_EXECUTION_TRUST_MODEL_SCOPE_AUDIT_20261207.md. Separated untrusted-data handling, fixed/allowlisted task proof, user-submitted convenience and arbitrary hostile-code containment. Product spec excludes unrestricted arbitrary-code execution, but first executable profile remains owner-open. Conservative Profile A recommendation only; no owner decision, implementation or tests. WP-09 BLOCKED / NOT IMPLEMENTED / NOT RUN.
-- Unit 133 DONE: prepared CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md. A fixed/allowlisted task, B user-submitted Python convenience, or D defer remain owner choices; C hostile-code execution is a separate future capability requiring externally constrained OS/VM evidence. Recommendation A is provisional only. No profile, runtime, origin, host, storage or transport selected; no runner, tests, browser/device/provider/host action or spend. WP-09 remains BLOCKED / NOT IMPLEMENTED / NOT RUN.
-- Unit 134 DONE: refreshed G2 pure contract/helper source and test pins at current HEAD; audit: CHATGPT_G2_CURRENT_HEAD_PURE_HELPER_READINESS_AUDIT_20261207.md. Candidate scalar/manifest/report gaps separated from D-01..D-04, schema-version, expiry and external-boundary blockers. No implementation authorization, source/test edits or test runs.
-- Unit 135 DONE: prepared CHATGPT_G2_PURE_HELPER_TEST_DELTA_MATRIX_20261207.md from current-head source/test pins. Four bounded rows cover projection scalar boundaries, dispatch literal booleans, report file-size scalar behavior and journal/receipt deduplication. Strict report flags, finite durations, manifest schema/canonicalization and expiry remain OPEN; D-01..D-04-dependent assertions remain BLOCKED. No source/test edits or test runs; G2 implementation remains unauthorized.
-- Unit 136 DONE: exact-branch review at CHATGPT_G2_M135_MATRIX_EXACT_CASE_REVIEW_20261207.md. Removed duplicate whitespace expected-attempt, bool exit-code and dispatch false-value cases; pinned expected reasons and fixture reuse. No source/test edits or tests run.
-- Unit 137 DONE: CHATGPT_G2_DIRECT_VERDICT_HELPER_SCALAR_AUDIT_20261207.md identifies three direct classify_verdict scalar cases. No edits/tests.
-- Unit 138 DONE: CHATGPT_G2_REPORT_FILE_LIST_CAP_AUDIT_20261207.md identifies missing direct MAX_FILES=50 boundary coverage and the 51st-entry marker. Exact pins verified; no edits/tests.
-- Unit 139 DONE: CHATGPT_G2_DIRECT_RELEASE_AUTHORIZATION_SCALAR_AUDIT_20261207.md identifies missing direct release_artifact coverage for non-literal authorization flags and malformed authorization/now timestamps. Exact pins verified; no edits/tests.
-- Unit 142 DONE: CHATGPT_G2_OUTBOX_NEW_ATTEMPT_AUTHORIZATION_AUDIT_20261207.md. Exact-head review found a missing truthy-non-boolean rejection case for FakeOutboxStore.reserve's literal-True new-attempt guard; M142-01 includes state and sequence non-mutation controls. No source/test edits or tests run.
-- Unit 143 DONE: CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_20261207.md. Exact-head review found no direct focused tests for public report_fields; M143-01 proposes mapping-shape, source-privacy and ManifestRejected propagation coverage. No source/test edits or tests run.
-- Unit 144 DONE: CHATGPT_G2_VERDICT_PROJECTION_SEQUENCE_AUDIT_20261207.md. Exact pins: execution_projection.py f32237c8; test_execution_projection.py cbd756cc. M144-01 proposes invalid sequence coverage for lifecycle, exit and program-failure observations; retains existing lifecycle-bool test. No source/test edits or runs. 
-- Unit 145 DONE: CHATGPT_G2_EVENT_JOURNAL_REQUIRE_FENCE_TYPE_AUDIT_20261207.md. Exact pins: event_journal.py e64d18be; test_event_journal.py d30d95e2. M145-01 proposes non-boolean require_fence rejection, exact ValueError and no-mutation assertions; existing literal True/False paths retained. No source/test edits or runs. Historical U146 resume note superseded by completed U146–U165; next Unit 166: exact-head G2 public-helper inventory.
-- Unit 161 DONE: exact-head audit `CHATGPT_G2_FAKE_OUTBOX_CONSUME_IDENTITY_GUARD_AUDIT_20261208.md`. `FakeOutboxStore.consume` guards all three identity fields as nonblank strings before receipt lookup; accepted/duplicate/conflict controls exist, but malformed identity vectors are not directly tested. M161-01 proposes per-field invalid vectors and unchanged receipt-map assertions. No source/test edits or runs.
-- Unit 162 DONE: exact-head audit `CHATGPT_G2_RELEASE_ARTIFACT_OPERATION_ALLOWLIST_AUDIT_20261208.md`. `release_artifact` permits only `download`/`share`; unsupported strings return `denied_scope_mismatch`. Focused tests cover wrong scope and unhashable input, not unsupported hashable strings. M162-01 proposes unsupported/empty-string denial and no-grant/event-mutation controls. No source/test edits or runs.
-- Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
-- Fetch live branch HEAD, latest five commits, active queue files and Issue #1 before continuing.
+## Unit 169 — completed audit
 
-## Recent G2 audit sequence (Units 112–160)
+Audit: AI_COLLAB/CHATGPT_G2_FAKE_OUTBOX_ACKNOWLEDGEMENT_LEASE_TIME_AUDIT_20261208.md
 
-Units 112–159 are DONE; detailed source pins, findings and owner-gated proposals remain in individual audit files and Git history. Themes include journal/coordinator/outbox/receipt guards, malformed projection payloads, snapshot identity, publication idempotency, receipt replay/journal drift and manifest public-view coverage.
+Exact pins:
+- scripts/fake_outbox.py: bc31c2c241ce898374cbb145963e9fd12150c194
+- scripts/test_fake_outbox.py: a99bf56978931af92f8823b6301cdd1ca195cf00
 
-**U160 exact pins:** `release_grant_conformance.py` `8d41c2052570383eb9388a81fd8d16e38d43dc62`; `test_release_grant_conformance.py` `3764e975b2bee7a0d16e777f9f7fdbf9106015da`. `seed_head` checks the tuple key before validating nonblank string identity fields, so unhashable effect/attempt values can raise TypeError before the existing invalid-head ValueError. M160-01 proposes invalid identity/no-mutation tests. No source/test edits or runs. Audit: `CHATGPT_G2_RELEASE_GRANT_SEED_HEAD_IDENTITY_ORDER_AUDIT_20261207.md`.
+Finding: FakeOutboxStore._require_current_lease() rejects non-Lease tokens and negative/non-integer/bool times; mark_dispatching() delegates to it. acknowledge() duplicates a partial predicate, dereferences token attributes before type-checking and omits now < 0. A negative integer timestamp can therefore pass with a valid dispatching lease and positive expiry, then be stored as acknowledged_at; a non-Lease token can raise AttributeError. Existing focused tests cover success, expiry and repeated acknowledgement but not these boundaries. M169-01 proposes fail-closed/no-mutation tests for negative time and invalid token. This is a consistency proposal, not an approved API/error-contract change. No source/test edits or tests/CI/runtime/device actions.
 
-Historical next-step note superseded by completed Units 165–167; current resume point is Unit 168. G2 implementation remains unauthorized; Issue #1 OPEN with seven unchecked criteria; WP-09 BLOCKED.
+## Recent G2 sequence
 
-- Unit 163 DONE: exact-head `build_request_manifest()` bytearray input audit recorded in `CHATGPT_G2_REQUEST_MANIFEST_BYTEARRAY_SNAPSHOT_AUDIT_20261208.md`. Source explicitly accepts `bytes`/`bytearray` for source and input contents, copies bytearrays to immutable bytes before hashing, and emits metadata-only immutable records. Focused tests lack direct bytearray acceptance and post-call mutation-isolation coverage. M163-01 proposes narrow tests for bytes-equivalent digests and caller mutation after construction; no source/test edits or tests run. G2 remains implementation-unauthorized.
+- U134–135: refreshed source/test pins and prepared bounded helper test-delta matrix.
+- U136–152: exact-case review; scalar guards and helper audits across projections, reports, journal, coordinator, receipts, dispatch and outbox.
+- U153–155: malformed JSON projection/rebuild shape audits.
+- U156–160: receipt-snapshot identity, publication key, journal-drift replay, manifest public view, release-grant seed-head identity ordering.
+- U161–164: outbox consumer identity, release operation allowlist, manifest bytearray snapshot, report check-list boundaries.
+- U165–168: release-grant public-view snapshots, EventJournal collection snapshots, FakeOutboxStore record snapshots, and advance_receipt_head validation.
+- U169: FakeOutboxStore acknowledgement lease/time guard audit. M135–M169 proposals remain owner-gated. No G2 implementation authorization.
 
-- Unit 164 DONE: exact-head `format_report()` check-list audit recorded in `CHATGPT_G2_REPORT_CHECK_LIST_BOUNDARY_AUDIT_20261208.md`. Source normalizes non-list checks to empty, skips non-Mapping entries, examines at most 100 list positions and reports the excess count. Existing large-report test checks marker presence but not exact 100/101 behavior or malformed-entry branches. M164-01 proposes four narrow tests; no source/test edits or runs. G2 implementation remains unauthorized.
+## Product gates and non-negotiable boundaries
 
-- Unit 165 DONE: exact-head audit `CHATGPT_G2_RELEASE_GRANT_PUBLIC_VIEW_SNAPSHOT_AUDIT_20261208.md`. `ResultReceiptStore.get_release_grant()` latest-state behavior was confirmed already covered by the end-to-end recovery test; no duplicate proposal. Fresh tuple properties for release grants/events are not directly tested as retained snapshots across a later transition. M165-01 proposes a narrow prior-view stability/current-view refresh test. No source/test edits or runs; G2 remains implementation-unauthorized. Next Unit 166.
+- Issue #1: “MVP gate: prove a safe Python run-and-inspect workflow”; OPEN, seven unchecked acceptance criteria. No executable PocketCode host/runtime adapter is established.
+- $0 only. No paid accounts/trials/billing, provider workload, public execution endpoint or spend.
+- No runtime/provider/database/transport/storage/new host selection without owner decision. GitHub Pages is an owner-approved no-spend preview only.
+- Preserve the Pyodios artifact; do not rerun. Native comparator and actual PocketCode host remain unestablished.
+- D-INT-04 OPEN; T7 BLOCKED; T8 rendered bytes NOT CAPTURED and golden acceptance BLOCKED.
+- Preserve LOOP-01..14, CASE-01..16, D-IDs and OD-01..13. Do not edit PR #2/#3/#4. No secrets/private data in the public repo.
+- WP-09 first executable profile remains owner-open; unrestricted arbitrary-code execution is not an MVP assumption. WP-08/WP-09 remain BLOCKED.
+- G2 source/test implementation is unauthorized. Audits/proposals are not tests, CI, runtime, provider, host, device or canonical acceptance evidence.
 
-- Unit 166 DONE: exact-head audit `CHATGPT_G2_EVENT_JOURNAL_PUBLIC_COLLECTION_SNAPSHOT_AUDIT_20261208.md`. `EventJournal.events` and `.conflicts` return fresh tuples of frozen records; current tests prove append/quarantine behavior but do not retain the returned tuples across later observations. M166-01 proposes one bounded accepted-event/conflict snapshot-isolation test. This is distinct from U165's `ResultReceiptStore` collections and U156's receipt-snapshot identity contract. No source/test edits or runs. Next Unit 167.
+## Slice 1 — approved static preview scope
 
-- Unit 167 DONE: exact-head audit `CHATGPT_G2_FAKE_OUTBOX_PUBLIC_COLLECTION_SNAPSHOT_AUDIT_20261208.md`. `FakeOutboxStore.records` returns a fresh tuple of frozen `OutboxRecord` values; transitions replace records, so prior views remain stable. Focused tests only check collection length and omit retained-view assertions across pending→leased→dispatching. M167-01 proposes one bounded public-view regression. No source/test edits or tests run; G2 implementation remains unauthorized. Next Unit 168.
+The owner approved bounded source/test changes for the dependency-free static phone-first task-intake preview only:
+- Explicit paste/edit and explicit .txt/.csv file selection; no clipboard polling or file-content reads.
+- Filename and exact byte-size metadata only; maximum five files, 256 KiB each, 1 MiB aggregate.
+- Files are not uploaded or attached to starter source/Python execution.
+- Run remains disabled; fixed generic handoff sample does not include current source or file metadata.
+- Draft and selected-file metadata are session-only; reload discards them.
+- No runtime/provider/framework/API/storage/transport/host choice, deployment, spend or device action is implied. Later slices require separate owner decisions.
 
-- Unit 168 DONE: exact-head audit `CHATGPT_G2_ADVANCE_RECEIPT_HEAD_VALIDATION_AUDIT_20261208.md`. `ReleaseGrantContractModel.advance_receipt_head()` has explicit identity, expected-revision, successor-ID and artifact-length guards; focused tests cover successful successor/CAS behavior but no malformed-input matrix. M168-01 proposes direct malformed-input and no-mutation checks. Artifact length is checked after lookup/CAS; proposed cases use a valid predecessor to isolate that guard. No source/test edits or tests run; G2 implementation remains unauthorized. Next Unit 169.
+## Historical evidence cautions
+
+Source-only/static checks do not prove browser, accessibility, runtime, security, adapter, provider, device or production behavior. Model producer/auth inputs are caller-supplied, stores are in-memory, and frozen dataclasses are not durable/security boundaries. Historical Actions results apply only to their exact pinned SHAs, not later commits. Keep VERIFIED, INFERRED, UNKNOWN, BLOCKED and NOT RUN claims distinct.

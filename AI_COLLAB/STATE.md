@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-08 after Unit 166. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-08 after Unit 169. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–166)
+## Current gates (Units 133–169)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–166 source-pinned helper audits; M135–M166 remain design proposals only. Latest U166 covers EventJournal public collection snapshots. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–169 source-pinned helper audits; M135–M169 remain design proposals only. Latest U169 covers FakeOutboxStore.acknowledge lease/time guards. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -52,10 +52,11 @@ Updated: 2026-12-08 after Unit 166. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–168 refreshed exact-head helper coverage. M135–M168 remain owner-gated proposals; no source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–169 refreshed exact-head helper coverage. M135–M169 remain owner-gated proposals; no source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
-- U168 exact pins: release_grant_conformance.py `8d41c2052570383eb9388a81fd8d16e38d43dc62`; test_release_grant_conformance.py `3764e975b2bee7a0d16e777f9f7fdbf9106015da`. M168-01 proposes malformed identity/revision/successor/artifact-length guard tests and no-mutation checks for `advance_receipt_head()`. Artifact length guard follows successful lookup/CAS; no precedence policy inferred. No edits/runs. Next Unit 169.
+- U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
+- U169 exact pins: fake_outbox.py bc31c2c241ce898374cbb145963e9fd12150c194; test_fake_outbox.py a99bf56978931af92f8823b6301cdd1ca195cf00. acknowledge() omits negative-time validation and dereferences non-Lease tokens before validation, unlike _require_current_lease(). M169-01 proposes fail-closed/no-mutation tests; no edits/runs. Next Unit 170.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
