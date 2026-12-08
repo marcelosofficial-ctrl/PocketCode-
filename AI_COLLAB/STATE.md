@@ -59,7 +59,7 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
 ## Units 174–179 — checker, dispatch and journal audits
-- U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate cases; U176–178 found browser-persistence guard gaps for cookies, CacheStorage/OPFS and same-context `window.name`; U179 found missing direct `advance_fence` identity and rejection-atomicity tests. M174-01..M179-01 are owner-gated. Individual audits carry exact pins. No G2 source/test edits or execution.
+- U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate cases; U176–178 found browser-persistence guard gaps for cookies, CacheStorage/OPFS and same-context `window.name`; U179 found missing direct `advance_fence` identity and rejection-atomicity tests; U180 found missing History API session-state guard coverage. M174-01..M180-01 are owner-gated. Individual audits carry exact pins. No G2 source/test edits or execution.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
