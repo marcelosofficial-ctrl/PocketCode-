@@ -2,7 +2,7 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 164.
+Updated: 2026-12-08 after Unit 165.
 
 ## Current resume point
 
@@ -31,7 +31,7 @@ Updated: 2026-12-08 after Unit 164.
 - Unit 142 DONE: CHATGPT_G2_OUTBOX_NEW_ATTEMPT_AUTHORIZATION_AUDIT_20261207.md. Exact-head review found a missing truthy-non-boolean rejection case for FakeOutboxStore.reserve's literal-True new-attempt guard; M142-01 includes state and sequence non-mutation controls. No source/test edits or tests run.
 - Unit 143 DONE: CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_20261207.md. Exact-head review found no direct focused tests for public report_fields; M143-01 proposes mapping-shape, source-privacy and ManifestRejected propagation coverage. No source/test edits or tests run.
 - Unit 144 DONE: CHATGPT_G2_VERDICT_PROJECTION_SEQUENCE_AUDIT_20261207.md. Exact pins: execution_projection.py f32237c8; test_execution_projection.py cbd756cc. M144-01 proposes invalid sequence coverage for lifecycle, exit and program-failure observations; retains existing lifecycle-bool test. No source/test edits or runs. 
-- Unit 145 DONE: CHATGPT_G2_EVENT_JOURNAL_REQUIRE_FENCE_TYPE_AUDIT_20261207.md. Exact pins: event_journal.py e64d18be; test_event_journal.py d30d95e2. M145-01 proposes non-boolean require_fence rejection, exact ValueError and no-mutation assertions; existing literal True/False paths retained. No source/test edits or runs. Next Unit 146: exact-head G2 public-helper inventory.
+- Unit 145 DONE: CHATGPT_G2_EVENT_JOURNAL_REQUIRE_FENCE_TYPE_AUDIT_20261207.md. Exact pins: event_journal.py e64d18be; test_event_journal.py d30d95e2. M145-01 proposes non-boolean require_fence rejection, exact ValueError and no-mutation assertions; existing literal True/False paths retained. No source/test edits or runs. Historical U146 resume note superseded by completed U146–U165; next Unit 166: exact-head G2 public-helper inventory.
 - Unit 161 DONE: exact-head audit `CHATGPT_G2_FAKE_OUTBOX_CONSUME_IDENTITY_GUARD_AUDIT_20261208.md`. `FakeOutboxStore.consume` guards all three identity fields as nonblank strings before receipt lookup; accepted/duplicate/conflict controls exist, but malformed identity vectors are not directly tested. M161-01 proposes per-field invalid vectors and unchanged receipt-map assertions. No source/test edits or runs.
 - Unit 162 DONE: exact-head audit `CHATGPT_G2_RELEASE_ARTIFACT_OPERATION_ALLOWLIST_AUDIT_20261208.md`. `release_artifact` permits only `download`/`share`; unsupported strings return `denied_scope_mismatch`. Focused tests cover wrong scope and unhashable input, not unsupported hashable strings. M162-01 proposes unsupported/empty-string denial and no-grant/event-mutation controls. No source/test edits or runs.
 - Issue #1 remains OPEN with all seven acceptance criteria unchecked. Slice 1 is not execution/runtime acceptance.
@@ -48,3 +48,5 @@ Next: Unit 165, exact-head public-helper inventory; exclude M135–M164. G2 impl
 - Unit 163 DONE: exact-head `build_request_manifest()` bytearray input audit recorded in `CHATGPT_G2_REQUEST_MANIFEST_BYTEARRAY_SNAPSHOT_AUDIT_20261208.md`. Source explicitly accepts `bytes`/`bytearray` for source and input contents, copies bytearrays to immutable bytes before hashing, and emits metadata-only immutable records. Focused tests lack direct bytearray acceptance and post-call mutation-isolation coverage. M163-01 proposes narrow tests for bytes-equivalent digests and caller mutation after construction; no source/test edits or tests run. G2 remains implementation-unauthorized.
 
 - Unit 164 DONE: exact-head `format_report()` check-list audit recorded in `CHATGPT_G2_REPORT_CHECK_LIST_BOUNDARY_AUDIT_20261208.md`. Source normalizes non-list checks to empty, skips non-Mapping entries, examines at most 100 list positions and reports the excess count. Existing large-report test checks marker presence but not exact 100/101 behavior or malformed-entry branches. M164-01 proposes four narrow tests; no source/test edits or runs. G2 implementation remains unauthorized.
+
+- Unit 165 DONE: exact-head audit `CHATGPT_G2_RELEASE_GRANT_PUBLIC_VIEW_SNAPSHOT_AUDIT_20261208.md`. `ResultReceiptStore.get_release_grant()` latest-state behavior was confirmed already covered by the end-to-end recovery test; no duplicate proposal. Fresh tuple properties for release grants/events are not directly tested as retained snapshots across a later transition. M165-01 proposes a narrow prior-view stability/current-view refresh test. No source/test edits or runs; G2 remains implementation-unauthorized. Next Unit 166.

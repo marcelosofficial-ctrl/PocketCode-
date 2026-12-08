@@ -102,3 +102,5 @@ CHATGPT_G2_RELEASE_ARTIFACT_OPERATION_ALLOWLIST_AUDIT_20261208.md (Unit 162): re
 CHATGPT_G2_REQUEST_MANIFEST_BYTEARRAY_SNAPSHOT_AUDIT_20261208.md (Unit 163): `build_request_manifest()` explicitly accepts and snapshots bytearray source/input data; M163-01 proposes bytes-equivalence and post-build mutation-isolation tests. No edits/runs; G2 implementation remains unauthorized.
 
 CHATGPT_G2_REPORT_CHECK_LIST_BOUNDARY_AUDIT_20261208.md (Unit 164): `format_report()` non-list normalization, non-Mapping skip and 100-entry check-list cap; M164-01 proposes exact-shape/boundary tests. No edits/runs; G2 implementation remains unauthorized.
+
+CHATGPT_G2_RELEASE_GRANT_PUBLIC_VIEW_SNAPSHOT_AUDIT_20261208.md (Unit 165): confirmed direct latest-state `get_release_grant()` recovery coverage already exists; identifies a distinct retained tuple-view snapshot test candidate for `release_grants`/`release_grant_events`. M165-01 only; no edits/runs.
