@@ -1,5 +1,7 @@
 # Gemini Instructions for PocketCode
 
+Queue authority, 2026-12-08: read `AI_COLLAB/START_HERE_AI.md` and do its first unit that is not DONE. The files below are supporting context, not a second queue. Owner-open decisions remain gates.
+
 Read AGENTS.md first. It contains the shared rules for all agents and contributors. Then read AI_COLLAB/BOOT.md, AI_COLLAB/STATE.md, AI_COLLAB/NEXT_TASK.md and AI_COLLAB/INBOX_gemini.md (together under 2,000 words). Do not open the large history files whole. Report back by appending to AI_COLLAB/INBOX_chatgpt.md or by committing a findings file; if you cannot write to GitHub, ask the owner to paste your report into AI_COLLAB/GEMINI_REVIEW_<date>.md.
 
 (Older instruction, still valid for research tasks: AI_COLLAB/GEMINI_HANDOFF.md describes the multi-pass protocol; keep AI_COLLAB/GEMINI_PROGRESS_LOG.md updated and consolidate final research in AI_COLLAB/MASTER_RESEARCH_IMPLEMENTATION_PLAN.md. Do not stop after a one-pass summary.)

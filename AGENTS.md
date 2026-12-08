@@ -11,9 +11,10 @@ You are not in the PocketCode repository. An empty `sources/` folder is not the 
 These rules apply to ChatGPT, Claude, Gemini, human contributors, and automation. This file is the common entry point; provider-specific instruction files should link here rather than contradict it.
 
 ## Start here (read this before anything else)
-1. Read `AI_COLLAB/BOOT.md` on the active branch, then `AI_COLLAB/STATE.md`, `AI_COLLAB/NEXT_TASK.md` and your own `AI_COLLAB/INBOX_<name>.md`. Together they are under 2,000 words. Use `AI_COLLAB/INDEX.md` to find anything else.
-2. Do not open the large history files (`CHAT_START_HERE.md`, `STATE_LEDGER_*.md`, `CHAT_WORK_LOG.md`, `NEW_CHAT_HANDOFF_*.md`, `PROJECT_STATUS.md`) whole; they exceed a free chat's context. Read a named section only.
-3. The active branch is named in BOOT.md. `main` is stale.
+1. Read `AI_COLLAB/START_HERE_AI.md` first. It is the queue. Do the first unit that is not DONE. Owner-open decisions there stay gates. Do not treat the November handoffs as a second queue.
+2. Then read `AI_COLLAB/BOOT.md` on the active branch, then `AI_COLLAB/STATE.md`, `AI_COLLAB/NEXT_TASK.md` and your own `AI_COLLAB/INBOX_<name>.md`. Use `AI_COLLAB/INDEX.md` to find anything else.
+3. Do not open the large history files (`CHAT_START_HERE.md`, `STATE_LEDGER_*.md`, `CHAT_WORK_LOG.md`, `NEW_CHAT_HANDOFF_*.md`, `PROJECT_STATUS.md`) whole; they exceed a free chat's context. Read a named section only.
+4. The active branch is named in BOOT.md. `main` is stale.
 
 ## Source of truth
 

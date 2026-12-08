@@ -1,5 +1,7 @@
 # Claude Instructions for PocketCode
 
+Queue authority, 2026-12-08: read `AI_COLLAB/START_HERE_AI.md` and do its first unit that is not DONE. The November paths below are historical maps and CI notes. They do not override that queue. Owner-open decisions, protected workflows, and the rules in this file still apply. Do not delete them.
+
 Read [AGENTS.md](AGENTS.md) first. It contains shared rules for all agents.
 
 ## Current project entrypoints
