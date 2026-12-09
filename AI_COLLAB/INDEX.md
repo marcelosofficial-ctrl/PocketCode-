@@ -137,3 +137,5 @@ CHATGPT_G2_MOBILE_PREVIEW_NAVIGATION_EGRESS_GUARD_AUDIT_20261209.md — Unit 188
 CHATGPT_G2_MOBILE_PREVIEW_FORM_SUBMISSION_EGRESS_GUARD_AUDIT_20261209.md — Unit 189: form/action/formaction and script-created form submission are outside the mobile-preview no-egress checker; M189-01 owner-gated, no edits/runs.
 
 CHATGPT_G2_MOBILE_PREVIEW_DECLARATIVE_NAVIGATION_MARKUP_AUDIT_20261209.md — Unit 190: meta-refresh, anchor and base-URL navigation markup gaps; M190-01 owner-gated, no edits/runs.
+
+CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md — Unit 191: external media/embedded/SVG/CSS resource-loading gaps in the mobile preview checker; M191-01 owner-gated, no edits/runs.
