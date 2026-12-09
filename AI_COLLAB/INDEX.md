@@ -91,7 +91,7 @@ COMPETITOR_FEATURE_AND_OPEN_SOURCE_REUSE_DEEP_DIVE_20261105.md; OPEN_SOURCE_REUS
 ## History
 RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_20261106.md; CHAT_CONTINUITY_AND_MULTI_CHAT_OPERATING_PROTOCOL_20261106.md (superseded start-up); kit/ (templates/work kit). History files (large; read selectively).
 
-Issue #1 interoperability/T8 research (Units 26–71): demand plan, task/attempt/receipt contracts, T1–T9 conformance, owner decisions, DINT01–05 provenance/publication and T8 digest/format compatibility. Desk audits only; D-INT choices remain owner-gated; T8 rendered bytes NOT CAPTURED (S).
+Issue #1/T8 historical audits (Units 26–71); D-INT remains owner-gated; T8 bytes NOT CAPTURED (S).
 
 M135 matrix; Units 137–160: scalar, projection, journal, receipt, dispatch, outbox, publication and manifest audits follow below.
 
