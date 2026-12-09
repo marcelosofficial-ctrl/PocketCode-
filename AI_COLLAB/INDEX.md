@@ -91,7 +91,7 @@ COMPETITOR_FEATURE_AND_OPEN_SOURCE_REUSE_DEEP_DIVE_20261105.md; OPEN_SOURCE_REUS
 ## History
 RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_20261106.md; CHAT_CONTINUITY_AND_MULTI_CHAT_OPERATING_PROTOCOL_20261106.md (superseded start-up); kit/ (templates/work kit). History files (large; read selectively).
 
-Issue #1/T8 historical audits (Units 26–71); D-INT remains owner-gated; T8 bytes NOT CAPTURED (S).
+Issue #1/T8 historical audits (26–71); D-INT owner-gated; T8 bytes NOT CAPTURED (S).
 
 M135 matrix; Units 137–160: scalar, projection, journal, receipt, dispatch, outbox, publication and manifest audits follow below.
 
@@ -139,3 +139,5 @@ CHATGPT_G2_MOBILE_PREVIEW_FORM_SUBMISSION_EGRESS_GUARD_AUDIT_20261209.md — Uni
 CHATGPT_G2_MOBILE_PREVIEW_DECLARATIVE_NAVIGATION_MARKUP_AUDIT_20261209.md — Unit 190: meta-refresh, anchor and base-URL navigation markup gaps; M190-01 owner-gated, no edits/runs.
 
 CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md — Unit 191: external media/embedded/SVG/CSS resource-loading gaps in the mobile preview checker; M191-01 owner-gated, no edits/runs.
+
+CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md — Unit 192: corrects U143's missed sibling test module; direct wrapper tests predated U143. M143-01 narrowed to exact digest equivalence and ManifestRejected propagation; no edits/runs.
