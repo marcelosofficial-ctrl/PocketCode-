@@ -91,7 +91,7 @@ COMPETITOR_FEATURE_AND_OPEN_SOURCE_REUSE_DEEP_DIVE_20261105.md; OPEN_SOURCE_REUS
 ## History
 RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_20261106.md; CHAT_CONTINUITY_AND_MULTI_CHAT_OPERATING_PROTOCOL_20261106.md (superseded start-up); kit/ (templates/work kit). History files (large; read selectively).
 
-Issue #1 interoperability and T8 research (Units 26–71): user-demand plan, task/attempt/receipt contract, T1–T9 conformance inventory/specification, owner decision register/response packet, DINT01–05 provenance and publication audits, T8 format-1 compatibility/digest evidence and cross-document reviews. These are desk audits; unresolved D-INT choices remain owner-gated, and T8 rendered bytes are NOT CAPTURED (S).
+Issue #1 interoperability/T8 research (Units 26–71): demand plan, task/attempt/receipt contracts, T1–T9 conformance, owner decisions, DINT01–05 provenance/publication and T8 digest/format compatibility. Desk audits only; D-INT choices remain owner-gated; T8 rendered bytes NOT CAPTURED (S).
 
 M135 matrix; Units 137–160: scalar, projection, journal, receipt, dispatch, outbox, publication and manifest audits follow below.
 
@@ -135,3 +135,5 @@ CHATGPT_G2_MOBILE_PREVIEW_NAVIGATION_EGRESS_GUARD_AUDIT_20261209.md — Unit 188
 
 
 CHATGPT_G2_MOBILE_PREVIEW_FORM_SUBMISSION_EGRESS_GUARD_AUDIT_20261209.md — Unit 189: form/action/formaction and script-created form submission are outside the mobile-preview no-egress checker; M189-01 owner-gated, no edits/runs.
+
+CHATGPT_G2_MOBILE_PREVIEW_DECLARATIVE_NAVIGATION_MARKUP_AUDIT_20261209.md — Unit 190: meta-refresh, anchor and base-URL navigation markup gaps; M190-01 owner-gated, no edits/runs.
