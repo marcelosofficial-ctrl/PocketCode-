@@ -140,4 +140,8 @@ CHATGPT_G2_MOBILE_PREVIEW_DECLARATIVE_NAVIGATION_MARKUP_AUDIT_20261209.md — Un
 
 CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md — Unit 191: external media/embedded/SVG/CSS resource-loading gaps in the mobile preview checker; M191-01 owner-gated, no edits/runs.
 
-CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md — Unit 192: report_fields wrapper-test reconciliation.\n\nCHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md — Unit 193: receipt manifest-digest fingerprint/replay coverage.\n\nCHATGPT_G2_MOBILE_PREVIEW_FILE_WRITE_API_GUARD_AUDIT_20261209.md — Unit 194: File System Access writable APIs absent from inline-script guard; M194-01 gated.
+CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md — Unit 192: report_fields wrapper-test reconciliation.
+
+CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md — Unit 193: receipt manifest-digest fingerprint/replay coverage.
+
+CHATGPT_G2_MOBILE_PREVIEW_FILE_WRITE_API_GUARD_AUDIT_20261209.md — Unit 194: File System Access writable APIs absent from inline-script guard; M194-01 gated.
