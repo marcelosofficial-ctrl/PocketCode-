@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-09 after Unit 195. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-09 after Unit 197. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–195 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–195 refreshed the exact-head G2 inventory: helper/scalar gaps, projection shapes, journal/receipt/outbox guards, public snapshots, dispatch/checker boundaries, browser persistence, report/publication formatting, coordinator observation leases and outbox terminal transitions and mobile-preview navigation, form-submission and external-resource-loading egress. M135–M195 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Unit 192 reconciled U143's report_fields test gap: dedicated wrapper tests existed before U143, covering output shape, source exclusion and changed-source behavior; exact digest equivalence and ManifestRejected propagation remain unasserted. Unit 193 audited optional request-manifest digest validation and receipt revision-key replay binding. Unit 194 audited File System Access write APIs omitted from the mobile-preview inline-script guard; current preview has none. M194-01 proposes narrow save/directory picker mutation fixtures. Unit 195 audited native Web Share API egress; direct navigator.share() is not covered by the checker, while the current preview has no share call. M195-01 proposes text/file-share mutation fixtures; the OS share sheet is user-mediated but still an outbound path. Both proposals remain owner-gated. Next Unit 196: refresh the live queue and continue exact-head inventory without duplication.
+Units 90–197 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–197 refreshed the exact-head G2 inventory: helper/scalar gaps, projection shapes, journal/receipt/outbox guards, public snapshots, dispatch/checker boundaries, browser persistence, report/publication formatting, coordinator observation leases and outbox terminal transitions and mobile-preview navigation, form-submission and external-resource-loading egress. M135–M197 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Unit 192 reconciled U143's report_fields test gap: dedicated wrapper tests existed before U143, covering output shape, source exclusion and changed-source behavior; exact digest equivalence and ManifestRejected propagation remain unasserted. Unit 193 audited optional request-manifest digest validation and receipt revision-key replay binding. Unit 194 audited File System Access write APIs omitted from the mobile-preview inline-script guard; current preview has none. M194-01 proposes narrow save/directory picker mutation fixtures. Unit 195 audited native Web Share API egress; direct navigator.share() is not covered by the checker, while the current preview has no share call. M195-01 proposes text/file-share mutation fixtures; the OS share sheet is user-mediated but still an outbound path. Both proposals remain owner-gated. Unit 196 audited cross-context postMessage egress; M196-01 proposes parent/opener/port mutation fixtures. Unit 197 audited computed-property invocation bypasses for fetch, sendBeacon, clipboard-read and document.write patterns; M197-01 proposes bracket-notation mutation fixtures. Both owner-gated; no edits/runs. Next Unit 198: refresh queue and inspect a distinct unreviewed boundary.
 
 ## Units 174–175 — checker and dispatch guards
 
@@ -68,9 +68,18 @@ Public web searches are pre-authorized whenever useful; no further permission re
 - U192: reconciled U143 report_fields audit; sibling wrapper tests predated the original review.
 - U193: audited optional request-manifest digest validation and inclusion in receipt fingerprints. Existing tests cover omission, valid binding, changed-source fingerprint and one malformed string; missing cases are malformed-shape/no-mutation matrix and same-revision digest replay/conflict. Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md.
 
-M181–M195 remain owner-gated proposals. No G2 source/test edits or test/CI/browser/device runs. Implementation remains unauthorized.
+M181–M197 remain owner-gated proposals. No G2 source/test edits or test/CI/browser/device runs. Implementation remains unauthorized.
 
 ## Unit 195 — mobile preview Web Share API egress guard
 
 Audit: `CHATGPT_G2_MOBILE_PREVIEW_WEB_SHARE_EGRESS_GUARD_AUDIT_20261209.md`. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. The checker omits `navigator.share(`; current preview and tests contain no share API. M195-01 proposes text/file-share mutation fixtures. OS share sheet is user-mediated but still an outbound data path. No edits/runs. Next U197.
 
+
+
+## Unit 196 — cross-context messaging egress
+
+Audit: `CHATGPT_G2_MOBILE_PREVIEW_CROSS_CONTEXT_MESSAGING_EGRESS_AUDIT_20261209.md`. Checker/tests/preview/security pins: c001976cca4e243d762e4fc3274d3f0cc6556890; 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; ea4715d92c53825e835a54dda21828206e8f2946; e4009c48bd474b1106e253ea25f1f2fb769f3d7a. No postMessage guard or current preview use. M196-01 proposes parent/opener/port fixtures; owner-gated. No edits/runs.
+
+## Unit 197 — computed-property API guard audit
+
+Audit: `CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md`. Pins unchanged: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. Literal bracket calls such as `window["fetch"](...)` evade invocation-specific regex shapes. M197-01 proposes four narrow mutation fixtures; owner-gated. No edits/runs. Next U198.
