@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-09 after Unit 198.
+Updated: 2026-12-09 after Unit 199.
 Verified Unit 195 audit commit: 32591857957455caf932cfff46b39c2fd193b606
 
 ## Resume point
 
-Units 90–198 are DONE. Next: Unit 199, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 194 review.
+Units 90–199 are DONE. Next: Unit 200, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 194 review.
 
 ## Units 169–175 — completed focused audits
 
@@ -123,6 +123,9 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_CROSS_CONTEXT_MESSAGING_EGRESS_AUDIT_20261209.m
 ## Unit 197 — completed audit
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md. Checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. Literal computed-property calls bypass invocation-specific regex shapes for fetch, sendBeacon, clipboard read and document.write. M197-01 proposes bounded fixtures; owner-gated. No edits/runs. At that checkpoint, next was U198.
+
+## Unit 199 — completed audit
+Audit: CHATGPT_G2_MOBILE_PREVIEW_INLINE_EVENT_HANDLER_ATTRIBUTE_AUDIT_20261209.md. The checker scans inline script blocks but does not reject executable event-handler attributes; current preview and tests contain no such attributes/fixtures. M199-01 is owner-gated. No source/test edits or runs. Next U200.
 
 ## Unit 198 — completed audit
 Audit: CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Invocation-specific regexes do not track API function aliases assigned, destructured or bound to local identifiers; current preview has no such alias usage. M198-01 proposes focused fixtures; owner-gated. No source/test edits or runs. Next U199.
