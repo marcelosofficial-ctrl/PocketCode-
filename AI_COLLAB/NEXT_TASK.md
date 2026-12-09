@@ -1,18 +1,14 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-08 after Unit 186. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-09 after Unit 187. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–186 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–186 refreshed the exact-head G2 inventory: helper/scalar gaps, projection shapes, journal/receipt/outbox guards, public snapshots, dispatch/checker boundaries, browser persistence, report/publication formatting and coordinator observation-lease gates. M135–M186 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 187: continue exact-head public-helper/checker inventory without duplication.
+Units 90–187 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–187 refreshed the exact-head G2 inventory: helper/scalar gaps, projection shapes, journal/receipt/outbox guards, public snapshots, dispatch/checker boundaries, browser persistence, report/publication formatting, coordinator observation leases and outbox terminal transitions. M135–M187 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 188: continue exact-head public-helper/checker inventory without duplication.
 
-## Unit 174 — sample handoff checker
+## Units 174–175 — checker and dispatch guards
 
-Audit: CHATGPT_G2_SAMPLE_HANDOFF_CHECKER_INDIRECT_MUTATION_AUDIT_20261208.md. Exact pins: check_sample_handoff.py 9468e650f5f26562b8c4f11e3002d608193e0c24; test_check_sample_handoff.py ca80450e18f8f0137ee2834bd1f3287cc2ee29b9; mobile-runner/index.html ea4715d92c53825e835a54dda21828206e8f2946. The checker covers direct writes and simple aliases, but not Object.assign/Reflect.set/setRangeText mutation forms. M174-01 is owner-gated; no edits or runs.
-
-## Unit 175 — dispatch authority flags
-
-Audit: CHATGPT_G2_DISPATCH_AUTHORITY_EXACT_BOOLEAN_AUDIT_20261208.md. Exact pins: dispatch_reconciliation.py 165d141bc6ab47ad9d19d1ba537ab0e3e39aa16d; test_dispatch_reconciliation.py 7bcfa95c5a077b3a5d31825f0db73f593ac4d6a9. The helper requires literal True for lookup authority/finality and four idempotency-contract flags. Existing tests lack truthy-nonboolean rejection coverage. M175-01 is owner-gated; no edits/runs.
+U174 found indirect mutation forms outside the sample-handoff checker (Object.assign/Reflect.set/setRangeText); U175 found missing truthy-nonboolean rejection cases for literal-True dispatch authority gates. M174–175 remain owner-gated; no edits/runs.
 
 ## Unit 179 — EventJournal.advance_fence identity and rejection atomicity
 
@@ -103,3 +99,8 @@ Audit: CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md. Pin
 ## Unit 186 — coordinator live-observation lease guard
 
 Audit: `CHATGPT_G2_COORDINATOR_LIVE_OBSERVATION_LEASE_GUARD_AUDIT_20261208.md`. Pins: `fake_coordinator.py` 6d1b82b911a46963d571f1b78d5e64eaa816df72; `test_fake_coordinator.py` bbfb8461855cb92360dbd3c3ee52e6b5c3aaa271. The shared guard protects five observation routes with current-fence, dispatch-state, lease-presence and integer-time checks. Existing expiry coverage exercises lifecycle only; malformed fence/time, missing-attempt and pre-dispatch rejection snapshots are absent. `record_program_failure_observation()` has no direct test call. M186-01 is owner-gated; no edits or tests run. Next U187.
+
+
+## Unit 187 — FakeOutboxStore.mark_terminal transition coverage
+
+Audit: `CHATGPT_G2_FAKE_OUTBOX_MARK_TERMINAL_TRANSITION_COVERAGE_AUDIT_20261209.md`. Pins: fake_outbox.py bc31c2c241ce898374cbb145963e9fd12150c194; test_fake_outbox.py a99bf56978931af92f8823b6301cdd1ca195cf00. Allowlist is acknowledged/pending/retry_authorized; sole direct test exercises pending and omits resulting-field assertions. M187-01 proposes accepted-state and rejected-state/no-mutation cases, owner-gated. No edits/runs. Next U188.

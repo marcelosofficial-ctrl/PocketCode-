@@ -1,3 +1,6 @@
+### Unit 187 completed — FakeOutboxStore.mark_terminal audit (2026-12-09)
+Recorded CHATGPT_G2_FAKE_OUTBOX_MARK_TERMINAL_TRANSITION_COVERAGE_AUDIT_20261209.md at source HEAD 3566b350e8c56cb7e47fa4a6410a972d88bfd4cc. Pins: fake_outbox.py bc31c2c241ce898374cbb145963e9fd12150c194; test_fake_outbox.py a99bf56978931af92f8823b6301cdd1ca195cf00. Only direct test exercises pending; acknowledged/retry_authorized and rejected-state atomicity cases are absent. M187-01 owner-gated. No G2 source/test edits or tests run. Next U188.
+
 ### Unit 186 completed — coordinator live-observation lease guard audit (2026-12-08)
 Recorded CHATGPT_G2_COORDINATOR_LIVE_OBSERVATION_LEASE_GUARD_AUDIT_20261208.md at exact branch HEAD 6740db31735e2052871f5cd056c04f60f3d3d7d1. Pins: fake_coordinator.py 6d1b82b911a46963d571f1b78d5e64eaa816df72; test_fake_coordinator.py bbfb8461855cb92360dbd3c3ee52e6b5c3aaa271. The shared guard protects five observation routes; tests lack malformed fence/time, missing-attempt, pre-dispatch and rejection-snapshot cases. record_program_failure_observation() has no direct test call. M186-01 owner-gated. No source/test edits or tests run. Next Unit 187.
 

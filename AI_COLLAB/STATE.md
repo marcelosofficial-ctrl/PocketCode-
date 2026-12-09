@@ -1,6 +1,6 @@
 # STATE: PocketCode
 
-Updated: 2026-12-08 after Unit 186. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 187. Current facts; see INDEX.md for sources/history.
 
 ## Current gates (Units 133–186)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
@@ -51,15 +51,15 @@ Updated: 2026-12-08 after Unit 186. Current facts; see INDEX.md for sources/hist
 ## 2026-12-04 Issue #1 owner decision preparation
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
-## 2026-12-08 G2 current status
-- Units 134–185 refreshed exact-head helper/checker coverage. M135–M185 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+## 2026-12-09 G2 current status
+- Units 134–187 refreshed exact-head helper/checker coverage. M135–M187 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## Units 174–185 — checker, dispatch and projection audits
-- U174 sample-handoff indirect mutations; U175 dispatch truthy-nonboolean gates; U176–178 browser persistence (cookies, CacheStorage/OPFS, window.name); U179 advance_fence identity/atomicity; U180 History API session-state; U181 signal-field tests; U182 exit-provenance text; U183 duration policy; U184 notes truncation; U185 publication destination/timestamp guards. M174-01..M185-01 remain owner-gated; no G2 edits or runs.
+## Units 174–187 — checker and public-helper audits
+- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. M174–M187 remain owner-gated; no G2 edits or runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -69,10 +69,10 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
 
-## Units 181–186 — exact-head G2 helper audits
-- U181–182: signal and exit-provenance guard tests missing; M181–182 owner-gated.
-- U183–184: duration infinity and notes omission visibility remain unresolved; M183–184 owner-gated.
-- U185: publication destination/time guard matrix missing; M185 owner-gated.
-- U186: coordinator live-observation lease guard lacks direct malformed fence/time, missing-attempt, pre-dispatch and no-mutation coverage; program-failure observation route has no direct test call. M186-01 owner-gated.
-- Audits: CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md; CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md; CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md; CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md; CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md; CHATGPT_G2_COORDINATOR_LIVE_OBSERVATION_LEASE_GUARD_AUDIT_20261208.md.
-- No G2 source/test edits or runs. Implementation unauthorized. Next U187.
+## Units 181–187 — exact-head G2 helper audits
+- U181–182: projection signal/provenance guard test gaps; M181–182 owner-gated.
+- U183–184: duration infinity and notes truncation policy; M183–184 owner-gated.
+- U185: publication destination/time guard matrix; M185 owner-gated.
+- U186: coordinator observation-lease malformed-input/no-mutation gaps; M186 owner-gated.
+- U187: mark_terminal() accepted-state and rejected-state atomicity coverage; M187 owner-gated.
+- Audits are indexed in INDEX.md. No G2 source/test edits or runs. Implementation unauthorized. Next U188.
