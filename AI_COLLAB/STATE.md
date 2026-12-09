@@ -84,4 +84,4 @@ Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md. Pin
 
 ## Unit 198 — completed audit
 
-Audit: CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Regexes do not track API aliases through assignment, destructuring or binding (fetch, sendBeacon, clipboard read, document.write). Current preview has none. M198-01 proposes owner-gated fixtures. No G2 edits/runs. Next U199.
+Audit: CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. API aliases via assignment, destructuring or binding evade invocation patterns; preview has none. M198-01 is owner-gated; no edits/runs. Next U199.
