@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-08 after Unit 181. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-08 after Unit 183. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–181)
+## Current gates (Units 133–183)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–181 source-pinned helper/checker audits; M135–M181 remain design proposals only. Latest U181 covers execution-projection signal-number validation tests; U179 covers EventJournal.advance_fence identity validation and rejection atomicity. Implementation unauthorized; tests NOT RUN. Report flags, non-finite durations, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–183 source-pinned helper/checker audits; M135–M183 remain owner-gated proposals. U183 refined the report duration finite-domain question: positive infinity currently renders as inf s, while NaN/negative infinity render unknown. Implementation unauthorized; tests NOT RUN. Report flags, duration policy, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -52,14 +52,14 @@ Updated: 2026-12-08 after Unit 181. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–182 refreshed exact-head helper/checker coverage. M135–M180 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–183 refreshed exact-head helper/checker coverage. M135–M183 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## Units 174–181 — checker, dispatch and projection audits
-- U174 sample-handoff indirect mutations; U175 dispatch truthy-nonboolean gates; U176–178 browser persistence (cookies, CacheStorage/OPFS, window.name); U179 advance_fence identity/atomicity; U180 History API session-state; U181 signal-field tests. M174-01..M182-01 remain owner-gated; no G2 edits or runs.
+## Units 174–183 — checker, dispatch and projection audits
+- U174 sample-handoff indirect mutations; U175 dispatch truthy-nonboolean gates; U176–178 browser persistence (cookies, CacheStorage/OPFS, window.name); U179 advance_fence identity/atomicity; U180 History API session-state; U181 signal-field tests; U182 exit-provenance text; U183 report-duration finite-value policy. M174-01..M183-01 remain owner-gated; no G2 edits or runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -74,6 +74,6 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - signal_terminated validates a positive non-bool integer signal number and requires exit_code=None. Existing tests cover valid signal 9 but not malformed signal values or explicit exit-code exclusion. M181-01 proposes narrow regressions. No source/test edits or tests run. G2 remains unauthorized. Next U182.
 
 
-## Unit 182 — execution-projection exit provenance text guards
-- Pins: execution_projection.py f32237c8c5ee5d62b0416b3dd867515ce567c21b; test_execution_projection.py cbd756cce1bc42a6aab0d5c48d8fac6f56cce7c1.
-- project_verdict() rejects blank/non-string exit-observation producer or kind with INCOMPLETE / exit_provenance_fields_invalid; tests do not directly exercise malformed values. M182-01 proposes a bounded malformed-value matrix and semantic controls. No source/test edits or runs; G2 remains unauthorized. Next U183.
+## Unit 183 — report duration finite-value policy
+- Pins: report_contract.py a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205; test_report_contract.py 94769a987c4981e20f423b400e01b3eeae8dde78; proposed execution contract 128a00a9b2a335514814cab76fb5781fe8f9f858.
+- duration_seconds currently excludes bool, negatives and NaN, but accepts positive infinity and renders inf s. Existing tests only cover missing duration. M183-01 asks for owner decision on finite numeric domain and invalid-value handling. No source/test edits or runs; G2 unauthorized. Next U184.

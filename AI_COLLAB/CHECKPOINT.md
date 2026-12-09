@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 182.
+Updated: 2026-12-08 after Unit 183.
 Verified HEAD: 6d3b0b7066924fa33a09733153f93d66dced204d
 
 ## Resume point
 
-Units 90–182 are DONE. Next: Unit 183, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 181 review.
+Units 90–183 are DONE. Next: Unit 184, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 182 review.
 
 ## Unit 169 — completed audit
 
@@ -160,10 +160,10 @@ Exact pins: `scripts/execution_projection.py` `f32237c8c5ee5d62b0416b3dd867515ce
 Finding: `signal_terminated` accepts only a positive non-boolean integer signal number and requires `exit_code=None`; invalid fields return INCOMPLETE. Tests cover valid signal 9 but omit malformed signal values and explicit exit-code rejection. M181-01 proposes those narrow regressions. No source/test edits or tests run; G2 remains unauthorized. Next U182.
 
 
-## Unit 182 — execution-projection exit provenance text guards
+## Unit 183 — report duration finite-value policy
 
-Audit: CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md.
+Audit: CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md.
 
-Pins: execution_projection.py f32237c8c5ee5d62b0416b3dd867515ce567c21b; test_execution_projection.py cbd756cce1bc42a6aab0d5c48d8fac6f56cce7c1.
+Pins: report_contract.py a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205; test_report_contract.py 94769a987c4981e20f423b400e01b3eeae8dde78; proposed execution contract 128a00a9b2a335514814cab76fb5781fe8f9f858.
 
-Finding: project_verdict() rejects malformed/blank ExitObservation.producer or .kind with INCOMPLETE / exit_provenance_fields_invalid. Tests cover well-formed unauthorized producer and semantic branches but omit malformed text values. M182-01 proposes focused malformed-value tests with semantic controls. No source/test edits or tests run; G2 remains unauthorized. Next U183.
+Finding: duration_seconds excludes bool/negative/NaN but accepts positive infinity, rendering inf s. Existing tests only cover missing duration. M183-01 records the finite-domain and invalid-value disposition as an owner decision; no tests/source edits or runs. G2 remains unauthorized. Next U184.
