@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 191. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 192. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–191)
+## Current gates (Units 133–192)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–191 helper/checker audits; M135–M191 owner-gated. U183–187 cover report/coordinator/outbox; U188–190 cover navigation/forms; U191 covers external-resource loading. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–192 helper/checker audits; M135–M192 owner-gated. U183–187 cover report/coordinator/outbox; U188–190 cover navigation/forms; U191 covers external-resource loading; U192 reconciles the U143 report_fields wrapper-test gap. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -58,8 +58,8 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## Units 174–191 — checker and public-helper audits
-- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188–191: script/form/declarative navigation and additional external-resource loading are omitted from the mobile-preview checker. M174–M191 remain owner-gated; no G2 edits or runs.
+## Units 174–192 — checker and public-helper audits
+- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188–191: script/form/declarative navigation and external-resource loading gaps in mobile-preview checker. U192: report_fields wrapper-test reconciliation. M174–M192 remain owner-gated; no G2 edits or runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -70,4 +70,8 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 
 
 ## Unit 191 — external-resource loading
-- Audit: CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md. Exact checker/test/preview/SECURITY pins recorded. Checker covers external scripts and link/img/iframe only; current preview has no additional media/embedded/SVG/CSS resource loading. M191-01 owner-gated; no edits/runs. Next U192.
+- Audit: CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md. Exact checker/test/preview/SECURITY pins recorded. Checker covers external scripts and link/img/iframe only; current preview has no additional media/embedded/SVG/CSS resource loading. M191-01 owner-gated; no edits/runs.
+
+
+## Unit 192 — report_fields wrapper test reconciliation
+- Audit: CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md. The dedicated test_report_fields.py module existed before U143 and already covered direct calls, one-key shape, source exclusion, report propagation and changed-source behavior. Remaining narrow assertions: exact digest equality to build_request_manifest and ManifestRejected propagation. No edits/runs. Next U193.

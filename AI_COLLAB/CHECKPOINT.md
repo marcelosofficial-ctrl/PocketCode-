@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-09 after Unit 191.
-Verified Unit 191 review HEAD: eab8fa5f7ffd86d5e0b9c03ea932924a394c73ee
+Updated: 2026-12-09 after Unit 192.
+Verified Unit 192 review HEAD: ff465fd0d695fe7799c1a102133a334e429a721e
 
 ## Resume point
 
-Units 90–191 are DONE. Next: Unit 192, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 191 review.
+Units 90–192 are DONE. Next: Unit 193, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 192 review.
 
 ## Unit 169 — completed audit
 
@@ -146,3 +146,10 @@ Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2
 Audit: CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md
 
 Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Current checker guards external scripts and link/img/iframe; no general media/embedded/SVG/CSS resource guard. Current preview contains none of the candidate resource syntax. M191-01 proposes bounded resource mutation tests; owner-gated. No source/test edits or runs. G2 implementation unauthorized. Next U192.
+
+
+## Unit 192 — completed reconciliation
+
+Audit: CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md
+
+Current pins: request_manifest.py 134546e1927d8e3c356f29ccc7351f81a9872cc4; test_request_manifest.py e58becceed4445ae8ab973346a58f4829f7e8daa; test_report_fields.py 645ccc22d9f399bdba776dcbae68bc3079ddb8b7. Existing direct wrapper tests predate U143 and cover result key shape, source exclusion, report propagation and changed-source behavior. Remaining test opportunities: exact digest equivalence and ManifestRejected propagation. No source/test edits or runs. Next U193.

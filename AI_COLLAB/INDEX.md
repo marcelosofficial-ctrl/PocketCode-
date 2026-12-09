@@ -121,7 +121,7 @@ CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md —
 CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md — Unit 183: duration_seconds accepts positive infinity while NaN/negative infinity fall back to unknown; M183-01 records the unresolved finite-domain/invalid-value owner decision. No edits/runs.
 
 
-CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md — Unit 184: notes after 20 are silently omitted; M184-01 proposes disclosure and boundary tests, owner-gated; no edits/runs.
+CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md — Unit 184: notes after 20 silently omitted; M184-01 proposes disclosure/boundary tests; owner-gated.
 
 
 CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md — Unit 185: publish_report() destination and observed_at_ms guard coverage gaps; M185-01 proposes malformed destination, negative/noninteger time and zero-boundary tests, owner-gated; no edits/runs.
@@ -140,4 +140,4 @@ CHATGPT_G2_MOBILE_PREVIEW_DECLARATIVE_NAVIGATION_MARKUP_AUDIT_20261209.md — Un
 
 CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md — Unit 191: external media/embedded/SVG/CSS resource-loading gaps in the mobile preview checker; M191-01 owner-gated, no edits/runs.
 
-CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md — Unit 192: corrects U143's missed sibling test module; direct wrapper tests predated U143. M143-01 narrowed to exact digest equivalence and ManifestRejected propagation; no edits/runs.
+CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md — Unit 192: U143 missed pre-existing sibling wrapper tests; M143-01 narrowed to digest equivalence and ManifestRejected propagation.
