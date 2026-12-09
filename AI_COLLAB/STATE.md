@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 188. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 189. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–188)
+## Current gates (Units 133–189)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–188 source-pinned helper/checker audits; M135–M188 remain owner-gated proposals. U183–185 cover report/publication guards; U186 coordinator observation leases; U187 outbox terminal transitions; U188 mobile-preview navigation egress. No G2 edits or runs; implementation unauthorized; tests NOT RUN. Report flags, duration policy, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–189 source-pinned helper/checker audits; M135–M189 remain owner-gated proposals. U183–185 cover report/publication guards; U186 coordinator observation leases; U187 outbox terminal transitions; U188 mobile-preview script navigation; U189 form-submission egress. No G2 edits or runs; implementation unauthorized; tests NOT RUN. Report flags, duration policy, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -52,14 +52,14 @@ Updated: 2026-12-09 after Unit 188. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-09 G2 current status
-- Units 134–188 refreshed exact-head helper/checker coverage. M135–M188 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–189 refreshed exact-head helper/checker coverage. M135–M189 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
 ## Units 174–188 — checker and public-helper audits
-- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188: navigation-egress APIs omitted from the mobile preview checker. M174–M188 remain owner-gated; no G2 edits or runs.
+- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188: script navigation; U189: form-submission egress APIs omitted from the mobile preview checker. M174–M189 remain owner-gated; no G2 edits or runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -71,3 +71,7 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 
 ## Unit 188 — exact-head mobile-preview navigation-egress audit
 - Checker/test/HTML/SECURITY pins and M188-01 mutation-test proposal are recorded in the Unit 188 audit and INDEX. Current HTML contains no popup/location navigation use; checker lacks these script-navigation guards. No edits/runs; G2 implementation unauthorized. Next U189.
+
+
+## Unit 189 — exact-head mobile-preview form-submission egress audit
+- Audit: CHATGPT_G2_MOBILE_PREVIEW_FORM_SUBMISSION_EGRESS_GUARD_AUDIT_20261209.md. Exact checker/test/HTML pins recorded. No form/action/formaction or script-created form submission guard exists; current HTML and focused tests contain no such construct/case. M189-01 proposes bounded mutation regressions. No G2 edits or runs; implementation unauthorized. Next U190.
