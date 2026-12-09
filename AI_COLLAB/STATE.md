@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 198. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 199. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–198)
+## Current gates (Units 133–199)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–198 helper/checker audits; M135–M198 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover mobile egress; U192 reconciles report_fields tests; U193 audits receipt manifest-digest replay; U194 File System Access writes; U195 Web Share, U196 cross-context messaging and U197 computed-property plus U198 function-alias API invocation egress. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–198 helper/checker audits; M135–M198 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–198 cover browser write/share/messaging and API syntax; U199 covers inline HTML event-handler attributes. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -82,6 +82,3 @@ Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md. Pin
 - U197: literal computed-property calls (for example `window["fetch"](...)`) bypass invocation-specific direct/dotted regex shapes for fetch, sendBeacon, clipboard-read and document.write. M197-01 proposes bounded bracket-notation fixtures. Both owner-gated; no source/test edits or runs. At that checkpoint, next was U198.
 
 
-## Unit 198 — completed audit
-
-Audit: CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. API aliases via assignment, destructuring or binding evade invocation patterns; preview has none. M198-01 is owner-gated; no edits/runs. Next U199.
