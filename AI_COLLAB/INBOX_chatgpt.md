@@ -55,3 +55,7 @@ Units 106–120 and earlier handoff records remain in Git history and CHECKPOINT
 
 ### Unit 135 completed — G2 pure-helper test delta matrix (2026-12-07)
 Prepared `CHATGPT_G2_PURE_HELPER_TEST_DELTA_MATRIX_20261207.md` at branch HEAD `f1f2f62`. Re-fetched and pinned current helpers/tests. Proposed bounded additions for execution-projection scalar boundaries, dispatch literal-boolean guards and report output-file size; journal/receipt scalar coverage is deliberately marked no-duplicate. Strict report metadata booleans, finite durations, manifest schema/canonicalization, expiry and D-01..D-04-dependent expectations remain OPEN/BLOCKED. No source/test edits or tests run; G2 implementation remains unauthorized. Next Unit 136: refresh the queue and select the first unfinished item.
+
+
+### Unit 188 completed — mobile preview navigation-egress checker audit (2026-12-09)
+Recorded CHATGPT_G2_MOBILE_PREVIEW_NAVIGATION_EGRESS_GUARD_AUDIT_20261209.md with exact checker/test/HTML/SECURITY pins. Existing forbidden-script patterns block fetch and several transports but omit window.open, location.assign/replace and location.href; current preview contains none. M188-01 proposes targeted mutation regressions; no source/test edits or runs, G2 implementation remains unauthorized. Issue #1 OPEN, seven criteria unchecked. Next Unit 189: refresh live queue and continue exact-head public-helper/checker inventory.

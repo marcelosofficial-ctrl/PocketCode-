@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-09 after Unit 187.
-Verified HEAD: 3566b350e8c56cb7e47fa4a6410a972d88bfd4cc
+Updated: 2026-12-09 after Unit 188.
+Verified source HEAD: 15dd5b9d3e0ad5da451549d64972e0394bb1daed
 
 ## Resume point
 
-Units 90–187 are DONE. Next: Unit 188, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 182 review.
+Units 90–188 are DONE. Next: Unit 189, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 188 review.
 
 ## Unit 169 — completed audit
 
@@ -107,48 +107,9 @@ The owner approved bounded source/test changes for the dependency-free static ph
 
 Source-only/static checks do not prove browser, accessibility, runtime, security, adapter, provider, device or production behavior. Model producer/auth inputs are caller-supplied, stores are in-memory, and frozen dataclasses are not durable/security boundaries. Historical Actions results apply only to their exact pinned SHAs, not later commits. Keep VERIFIED, INFERRED, UNKNOWN, BLOCKED and NOT RUN claims distinct.
 
-## Unit 176 — mobile preview cookie-persistence guard
+## Units 176–180 — mobile-preview checker persistence audits
 
-Audit: `CHATGPT_G2_MOBILE_PREVIEW_COOKIE_PERSISTENCE_GUARD_AUDIT_20261208.md`.
-
-Exact pins: `check_mobile_prototype.py` c001976cca4e243d762e4fc3274d3f0cc6556890; `test_check_mobile_prototype.py` 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; `index.html` ea4715d92c53825e835a54dda21828206e8f2946.
-
-Finding: FORBIDDEN_SCRIPT and the persistence test cover local/session storage and IndexedDB but omit direct `document.cookie` writes and `cookieStore.set()`. Current HTML has no cookie API references; this is a static-checker regression gap, not active storage behavior. M176-01 proposes two mutation tests and guard coverage. No source/test/HTML edits; checker, tests, CI, browser and device NOT RUN; G2 implementation remains unauthorized.
-
-## Unit 177 — CacheStorage and OPFS persistence guard
-
-Audit: `CHATGPT_G2_MOBILE_PREVIEW_CACHE_OPFS_PERSISTENCE_GUARD_AUDIT_20261208.md`.
-
-Pins: `check_mobile_prototype.py` c001976cca4e243d762e4fc3274d3f0cc6556890; `test_check_mobile_prototype.py` 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview `index.html` ea4715d92c53825e835a54dda21828206e8f2946.
-
-Finding: persistence patterns omit CacheStorage calls such as `caches.open()` and OPFS access through `navigator.storage.getDirectory()`; focused persistence regression only injects localStorage. Current HTML has no such references. M177-01 proposes targeted mutation regressions. No source/test/HTML edits or checker/test/CI/browser/device runs; G2 implementation remains unauthorized.
-
-
-## Unit 178 — mobile preview window.name persistence guard
-
-Audit: `CHATGPT_G2_MOBILE_PREVIEW_WINDOW_NAME_PERSISTENCE_GUARD_AUDIT_20261208.md`.
-
-Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946.
-
-Finding: the inline-script persistence guard and focused mutation test omit `window.name`. Current HTML has no such reference, but same-origin reload can retain this browsing-context string, so a future write could violate the page-session-only disclosure. M178-01 proposes a direct-write mutation regression. No source/test/HTML edits or checker/test/CI/browser/device runs; G2 remains unauthorized.
-
-
-## Unit 179 — EventJournal.advance_fence identity and rejection atomicity
-
-Audit: `CHATGPT_G2_EVENT_JOURNAL_ADVANCE_FENCE_IDENTITY_AUDIT_20261208.md`.
-
-Pins: `event_journal.py` e64d18be2821a595fa417c1d61a15e6d7674cb8b; `test_event_journal.py` d30d95e2b9ea0e994f286903777f9bde17d07300.
-
-Finding: `advance_fence` validates nonblank string effect/attempt IDs and positive non-boolean integer fences before lookup/update. Tests cover repeated/zero/bool/string fence rejection but not invalid identities or post-rejection fence preservation. M179-01 proposes focused regression cases. No source/test edits or tests run; G2 remains unauthorized.
-
-
-## Unit 180 — mobile preview History API session-state persistence guard
-
-Audit: `CHATGPT_G2_MOBILE_PREVIEW_HISTORY_STATE_PERSISTENCE_GUARD_AUDIT_20261208.md`.
-
-Exact pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`; preview `ea4715d92c53825e835a54dda21828206e8f2946`.
-
-Finding: the checker and focused persistence fixture omit `history.pushState` and `history.replaceState`; the current preview HTML contains neither call. Session-history state can retain draft/inventory values in the browsing context. M180-01 proposes two narrow inline-script mutation cases. No source/test/HTML edits, checker/test/CI/browser/device runs or external actions. G2 implementation remains unauthorized. Next U181.
+Five exact-head audits covered cookie writes, CacheStorage/OPFS, window.name, History API state and EventJournal fence identity. Each found a checker/test coverage gap or missing identity atomicity regression; current preview HTML had no matching persistence APIs. Proposals remain owner-gated; no source/test/HTML edits or checker/test/CI/browser/device runs. See individual CHATGPT_G2 audit files and INDEX.
 
 
 ## Units 181–187 — exact-head G2 helper audits
@@ -161,3 +122,8 @@ Finding: the checker and focused persistence fixture omit `history.pushState` an
 - Audits: CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md; CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md; CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md; CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md; CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md; CHATGPT_G2_COORDINATOR_LIVE_OBSERVATION_LEASE_GUARD_AUDIT_20261208.md; CHATGPT_G2_FAKE_OUTBOX_MARK_TERMINAL_TRANSITION_COVERAGE_AUDIT_20261209.md.
 
 No G2 source/test edits or runs. G2 implementation remains unauthorized. Next U188.
+
+
+## Unit 188 — mobile preview navigation-egress checker coverage
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_NAVIGATION_EGRESS_GUARD_AUDIT_20261209.md. Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY.md e4009c48bd474b1106e253ea25f1f2fb769f3d7a. The checker blocks fetch and several transports but not window.open, location.assign/replace or location.href navigation. Current HTML has no such use. M188-01 proposes bounded mutation tests; owner-gated. No edits/runs. Next U189.

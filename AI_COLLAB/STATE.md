@@ -1,8 +1,8 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 187. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 188. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–186)
+## Current gates (Units 133–188)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
 - G2: Units 134–186 source-pinned helper/checker audits; M135–M186 remain owner-gated proposals. U183–185 cover duration, notes and publication; U186 covers the coordinator's shared live-observation lease guard and missing direct malformed-input/no-mutation tests. Implementation unauthorized; tests NOT RUN. Report flags, duration policy, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
@@ -52,14 +52,14 @@ Updated: 2026-12-09 after Unit 187. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-09 G2 current status
-- Units 134–187 refreshed exact-head helper/checker coverage. M135–M187 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–188 refreshed exact-head helper/checker coverage. M135–M188 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## Units 174–187 — checker and public-helper audits
-- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. M174–M187 remain owner-gated; no G2 edits or runs.
+## Units 174–188 — checker and public-helper audits
+- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188: navigation-egress APIs omitted from the mobile preview checker. M174–M188 remain owner-gated; no G2 edits or runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -69,10 +69,5 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
 
-## Units 181–187 — exact-head G2 helper audits
-- U181–182: projection signal/provenance guard test gaps; M181–182 owner-gated.
-- U183–184: duration infinity and notes truncation policy; M183–184 owner-gated.
-- U185: publication destination/time guard matrix; M185 owner-gated.
-- U186: coordinator observation-lease malformed-input/no-mutation gaps; M186 owner-gated.
-- U187: mark_terminal() accepted-state and rejected-state atomicity coverage; M187 owner-gated.
-- Audits are indexed in INDEX.md. No G2 source/test edits or runs. Implementation unauthorized. Next U188.
+## Unit 188 — exact-head mobile-preview navigation-egress audit
+- Checker/test/HTML/SECURITY pins and M188-01 mutation-test proposal are recorded in the Unit 188 audit and INDEX. Current HTML contains no popup/location navigation use; checker lacks these script-navigation guards. No edits/runs; G2 implementation unauthorized. Next U189.
