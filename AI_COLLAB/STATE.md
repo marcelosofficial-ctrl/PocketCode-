@@ -4,7 +4,7 @@ Updated: 2026-12-09 after Unit 193. Current facts; see INDEX.md for sources/hist
 
 ## Current gates (Units 133–193)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–192 helper/checker audits; M135–M192 owner-gated. U183–187 cover report/coordinator/outbox; U188–190 cover navigation/forms; U191 covers external-resource loading; U192 reconciles the U143 report_fields wrapper-test gap; U193 audits receipt manifest-digest validation and same-revision replay binding. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–193 helper/checker audits; M135–M193 owner-gated. U183–187 cover report/coordinator/outbox; U188–190 cover navigation/forms; U191 covers external-resource loading; U192 reconciles the U143 report_fields wrapper-test gap; U193 audits receipt manifest-digest validation and same-revision replay binding. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -52,7 +52,7 @@ Updated: 2026-12-09 after Unit 193. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-09 G2 current status
-- Units 134–193 refreshed exact-head helper/checker coverage. M135–M191 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–193 refreshed exact-head helper/checker coverage. M135–M193 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.

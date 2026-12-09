@@ -7,7 +7,7 @@ Verified Unit 193 audit HEAD: 6c344778da05123f1e0a11f0c89cbd044c6fa783
 
 ## Resume point
 
-Units 90–193 are DONE. Next: Unit 194, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 192 review.
+Units 90–193 are DONE. Next: Unit 194, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 193 review.
 
 ## Units 169–175 — completed focused audits
 
