@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 193. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 194. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–193)
+## Current gates (Units 133–194)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–193 helper/checker audits; M135–M193 owner-gated. U183–187 cover report/coordinator/outbox; U188–190 cover navigation/forms; U191 covers external-resource loading; U192 reconciles the U143 report_fields wrapper-test gap; U193 audits receipt manifest-digest validation and same-revision replay binding. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–194 helper/checker audits; M135–M194 owner-gated. U183–187 cover report/coordinator/outbox; U188–190 cover navigation/forms; U191 covers external-resource loading; U192 reconciles the U143 report_fields wrapper-test gap; U193 audits receipt manifest-digest validation and same-revision replay binding; U194 audits File System Access write API checker coverage. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -33,7 +33,7 @@ Updated: 2026-12-09 after Unit 193. Current facts; see INDEX.md for sources/hist
 ### 2026-12-07 WP-05/WP-06 audits
 - U126/U127: journal, receipt, artifact and release models are sequential/in-memory only; trusted tenant/auth, durable history/read-back, HTTP/stream controls and client receipt remain unproven. D-03/D-04/D-07/D-08/D-INT-05 OPEN; RH/AR suites NOT RUN.
 - WP-09 Units 130–132: static preview only; no runner/worker/API/persistence implementation. Unit 131 separates parent↔supervisor and supervisor↔worker channels; default Worker messages are untrusted. Unit 132 confirms submitted code/data remain untrusted, unrestricted arbitrary-code execution is an MVP non-goal, and the first executable profile remains owner-open (fixed task recommended for proof only). Port reachability, capability graph, state/sequence, crash/queue races and termination remain unproven. Pyodide 314.0.5/314.0.7 are separate version evidence; stock Pyodide is not a hostile-code sandbox. BLOCKED / NOT IMPLEMENTED / NOT RUN.
-- WP-08 Unit 129: resource-limit taxonomy, kill-domain/host log containment, async teardown, provider-generation inventory and orphan-recovery test design reconciled in CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md. RES-01..10/TDN-01..08 are design labels only; no host/provider observations or tests. PC-EXT-02/04/08/09 BLOCKED; $0/owner gate unchanged.
+- WP-08 Unit 129: WP-08 resource-limit, teardown and orphan-recovery design audit only. RES/TDN labels are not host evidence; PC-EXT-02/04/08/09 remain BLOCKED; $0/owner gate unchanged.
 - Audits: CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md; CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md. No tests, CI, storage, provider, host, workload or device actions were performed.
 - Grant model (VERIFIED in source at 45cb200, regression tests corrected at ed4d821): identical progress is a semantic no-op; changed progress advances aggregate and appends matching versioned event/outbox records at one in-memory commit point; consumer recomputes canonical event digest and validates source/event identity/version before accepting. Tests cover valid-digest identity collisions and malformed envelope rejection; CI status for these later changes must be pinned to exact SHA. Model is not durable/atomic across processes; producer authentication, relay leases/fences, stale acknowledgements and consumer inbox/restore remain adapter obligations.
 - Journal/receipt model: conflicts retain attempted producer issuer/subject/key ID, effect/attempt/fence and timestamps. EventJournal emits immutable effect/attempt-scoped JournalReceiptSnapshot containing journal-global observation/accepted-event high-waters and matching conflict sequence references. Receipt creation derives from journal snapshot, checks identity and binds derived values into fingerprint. A private module-global sentinel is not authenticity boundary; frozen dataclasses only emulate immutability. Live-journal receipt API closes detached stale-snapshot input path; single-owner synchronous append/fence/snapshot ordering is covered by deterministic tests. Host-thread adapters must provide their own lock outside this model. In-memory model only.
@@ -52,14 +52,14 @@ Updated: 2026-12-09 after Unit 193. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-09 G2 current status
-- Units 134–193 refreshed exact-head helper/checker coverage. M135–M193 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–193 refreshed exact-head helper/checker coverage. M135–M194 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
 ## Units 174–193 — checker and public-helper audits
-- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188–191: script/form/declarative navigation and external-resource loading gaps in mobile-preview checker. U192: report_fields wrapper-test reconciliation. U193: optional receipt manifest-digest validation and revision-key replay binding. M174–M193 remain owner-gated; no G2 edits or runs.
+- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188–191: script/form/declarative navigation and external-resource loading gaps in mobile-preview checker. U192: report_fields wrapper-test reconciliation. U193: optional receipt manifest-digest validation and revision-key replay binding. M174–M194 remain owner-gated; no G2 edits or runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -69,6 +69,9 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
 
+## Unit 194 — browser File System Access write guard
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_FILE_WRITE_API_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. Checker blocks `download=` markup but does not name showSaveFilePicker/showDirectoryPicker/createWritable/createSyncAccessHandle; current preview uses none. M194-01 proposes bounded inline-script write-path mutation fixtures, owner-gated. No edits/runs. Next U195.
 ## Unit 193 — receipt manifest-digest binding and replay
 
-Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md. Pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_request_manifest_receipt.py e89733c21c4ed0214d26b3b7e25c2b31e50a71b7; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. Optional digest is strict lowercase SHA-256 and contributes to receipt fingerprint. Existing specialized tests cover omission, valid binding, changed source and one malformed string; 66 broader receipt tests do not reference the field. M193-01 proposes malformed-shape/no-mutation cases; M193-02 same-revision exact replay and changed-digest conflict. No edits/runs. Next U194.
+Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md. Pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_request_manifest_receipt.py e89733c21c4ed0214d26b3b7e25c2b31e50a71b7; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. Optional digest is strict lowercase SHA-256 and contributes to receipt fingerprint. Existing specialized tests cover omission, valid binding, changed source and one malformed string; 66 broader receipt tests do not reference the field. M193-01 proposes malformed-shape/no-mutation cases; M193-02 same-revision exact replay and changed-digest conflict. No edits/runs. Next U195.
