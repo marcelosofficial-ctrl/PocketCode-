@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-09 after Unit 188.
-Verified source HEAD: 15dd5b9d3e0ad5da451549d64972e0394bb1daed
+Updated: 2026-12-09 after Unit 190.
+Verified Unit 190 review HEAD: 46e3c08fb98569f79a72fba90ffd830d7e224a54
 
 ## Resume point
 
-Units 90–188 are DONE. Next: Unit 189, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 188 review.
+Units 90–190 are DONE. Next: Unit 191, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 190 review.
 
 ## Unit 169 — completed audit
 
@@ -132,3 +132,10 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_NAVIGATION_EGRESS_GUARD_AUDIT_20261209.md. Exac
 ## Unit 189 — mobile preview form-submission egress checker coverage
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_FORM_SUBMISSION_EGRESS_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. Checker lacks guards for form/action/formaction markup and script-created form submission. Current HTML contains none; focused suite has no form mutation case. M189-01 proposes bounded regressions; owner-gated. No G2 edits/runs. Next U190.
+
+
+## Unit 190 — completed audit
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_DECLARATIVE_NAVIGATION_MARKUP_AUDIT_20261209.md
+
+Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. The external-asset matcher excludes anchors; no meta-refresh or base-href guard exists. Current HTML contains none; 252 focused tests have no relevant regression fixture. M190-01 proposes owner-gated tests for refresh/anchor/base navigation scope. No source/test edits or runs. G2 implementation unauthorized. Next U191.
