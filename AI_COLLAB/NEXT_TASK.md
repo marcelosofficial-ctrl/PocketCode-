@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-08 after Unit 184. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-08 after Unit 185. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–184 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–184 refreshed the exact-head G2 helper/checker inventory. U135–143 established the test-delta matrix and scalar/helper gaps; U144–152 audited sequence, journal, coordinator, receipt, dispatch and outbox guards; U153–155 identified malformed projection/rebuild gaps; U156–173 covered snapshot identity, publication keys, replay, public views, validation and lease/digest/identity guards. U174 found indirect sample-handoff mutation forms; U175 found missing truthy-nonboolean dispatch-gate tests; U176–178 found checker gaps for cookies, CacheStorage/OPFS and same-context `window.name` persistence; U179 audited EventJournal.advance_fence identity validation and rejection atomicity; U180 found that the mobile-preview checker/test omit History API session-state writes (`pushState`/`replaceState`) although current HTML has no such calls; U181 audited `project_verdict()` signal-termination field validation and found missing malformed-`signal_number` regressions despite a positive-integer/non-bool source guard. M135–M184 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 185: continue exact-head public-helper inventory without duplication.
+Units 90–185 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–185 refreshed the exact-head G2 inventory: helper/scalar gaps, projection shapes, journal/receipt/outbox guards, public snapshots, dispatch/checker boundaries, browser persistence and report/publication formatting. M135–M185 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 186: continue exact-head public-helper inventory without duplication.
 
 ## Unit 174 — sample handoff checker
 
@@ -93,3 +93,8 @@ Audit: CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md. Pins: r
 ## Unit 184 — report notes truncation visibility
 
 Audit: CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md. Pins: report_contract.py a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205; test_report_contract.py 94769a987c4981e20f423b400e01b3eeae8dde78; proposed execution contract 128a00a9b2a335514814cab76fb5781fe8f9f858. Formatter renders notes[:20] at 500 chars each but silently omits later notes; truncation summary has no notes field and focused tests omit notes. M184-01 proposes explicit omission disclosure and 20/21 boundary tests, owner-gated. No edits/runs. Next U185.
+
+
+## Unit 185 — publication destination and timestamp guards
+
+Audit: CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md. Pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. publish_report() requires nonblank string destination and nonnegative non-bool integer observation time. Tests cover success=1 and boolean time, but omit malformed destinations, negative/noninteger times and zero. M185-01 proposes focused guard/no-mutation tests; owner-gated. No edits/runs. Next U186.

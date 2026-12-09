@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 184.
+Updated: 2026-12-08 after Unit 185.
 Verified HEAD: 6d3b0b7066924fa33a09733153f93d66dced204d
 
 ## Resume point
 
-Units 90–184 are DONE. Next: Unit 185, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 182 review.
+Units 90–185 are DONE. Next: Unit 186, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 182 review.
 
 ## Unit 169 — completed audit
 
@@ -151,13 +151,14 @@ Exact pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df4
 Finding: the checker and focused persistence fixture omit `history.pushState` and `history.replaceState`; the current preview HTML contains neither call. Session-history state can retain draft/inventory values in the browsing context. M180-01 proposes two narrow inline-script mutation cases. No source/test/HTML edits, checker/test/CI/browser/device runs or external actions. G2 implementation remains unauthorized. Next U181.
 
 
-## Units 181–184 — exact-head G2 helper audits
+## Units 181–185 — exact-head G2 helper audits
 
 - U181 signal termination: positive non-bool signal number and `exit_code=None`; malformed signal/exit-code tests missing. M181-01 owner-gated.
 - U182 exit provenance: malformed producer/kind text guards lack direct tests; source returns INCOMPLETE / `exit_provenance_fields_invalid`. M182-01 owner-gated.
-- U183 report duration: positive infinity renders `inf s`, unlike NaN/negative infinity; finite-domain policy remains owner-open. M183-01 owner-gated.
-- U184 report notes: formatter renders at most 20 notes (500 chars each), silently omits later entries and has no notes truncation indicator or focused tests. M184-01 proposes explicit omission disclosure and 20/21 boundary tests, owner-gated.
+- U183 duration: positive infinity renders `inf s`; finite-domain policy remains owner-open. M183-01 owner-gated.
+- U184 notes: only first 20 render (500 chars each); later entries have no omission indicator or focused tests. M184-01 owner-gated.
+- U185 publication: `publish_report()` requires nonblank destination and nonnegative non-bool integer observation time. Tests omit malformed destination, negative/noninteger time and zero boundary. M185-01 owner-gated.
 
-Audits: `CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md`; `CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md`; `CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md`; `CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md`.
+Audits: `CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md`; `CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md`; `CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md`; `CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md`; `CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md`.
 
-No G2 source/test edits or runs. G2 implementation remains unauthorized. Next U185.
+No G2 source/test edits or runs. G2 implementation remains unauthorized. Next U186.

@@ -122,3 +122,6 @@ CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md — Unit 183: d
 
 
 CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md — Unit 184: report formatter silently omits notes after the first 20; no notes truncation indicator or focused test. M184-01 proposes explicit omission disclosure and boundary tests, owner-gated; no edits/runs.
+
+
+CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md — Unit 185: publish_report() destination and observed_at_ms guard coverage gaps; M185-01 proposes malformed destination, negative/noninteger time and zero-boundary tests, owner-gated; no edits/runs.

@@ -52,14 +52,14 @@ Updated: 2026-12-08 after Unit 183. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-08 G2 current status
-- Units 134–184 refreshed exact-head helper/checker coverage. M135–M184 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–185 refreshed exact-head helper/checker coverage. M135–M185 remain owner-gated proposals; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## Units 174–184 — checker, dispatch and projection audits
-- U174 sample-handoff indirect mutations; U175 dispatch truthy-nonboolean gates; U176–178 browser persistence (cookies, CacheStorage/OPFS, window.name); U179 advance_fence identity/atomicity; U180 History API session-state; U181 signal-field tests; U182 exit-provenance text; U183 report-duration finite-value policy; U184 report-notes truncation visibility. M174-01..M184-01 remain owner-gated; no G2 edits or runs.
+## Units 174–185 — checker, dispatch and projection audits
+- U174 sample-handoff indirect mutations; U175 dispatch truthy-nonboolean gates; U176–178 browser persistence (cookies, CacheStorage/OPFS, window.name); U179 advance_fence identity/atomicity; U180 History API session-state; U181 signal-field tests; U182 exit-provenance text; U183 duration policy; U184 notes truncation; U185 publication destination/timestamp guards. M174-01..M185-01 remain owner-gated; no G2 edits or runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -69,10 +69,11 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
 
-## Units 181–184 — exact-head G2 helper audits
+## Units 181–185 — exact-head G2 helper audits
 - U181 signal termination: malformed signal and non-None exit-code regression cases missing; M181-01 owner-gated.
 - U182 exit provenance: malformed producer/kind text guard lacks direct tests; fail-closed reason is `exit_provenance_fields_invalid`; M182-01 owner-gated.
-- U183 report duration: positive infinity renders `inf s`; finite-domain/invalid-value policy remains owner-open; M183-01 owner-gated.
-- U184 report notes: formatter renders only the first 20 notes (500 chars each), silently omits later entries, and has no notes truncation indicator or focused tests. M184-01 proposes explicit omission disclosure and 20/21 boundary coverage; owner-gated.
-- Audits: CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md; CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md; CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md; CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md.
-- No G2 source/test edits or runs. Implementation unauthorized. Next U185.
+- U183 duration: positive infinity renders `inf s`; finite-domain policy remains owner-open; M183-01 owner-gated.
+- U184 notes: only first 20 render (500 chars each), later notes silently omitted; M184-01 owner-gated.
+- U185 publication: `publish_report()` requires nonblank string destination and nonnegative non-bool integer observation time. Tests cover `success=1` and boolean time but omit malformed destination, negative/noninteger time and zero; M185-01 owner-gated.
+- Audits: CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md; CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md; CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md; CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md; CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md.
+- No G2 source/test edits or runs. Implementation unauthorized. Next U186.
