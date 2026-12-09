@@ -93,53 +93,12 @@ RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_2026
 
 Issue #1/T8 historical audits (26–71); D-INT owner-gated; T8 bytes NOT CAPTURED (S).
 
-Units 137–175: exact-head scalar, projection, journal, receipt, dispatch, outbox, publication, manifest, report and checker audits; M137–M175 owner-gated.
+Units 137–175: exact-head helper/model/checker audits; proposals owner-gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_COOKIE_PERSISTENCE_GUARD_AUDIT_20261208.md — Unit 176: cookie-write persistence gap in mobile preview static checker; M176-01 owner-gated, no edits/runs.
+Units 176–191: mobile-preview persistence, navigation, form and external-resource checker gaps; individual audits retained in this directory, proposals owner-gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_CACHE_OPFS_PERSISTENCE_GUARD_AUDIT_20261208.md — Unit 177: CacheStorage/OPFS persistence APIs are outside the mobile preview checker guard; M177-01 owner-gated, no edits/runs.
+Units 192–195: report_fields reconciliation, receipt-manifest replay, File System Access writes and Web Share egress; M192–M195 owner-gated.
 
+CHATGPT_G2_MOBILE_PREVIEW_CROSS_CONTEXT_MESSAGING_EGRESS_AUDIT_20261209.md — Unit 196: postMessage cross-context egress gap; M196-01 owner-gated.
 
-`CHATGPT_G2_MOBILE_PREVIEW_WINDOW_NAME_PERSISTENCE_GUARD_AUDIT_20261208.md` — Unit 178: same-context `window.name` reload-persistence checker gap; M178-01 owner-gated, no edits/runs.
-
-
-`CHATGPT_G2_EVENT_JOURNAL_ADVANCE_FENCE_IDENTITY_AUDIT_20261208.md` — Unit 179: direct `advance_fence` identity-guard and rejection-atomicity coverage gap; M179-01 owner-gated, no edits/runs.
-
-CHATGPT_G2_MOBILE_PREVIEW_HISTORY_STATE_PERSISTENCE_GUARD_AUDIT_20261208.md — Unit 180: History API session-history state persistence is outside the mobile-preview inline-script guard; M180-01 owner-gated, no edits/runs.
-
-
-CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md — Unit 181: direct `signal_terminated` malformed-signal and exit-code exclusion test gap; M181-01 owner-gated, no edits/runs.
-
-
-CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md — Unit 182: missing malformed ExitObservation.producer/.kind text-guard regressions; M182-01 owner-gated, no edits/runs.
-
-
-CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md — Unit 183: duration_seconds accepts positive infinity while NaN/negative infinity fall back to unknown; M183-01 records the unresolved finite-domain/invalid-value owner decision. No edits/runs.
-
-
-CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md — Unit 184: notes after 20 silently omitted; M184-01 proposes disclosure/boundary tests; owner-gated.
-
-
-CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md — Unit 185: publish_report() destination and observed_at_ms guard coverage gaps; M185-01 proposes malformed destination, negative/noninteger time and zero-boundary tests, owner-gated; no edits/runs.
-
-`CHATGPT_G2_COORDINATOR_LIVE_OBSERVATION_LEASE_GUARD_AUDIT_20261208.md` — Unit 186: shared coordinator observation-lease guard; malformed fence/time, missing-attempt, pre-dispatch and no-mutation test gaps; M186-01 owner-gated, no edits/runs.
-
-`CHATGPT_G2_FAKE_OUTBOX_MARK_TERMINAL_TRANSITION_COVERAGE_AUDIT_20261209.md` — Unit 187: mark_terminal() accepted-state matrix and rejected-state/no-mutation test gap; M187-01 owner-gated, no edits/runs.
-
-
-CHATGPT_G2_MOBILE_PREVIEW_NAVIGATION_EGRESS_GUARD_AUDIT_20261209.md — Unit 188: inline-script popup/top-level navigation APIs are absent from the preview no-egress checker; M188-01 owner-gated, no edits/runs.
-
-
-CHATGPT_G2_MOBILE_PREVIEW_FORM_SUBMISSION_EGRESS_GUARD_AUDIT_20261209.md — Unit 189: form/action/formaction and script-created form submission are outside the mobile-preview no-egress checker; M189-01 owner-gated, no edits/runs.
-
-CHATGPT_G2_MOBILE_PREVIEW_DECLARATIVE_NAVIGATION_MARKUP_AUDIT_20261209.md — Unit 190: meta-refresh, anchor and base-URL navigation markup gaps; M190-01 owner-gated, no edits/runs.
-
-CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md — Unit 191: external media/embedded/SVG/CSS resource-loading gaps in the mobile preview checker; M191-01 owner-gated, no edits/runs.
-
-CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md — Unit 192: report_fields wrapper-test reconciliation.
-
-CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md — Unit 193: receipt manifest-digest fingerprint/replay coverage.
-
-CHATGPT_G2_MOBILE_PREVIEW_FILE_WRITE_API_GUARD_AUDIT_20261209.md — Unit 194: File System Access writable APIs absent from inline-script guard; M194-01 gated.
-
-CHATGPT_G2_MOBILE_PREVIEW_WEB_SHARE_EGRESS_GUARD_AUDIT_20261209.md — Unit 195: navigator.share() can transfer draft text or selected files to an OS share target; M195-01 gated.
+CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md — Unit 197: literal bracket-notation API calls bypass invocation-specific regex shapes; M197-01 owner-gated.
