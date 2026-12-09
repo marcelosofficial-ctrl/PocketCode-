@@ -68,4 +68,9 @@ Public web searches are pre-authorized whenever useful; no further permission re
 - U192: reconciled U143 report_fields audit; sibling wrapper tests predated the original review.
 - U193: audited optional request-manifest digest validation and inclusion in receipt fingerprints. Existing tests cover omission, valid binding, changed-source fingerprint and one malformed string; missing cases are malformed-shape/no-mutation matrix and same-revision digest replay/conflict. Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md.
 
-M181–M195 remain owner-gated proposals. No G2 source/test edits or test/CI/browser/device runs. Implementation remains unauthorized; next U194.
+M181–M195 remain owner-gated proposals. No G2 source/test edits or test/CI/browser/device runs. Implementation remains unauthorized.
+
+## Unit 195 — mobile preview Web Share API egress guard
+
+Audit: `CHATGPT_G2_MOBILE_PREVIEW_WEB_SHARE_EGRESS_GUARD_AUDIT_20261209.md`. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. The checker omits `navigator.share(`; current preview and tests contain no share API. M195-01 proposes text/file-share mutation fixtures. OS share sheet is user-mediated but still an outbound data path. No edits/runs. Next U196.
+
