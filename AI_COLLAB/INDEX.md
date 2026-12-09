@@ -93,11 +93,11 @@ RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_2026
 
 Issue #1/T8 historical audits (26–71); D-INT owner-gated; T8 bytes NOT CAPTURED (S).
 
-M135 matrix; Units 137–160: scalar, projection, journal, receipt, dispatch, outbox, publication and manifest audits follow below.
+Units 137–160: scalar, projection, journal, receipt, dispatch, outbox, publication and manifest audits follow below.
 
-Units 153–160: projection, snapshot, replay and manifest audits.
 
-Units 161–176: exact-head audits here cover outbox, release, receipt, journal, manifest, report and checker guards; M161–M175 owner-gated.
+
+Units 161–175: exact-head outbox, release, receipt, journal, manifest, report and checker audits; M161–M175 owner-gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_COOKIE_PERSISTENCE_GUARD_AUDIT_20261208.md — Unit 176: cookie-write persistence gap in mobile preview static checker; M176-01 owner-gated, no edits/runs.
 
@@ -140,4 +140,4 @@ CHATGPT_G2_MOBILE_PREVIEW_DECLARATIVE_NAVIGATION_MARKUP_AUDIT_20261209.md — Un
 
 CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md — Unit 191: external media/embedded/SVG/CSS resource-loading gaps in the mobile preview checker; M191-01 owner-gated, no edits/runs.
 
-CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md — Unit 192: U143 missed pre-existing sibling wrapper tests; M143-01 narrowed to digest equivalence and ManifestRejected propagation.
+CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md — Unit 192: U143 missed pre-existing sibling wrapper tests; M143-01 narrowed to digest equivalence and ManifestRejected propagation.\n\nCHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md — Unit 193: optional receipt manifest-digest validation, fingerprint binding and same-revision replay gaps; M193-01/02 owner-gated, no edits/runs.

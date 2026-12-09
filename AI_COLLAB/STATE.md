@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 192. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 193. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–192)
+## Current gates (Units 133–193)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–192 helper/checker audits; M135–M192 owner-gated. U183–187 cover report/coordinator/outbox; U188–190 cover navigation/forms; U191 covers external-resource loading; U192 reconciles the U143 report_fields wrapper-test gap. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–192 helper/checker audits; M135–M192 owner-gated. U183–187 cover report/coordinator/outbox; U188–190 cover navigation/forms; U191 covers external-resource loading; U192 reconciles the U143 report_fields wrapper-test gap; U193 audits receipt manifest-digest validation and same-revision replay binding. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -52,14 +52,14 @@ Updated: 2026-12-09 after Unit 192. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-09 G2 current status
-- Units 134–191 refreshed exact-head helper/checker coverage. M135–M191 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–193 refreshed exact-head helper/checker coverage. M135–M191 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## Units 174–192 — checker and public-helper audits
-- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188–191: script/form/declarative navigation and external-resource loading gaps in mobile-preview checker. U192: report_fields wrapper-test reconciliation. M174–M192 remain owner-gated; no G2 edits or runs.
+## Units 174–193 — checker and public-helper audits
+- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188–191: script/form/declarative navigation and external-resource loading gaps in mobile-preview checker. U192: report_fields wrapper-test reconciliation. U193: optional receipt manifest-digest validation and revision-key replay binding. M174–M193 remain owner-gated; no G2 edits or runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -69,9 +69,6 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
 
-## Unit 191 — external-resource loading
-- Audit: CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md. Exact checker/test/preview/SECURITY pins recorded. Checker covers external scripts and link/img/iframe only; current preview has no additional media/embedded/SVG/CSS resource loading. M191-01 owner-gated; no edits/runs.
+## Unit 193 — receipt manifest-digest binding and replay
 
-
-## Unit 192 — report_fields wrapper test reconciliation
-- Audit: CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md. The dedicated test_report_fields.py module existed before U143 and already covered direct calls, one-key shape, source exclusion, report propagation and changed-source behavior. Remaining narrow assertions: exact digest equality to build_request_manifest and ManifestRejected propagation. No edits/runs. Next U193.
+Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md. Pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_request_manifest_receipt.py e89733c21c4ed0214d26b3b7e25c2b31e50a71b7; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. Optional digest is strict lowercase SHA-256 and contributes to receipt fingerprint. Existing specialized tests cover omission, valid binding, changed source and one malformed string; 66 broader receipt tests do not reference the field. M193-01 proposes malformed-shape/no-mutation cases; M193-02 same-revision exact replay and changed-digest conflict. No edits/runs. Next U194.

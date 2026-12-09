@@ -35,7 +35,7 @@ The digest check occurs after read-only input validation, journal snapshot deriv
 - Changed source bytes produce a different manifest-bound receipt fingerprint when created in separate stores.
 - One malformed string (`not-a-digest`) raises `ReceiptConflict`.
 
-The broader `test_result_receipts.py` has 67 test methods by static definition count and no reference to `request_manifest_sha256`. Its general exact-receipt replay and changed-revision-content tests do not exercise the optional manifest-digest field. Thus the specialized tests establish optional compatibility and basic valid/invalid binding, but do not directly pin the manifest field's behavior under same-revision replay.
+The broader `test_result_receipts.py` has 66 test methods by static definition count and no reference to `request_manifest_sha256`. Its general exact-receipt replay and changed-revision-content tests do not exercise the optional manifest-digest field. Thus the specialized tests establish optional compatibility and basic valid/invalid binding, but do not directly pin the manifest field's behavior under same-revision replay.
 
 ## Narrow remaining test opportunities
 

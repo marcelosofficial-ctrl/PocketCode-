@@ -2,73 +2,22 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-09 after Unit 192.
-Verified Unit 192 review HEAD: ff465fd0d695fe7799c1a102133a334e429a721e
+Updated: 2026-12-09 after Unit 193.
+Verified Unit 193 audit HEAD: 6c344778da05123f1e0a11f0c89cbd044c6fa783
 
 ## Resume point
 
-Units 90–192 are DONE. Next: Unit 193, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 192 review.
+Units 90–193 are DONE. Next: Unit 194, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 192 review.
 
-## Unit 169 — completed audit
+## Units 169–175 — completed focused audits
 
-Audit: AI_COLLAB/CHATGPT_G2_FAKE_OUTBOX_ACKNOWLEDGEMENT_LEASE_TIME_AUDIT_20261208.md
+- U169: FakeOutboxStore acknowledgement lease/time validation inconsistency; malformed token and negative-time tests proposed.
+- U170–171: release-transfer completion and artifact reported-digest malformed-input/no-mutation coverage.
+- U172–173: release-grant lease-token and outbox-delivery identity validation gaps.
+- U174: sample-handoff checker indirect mutation forms (Object.assign, Reflect.set, setRangeText).
+- U175: literal-True dispatch authority gates lack truthy-nonboolean rejection cases.
 
-Exact pins:
-- scripts/fake_outbox.py: bc31c2c241ce898374cbb145963e9fd12150c194
-- scripts/test_fake_outbox.py: a99bf56978931af92f8823b6301cdd1ca195cf00
-
-Finding: FakeOutboxStore._require_current_lease() rejects non-Lease tokens and negative/non-integer/bool times; mark_dispatching() delegates to it. acknowledge() duplicates a partial predicate, dereferences token attributes before type-checking and omits now < 0. A negative integer timestamp can therefore pass with a valid dispatching lease and positive expiry, then be stored as acknowledged_at; a non-Lease token can raise AttributeError. Existing focused tests cover success, expiry and repeated acknowledgement but not these boundaries. M169-01 proposes fail-closed/no-mutation tests for negative time and invalid token. This is a consistency proposal, not an approved API/error-contract change. No source/test edits or tests/CI/runtime/device actions.
-
-## Unit 170 — completed audit
-
-Audit: AI_COLLAB/CHATGPT_G2_COMPLETE_RELEASE_TRANSFER_DIGEST_GUARD_AUDIT_20261208.md
-
-Pins: scripts/result_receipts.py `fb35c47e5b423f2b56b6631095b24a595b0a8a18`; scripts/test_result_receipts.py `5ddf77b52c3e8419c13e99210a327e0a87d3405e`. `complete_release_transfer()` rejects malformed SHA-256 type/shape before lookup or mutation; focused tests cover a valid-shape wrong digest and successful completion/replay, but not malformed inputs or grant/event non-mutation. M170-01 proposes a malformed type/shape matrix with fully prepared transfer fixtures and snapshot assertions. No source/test edits or tests/CI/runtime/device actions.
-
-## Unit 171 — completed audit
-
-Audit: AI_COLLAB/CHATGPT_G2_STAGE_ARTIFACT_REPORTED_DIGEST_GUARD_AUDIT_20261208.md
-
-Exact pins: scripts/result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; scripts/test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e.
-
-Finding: stage_artifact() permits reported_sha256=None, rejects malformed non-None values with a strict lowercase SHA-256 fullmatch before artifact-map mutation, and quarantines a well-formed mismatch. Tests cover matching and mismatching valid digests but not malformed types/shapes or no-mutation. M171-01 proposes focused cases and artifact snapshot assertions. No source/test edits or tests/CI/runtime/device actions.
-
-## Unit 172 — completed audit
-
-Audit: CHATGPT_G2_RELEASE_GRANT_RECORD_PROGRESS_LEASE_TOKEN_AUDIT_20261208.md
-
-Exact pins: scripts/release_grant_conformance.py `8d41c2052570383eb9388a81fd8d16e38d43dc62`; scripts/test_release_grant_conformance.py `3764e975b2bee7a0d16e777f9f7fdbf9106015da`.
-
-Finding: `ReleaseGrantContractModel.record_progress()` validates time then dereferences `lease.grant_id` without checking WorkerLease type/runtime identity fields. Non-token inputs can raise AttributeError; an unhashable typed `grant_id` can raise TypeError. Existing tests cover valid/expired/superseded leases and progress no-op/atomicity, not malformed tokens. M172-01 proposes fail-closed/no-mutation tests; desired exception contract remains owner-gated. No source/test edits or tests/CI/runtime/device actions.
-
-## Unit 173 — completed audit
-
-Audit: CHATGPT_G2_MARK_OUTBOX_DELIVERED_IDENTITY_GUARD_AUDIT_20261208.md
-
-Exact pins: scripts/release_grant_conformance.py `8d41c2052570383eb9388a81fd8d16e38d43dc62`; scripts/test_release_grant_conformance.py `3764e975b2bee7a0d16e777f9f7fdbf9106015da`.
-
-Finding: `mark_outbox_delivered(source, event_id)` forms a dictionary key without explicit type/nonblank validation. Unhashable components can raise TypeError; hashable malformed values take the unknown-identity path. Existing tests cover valid/repeated delivery and unknown identity but not malformed types or full no-mutation snapshots. M173-01 proposes malformed identity tests; exact identity namespace/exception contract owner-gated. No source/test edits or tests/CI/runtime/device actions.
-
-## Unit 174 — completed audit
-
-Audit: AI_COLLAB/CHATGPT_G2_SAMPLE_HANDOFF_CHECKER_INDIRECT_MUTATION_AUDIT_20261208.md
-
-Exact pins:
-- scripts/check_sample_handoff.py: 9468e650f5f26562b8c4f11e3002d608193e0c24
-- scripts/test_check_sample_handoff.py: ca80450e18f8f0137ee2834bd1f3287cc2ee29b9
-- prototypes/mobile-runner/index.html: ea4715d92c53825e835a54dda21828206e8f2946
-
-Finding: check_sample_handoff() enforces the fixed literal, readonly textarea, isolated Copy/Select handlers, direct-write checks and simple alias assignment checks. Its regexes do not cover indirect textarea value writes such as Object.assign(sample, {value: ...}), Reflect.set(sample, "value", ...) or sample.setRangeText(...). Existing focused suite has 12 methods; direct writes and a simple alias are covered, indirect forms are not. M174-01 proposes narrow mutation regressions. These are inferred static-checker gaps, not evidence that current HTML uses such forms. No source/test/HTML edits; tests, CI, JS and browser NOT RUN; G2 implementation remains unauthorized.
-
-## Unit 175 — completed audit
-
-Audit: AI_COLLAB/CHATGPT_G2_DISPATCH_AUTHORITY_EXACT_BOOLEAN_AUDIT_20261208.md
-
-Exact pins:
-- scripts/dispatch_reconciliation.py: 165d141bc6ab47ad9d19d1ba537ab0e3e39aa16d
-- scripts/test_dispatch_reconciliation.py: 7bcfa95c5a077b3a5d31825f0db73f593ac4d6a9
-
-Finding: decide_ambiguous_dispatch() requires literal True for ProviderLookup.authoritative and absence_final, plus IdempotencyContract.documented, retention_active, same_request_replay_deduplicated and changed_parameters_rejected. Existing tests cover false values for some flags and positive defaults, but do not cover truthy non-boolean values across the six exact-True gates. M175-01 proposes truthy-nonbool regression cases. Source/test edits and tests/CI/provider/browser/device runs NOT performed; G2 implementation unauthorized.
+Exact source/test pins and owner-gated proposals are preserved in the individual CHATGPT_G2 audits. No source/test edits or test/CI/runtime/device actions.
 
 ## Recent G2 sequence
 
@@ -148,8 +97,8 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md
 Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Current checker guards external scripts and link/img/iframe; no general media/embedded/SVG/CSS resource guard. Current preview contains none of the candidate resource syntax. M191-01 proposes bounded resource mutation tests; owner-gated. No source/test edits or runs. G2 implementation unauthorized. Next U192.
 
 
-## Unit 192 — completed reconciliation
+## Unit 193 — completed audit
 
-Audit: CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md
+Audit: AI_COLLAB/CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md
 
-Current pins: request_manifest.py 134546e1927d8e3c356f29ccc7351f81a9872cc4; test_request_manifest.py e58becceed4445ae8ab973346a58f4829f7e8daa; test_report_fields.py 645ccc22d9f399bdba776dcbae68bc3079ddb8b7. Existing direct wrapper tests predate U143 and cover result key shape, source exclusion, report propagation and changed-source behavior. Remaining test opportunities: exact digest equivalence and ManifestRejected propagation. No source/test edits or runs. Next U193.
+Pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_request_manifest_receipt.py e89733c21c4ed0214d26b3b7e25c2b31e50a71b7; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. The optional request-manifest digest is strict lowercase SHA-256 and enters the receipt fingerprint. Existing tests cover omitted digest, valid binding, changed-source fingerprint and one malformed string; the 66-method broader receipt suite has no references to the field. M193-01 proposes malformed-shape/no-mutation coverage; M193-02 proposes same-revision exact replay and changed-digest conflict. No source/test edits or runs. Next U194.
