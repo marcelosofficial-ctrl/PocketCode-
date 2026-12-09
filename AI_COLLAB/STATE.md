@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 199. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 202. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–201)
+## Current gates (Units 133–202)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–198 helper/checker audits; M135–M198 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–198 cover browser write/share/messaging and API syntax; U199 covers inline HTML event-handler attributes. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–202 helper/checker audits; M135–M202 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–202 cover browser write/share/messaging, markup egress and worker-constructor syntax. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -65,24 +65,14 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
 
-## Unit 195 — mobile preview Web Share egress
 
-Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_SHARE_EGRESS_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. `navigator.share(` is absent from checker; current preview/tests contain no share API. M195-01 proposes text/file-share mutation fixtures; user-mediated share sheet still transfers data to selected target. No edits/runs. Next U199.
-
-## Unit 194 — browser File System Access write guard
-
-Audit: CHATGPT_G2_MOBILE_PREVIEW_FILE_WRITE_API_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. Checker blocks `download=` markup but does not name showSaveFilePicker/showDirectoryPicker/createWritable/createSyncAccessHandle; current preview uses none. M194-01 proposes bounded inline-script write-path mutation fixtures, owner-gated. No edits/runs. Next U195.
-## Unit 193 — receipt manifest-digest binding and replay
-
-Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md. Pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_request_manifest_receipt.py e89733c21c4ed0214d26b3b7e25c2b31e50a71b7; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. Optional digest is strict lowercase SHA-256 and contributes to receipt fingerprint. Existing specialized tests cover omission, valid binding, changed source and one malformed string; 66 broader receipt tests do not reference the field. M193-01 proposes malformed-shape/no-mutation cases; M193-02 same-revision exact replay and changed-digest conflict. No edits/runs. Next U195.
-
-
-## Units 196–197 — mobile-preview checker audits
-- U196: postMessage cross-context messaging omitted from checker; current preview/tests contain no messaging references. M196-01 proposes parent/opener/port mutation fixtures.
-- U197: literal computed-property calls (for example `window["fetch"](...)`) bypass invocation-specific direct/dotted regex shapes for fetch, sendBeacon, clipboard-read and document.write. M197-01 proposes bounded bracket-notation fixtures. Both owner-gated; no source/test edits or runs. At that checkpoint, next was U198.
 
 ## Unit 200 — iframe srcdoc nested-document audit
 Audit: CHATGPT_G2_MOBILE_PREVIEW_IFRAME_SRCDOC_NESTED_DOCUMENT_AUDIT_20261209.md. Checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Iframe guard only matches src/href; srcdoc is unguarded and absent from checker/tests/preview. M200-01 proposes inert mutation fixtures; owner-gated. No edits/runs. Next U201.
 
 ## Unit 201 — hyperlink ping egress audit
 Audit: CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. No ping guard/fixture; preview has no anchor/area/ping. M201-01 inert fixtures owner-gated. No edits/runs. Next U202.
+
+
+## Unit 202 — worker-constructor guard audit
+Audit: CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Direct Worker/SharedWorker constructor regexes do not track aliases, computed global properties or Reflect.construct. No worker references in tests/current preview; 252 test methods counted statically. M202-01 inert fixtures remain owner-gated; no edits/runs. Audit commit 5d3ab58ebc61fdbc5232a43c94e11e0a24e849ec. Next U203.

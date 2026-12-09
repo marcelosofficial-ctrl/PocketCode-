@@ -111,3 +111,6 @@ CHATGPT_G2_MOBILE_PREVIEW_INLINE_EVENT_HANDLER_ATTRIBUTE_AUDIT_20261209.md — U
 CHATGPT_G2_MOBILE_PREVIEW_IFRAME_SRCDOC_NESTED_DOCUMENT_AUDIT_20261209.md — Unit 200: iframe srcdoc nested-document markup is outside the checker’s src/href iframe predicate; M200-01 owner-gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md — Unit 201: anchor/area ping attribute can cause separate hyperlink-auditing requests; no checker guard or fixture; M201-01 owner-gated.
+
+
+CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md — Unit 202: direct Worker/SharedWorker constructor regexes omit alias, computed-global and Reflect.construct forms; no current preview/test usage; M202-01 owner-gated.
