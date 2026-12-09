@@ -114,3 +114,6 @@ CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md — Unit 201: 
 
 
 CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md — Unit 202: direct Worker/SharedWorker constructor regexes omit alias, computed-global and Reflect.construct forms; no current preview/test usage; M202-01 owner-gated.
+
+
+CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md — Unit 203: StorageManager.persist() persistent-storage request is absent from checker/tests/current preview; distinct from U177 CacheStorage/OPFS; M203-01 owner-gated.

@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 202. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 203. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–202)
+## Current gates (Units 133–203)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–202 helper/checker audits; M135–M202 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–202 cover browser write/share/messaging, markup egress and worker-constructor syntax. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–203 helper/checker audits; M135–M203 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–203 cover browser write/share/messaging, markup egress, worker-constructor syntax and StorageManager persistence requests. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -48,14 +48,14 @@ Updated: 2026-12-09 after Unit 202. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-09 G2 current status
-- Units 134–195 refreshed exact-head helper/checker coverage. M135–M195 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–203 refreshed exact-head helper/checker coverage. M135–M203 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
 ## Units 174–193 — checker and public-helper audits
-- U174–187: helper/checker validation and projection/report/outbox audits. U188–191: navigation, form and resource egress; U192–193: report_fields reconciliation and receipt replay. U194–201: file writes, share, messaging, computed/aliased APIs, event attributes, iframe srcdoc and hyperlink ping egress. M135–M201 remain owner-gated; no G2 edits/runs.
+- U174–187: helper/checker validation and projection/report/outbox audits. U188–191: navigation, form and resource egress; U192–193: report_fields reconciliation and receipt replay. U194–203: file writes, share, messaging, computed/aliased APIs, event attributes, iframe srcdoc, hyperlink ping, worker constructors and StorageManager persistence requests. M135–M203 remain owner-gated; no G2 edits/runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -76,3 +76,7 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md. Pins: 
 
 ## Unit 202 — worker-constructor guard audit
 Audit: CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Direct Worker/SharedWorker constructor regexes do not track aliases, computed global properties or Reflect.construct. No worker references in tests/current preview; 252 test methods counted statically. M202-01 inert fixtures remain owner-gated; no edits/runs. Audit commit 5d3ab58ebc61fdbc5232a43c94e11e0a24e849ec. Next U203.
+
+
+## Unit 203 — StorageManager persistence-request audit
+Audit: CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. No StorageManager.persist() guard/test fixture or current preview reference. U177 covered CacheStorage/OPFS, not persist() requesting persistent-storage treatment. M203-01 proposes inert persist() fixture; read-only persisted() excluded. Owner-gated; no edits/runs. Audit commit 9ab3e25ed93cc54030e0ceb5c3284acdbf1e4425. Next U204.
