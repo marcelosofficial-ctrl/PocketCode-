@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-09 after Unit 195.
+Updated: 2026-12-09 after Unit 197.
 Verified Unit 195 audit commit: 32591857957455caf932cfff46b39c2fd193b606
 
 ## Resume point
 
-Units 90–195 are DONE. Next: Unit 196, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 194 review.
+Units 90–197 are DONE. Next: Unit 198, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 194 review.
 
 ## Units 169–175 — completed focused audits
 
@@ -101,7 +101,7 @@ Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2
 
 Audit: AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WEB_SHARE_EGRESS_GUARD_AUDIT_20261209.md
 
-Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; mobile-runner/index.html ea4715d92c53825e835a54dda21828206e8f2946; SECURITY.md e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Checker lacks `navigator.share(`; current preview/tests contain no share API. M195-01 proposes text/file-share mutation fixtures. OS share sheet is user-mediated but still an outbound data path. No edits/runs. Next U196.
+Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; mobile-runner/index.html ea4715d92c53825e835a54dda21828206e8f2946; SECURITY.md e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Checker lacks `navigator.share(`; current preview/tests contain no share API. M195-01 proposes text/file-share mutation fixtures. OS share sheet is user-mediated but still an outbound data path. No edits/runs. Next U198.
 
 ## Unit 194 — completed audit
 
@@ -114,3 +114,12 @@ Pins: check_mobile_prototype.py c001976cca4e243d762e4fc3274d3f0cc6556890; test_c
 Audit: AI_COLLAB/CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md
 
 Pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_request_manifest_receipt.py e89733c21c4ed0214d26b3b7e25c2b31e50a71b7; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. The optional request-manifest digest is strict lowercase SHA-256 and enters the receipt fingerprint. Existing tests cover omitted digest, valid binding, changed-source fingerprint and one malformed string; the 66-method broader receipt suite has no references to the field. M193-01 proposes malformed-shape/no-mutation coverage; M193-02 proposes same-revision exact replay and changed-digest conflict. No source/test edits or runs. Next U194.
+
+
+## Unit 196 — completed audit
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_CROSS_CONTEXT_MESSAGING_EGRESS_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Checker omits postMessage; current preview/tests contain no messaging references. M196-01 proposes parent/opener/port fixtures; owner-gated. No edits/runs.
+
+## Unit 197 — completed audit
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md. Checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. Literal computed-property calls bypass invocation-specific regex shapes for fetch, sendBeacon, clipboard read and document.write. M197-01 proposes bounded fixtures; owner-gated. No edits/runs. Next U198.
