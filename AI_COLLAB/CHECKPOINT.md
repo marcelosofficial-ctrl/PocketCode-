@@ -133,3 +133,7 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md. Pins: chec
 ## Unit 200 — completed audit
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_IFRAME_SRCDOC_NESTED_DOCUMENT_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. The iframe resource predicate checks src/href but not srcdoc; no srcdoc in checker, tests or preview. M200-01 proposes inert encoded-srcdoc fixtures and remains owner-gated. No source/test edits or runs. Next U201.
+
+## Unit 201 — completed audit
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. No checker guard or fixture for anchor/area ping; current preview has none. M201-01 proposes inert attribute fixtures; owner-gated. No source/test edits or runs. Next U202.
