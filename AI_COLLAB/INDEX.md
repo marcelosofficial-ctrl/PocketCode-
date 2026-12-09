@@ -95,9 +95,9 @@ Issue #1 interoperability and T8 research (Units 26–71): user-demand plan, tas
 
 M135 matrix; Units 137–160: scalar, projection, journal, receipt, dispatch, outbox, publication and manifest audits follow below.
 
-Units 153–160 audit filenames and topics are discoverable in this directory.
+Units 153–160: projection, snapshot, replay and manifest audits.
 
-Units 161–176: CHATGPT_G2_FAKE_OUTBOX_CONSUME_IDENTITY_GUARD_AUDIT_20261208.md; CHATGPT_G2_RELEASE_ARTIFACT_OPERATION_ALLOWLIST_AUDIT_20261208.md; CHATGPT_G2_REQUEST_MANIFEST_BYTEARRAY_SNAPSHOT_AUDIT_20261208.md; CHATGPT_G2_REPORT_CHECK_LIST_BOUNDARY_AUDIT_20261208.md; CHATGPT_G2_RELEASE_GRANT_PUBLIC_VIEW_SNAPSHOT_AUDIT_20261208.md; CHATGPT_G2_EVENT_JOURNAL_PUBLIC_COLLECTION_SNAPSHOT_AUDIT_20261208.md; CHATGPT_G2_FAKE_OUTBOX_PUBLIC_COLLECTION_SNAPSHOT_AUDIT_20261208.md; CHATGPT_G2_ADVANCE_RECEIPT_HEAD_VALIDATION_AUDIT_20261208.md; CHATGPT_G2_FAKE_OUTBOX_ACKNOWLEDGEMENT_LEASE_TIME_AUDIT_20261208.md; CHATGPT_G2_COMPLETE_RELEASE_TRANSFER_DIGEST_GUARD_AUDIT_20261208.md; CHATGPT_G2_STAGE_ARTIFACT_REPORTED_DIGEST_GUARD_AUDIT_20261208.md; CHATGPT_G2_RELEASE_GRANT_RECORD_PROGRESS_LEASE_TOKEN_AUDIT_20261208.md; CHATGPT_G2_MARK_OUTBOX_DELIVERED_IDENTITY_GUARD_AUDIT_20261208.md; CHATGPT_G2_SAMPLE_HANDOFF_CHECKER_INDIRECT_MUTATION_AUDIT_20261208.md; CHATGPT_G2_DISPATCH_AUTHORITY_EXACT_BOOLEAN_AUDIT_20261208.md. M161–M175 are owner-gated proposals only; no source/test edits or runs. G2 remains unauthorized.
+Units 161–176: exact-head audits here cover outbox, release, receipt, journal, manifest, report and checker guards; M161–M175 owner-gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_COOKIE_PERSISTENCE_GUARD_AUDIT_20261208.md — Unit 176: cookie-write persistence gap in mobile preview static checker; M176-01 owner-gated, no edits/runs.
 
@@ -132,3 +132,6 @@ CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md — Unit 18
 
 
 CHATGPT_G2_MOBILE_PREVIEW_NAVIGATION_EGRESS_GUARD_AUDIT_20261209.md — Unit 188: inline-script popup/top-level navigation APIs are absent from the preview no-egress checker; M188-01 owner-gated, no edits/runs.
+
+
+CHATGPT_G2_MOBILE_PREVIEW_FORM_SUBMISSION_EGRESS_GUARD_AUDIT_20261209.md — Unit 189: form/action/formaction and script-created form submission are outside the mobile-preview no-egress checker; M189-01 owner-gated, no edits/runs.
