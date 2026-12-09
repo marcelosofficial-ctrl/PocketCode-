@@ -105,3 +105,5 @@ CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md — Unit
 
 
 CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md — Unit 198: invocation-specific forbidden-API regexes do not track aliases through assignment, destructuring or binding; M198-01 owner-gated.
+
+CHATGPT_G2_MOBILE_PREVIEW_INLINE_EVENT_HANDLER_ATTRIBUTE_AUDIT_20261209.md — Unit 199: executable HTML event-handler attributes are outside the checker’s inline-script scan; M199-01 owner-gated.
