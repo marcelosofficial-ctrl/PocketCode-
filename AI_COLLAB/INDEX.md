@@ -119,3 +119,6 @@ CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md —
 
 
 CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md — Unit 183: duration_seconds accepts positive infinity while NaN/negative infinity fall back to unknown; M183-01 records the unresolved finite-domain/invalid-value owner decision. No edits/runs.
+
+
+CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md — Unit 184: report formatter silently omits notes after the first 20; no notes truncation indicator or focused test. M184-01 proposes explicit omission disclosure and boundary tests, owner-gated; no edits/runs.

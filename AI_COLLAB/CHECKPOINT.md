@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-08 after Unit 183.
+Updated: 2026-12-08 after Unit 184.
 Verified HEAD: 6d3b0b7066924fa33a09733153f93d66dced204d
 
 ## Resume point
 
-Units 90–183 are DONE. Next: Unit 184, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 182 review.
+Units 90–184 are DONE. Next: Unit 185, exact-head public-helper inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 182 review.
 
 ## Unit 169 — completed audit
 
@@ -151,19 +151,13 @@ Exact pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df4
 Finding: the checker and focused persistence fixture omit `history.pushState` and `history.replaceState`; the current preview HTML contains neither call. Session-history state can retain draft/inventory values in the browsing context. M180-01 proposes two narrow inline-script mutation cases. No source/test/HTML edits, checker/test/CI/browser/device runs or external actions. G2 implementation remains unauthorized. Next U181.
 
 
-## Unit 181 — execution-projection signal-number guard
+## Units 181–184 — exact-head G2 helper audits
 
-Audit: `AI_COLLAB/CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md`.
+- U181 signal termination: positive non-bool signal number and `exit_code=None`; malformed signal/exit-code tests missing. M181-01 owner-gated.
+- U182 exit provenance: malformed producer/kind text guards lack direct tests; source returns INCOMPLETE / `exit_provenance_fields_invalid`. M182-01 owner-gated.
+- U183 report duration: positive infinity renders `inf s`, unlike NaN/negative infinity; finite-domain policy remains owner-open. M183-01 owner-gated.
+- U184 report notes: formatter renders at most 20 notes (500 chars each), silently omits later entries and has no notes truncation indicator or focused tests. M184-01 proposes explicit omission disclosure and 20/21 boundary tests, owner-gated.
 
-Exact pins: `scripts/execution_projection.py` `f32237c8c5ee5d62b0416b3dd867515ce567c21b`; `scripts/test_execution_projection.py` `cbd756cce1bc42a6aab0d5c48d8fac6f56cce7c1`.
+Audits: `CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md`; `CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md`; `CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md`; `CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md`.
 
-Finding: `signal_terminated` accepts only a positive non-boolean integer signal number and requires `exit_code=None`; invalid fields return INCOMPLETE. Tests cover valid signal 9 but omit malformed signal values and explicit exit-code rejection. M181-01 proposes those narrow regressions. No source/test edits or tests run; G2 remains unauthorized. Next U182.
-
-
-## Unit 183 — report duration finite-value policy
-
-Audit: CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md.
-
-Pins: report_contract.py a897c2b1f7591ce76c3dc6a02c0dff4ba77d3205; test_report_contract.py 94769a987c4981e20f423b400e01b3eeae8dde78; proposed execution contract 128a00a9b2a335514814cab76fb5781fe8f9f858.
-
-Finding: duration_seconds excludes bool/negative/NaN but accepts positive infinity, rendering inf s. Existing tests only cover missing duration. M183-01 records the finite-domain and invalid-value disposition as an owner decision; no tests/source edits or runs. G2 remains unauthorized. Next U184.
+No G2 source/test edits or runs. G2 implementation remains unauthorized. Next U185.
