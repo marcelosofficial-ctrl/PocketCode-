@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-09 after Unit 191. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-09 after Unit 192. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–190 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–191 refreshed the exact-head G2 inventory: helper/scalar gaps, projection shapes, journal/receipt/outbox guards, public snapshots, dispatch/checker boundaries, browser persistence, report/publication formatting, coordinator observation leases and outbox terminal transitions and mobile-preview navigation, form-submission and external-resource-loading egress. M135–M191 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 192: refresh the live queue and continue exact-head public-helper/checker inventory without duplication.
+Units 90–192 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–192 refreshed the exact-head G2 inventory: helper/scalar gaps, projection shapes, journal/receipt/outbox guards, public snapshots, dispatch/checker boundaries, browser persistence, report/publication formatting, coordinator observation leases and outbox terminal transitions and mobile-preview navigation, form-submission and external-resource-loading egress. M135–M192 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Unit 192 reconciled U143's report_fields test gap: dedicated wrapper tests existed before U143, covering output shape, source exclusion and changed-source behavior; exact digest equivalence and ManifestRejected propagation remain unasserted. Next Unit 193: refresh the live queue and continue exact-head public-helper/checker inventory without duplication.
 
 ## Units 174–175 — checker and dispatch guards
 
@@ -112,3 +112,8 @@ Audit: `CHATGPT_G2_MOBILE_PREVIEW_DECLARATIVE_NAVIGATION_MARKUP_AUDIT_20261209.m
 ## Unit 191 — mobile preview external-resource loading audit
 
 Audit: `CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md`. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Current checker covers external script and link/img/iframe only; current preview has no media/embedded/SVG/CSS resource loading. 252 focused test methods have no targeted matrix. M191-01 proposes owner-gated tests for media, SVG and CSS resource references. No G2 edits/runs. Next U192.
+
+
+## Unit 192 — report_fields test-gap reconciliation
+
+Audit: `CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md`. Current pins: request_manifest.py 134546e1927d8e3c356f29ccc7351f81a9872cc4; test_request_manifest.py e58becceed4445ae8ab973346a58f4829f7e8daa; test_report_fields.py 645ccc22d9f399bdba776dcbae68bc3079ddb8b7. The dedicated wrapper tests were introduced 2026-12-05, before U143's 2026-12-07 audit, and directly cover one-key shape, source exclusion, report propagation and changed-source behavior. U143's broad coverage conclusion missed this sibling module. Remaining narrow assertions: equality to independently built manifest digest and ManifestRejected propagation. No edits/runs. Next U193.
