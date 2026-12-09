@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-09 after Unit 194.
-Verified Unit 194 audit commit: c9b69592876556e6583e1136723fca9a9a7f08d4
+Updated: 2026-12-09 after Unit 195.
+Verified Unit 195 audit commit: 32591857957455caf932cfff46b39c2fd193b606
 
 ## Resume point
 
-Units 90–194 are DONE. Next: Unit 195, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 194 review.
+Units 90–195 are DONE. Next: Unit 196, exact-head public-helper/checker inventory. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments at the Unit 194 review.
 
 ## Units 169–175 — completed focused audits
 
@@ -96,6 +96,12 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_EXTERNAL_RESOURCE_LOADING_AUDIT_20261209.md
 
 Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Current checker guards external scripts and link/img/iframe; no general media/embedded/SVG/CSS resource guard. Current preview contains none of the candidate resource syntax. M191-01 proposes bounded resource mutation tests; owner-gated. No source/test edits or runs. G2 implementation unauthorized. Next U192.
 
+
+## Unit 195 — completed audit
+
+Audit: AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WEB_SHARE_EGRESS_GUARD_AUDIT_20261209.md
+
+Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; mobile-runner/index.html ea4715d92c53825e835a54dda21828206e8f2946; SECURITY.md e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Checker lacks `navigator.share(`; current preview/tests contain no share API. M195-01 proposes text/file-share mutation fixtures. OS share sheet is user-mediated but still an outbound data path. No edits/runs. Next U196.
 
 ## Unit 194 — completed audit
 

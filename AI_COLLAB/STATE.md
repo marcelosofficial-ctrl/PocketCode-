@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 194. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 195. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–194)
+## Current gates (Units 133–195)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–194 helper/checker audits; M135–M194 owner-gated. U183–187 cover report/coordinator/outbox; U188–190 cover navigation/forms; U191 covers external-resource loading; U192 reconciles the U143 report_fields wrapper-test gap; U193 audits receipt manifest-digest validation and same-revision replay binding; U194 audits File System Access write API checker coverage. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–195 helper/checker audits; M135–M195 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover mobile egress; U192 reconciles report_fields tests; U193 audits receipt manifest-digest replay; U194 File System Access writes; U195 Web Share egress. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -16,11 +16,7 @@ Updated: 2026-12-09 after Unit 194. Current facts; see INDEX.md for sources/hist
 
 ## Repository and CI
 - Repo marcelosofficial-ctrl/PocketCode-; active branch pocketcode-ai-workflow-director-research-2026-10-28. Always fetch live HEAD and latest five commits.
-- Latest grant-model source/test commit: 018be711580cbdaafd7d340a8b020fa86288014e (outbox delivery semantics tests); exact-head Actions run #82 / 47030621343 passed 284 tests on that SHA. Earlier model commits remain historical context: 45cb200, ed4d821, 9f0ade8, af0c770, 91c0d12 and a4e27bb. Parent recovery commit 10274bd updated BOOT/recovery rules and confirmed PocketCode naming. The previous 15ea602 IN PROGRESS marker is superseded by completed continuity commits; current branch HEAD is recorded in the latest CHECKPOINT and must be fetched live.
-- ed4d821 corrects the stale future-event fixture to use a canonical event, makes changed-payload test use a valid recomputed digest with same event identity, and adds malformed-envelope rejection coverage. Focused grant test file has 30 test methods (static count only).
-- Historical run #63 used pinned SHA 319cffef; it does not verify later model changes. Exact-tree tests NOT RUN.
-- Historical Actions run #59 (43126974602) passed 266/266 on same pinned historical SHA; not current-head CI or adapter proof.
-- **VERIFIED: exact-head Actions run #77 / 46007181395 for commit 208a9ee2aedc1396754578164f01a8770cb9d109 succeeded.** Both unittest and unittest-head checks completed success. The exact-head log confirms full scripts suite: 280 tests, OK (0.431s), Python 3.12.16 / Ubuntu. This verifies the tree at 208a9ee only; it is not adapter/device/CASE acceptance.
+- Historical grant-model run #82 / 47030621343 passed 284 tests at pinned SHA 018be711580cbdaafd7d340a8b020fa86288014e. Runs #59/#63/#77 are pinned-SHA history only; none verifies the current audit head or proves adapter/device/CASE acceptance. Current-tree tests NOT RUN.
 
 ## Accepted decisions and gates
 - D-001 unified PC/phone direction with separate project boundaries; D-002 GitHub as durable source; D-003 no secrets in public repo; D-004 validate before stack commitment; D-005/D-006 $0.
@@ -52,14 +48,14 @@ Updated: 2026-12-09 after Unit 194. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-09 G2 current status
-- Units 134–193 refreshed exact-head helper/checker coverage. M135–M194 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–195 refreshed exact-head helper/checker coverage. M135–M195 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
 ## Units 174–193 — checker and public-helper audits
-- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188–191: script/form/declarative navigation and external-resource loading gaps in mobile-preview checker. U192: report_fields wrapper-test reconciliation. U193: optional receipt manifest-digest validation and revision-key replay binding. M174–M194 remain owner-gated; no G2 edits or runs.
+- U174–180: checker mutation/persistence boundaries, dispatch truthy booleans and journal fence identity. U181–187: projection signal/provenance, report duration/notes, publication validation, coordinator observation lease and outbox terminal transitions. U188–191: script/form/declarative navigation and external-resource loading gaps in mobile-preview checker. U192: report_fields wrapper-test reconciliation. U193: receipt manifest-digest/replay; U194: File System Access writes; U195: Web Share egress. M174–M195 remain owner-gated; no G2 edits or runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -68,6 +64,10 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 ## Owner research authorization
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
+
+## Unit 195 — mobile preview Web Share egress
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_SHARE_EGRESS_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. `navigator.share(` is absent from checker; current preview/tests contain no share API. M195-01 proposes text/file-share mutation fixtures; user-mediated share sheet still transfers data to selected target. No edits/runs. Next U196.
 
 ## Unit 194 — browser File System Access write guard
 

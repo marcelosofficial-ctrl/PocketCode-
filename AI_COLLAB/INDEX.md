@@ -93,11 +93,7 @@ RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_2026
 
 Issue #1/T8 historical audits (26–71); D-INT owner-gated; T8 bytes NOT CAPTURED (S).
 
-Units 137–160: scalar, projection, journal, receipt, dispatch, outbox, publication and manifest audits follow below.
-
-
-
-Units 161–175: exact-head outbox, release, receipt, journal, manifest, report and checker audits; M161–M175 owner-gated.
+Units 137–175: exact-head scalar, projection, journal, receipt, dispatch, outbox, publication, manifest, report and checker audits; M137–M175 owner-gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_COOKIE_PERSISTENCE_GUARD_AUDIT_20261208.md — Unit 176: cookie-write persistence gap in mobile preview static checker; M176-01 owner-gated, no edits/runs.
 
@@ -145,3 +141,5 @@ CHATGPT_G2_REQUEST_MANIFEST_REPORT_FIELDS_AUDIT_RECONCILIATION_20261209.md — U
 CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md — Unit 193: receipt manifest-digest fingerprint/replay coverage.
 
 CHATGPT_G2_MOBILE_PREVIEW_FILE_WRITE_API_GUARD_AUDIT_20261209.md — Unit 194: File System Access writable APIs absent from inline-script guard; M194-01 gated.
+
+CHATGPT_G2_MOBILE_PREVIEW_WEB_SHARE_EGRESS_GUARD_AUDIT_20261209.md — Unit 195: navigator.share() can transfer draft text or selected files to an OS share target; M195-01 gated.
