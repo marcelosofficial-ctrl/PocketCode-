@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 195. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-09 after Unit 197. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–195)
+## Current gates (Units 133–197)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–195 helper/checker audits; M135–M195 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover mobile egress; U192 reconciles report_fields tests; U193 audits receipt manifest-digest replay; U194 File System Access writes; U195 Web Share egress. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–197 helper/checker audits; M135–M197 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover mobile egress; U192 reconciles report_fields tests; U193 audits receipt manifest-digest replay; U194 File System Access writes; U195 Web Share, U196 cross-context messaging and U197 computed-property API invocation egress. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -67,7 +67,7 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 
 ## Unit 195 — mobile preview Web Share egress
 
-Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_SHARE_EGRESS_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. `navigator.share(` is absent from checker; current preview/tests contain no share API. M195-01 proposes text/file-share mutation fixtures; user-mediated share sheet still transfers data to selected target. No edits/runs. Next U196.
+Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_SHARE_EGRESS_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. `navigator.share(` is absent from checker; current preview/tests contain no share API. M195-01 proposes text/file-share mutation fixtures; user-mediated share sheet still transfers data to selected target. No edits/runs. Next U198.
 
 ## Unit 194 — browser File System Access write guard
 
@@ -75,3 +75,8 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_FILE_WRITE_API_GUARD_AUDIT_20261209.md. Pins: c
 ## Unit 193 — receipt manifest-digest binding and replay
 
 Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md. Pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_request_manifest_receipt.py e89733c21c4ed0214d26b3b7e25c2b31e50a71b7; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. Optional digest is strict lowercase SHA-256 and contributes to receipt fingerprint. Existing specialized tests cover omission, valid binding, changed source and one malformed string; 66 broader receipt tests do not reference the field. M193-01 proposes malformed-shape/no-mutation cases; M193-02 same-revision exact replay and changed-digest conflict. No edits/runs. Next U195.
+
+
+## Units 196–197 — mobile-preview checker audits
+- U196: postMessage cross-context messaging omitted from checker; current preview/tests contain no messaging references. M196-01 proposes parent/opener/port mutation fixtures.
+- U197: literal computed-property calls (for example `window["fetch"](...)`) bypass invocation-specific direct/dotted regex shapes for fetch, sendBeacon, clipboard-read and document.write. M197-01 proposes bounded bracket-notation fixtures. Both owner-gated; no source/test edits or runs. Next U198.
