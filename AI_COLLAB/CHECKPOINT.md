@@ -121,9 +121,14 @@ U176–178 and U180 audited cookie, CacheStorage/OPFS, window.name and History A
 - U187: outbox `mark_terminal()` allowlist is explicit, but the only direct test exercises pending; acknowledged/retry-authorized and rejected-state atomicity coverage is absent. M187 owner-gated.
 - Audits: CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md; CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md; CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md; CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md; CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md; CHATGPT_G2_COORDINATOR_LIVE_OBSERVATION_LEASE_GUARD_AUDIT_20261208.md; CHATGPT_G2_FAKE_OUTBOX_MARK_TERMINAL_TRANSITION_COVERAGE_AUDIT_20261209.md.
 
-No G2 source/test edits or runs. G2 implementation remains unauthorized. Next U188.
+No G2 source/test edits or runs. G2 implementation remains unauthorized. Next U189.
 
 
 ## Unit 188 — mobile preview navigation-egress checker coverage
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_NAVIGATION_EGRESS_GUARD_AUDIT_20261209.md. Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY.md e4009c48bd474b1106e253ea25f1f2fb769f3d7a. The checker blocks fetch and several transports but not window.open, location.assign/replace or location.href navigation. Current HTML has no such use. M188-01 proposes bounded mutation tests; owner-gated. No edits/runs. Next U189.
+
+
+## Unit 189 — mobile preview form-submission egress checker coverage
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_FORM_SUBMISSION_EGRESS_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. Checker lacks guards for form/action/formaction markup and script-created form submission. Current HTML contains none; focused suite has no form mutation case. M189-01 proposes bounded regressions; owner-gated. No G2 edits/runs. Next U190.
