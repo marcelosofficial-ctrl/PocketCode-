@@ -1,3 +1,6 @@
+### Unit 186 completed — coordinator live-observation lease guard audit (2026-12-08)
+Recorded CHATGPT_G2_COORDINATOR_LIVE_OBSERVATION_LEASE_GUARD_AUDIT_20261208.md at exact branch HEAD 6740db31735e2052871f5cd056c04f60f3d3d7d1. Pins: fake_coordinator.py 6d1b82b911a46963d571f1b78d5e64eaa816df72; test_fake_coordinator.py bbfb8461855cb92360dbd3c3ee52e6b5c3aaa271. The shared guard protects five observation routes; tests lack malformed fence/time, missing-attempt, pre-dispatch and rejection-snapshot cases. record_program_failure_observation() has no direct test call. M186-01 owner-gated. No source/test edits or tests run. Next Unit 187.
+
 ### Unit 134 completed — G2 current-head pure-helper readiness (2026-12-07)
 Refreshed the WP-02 source/test pins at branch HEAD and classified candidate pure validation gaps versus owner-decision/external-boundary blockers. Audit: CHATGPT_G2_CURRENT_HEAD_PURE_HELPER_READINESS_AUDIT_20261207.md. G2 implementation remains unauthorized / NOT STARTED; all tests NOT RUN. No source/test edits, CI, provider/store/API/device action or spend. Next Unit 135: refresh queue and select the next unfinished backlog item.
 

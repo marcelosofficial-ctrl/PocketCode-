@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-08 after Unit 185. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
+Updated 2026-12-08 after Unit 186. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Fetch live HEAD before work.
 
 ## Current state
 
-Units 90–185 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–185 refreshed the exact-head G2 inventory: helper/scalar gaps, projection shapes, journal/receipt/outbox guards, public snapshots, dispatch/checker boundaries, browser persistence and report/publication formatting. M135–M185 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 186: continue exact-head public-helper inventory without duplication.
+Units 90–186 are DONE; see START_HERE_AI.md and CHECKPOINT.md. Units 121–132 audited WP-00–WP-09; execution-host, trust, durability and device gates remain blocked by owner decisions/evidence. Unit 133 prepared the WP-09 profile decision packet; no execution profile or hostile-code boundary was selected. Units 134–186 refreshed the exact-head G2 inventory: helper/scalar gaps, projection shapes, journal/receipt/outbox guards, public snapshots, dispatch/checker boundaries, browser persistence, report/publication formatting and coordinator observation-lease gates. M135–M186 remain owner-gated proposals only; no G2 source/test edits or runs. WP-09 BLOCKED; Issue #1 OPEN with seven unchecked criteria. Next Unit 187: continue exact-head public-helper/checker inventory without duplication.
 
 ## Unit 174 — sample handoff checker
 
@@ -98,3 +98,8 @@ Audit: CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md. Pins: re
 ## Unit 185 — publication destination and timestamp guards
 
 Audit: CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md. Pins: result_receipts.py fb35c47e5b423f2b56b6631095b24a595b0a8a18; test_result_receipts.py 5ddf77b52c3e8419c13e99210a327e0a87d3405e. publish_report() requires nonblank string destination and nonnegative non-bool integer observation time. Tests cover success=1 and boolean time, but omit malformed destinations, negative/noninteger times and zero. M185-01 proposes focused guard/no-mutation tests; owner-gated. No edits/runs. Next U186.
+
+
+## Unit 186 — coordinator live-observation lease guard
+
+Audit: `CHATGPT_G2_COORDINATOR_LIVE_OBSERVATION_LEASE_GUARD_AUDIT_20261208.md`. Pins: `fake_coordinator.py` 6d1b82b911a46963d571f1b78d5e64eaa816df72; `test_fake_coordinator.py` bbfb8461855cb92360dbd3c3ee52e6b5c3aaa271. The shared guard protects five observation routes with current-fence, dispatch-state, lease-presence and integer-time checks. Existing expiry coverage exercises lifecycle only; malformed fence/time, missing-attempt and pre-dispatch rejection snapshots are absent. `record_program_failure_observation()` has no direct test call. M186-01 is owner-gated; no edits or tests run. Next U187.

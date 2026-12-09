@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-08 after Unit 183. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-08 after Unit 186. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–183)
+## Current gates (Units 133–186)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–183 source-pinned helper/checker audits; M135–M183 remain owner-gated proposals. U183 refined the report duration finite-domain question: positive infinity currently renders as inf s, while NaN/negative infinity render unknown. Implementation unauthorized; tests NOT RUN. Report flags, duration policy, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
+- G2: Units 134–186 source-pinned helper/checker audits; M135–M186 remain owner-gated proposals. U183–185 cover duration, notes and publication; U186 covers the coordinator's shared live-observation lease guard and missing direct malformed-input/no-mutation tests. Implementation unauthorized; tests NOT RUN. Report flags, duration policy, manifest schema/canonicalization and expiry OPEN; D-01..D-04 BLOCKED. WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -69,11 +69,10 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - Public web searches are pre-authorized whenever useful; no repeat permission request. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
 
 
-## Units 181–185 — exact-head G2 helper audits
-- U181 signal termination: malformed signal and non-None exit-code regression cases missing; M181-01 owner-gated.
-- U182 exit provenance: malformed producer/kind text guard lacks direct tests; fail-closed reason is `exit_provenance_fields_invalid`; M182-01 owner-gated.
-- U183 duration: positive infinity renders `inf s`; finite-domain policy remains owner-open; M183-01 owner-gated.
-- U184 notes: only first 20 render (500 chars each), later notes silently omitted; M184-01 owner-gated.
-- U185 publication: `publish_report()` requires nonblank string destination and nonnegative non-bool integer observation time. Tests cover `success=1` and boolean time but omit malformed destination, negative/noninteger time and zero; M185-01 owner-gated.
-- Audits: CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md; CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md; CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md; CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md; CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md.
-- No G2 source/test edits or runs. Implementation unauthorized. Next U186.
+## Units 181–186 — exact-head G2 helper audits
+- U181–182: signal and exit-provenance guard tests missing; M181–182 owner-gated.
+- U183–184: duration infinity and notes omission visibility remain unresolved; M183–184 owner-gated.
+- U185: publication destination/time guard matrix missing; M185 owner-gated.
+- U186: coordinator live-observation lease guard lacks direct malformed fence/time, missing-attempt, pre-dispatch and no-mutation coverage; program-failure observation route has no direct test call. M186-01 owner-gated.
+- Audits: CHATGPT_G2_EXECUTION_PROJECTION_SIGNAL_NUMBER_GUARD_AUDIT_20261208.md; CHATGPT_G2_EXECUTION_PROJECTION_EXIT_PROVENANCE_TEXT_GUARD_AUDIT_20261208.md; CHATGPT_G2_REPORT_DURATION_FINITE_VALUE_POLICY_AUDIT_20261208.md; CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md; CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md; CHATGPT_G2_COORDINATOR_LIVE_OBSERVATION_LEASE_GUARD_AUDIT_20261208.md.
+- No G2 source/test edits or runs. Implementation unauthorized. Next U187.

@@ -125,3 +125,5 @@ CHATGPT_G2_REPORT_NOTES_TRUNCATION_VISIBILITY_AUDIT_20261208.md — Unit 184: re
 
 
 CHATGPT_G2_PUBLICATION_DESTINATION_TIMESTAMP_GUARD_AUDIT_20261208.md — Unit 185: publish_report() destination and observed_at_ms guard coverage gaps; M185-01 proposes malformed destination, negative/noninteger time and zero-boundary tests, owner-gated; no edits/runs.
+
+`CHATGPT_G2_COORDINATOR_LIVE_OBSERVATION_LEASE_GUARD_AUDIT_20261208.md` — Unit 186: shared coordinator observation-lease guard; malformed fence/time, missing-attempt, pre-dispatch and no-mutation test gaps; M186-01 owner-gated, no edits/runs.
