@@ -109,7 +109,7 @@ Source-only/static checks do not prove browser, accessibility, runtime, security
 
 ## Units 176–180 — mobile-preview checker persistence audits
 
-Five exact-head audits covered cookie writes, CacheStorage/OPFS, window.name, History API state and EventJournal fence identity. Each found a checker/test coverage gap or missing identity atomicity regression; current preview HTML had no matching persistence APIs. Proposals remain owner-gated; no source/test/HTML edits or checker/test/CI/browser/device runs. See individual CHATGPT_G2 audit files and INDEX.
+U176–178 and U180 audited cookie, CacheStorage/OPFS, window.name and History API persistence guards; U179 separately audited EventJournal fence identity and rejection atomicity. Current preview HTML had no matching persistence APIs. Proposals remain owner-gated; no source/test/HTML edits or checker/test/CI/browser/device runs. See individual CHATGPT_G2 audits and INDEX.
 
 
 ## Units 181–187 — exact-head G2 helper audits
