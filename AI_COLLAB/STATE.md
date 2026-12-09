@@ -2,7 +2,7 @@
 
 Updated: 2026-12-09 after Unit 199. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–200)
+## Current gates (Units 133–201)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
 - G2: Units 134–198 helper/checker audits; M135–M198 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–198 cover browser write/share/messaging and API syntax; U199 covers inline HTML event-handler attributes. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
@@ -55,7 +55,7 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
 ## Units 174–193 — checker and public-helper audits
-- U174–187: helper/checker validation and projection/report/outbox audits. U188–191: navigation, form and resource egress; U192–193: report_fields reconciliation and receipt replay. U194–200: file writes, share, messaging, computed/aliased APIs, event attributes and iframe srcdoc. M135–M200 remain owner-gated; no G2 edits/runs.
+- U174–187: helper/checker validation and projection/report/outbox audits. U188–191: navigation, form and resource egress; U192–193: report_fields reconciliation and receipt replay. U194–201: file writes, share, messaging, computed/aliased APIs, event attributes, iframe srcdoc and hyperlink ping egress. M135–M201 remain owner-gated; no G2 edits/runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -83,3 +83,6 @@ Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md. Pin
 
 ## Unit 200 — iframe srcdoc nested-document audit
 Audit: CHATGPT_G2_MOBILE_PREVIEW_IFRAME_SRCDOC_NESTED_DOCUMENT_AUDIT_20261209.md. Checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Iframe guard only matches src/href; srcdoc is unguarded and absent from checker/tests/preview. M200-01 proposes inert mutation fixtures; owner-gated. No edits/runs. Next U201.
+
+## Unit 201 — hyperlink ping egress audit
+Audit: CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. No ping guard/fixture; preview has no anchor/area/ping. M201-01 inert fixtures owner-gated. No edits/runs. Next U202.

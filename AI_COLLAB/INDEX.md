@@ -109,3 +109,5 @@ CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md — Unit 198: invo
 CHATGPT_G2_MOBILE_PREVIEW_INLINE_EVENT_HANDLER_ATTRIBUTE_AUDIT_20261209.md — Unit 199: executable HTML event-handler attributes are outside the checker’s inline-script scan; M199-01 owner-gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_IFRAME_SRCDOC_NESTED_DOCUMENT_AUDIT_20261209.md — Unit 200: iframe srcdoc nested-document markup is outside the checker’s src/href iframe predicate; M200-01 owner-gated.
+
+CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md — Unit 201: anchor/area ping attribute can cause separate hyperlink-auditing requests; no checker guard or fixture; M201-01 owner-gated.
