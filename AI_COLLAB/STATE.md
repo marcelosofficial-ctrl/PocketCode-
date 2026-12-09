@@ -2,7 +2,7 @@
 
 Updated: 2026-12-09 after Unit 198. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–197)
+## Current gates (Units 133–198)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
 - G2: Units 134–198 helper/checker audits; M135–M198 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover mobile egress; U192 reconciles report_fields tests; U193 audits receipt manifest-digest replay; U194 File System Access writes; U195 Web Share, U196 cross-context messaging and U197 computed-property plus U198 function-alias API invocation egress. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
@@ -79,7 +79,7 @@ Audit: CHATGPT_G2_REQUEST_MANIFEST_RECEIPT_BINDING_REPLAY_AUDIT_20261209.md. Pin
 
 ## Units 196–197 — mobile-preview checker audits
 - U196: postMessage cross-context messaging omitted from checker; current preview/tests contain no messaging references. M196-01 proposes parent/opener/port mutation fixtures.
-- U197: literal computed-property calls (for example `window["fetch"](...)`) bypass invocation-specific direct/dotted regex shapes for fetch, sendBeacon, clipboard-read and document.write. M197-01 proposes bounded bracket-notation fixtures. Both owner-gated; no source/test edits or runs. Next U198.
+- U197: literal computed-property calls (for example `window["fetch"](...)`) bypass invocation-specific direct/dotted regex shapes for fetch, sendBeacon, clipboard-read and document.write. M197-01 proposes bounded bracket-notation fixtures. Both owner-gated; no source/test edits or runs. At that checkpoint, next was U198.
 
 
 ## Unit 198 — completed audit

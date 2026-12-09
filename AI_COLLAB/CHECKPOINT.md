@@ -122,7 +122,7 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_CROSS_CONTEXT_MESSAGING_EGRESS_AUDIT_20261209.m
 
 ## Unit 197 — completed audit
 
-Audit: CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md. Checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. Literal computed-property calls bypass invocation-specific regex shapes for fetch, sendBeacon, clipboard read and document.write. M197-01 proposes bounded fixtures; owner-gated. No edits/runs. Next U198.
+Audit: CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md. Checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. Literal computed-property calls bypass invocation-specific regex shapes for fetch, sendBeacon, clipboard read and document.write. M197-01 proposes bounded fixtures; owner-gated. No edits/runs. At that checkpoint, next was U198.
 
 ## Unit 198 — completed audit
 Audit: CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Invocation-specific regexes do not track API function aliases assigned, destructured or bound to local identifiers; current preview has no such alias usage. M198-01 proposes focused fixtures; owner-gated. No source/test edits or runs. Next U199.

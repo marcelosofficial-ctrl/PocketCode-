@@ -102,6 +102,3 @@ Units 192–195: report_fields reconciliation, receipt-manifest replay, File Sys
 CHATGPT_G2_MOBILE_PREVIEW_CROSS_CONTEXT_MESSAGING_EGRESS_AUDIT_20261209.md — Unit 196: postMessage cross-context egress gap; M196-01 owner-gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md — Unit 197: literal bracket-notation API calls bypass invocation-specific regex shapes; M197-01 owner-gated.
-
-
-CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md — Unit 198: invocation-specific forbidden-API regexes do not track aliases through assignment, destructuring or binding; M198-01 owner-gated.
