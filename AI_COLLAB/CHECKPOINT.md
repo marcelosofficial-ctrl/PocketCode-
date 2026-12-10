@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-10 after Unit 206.
+Updated: 2026-12-10 after Unit 207.
 Verified Unit 203 audit commit: 9ab3e25ed93cc54030e0ceb5c3284acdbf1e4425
 
 ## Resume point
 
-Units 90–206 are DONE. U204 audit commit: f73ec653a13cdfcdfac2d49bbbdf7ed64ec889bb. Next: Unit 207, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments on the current Issue #1 fetch.
+Units 90–207 are DONE. U204 audit commit: f73ec653a13cdfcdfac2d49bbbdf7ed64ec889bb. Next: Unit 208, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments on the current Issue #1 fetch.
 
 ## Units 169–175 — completed focused audits
 
@@ -75,7 +75,7 @@ No G2 source/test edits or runs. G2 implementation remains unauthorized. Next U1
 
 ## Units 188–206 — mobile-preview egress and persistence audits
 
-U188–191 audited script navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled pre-existing report_fields tests; U193 audited receipt-manifest digest/replay binding. U194–203 audited File System Access writes, Web Share, postMessage, computed/aliased API forms, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker-constructor aliases and StorageManager.persist(). Each audit and its exact source pins are indexed in AI_COLLAB/INDEX.md. All M135–M206 proposals remain owner-gated; no G2 source/test edits or runs.
+U188–191 audited script navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled pre-existing report_fields tests; U193 audited receipt-manifest digest/replay binding. U194–203 audited File System Access writes, Web Share, postMessage, computed/aliased API forms, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker-constructor aliases and StorageManager.persist(). Each audit and its exact source pins are indexed in AI_COLLAB/INDEX.md. All M135–M207 proposals remain owner-gated; no G2 source/test edits or runs.
 
 ## Unit 204 — dynamic DOM resource-loading audit
 
@@ -89,6 +89,10 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_CSSOM_RESOURCE_LOADING_AUDIT_20261210.md. Exact
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_CONSTRUCTABLE_STYLESHEET_ADOPTION_AUDIT_20261210.md. Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Constructable stylesheet creation/replacement and document/shadow-root adoption are not checked; current preview and focused tests have no API use/fixture. M206-01 owner-gated; no edits/runs.
 
+## Unit 207 — indirect forbidden-API invocation audit
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md. Direct-call guards for fetch, sendBeacon, clipboard-read and document.write do not recognize .call(), .apply() or Reflect.apply() invocation. The 252-method suite and current preview contain no such fixture/use. M207-01 remains owner-gated; no edits/runs.
+
 ## Resume gates
 
-Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U207.
+Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U208.
