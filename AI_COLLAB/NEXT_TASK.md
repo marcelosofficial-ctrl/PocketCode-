@@ -58,4 +58,6 @@ U181–187 audited projection provenance, report duration/truncation, publicatio
 
 **U206 — constructable stylesheet adoption:** audit `CHATGPT_G2_MOBILE_PREVIEW_CONSTRUCTABLE_STYLESHEET_ADOPTION_AUDIT_20261210.md`. Constructed sheets can be populated with resource-bearing CSS via `replaceSync()`/`replace()` and activated through document or shadow-root `adoptedStyleSheets`; these APIs are absent from the checker and preview, and no fixture exists in the 252-method suite. M206-01 proposes inert creation/replacement/adoption cases plus local-style positive controls. Owner-gated; no edits or runs.
 
+Next: Unit 207 — refresh the live queue and inspect a distinct unreviewed boundary.
+
 M135–M206 remain owner-gated proposals. No G2 checker/test implementation or execution is authorized. WP-09 remains BLOCKED; Issue #1 remains OPEN with seven unchecked criteria. Preserve the $0, no-host-selection, no-provider-workload and no-PR-edit boundaries.

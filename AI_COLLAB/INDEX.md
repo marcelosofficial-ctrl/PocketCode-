@@ -121,3 +121,5 @@ CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md — Unit
 CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md — Unit 204: dynamic resource-capable DOM nodes and URL-bearing property/attribute sinks are not covered by the static-markup checker; current preview creates only div/span nodes; M204-01 owner-gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_CSSOM_RESOURCE_LOADING_AUDIT_20261210.md — Unit 205: CSSOM rule insertion and resource-bearing declaration mutations are not checked; current preview has no CSSOM mutation; M205-01 owner-gated.
+
+CHATGPT_G2_MOBILE_PREVIEW_CONSTRUCTABLE_STYLESHEET_ADOPTION_AUDIT_20261210.md — Unit 206: constructed stylesheet replacement and document/shadow-root adoption are not checked; current preview has no API use and focused tests have no fixture; M206-01 owner-gated.
