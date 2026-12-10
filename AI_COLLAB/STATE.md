@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-10 after Unit 204. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-10 after Unit 205. Current facts; see INDEX.md for sources/history.
 
 ## Current gates (Units 133–204)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–204 helper/checker audits; M135–M204 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–204 cover browser write/share/messaging, markup egress, worker-constructor syntax and StorageManager persistence requests. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–205 helper/checker audits; M135–M205 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–205 cover browser write/share/messaging, markup egress, worker-constructor syntax, StorageManager persistence and CSSOM resource-mutation sinks. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -48,17 +48,19 @@ Updated: 2026-12-10 after Unit 204. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-10 G2 current status
-- Units 134–204 refreshed exact-head helper/checker coverage. M135–M204 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–205 refreshed exact-head helper/checker coverage. M135–M205 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## G2 audit coverage through Unit 204
+## G2 audit coverage through Unit 205
 
 U174–187 covered checker indirect mutation, exact-boolean dispatch gates, scalar validation, projection/report/publication policy, coordinator observation leases and outbox terminal transitions. U188–191 covered navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled the pre-existing report_fields test suite; U193 audited receipt-manifest digest validation/replay. U194–203 audited File System Access writes, Web Share, cross-context messaging, computed/aliased APIs, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker constructors and StorageManager persistence.
 
 U204: `CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md`. Static resource markup and direct script creation are guarded, but dynamic resource-capable DOM nodes and URL-bearing property/attribute assignments lack checker coverage. Current preview creates only div/span inventory nodes; 252 focused test methods have no dynamic-resource fixture. M204-01 proposes bounded inert mutation tests and positive controls. Owner-gated; no G2 edits/runs.
+
+U205: `CHATGPT_G2_MOBILE_PREVIEW_CSSOM_RESOURCE_LOADING_AUDIT_20261210.md`. Checker does not inspect CSSOM rule insertion or resource-bearing declaration mutation; the current preview has no CSSOM mutation and the 252-method focused suite has no CSSOM-specific fixture. M205-01 proposes inert direct-call mutation fixtures and benign local-style positive controls. Owner-gated; no G2 edits/runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -72,4 +74,8 @@ U204: `CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md`
 
 ## Unit 204 — dynamic DOM resource-loading audit
 
-Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. M204-01 remains owner-gated. No source/test edits or runs. Next U205.
+Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. M204-01 remains owner-gated. No source/test edits or runs.
+
+## Unit 205 — CSSOM resource-mutation audit
+
+Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Direct CSSOM `insertRule()` and CSSStyleDeclaration resource-bearing writes are not guarded; no CSSOM usage exists in the current preview and no focused CSSOM fixture exists in 252 tests. M205-01 remains owner-gated. No edits/runs. Next U206.
