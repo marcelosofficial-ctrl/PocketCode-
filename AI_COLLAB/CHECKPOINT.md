@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-10 after Unit 205.
+Updated: 2026-12-10 after Unit 206.
 Verified Unit 203 audit commit: 9ab3e25ed93cc54030e0ceb5c3284acdbf1e4425
 
 ## Resume point
 
-Units 90–205 are DONE. U204 audit commit: f73ec653a13cdfcdfac2d49bbbdf7ed64ec889bb. Next: Unit 206, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments on the current Issue #1 fetch.
+Units 90–206 are DONE. U204 audit commit: f73ec653a13cdfcdfac2d49bbbdf7ed64ec889bb. Next: Unit 207, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments on the current Issue #1 fetch.
 
 ## Units 169–175 — completed focused audits
 
@@ -73,9 +73,9 @@ U176–178 and U180 audited cookie, CacheStorage/OPFS, window.name and History A
 No G2 source/test edits or runs. G2 implementation remains unauthorized. Next U189.
 
 
-## Units 188–205 — mobile-preview egress and persistence audits
+## Units 188–206 — mobile-preview egress and persistence audits
 
-U188–191 audited script navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled pre-existing report_fields tests; U193 audited receipt-manifest digest/replay binding. U194–203 audited File System Access writes, Web Share, postMessage, computed/aliased API forms, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker-constructor aliases and StorageManager.persist(). Each audit and its exact source pins are indexed in AI_COLLAB/INDEX.md. All M135–M205 proposals remain owner-gated; no G2 source/test edits or runs.
+U188–191 audited script navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled pre-existing report_fields tests; U193 audited receipt-manifest digest/replay binding. U194–203 audited File System Access writes, Web Share, postMessage, computed/aliased API forms, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker-constructor aliases and StorageManager.persist(). Each audit and its exact source pins are indexed in AI_COLLAB/INDEX.md. All M135–M206 proposals remain owner-gated; no G2 source/test edits or runs.
 
 ## Unit 204 — dynamic DOM resource-loading audit
 
@@ -85,6 +85,10 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md.
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_CSSOM_RESOURCE_LOADING_AUDIT_20261210.md. Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Direct CSSOM rule insertion and resource-bearing declaration mutation are not checked; current preview has no CSSOM use and 252 focused test methods have no CSSOM-specific fixture. M205-01 proposes inert direct-call mutation cases and benign local-style positive controls. Owner-gated; no edits/runs.
 
+## Unit 206 — constructable stylesheet adoption audit
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_CONSTRUCTABLE_STYLESHEET_ADOPTION_AUDIT_20261210.md. Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Constructable stylesheet creation/replacement and document/shadow-root adoption are not checked; current preview and focused tests have no API use/fixture. M206-01 owner-gated; no edits/runs.
+
 ## Resume gates
 
-Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U206.
+Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U207.
