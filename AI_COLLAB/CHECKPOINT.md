@@ -75,7 +75,7 @@ No G2 source/test edits or runs. G2 implementation remains unauthorized. Next U1
 
 ## Units 188–204 — mobile-preview egress and persistence audits
 
-U188–191 audited script navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled pre-existing report_fields tests; U193 audited receipt-manifest digest/replay binding. U194–203 audited File System Access writes, Web Share, postMessage, computed/aliased API forms, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker-constructor aliases and StorageManager.persist(). Each audit and its exact source pins are indexed in AI_COLLAB/INDEX.md. All M135–M203 proposals remain owner-gated; no G2 source/test edits or runs.
+U188–191 audited script navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled pre-existing report_fields tests; U193 audited receipt-manifest digest/replay binding. U194–203 audited File System Access writes, Web Share, postMessage, computed/aliased API forms, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker-constructor aliases and StorageManager.persist(). Each audit and its exact source pins are indexed in AI_COLLAB/INDEX.md. All M135–M204 proposals remain owner-gated; no G2 source/test edits or runs.
 
 ## Unit 204 — dynamic DOM resource-loading audit
 

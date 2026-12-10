@@ -117,3 +117,5 @@ CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md — Unit 20
 
 
 CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md — Unit 203: StorageManager.persist() persistent-storage request is absent from checker/tests/current preview; distinct from U177 CacheStorage/OPFS; M203-01 owner-gated.
+
+CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md — Unit 204: dynamic resource-capable DOM nodes and URL-bearing property/attribute sinks are not covered by the static-markup checker; current preview creates only div/span nodes; M204-01 owner-gated.
