@@ -48,10 +48,12 @@ Completed static-preview accessibility, metadata-only inventory, picker lifecycl
 Public web searches are pre-authorized whenever useful; no further permission request is needed. This does not authorize spend, account creation, provider workloads, external submissions or private-data disclosure. Repository state must still be read and changed through GitHub.
 
 
-## G2 audit sequence through Unit 204
+## G2 audit sequence through Unit 205
 
 U181–187 audited projection provenance, report duration/truncation, publication validation, coordinator leases and outbox terminal transitions. U188–191 audited script navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled the pre-existing report_fields wrapper tests; U193 audited receipt manifest-digest validation and replay binding. U194–203 covered browser file-write/share/messaging APIs, computed and aliased API calls, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker constructors and StorageManager persistence requests.
 
 **U204 — dynamic DOM resource loading:** audit `CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md`. Checker `c001976cca4e243d762e4fc3274d3f0cc6556890`, tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`, preview `ea4715d92c53825e835a54dda21828206e8f2946`, SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Static external-resource markup and direct script-element creation are guarded, but other dynamically created resource nodes and URL-bearing property/attribute assignments are not. The current preview creates only div/span inventory nodes; 252 focused test methods contain no dynamic-resource fixture. M204-01 proposes inert resource-node/sink mutations plus div/span positive controls. Owner-gated; no source/test edits or runs.
+
+**U205 — CSSOM resource mutation:** audit `CHATGPT_G2_MOBILE_PREVIEW_CSSOM_RESOURCE_LOADING_AUDIT_20261210.md`. Direct stylesheet `insertRule()` and resource-bearing CSS declaration writes are not covered by static CSS or DOM-node checks. The current preview has no CSSOM mutation; the 252-method focused suite has no CSSOM-specific fixture. M205-01 proposes inert direct-call cases and benign local-style positive controls. Owner-gated; no edits or runs.
 
 M135–M205 remain owner-gated proposals. No G2 checker/test implementation or execution is authorized. WP-09 remains BLOCKED; Issue #1 remains OPEN with seven unchecked criteria. Preserve the $0, no-host-selection, no-provider-workload and no-PR-edit boundaries.
