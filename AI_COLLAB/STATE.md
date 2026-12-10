@@ -1,8 +1,8 @@
 # STATE: PocketCode
 
-Updated: 2026-12-09 after Unit 203. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-10 after Unit 204. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–203)
+## Current gates (Units 133–204)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
 - G2: Units 134–203 helper/checker audits; M135–M203 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–203 cover browser write/share/messaging, markup egress, worker-constructor syntax and StorageManager persistence requests. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
@@ -48,14 +48,17 @@ Updated: 2026-12-09 after Unit 203. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-09 G2 current status
-- Units 134–203 refreshed exact-head helper/checker coverage. M135–M203 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–204 refreshed exact-head helper/checker coverage. M135–M204 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
 - U169–170: FakeOutboxStore acknowledgement lease/time validation and release-transfer digest malformed-input/no-mutation coverage; exact pins and owner-gated proposals are in their individual audits.
 
-## Units 174–193 — checker and public-helper audits
-- U174–187: helper/checker validation and projection/report/outbox audits. U188–191: navigation, form and resource egress; U192–193: report_fields reconciliation and receipt replay. U194–203: file writes, share, messaging, computed/aliased APIs, event attributes, iframe srcdoc, hyperlink ping, worker constructors and StorageManager persistence requests. M135–M203 remain owner-gated; no G2 edits/runs.
+## G2 audit coverage through Unit 204
+
+U174–187 covered checker indirect mutation, exact-boolean dispatch gates, scalar validation, projection/report/publication policy, coordinator observation leases and outbox terminal transitions. U188–191 covered navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled the pre-existing report_fields test suite; U193 audited receipt-manifest digest validation/replay. U194–203 audited File System Access writes, Web Share, cross-context messaging, computed/aliased APIs, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker constructors and StorageManager persistence.
+
+U204: `CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md`. Static resource markup and direct script creation are guarded, but dynamic resource-capable DOM nodes and URL-bearing property/attribute assignments lack checker coverage. Current preview creates only div/span inventory nodes; 252 focused test methods have no dynamic-resource fixture. M204-01 proposes bounded inert mutation tests and positive controls. Owner-gated; no G2 edits/runs.
 
 ## Historical journal/research corrections
 - Journal snapshots are scoped in-memory evidence, not durable or security boundaries; snapshot capture may lag later journal state. Historical Actions #63 checked pinned 319cffef, not current source.
@@ -67,16 +70,6 @@ Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote di
 
 
 
-## Unit 200 — iframe srcdoc nested-document audit
-Audit: CHATGPT_G2_MOBILE_PREVIEW_IFRAME_SRCDOC_NESTED_DOCUMENT_AUDIT_20261209.md. Checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Iframe guard only matches src/href; srcdoc is unguarded and absent from checker/tests/preview. M200-01 proposes inert mutation fixtures; owner-gated. No edits/runs. Next U201.
+## Unit 204 — dynamic DOM resource-loading audit
 
-## Unit 201 — hyperlink ping egress audit
-Audit: CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946. No ping guard/fixture; preview has no anchor/area/ping. M201-01 inert fixtures owner-gated. No edits/runs. Next U202.
-
-
-## Unit 202 — worker-constructor guard audit
-Audit: CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Direct Worker/SharedWorker constructor regexes do not track aliases, computed global properties or Reflect.construct. No worker references in tests/current preview; 252 test methods counted statically. M202-01 inert fixtures remain owner-gated; no edits/runs. Audit commit 5d3ab58ebc61fdbc5232a43c94e11e0a24e849ec. Next U203.
-
-
-## Unit 203 — StorageManager persistence-request audit
-Audit: CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. No StorageManager.persist() guard/test fixture or current preview reference. U177 covered CacheStorage/OPFS, not persist() requesting persistent-storage treatment. M203-01 proposes inert persist() fixture; read-only persisted() excluded. Owner-gated; no edits/runs. Audit commit 9ab3e25ed93cc54030e0ceb5c3284acdbf1e4425. Next U204.
+Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. M204-01 remains owner-gated. No source/test edits or runs. Next U205.
