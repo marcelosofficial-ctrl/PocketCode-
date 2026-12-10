@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10 after Unit 205. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–204)
+## Current gates (Units 133–205)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
 - G2: Units 134–205 helper/checker audits; M135–M205 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–205 cover browser write/share/messaging, markup egress, worker-constructor syntax, StorageManager persistence and CSSOM resource-mutation sinks. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
