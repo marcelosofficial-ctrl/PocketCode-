@@ -1,10 +1,10 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-10 after Unit 222. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Refresh live HEAD before work.
+Updated 2026-12-11 after Unit 223. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Refresh live HEAD before work.
 
 ## Current state
 
-Units 90–222 are DONE. Units 121–132 audited WP-00–WP-09; host, trust, durability, device and runtime gates remain blocked by owner decisions/evidence. Units 134–222 are source-pinned G2 audits. M135–M222 remain owner-gated; no G2 source/test edits or runs. Issue #1 is OPEN (seven unchecked criteria); WP-09 is BLOCKED. Historical model/CI evidence is SHA-bound, not current adapter/browser/device/production acceptance. See INDEX.md and CHECKPOINT.md.
+Units 90–223 are DONE. Units 121–132 audited WP-00–WP-09; host, trust, durability, device and runtime gates remain blocked by owner decisions/evidence. Units 134–222 are source-pinned G2 audits. M135–M222 remain owner-gated; no G2 source/test edits or runs. Issue #1 is OPEN (seven unchecked criteria); WP-09 is BLOCKED. Historical model/CI evidence is SHA-bound, not current adapter/browser/device/production acceptance. See INDEX.md and CHECKPOINT.md.
 
 ## Recent mobile-preview audit sequence
 
@@ -23,4 +23,4 @@ Dependency-free static phone-first intake preview: explicit source paste/edit; e
 - Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13. PR #2/#3/#4 untouched; no secrets/private data in public repo.
 - Static checks are not browser/security/runtime proof. Never claim unrun tests or CI.
 
-Next: Unit 223 — refresh live queue and inspect a distinct, unreviewed boundary.
+Next: Unit 224 — refresh live queue and inspect a distinct, unreviewed boundary.
