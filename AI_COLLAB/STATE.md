@@ -4,7 +4,7 @@ Updated: 2026-12-10 after Unit 212. Current facts; see INDEX.md for sources/hist
 
 ## Current gates (Units 133–212)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–212 helper/checker audits; M135–M212 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–210 cover browser write/share/messaging, markup egress, worker-constructor syntax, StorageManager persistence, CSSOM, constructable stylesheets, indirect invocation and static module imports. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–212 helper/checker audits; M135–M212 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–212 cover browser write/share/messaging, markup egress, worker-constructor syntax, StorageManager persistence, CSSOM, constructable stylesheets, indirect invocation, static module imports, inbound message handling and media-device access. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.

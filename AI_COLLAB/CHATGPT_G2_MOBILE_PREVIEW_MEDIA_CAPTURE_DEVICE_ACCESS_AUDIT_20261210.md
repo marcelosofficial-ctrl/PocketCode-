@@ -71,6 +71,6 @@ The checker should reject these source mutations without invoking an API, openin
 - **INFERRED:** listed API mutations are outside explicit media-specific checker coverage; browser permissions and secure-context/policy controls still apply.
 - **NOT RUN:** checker, Python tests, CI, browser, permission prompts, media capture, device enumeration, recording, network observation, accessibility, device, runtime, provider or host validation.
 - **UNCHANGED:** no source/test/preview/SECURITY/deployment edits; no owner decision, G2 implementation, spend, account, provider workload or external submission.
-- **GATE:** M211-01 remains owner-gated; G2 implementation unauthorized. Issue #1 remains OPEN with seven unchecked criteria; WP-09 remains BLOCKED.
+- **GATE:** M212-01 remains owner-gated; G2 implementation unauthorized. Issue #1 remains OPEN with seven unchecked criteria; WP-09 remains BLOCKED.
 
 **Unit 212 result:** documented a distinct audiovisual/device-metadata privacy boundary without implying current capture or permission bypass. Next: Unit 213 — refresh the live queue and select another unreviewed boundary.
