@@ -140,6 +140,8 @@ CHATGPT_G2_MOBILE_PREVIEW_PAYMENT_REQUEST_API_AUDIT_20261211.md — U217: Paymen
 
 
 CHATGPT_G2_MOBILE_PREVIEW_SCREEN_WAKE_LOCK_API_AUDIT_20261211.md — U218: Screen Wake Lock request/sentinel.
-\nCHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibration API output/cancellation lacks guard/fixture; preview unused; M219-01 owner-gated. Next U220.\n
+
+CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibration API output/cancellation lacks guard/fixture; preview unused; M219-01 owner-gated. Next U220.
+
 
 CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated; next U221.
