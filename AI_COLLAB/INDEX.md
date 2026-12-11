@@ -146,6 +146,4 @@ CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibra
 
 CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_WEBXR_SESSION_SPATIAL_TRACKING_AUDIT_20261210.md — U221: direct WebXR sessions and spatial tracking lack checker guard/fixture; preview unused; M221-01 owner-gated.
-
-CHATGPT_G2_MOBILE_PREVIEW_WEBGPU_COMPUTE_RENDERING_AUDIT_20261210.md — U222: direct WebGPU adapter/device, resource, queue and compute APIs lack checker guard/fixture; preview unused; M222-01 owner-gated.
+Recent G2 boundary reports: U221 WebXR sessions/spatial tracking (`CHATGPT_G2_MOBILE_PREVIEW_WEBXR_SESSION_SPATIAL_TRACKING_AUDIT_20261210.md`); U222 WebGPU compute/rendering (`CHATGPT_G2_MOBILE_PREVIEW_WEBGPU_COMPUTE_RENDERING_AUDIT_20261210.md`); U223 Web Audio graph/output (`CHATGPT_G2_MOBILE_PREVIEW_WEB_AUDIO_OUTPUT_PROCESSING_AUDIT_20261211.md`). Each found no dedicated checker/test fixture or current-preview use; M221–M223 remain owner-gated.
