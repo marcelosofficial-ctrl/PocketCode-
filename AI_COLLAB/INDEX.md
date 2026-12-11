@@ -110,13 +110,13 @@ CHATGPT_G2_MOBILE_PREVIEW_INLINE_EVENT_HANDLER_ATTRIBUTE_AUDIT_20261209.md — U
 
 CHATGPT_G2_MOBILE_PREVIEW_IFRAME_SRCDOC_NESTED_DOCUMENT_AUDIT_20261209.md — Unit 200: iframe srcdoc nested-document markup is outside the checker’s src/href iframe predicate; M200-01 owner-gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md — Unit 201: anchor/area ping attribute can cause separate hyperlink-auditing requests; no checker guard or fixture; M201-01 owner-gated.
+CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md — U201: anchor/area ping egress lacks a checker guard/fixture; M201-01 gated.
 
 
-CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md — Unit 202: direct Worker/SharedWorker constructor regexes omit alias, computed-global and Reflect.construct forms; no current preview/test usage; M202-01 owner-gated.
+CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md — U202: Worker constructors bypass direct-call checks via aliases/computed globals/Reflect.construct; M202-01 gated.
 
 
-CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md — Unit 203: StorageManager.persist() persistent-storage request is absent from checker/tests/current preview; distinct from U177 CacheStorage/OPFS; M203-01 owner-gated.
+CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md — U203: StorageManager.persist() lacks a checker/fixture; distinct from U177 CacheStorage/OPFS; M203-01 gated.
 
 Recent mobile-preview audits (individual files retain exact pins and full evidence):
 - CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md — U204 dynamic DOM resource loading.
@@ -131,7 +131,7 @@ Recent mobile-preview audits (individual files retain exact pins and full eviden
 - CHATGPT_G2_MOBILE_PREVIEW_LOCAL_PERIPHERAL_ACCESS_AUDIT_20261211.md — U213 Bluetooth/USB/Serial/HID.
 - CHATGPT_G2_MOBILE_PREVIEW_NOTIFICATIONS_API_AUDIT_20261211.md — U214 direct Notifications API permission/display.
 - CHATGPT_G2_MOBILE_PREVIEW_WEB_NFC_ACCESS_AUDIT_20261211.md — U215 Web NFC scan, tag write and irreversible read-only operation.
-M204–M221 remain owner-gated; no G2 edits/runs.
+
 
 
 CHATGPT_G2_MOBILE_PREVIEW_DEVICE_MOTION_ORIENTATION_SENSOR_AUDIT_20261211.md — U216: motion/orientation and Generic Sensor.
