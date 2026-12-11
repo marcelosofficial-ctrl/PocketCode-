@@ -146,4 +146,4 @@ CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibra
 
 CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated.
 
-U221 WebXR; U222 WebGPU; U223 Web Audio; U224 media; U225 Web Speech: CHATGPT_G2_MOBILE_PREVIEW_WEB_SPEECH_API_AUDIT_20261210.md. No guard/fixture or preview use; M221–M225 gated.
+U221–225: WebXR, WebGPU, Web Audio, media, Web Speech; U226 print: CHATGPT_G2_MOBILE_PREVIEW_WINDOW_PRINT_DIALOG_AUDIT_20261211.md. No guard/fixture or preview use; M221–M226 gated.
