@@ -125,3 +125,6 @@ CHATGPT_G2_MOBILE_PREVIEW_CSSOM_RESOURCE_LOADING_AUDIT_20261210.md — Unit 205:
 CHATGPT_G2_MOBILE_PREVIEW_CONSTRUCTABLE_STYLESHEET_ADOPTION_AUDIT_20261210.md — Unit 206: constructed stylesheet replacement and document/shadow-root adoption are not checked; current preview has no API use and focused tests have no fixture; M206-01 owner-gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md — Unit 207: direct-call forbidden-API patterns omit .call(), .apply() and Reflect.apply() invocation; no fixture/use in the 252-method suite/current preview; M207-01 owner-gated.
+
+
+CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md — Unit 208: dynamic import() is guarded, but static import-from, side-effect imports and export-from re-exports in inline module scripts are not; no such fixture or use in focused tests/current preview; M208-01 owner-gated.

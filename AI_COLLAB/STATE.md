@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-10 after Unit 207. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-10 after Unit 208. Current facts; see INDEX.md for sources/history.
 
 ## Current gates (Units 133–207)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–207 helper/checker audits; M135–M207 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–206 cover browser write/share/messaging, markup egress, worker-constructor syntax, StorageManager persistence, CSSOM mutation and constructable stylesheet adoption. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–208 helper/checker audits; M135–M207 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–208 cover browser write/share/messaging, markup egress, worker-constructor syntax, StorageManager persistence, CSSOM, constructable stylesheets, indirect invocation and static module imports. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -85,3 +85,8 @@ Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df4207
 ## Unit 207 — indirect forbidden-API invocation audit
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md. Exact pins unchanged: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Direct invocation regexes do not cover forbidden API references invoked through .call(), .apply() or Reflect.apply(). No fixture/use in the 252-method suite/current preview. M207-01 remains owner-gated; no edits/runs. Next U208.
+
+
+## Unit 208 — static module-import audit
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md. Exact pins unchanged: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Dynamic import() is guarded, but static import-from, side-effect import and re-export-from declarations in inline module scripts are not. No module script/fixture in current preview/tests; dynamic-import fixture exists. M208-01 owner-gated; no edits/runs. Next U209.
