@@ -116,7 +116,7 @@ CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md — U201: anch
 CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md — U202: Worker constructors bypass direct-call checks via aliases/computed globals/Reflect.construct; M202-01 gated.
 
 
-CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md — U203: StorageManager.persist() lacks a checker/fixture; distinct from U177 CacheStorage/OPFS; M203-01 gated.
+CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md — U203 persist() request (M203-01 gated); CHATGPT_G2_MOBILE_PREVIEW_STORAGE_MANAGER_READ_ONLY_ESTIMATE_PERSISTED_AUDIT_20261211.md — U229 estimate()/persisted() read-only metadata (M229-01 gated).
 
 Recent mobile-preview audits (individual files retain exact pins and full evidence):
 - CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md — U204 dynamic DOM resource loading.
