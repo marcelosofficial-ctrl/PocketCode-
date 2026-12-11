@@ -133,3 +133,5 @@ CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md — Unit 208: d
 U209: alternate Clipboard.write()/execCommand('copy') paths lack explicit clipboard guards; M209-01 owner-gated; next U210.
 
 CHATGPT_G2_MOBILE_PREVIEW_GEOLOCATION_ACCESS_AUDIT_20261210.md — Unit 210: no geolocation guard or fixture; current preview does not request location; M210-01 owner-gated.
+
+CHATGPT_G2_MOBILE_PREVIEW_INBOUND_MESSAGE_RECEIVE_AUDIT_20261210.md — Unit 211: inbound message-event listeners and onmessage handlers are not explicitly guarded; distinct from U196 outbound message sends; M211-01 owner-gated; next U212.

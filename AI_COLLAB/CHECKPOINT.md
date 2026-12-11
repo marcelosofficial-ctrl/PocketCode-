@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-10 after Unit 207.
+Updated: 2026-12-10 after Unit 211.
 Verified Unit 203 audit commit: 9ab3e25ed93cc54030e0ceb5c3284acdbf1e4425
 
 ## Resume point
 
-Units 90–207 are DONE. U204 audit commit: f73ec653a13cdfcdfac2d49bbbdf7ed64ec889bb. Next: Unit 208, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments on the current Issue #1 fetch.
+Units 90–211 are DONE; U204 audit commit: f73ec653a13cdfcdfac2d49bbbdf7ed64ec889bb. Next: Unit 212, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments on the current Issue #1 fetch.
 
 ## Units 169–175 — completed focused audits
 
@@ -75,7 +75,7 @@ No G2 source/test edits or runs. G2 implementation remains unauthorized. Next U1
 
 ## Units 188–206 — mobile-preview egress and persistence audits
 
-U188–191 audited script navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled pre-existing report_fields tests; U193 audited receipt-manifest digest/replay binding. U194–203 audited File System Access writes, Web Share, postMessage, computed/aliased API forms, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker-constructor aliases and StorageManager.persist(). Each audit and its exact source pins are indexed in AI_COLLAB/INDEX.md. All M135–M207 proposals remain owner-gated; no G2 source/test edits or runs.
+U188–191 audited script navigation, form submission, declarative navigation and static external-resource loading. U192 reconciled pre-existing report_fields tests; U193 audited receipt-manifest digest/replay binding. U194–203 audited File System Access writes, Web Share, postMessage, computed/aliased API forms, inline event-handler attributes, iframe srcdoc, hyperlink ping, worker-constructor aliases and StorageManager.persist(). Each audit and its exact source pins are indexed in AI_COLLAB/INDEX.md. All M135–M211 proposals remain owner-gated; no G2 source/test edits or runs.
 
 ## Unit 204 — dynamic DOM resource-loading audit
 
@@ -95,7 +95,7 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md. Dire
 
 ## Resume gates
 
-Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U211.
+Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U212.
 
 
 ## Unit 208 — static module dependency audit
@@ -113,3 +113,8 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_ALTERNATE_CLIPBOARD_WRITE_AUDIT_20261210.md. Pi
 ## Unit 210 — geolocation access audit
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_GEOLOCATION_ACCESS_AUDIT_20261210.md. Exact pins unchanged: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. No geolocation API/guard/fixture in those files; preview does not request location. M210-01 proposes inert geolocation-call rejection fixtures; owner-gated, no edits/runs. Next U211.
+
+
+## Unit 211 — inbound cross-context message-receive audit
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_INBOUND_MESSAGE_RECEIVE_AUDIT_20261210.md. Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Checker has no dedicated message-event/onmessage receive guard; focused tests have no receive fixture; current preview has no receiver. Distinct from U196 outbound sends. M211-01 proposes inert listener/handler fixtures and remains owner-gated. No source/test edits or runs. Next U212.
