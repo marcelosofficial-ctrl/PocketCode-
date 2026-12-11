@@ -130,4 +130,4 @@ CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md — Unit 207
 CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md — Unit 208: dynamic import() is guarded, but static import-from, side-effect imports and export-from re-exports in inline module scripts are not; no such fixture or use in focused tests/current preview; M208-01 owner-gated.
 
 
-U208: alternate Clipboard.write()/execCommand('copy') paths lack explicit clipboard guards; M208-01 owner-gated.
+U209: alternate Clipboard.write()/execCommand('copy') paths lack explicit clipboard guards; M209-01 owner-gated; next U210.

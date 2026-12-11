@@ -1,4 +1,4 @@
-# Unit 208 — mobile-preview alternate clipboard-write surface audit
+# Unit 209 — mobile-preview alternate clipboard-write surface audit
 
 **Date:** 2026-12-10  
 **Branch:** `pocketcode-ai-workflow-director-research-2026-10-28`  
@@ -38,7 +38,7 @@ The branch HEAD was refreshed to `d21960dcae8dea28c5a1ad773fde53d39cc29c4f`. The
 
 The current preview does not use either API. This is a bounded checker-coverage observation, not evidence that current preview data is copied or disclosed.
 
-## M208-01 — bounded regression proposal (owner-gated)
+## M209-01 — bounded regression proposal (owner-gated)
 
 If the owner intends the fixed-sample Copy action to be the only programmatic clipboard-write path, consider inert mutation fixtures for:
 - `navigator.clipboard.write([new ClipboardItem(...)])`;
@@ -56,4 +56,4 @@ Assert rejection without invoking either browser API. Keep the unmodified previe
 - **UNCHANGED:** no source/test/preview/SECURITY changes; no owner decision, G2 implementation, spend, account, provider workload, deployment or external submission.
 - **GATE:** M208-01 remains owner-gated; G2 implementation unauthorized. Issue #1 remains OPEN with seven unchecked criteria; WP-09 remains BLOCKED.
 
-**Unit 208 result:** alternate clipboard-write mechanisms are documented as a distinct local disclosure boundary. Next: Unit 209 — refresh the live queue and inspect a genuinely separate, unreviewed boundary.
+**Unit 209 result:** alternate clipboard-write mechanisms are documented as a distinct local disclosure boundary. Next: Unit 210 — refresh the live queue and inspect a genuinely separate, unreviewed boundary.
