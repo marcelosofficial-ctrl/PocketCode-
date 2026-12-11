@@ -131,7 +131,7 @@ Recent mobile-preview audits (individual files retain exact pins and full eviden
 - CHATGPT_G2_MOBILE_PREVIEW_LOCAL_PERIPHERAL_ACCESS_AUDIT_20261211.md — U213 Bluetooth/USB/Serial/HID.
 - CHATGPT_G2_MOBILE_PREVIEW_NOTIFICATIONS_API_AUDIT_20261211.md — U214 direct Notifications API permission/display.
 - CHATGPT_G2_MOBILE_PREVIEW_WEB_NFC_ACCESS_AUDIT_20261211.md — U215 Web NFC scan, tag write and irreversible read-only operation.
-M204–M219 proposals remain owner-gated; no source/test edits or runs.
+M204–M220 proposals remain owner-gated; no source/test edits or runs.
 
 
 CHATGPT_G2_MOBILE_PREVIEW_DEVICE_MOTION_ORIENTATION_SENSOR_AUDIT_20261211.md — U216: motion/orientation and Generic Sensor.
@@ -141,3 +141,5 @@ CHATGPT_G2_MOBILE_PREVIEW_PAYMENT_REQUEST_API_AUDIT_20261211.md — U217: Paymen
 
 CHATGPT_G2_MOBILE_PREVIEW_SCREEN_WAKE_LOCK_API_AUDIT_20261211.md — U218: Screen Wake Lock request/sentinel.
 \nCHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibration API output/cancellation lacks guard/fixture; preview unused; M219-01 owner-gated. Next U220.\n
+
+CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated; next U221.
