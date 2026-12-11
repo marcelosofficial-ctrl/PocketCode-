@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-10 after Unit 208. Current facts; see INDEX.md for sources/history.
+Updated: 2026-12-10 after Unit 210. Current facts; see INDEX.md for sources/history.
 
-## Current gates (Units 133–207)
+## Current gates (Units 133–210)
 - WP-09 profile A/B/D remains owner-open; C requires a separately approved external OS/VM boundary. See CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md.
-- G2: Units 134–208 helper/checker audits; M135–M207 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–208 cover browser write/share/messaging, markup egress, worker-constructor syntax, StorageManager persistence, CSSOM, constructable stylesheets, indirect invocation and static module imports. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
+- G2: Units 134–210 helper/checker audits; M135–M210 owner-gated. U183–187 cover report/coordinator/outbox; U188–191 cover navigation/resource egress; U192 reconciles report_fields tests; U193 audits receipt replay; U194–210 cover browser write/share/messaging, markup egress, worker-constructor syntax, StorageManager persistence, CSSOM, constructable stylesheets, indirect invocation and static module imports. No G2 edits/runs; tests NOT RUN; implementation unauthorized. Report flags, duration, manifest schema/canonicalization and expiry OPEN; D-01..D-04, WP-08/WP-09 BLOCKED.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane. MVP candidate: explicit paste/import -> bounded execution -> truthful evidence/artifacts -> copyable report -> corrected rerun as a distinct attempt.
@@ -48,7 +48,7 @@ Updated: 2026-12-10 after Unit 208. Current facts; see INDEX.md for sources/hist
 Owner packet compares Pyodios/Pyodide, native CPython, local WASM/PWA, remote disposable execution, remote PC and simulation, separating backend, host and hostile-code proof. No candidate selected; D-004 active, D-005 $0. Device/build, claim and finite actions remain owner decisions. Preserve Pyodios artifact; no probe or rerun authorized.
 
 ## 2026-12-10 G2 current status
-- Units 134–207 refreshed exact-head helper/checker coverage. M135–M207 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
+- Units 134–210 refreshed exact-head helper/checker coverage. M135–M207 remain owner-gated; no G2 source/test edits or test/CI runs. Issue #1 OPEN.
 - U159–164: manifest public-view, seed-head identity, consumer identity, release-operation allowlist, bytearray snapshot and report check-list boundaries.
 - U165–167: retained collection-view gaps in release grants/events, EventJournal events/conflicts, and FakeOutboxStore.records. Each exposes fresh tuples of frozen records; proposals test retained-view stability.
 - U168: advance_receipt_head() validation matrix proposal; exact pins in its audit. No edits/runs.
@@ -82,14 +82,6 @@ Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df4207
 
 Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Checker has no direct guard for CSSStyleSheet construction, replace()/replaceSync(), or document/shadow-root adoptedStyleSheets. Current preview and 252 focused test methods have no such API/fixture. M206-01 remains owner-gated; no edits/runs.
 
-## Unit 207 — indirect forbidden-API invocation audit
+## Units 207–210 — mobile-preview checker boundary audits
 
-Audit: CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md. Exact pins unchanged: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Direct invocation regexes do not cover forbidden API references invoked through .call(), .apply() or Reflect.apply(). No fixture/use in the 252-method suite/current preview. M207-01 remains owner-gated; no edits/runs. Next U208.
-
-
-## Unit 208 — static module-import audit
-
-Audit: CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md. Exact pins unchanged: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Dynamic import() is guarded, but static import-from, side-effect import and re-export-from declarations in inline module scripts are not. No module script/fixture in current preview/tests; dynamic-import fixture exists. M208-01 owner-gated; no edits/runs. Next U209.
-
-
-U209: alternate clipboard-write audit CHATGPT_G2_MOBILE_PREVIEW_ALTERNATE_CLIPBOARD_WRITE_AUDIT_20261210.md; Clipboard.write()/execCommand guards absent, preview unused; M209-01 gated; next U210.
+U207–209 audited indirect API invocation, static module dependency loading and alternate clipboard writes; M207–M209 remain owner-gated. U210 audited geolocation access: checker, focused tests, current preview and SECURITY contain no geolocation-specific guard or API reference. Current preview does not request location. M210-01 proposes inert getCurrentPosition/watchPosition rejection fixtures; owner-gated. No source/test edits or runs. Next U211.
