@@ -140,3 +140,6 @@ CHATGPT_G2_MOBILE_PREVIEW_MEDIA_CAPTURE_DEVICE_ACCESS_AUDIT_20261210.md — Unit
 
 
 CHATGPT_G2_MOBILE_PREVIEW_LOCAL_PERIPHERAL_ACCESS_AUDIT_20261211.md — Unit 213: Web Bluetooth, WebUSB, Web Serial and WebHID chooser/prior-grant enumeration methods lack dedicated checker guards/fixtures; current preview has no use; M213-01 owner-gated; next U214.
+
+
+CHATGPT_G2_MOBILE_PREVIEW_NOTIFICATIONS_API_AUDIT_20261211.md — Unit 214: direct Notifications API permission state/request and non-persistent OS-notification display have no dedicated checker guard or focused fixture; current preview has no use. Persistent service-worker notifications and Push API are excluded. M214-01 owner-gated; next U215.
