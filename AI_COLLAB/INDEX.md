@@ -95,7 +95,7 @@ Issue #1/T8 historical audits (26–71); D-INT owner-gated; T8 bytes NOT CAPTURE
 
 Units 137–175: exact-head helper/model/checker audits; proposals owner-gated.
 
-Units 176–191: mobile-preview persistence, navigation, form and external-resource checker gaps; individual audits retained in this directory, proposals owner-gated.
+Units 176–191: mobile-preview persistence/navigation/form/resource audits; proposals gated.
 
 Units 192–195: report_fields reconciliation, receipt-manifest replay, File System Access writes and Web Share egress; M192–M195 owner-gated.
 
@@ -146,4 +146,4 @@ CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibra
 
 CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated.
 
-Recent G2 boundary reports: U221 WebXR sessions/spatial tracking (`CHATGPT_G2_MOBILE_PREVIEW_WEBXR_SESSION_SPATIAL_TRACKING_AUDIT_20261210.md`); U222 WebGPU compute/rendering (`CHATGPT_G2_MOBILE_PREVIEW_WEBGPU_COMPUTE_RENDERING_AUDIT_20261210.md`); U223 Web Audio graph/output (`CHATGPT_G2_MOBILE_PREVIEW_WEB_AUDIO_OUTPUT_PROCESSING_AUDIT_20261211.md`). Each found no dedicated checker/test fixture or current-preview use; M221–M223 remain owner-gated.
+Recent G2 boundaries: U221 WebXR; U222 WebGPU; U223 Web Audio; U224 HTML media playback/autoplay. All unused in preview, without dedicated checker/test fixtures; M221–M224 gated.
