@@ -137,3 +137,6 @@ CHATGPT_G2_MOBILE_PREVIEW_GEOLOCATION_ACCESS_AUDIT_20261210.md — Unit 210: geo
 CHATGPT_G2_MOBILE_PREVIEW_INBOUND_MESSAGE_RECEIVE_AUDIT_20261210.md — Unit 211: inbound message-receive gap, distinct from U196 sends; M211-01 gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_MEDIA_CAPTURE_DEVICE_ACCESS_AUDIT_20261210.md — Unit 212: camera/microphone/screen capture and device enumeration lack explicit guards/fixtures; preview unused; M212-01 gated.
+
+
+CHATGPT_G2_MOBILE_PREVIEW_LOCAL_PERIPHERAL_ACCESS_AUDIT_20261211.md — Unit 213: Web Bluetooth, WebUSB, Web Serial and WebHID chooser/prior-grant enumeration methods lack dedicated checker guards/fixtures; current preview has no use; M213-01 owner-gated; next U214.

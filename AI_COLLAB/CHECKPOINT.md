@@ -2,12 +2,12 @@
 
 Repository: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-10 after Unit 212.
+Updated: 2026-12-11 after Unit 213.
 Verified Unit 203 audit commit: 9ab3e25ed93cc54030e0ceb5c3284acdbf1e4425
 
 ## Resume point
 
-Units 90–212 are DONE; U204 audit commit: f73ec653a13cdfcdfac2d49bbbdf7ed64ec889bb. Next: Unit 213, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments on the current Issue #1 fetch.
+Units 90–213 are DONE; U204 audit commit: f73ec653a13cdfcdfac2d49bbbdf7ed64ec889bb. Next: Unit 214, refresh queue and inspect a distinct unreviewed boundary. Refresh branch HEAD, latest five commits, START_HERE_AI.md, NEXT_TASK.md, CHECKPOINT.md, INDEX.md, STATE.md and Issue #1 before selecting the next distinct gap. Issue #1 is OPEN; all seven acceptance criteria remain unchecked; zero comments on the current Issue #1 fetch.
 
 ## Units 169–175 — completed focused audits
 
@@ -95,7 +95,7 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md. Dire
 
 ## Resume gates
 
-Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U213.
+Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U214.
 
 
 ## Unit 208 — static module dependency audit
@@ -123,3 +123,8 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_INBOUND_MESSAGE_RECEIVE_AUDIT_20261210.md. Exac
 ## Unit 212 — media capture and device enumeration audit
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_MEDIA_CAPTURE_DEVICE_ACCESS_AUDIT_20261210.md. Reviewed branch HEAD: ebc20a30c73b4c8e446f7a1693464338a4a8f6b3. Exact source pins unchanged: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. No media capture/device enumeration guard, fixture or current preview use. MDN references reviewed; browser permission/policy safeguards acknowledged. M212-01 proposes inert source fixtures; owner-gated. No source/test edits or runs. Next U213.
+
+
+## Unit 213 — local peripheral access audit
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_LOCAL_PERIPHERAL_ACCESS_AUDIT_20261211.md. Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Web Bluetooth/USB/Serial/HID chooser and prior-grant enumeration methods have no dedicated checker guard or focused fixture; current preview has no such use. M213-01 proposes inert source-only fixtures; owner-gated. No edits/runs. Next U214.
