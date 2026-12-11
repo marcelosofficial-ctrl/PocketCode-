@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-10; through Unit 222; next 223.
+Updated 2026-12-11; through Unit 223; next 224.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -45,3 +45,5 @@ Updated 2026-12-10; through Unit 222; next 223.
 
 
 222. [DONE] WebGPU compute/rendering audit: direct navigator.gpu adapter/device, resource, queue and compute APIs lack checker guard/fixture; preview unused. M222-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEBGPU_COMPUTE_RENDERING_AUDIT_20261210.md. Commit: `caf013dbb64529fae5c5fb71cf3a58c7c07bb175`.
+
+223. [DONE] Web Audio graph/output audit: direct AudioContext/OfflineAudioContext creation, graph processing and output lifecycle lack checker guard/fixture; preview unused. M223-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_AUDIO_OUTPUT_PROCESSING_AUDIT_20261211.md.
