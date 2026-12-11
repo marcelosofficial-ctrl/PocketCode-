@@ -117,7 +117,7 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_GEOLOCATION_ACCESS_AUDIT_20261210.md. Exact pin
 
 ## Unit 211 — inbound cross-context message-receive audit
 
-Audit: CHATGPT_G2_MOBILE_PREVIEW_INBOUND_MESSAGE_RECEIVE_AUDIT_20261210.md. Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Checker has no dedicated message-event/onmessage receive guard; focused tests have no receive fixture; current preview has no receiver. Distinct from U196 outbound sends. M211-01 proposes inert listener/handler fixtures and remains owner-gated. No source/test edits or runs. Next U212.
+Audit: CHATGPT_G2_MOBILE_PREVIEW_INBOUND_MESSAGE_RECEIVE_AUDIT_20261210.md. Exact pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Checker has no dedicated message-event/onmessage receive guard; focused tests have no receive fixture; current preview has no receiver. Distinct from U196 outbound sends. M211-01 proposes inert listener/handler fixtures and remains owner-gated. No source/test edits or runs. Next U213.
 
 
 ## Unit 212 — media capture and device enumeration audit
