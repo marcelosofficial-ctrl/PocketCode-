@@ -1,11 +1,11 @@
 # STATE: PocketCode
 
-Updated: 2026-12-11 after Unit 216. Current facts; see INDEX.md for detailed evidence.
+Updated: 2026-12-11 after Unit 217. Current facts; see INDEX.md for detailed evidence.
 
 ## Current gates
 - Issue #1 “MVP gate: prove a safe Python run-and-inspect workflow” remains OPEN with seven unchecked acceptance criteria.
 - WP-08/WP-09 remain BLOCKED. WP-09 execution profile A/B/D is owner-open; C requires separately approved external OS/VM boundary. No host/runtime or hostile-code boundary selected.
-- G2 Units 134–216 are source-pinned audits. M135–M216 are proposals only and owner-gated; no G2 checker/test edits or runs. Current tests NOT RUN.
+- G2 Units 134–217 are source-pinned audits. M135–M217 are proposals only and owner-gated; no G2 checker/test edits or runs. Current tests NOT RUN.
 - Report flags/duration, manifest schema/canonicalization and expiry remain OPEN; D-01..D-04 remain owner decisions.
 
 ## Product and hard constraints
@@ -36,8 +36,8 @@ Updated: 2026-12-11 after Unit 216. Current facts; see INDEX.md for detailed evi
 - Official Catrobat Pocket Code and POCO C++ naming/search collisions verified; Xiaomi POCO trademark scope UNKNOWN. No rename or PoCo publication pending direct clearance.
 
 ## Recent G2 coverage
-- U204 dynamic DOM resource-loading sinks; U205 CSSOM resource mutations; U206 constructable stylesheet adoption; U207 indirect API invocation; U208 static module imports; U209 alternate clipboard writes; U210 geolocation; U211 inbound message receivers; U212 media capture/device enumeration; U213 Bluetooth/USB/Serial/HID; U214 direct Notifications API permission/display; U215 Web NFC tag access (scan/write/permanent read-only); U216 device motion/orientation and Generic Sensor readings.
-- Exact per-unit pins, findings, proposals and limits are indexed in INDEX.md and individual audit files. M135–M216 remain owner-gated. No source/test edits/runs. Next U217.
+- U204 dynamic DOM resource-loading sinks; U205 CSSOM resource mutations; U206 constructable stylesheet adoption; U207 indirect API invocation; U208 static module imports; U209 alternate clipboard writes; U210 geolocation; U211 inbound message receivers; U212 media capture/device enumeration; U213 Bluetooth/USB/Serial/HID; U214 direct Notifications API permission/display; U215 Web NFC tag access (scan/write/permanent read-only); U216 device motion/orientation and Generic Sensor readings; U217 Payment Request construction, payment UI and response data.
+- Exact per-unit pins, findings, proposals and limits are indexed in INDEX.md and individual audit files. M135–M217 remain owner-gated. No source/test edits/runs. Next U218.
 
 ## Owner research authorization
 Public web research is pre-authorized when materially useful. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.

@@ -131,7 +131,9 @@ Recent mobile-preview audits (individual files retain exact pins and full eviden
 - CHATGPT_G2_MOBILE_PREVIEW_LOCAL_PERIPHERAL_ACCESS_AUDIT_20261211.md — U213 Bluetooth/USB/Serial/HID.
 - CHATGPT_G2_MOBILE_PREVIEW_NOTIFICATIONS_API_AUDIT_20261211.md — U214 direct Notifications API permission/display.
 - CHATGPT_G2_MOBILE_PREVIEW_WEB_NFC_ACCESS_AUDIT_20261211.md — U215 Web NFC scan, tag write and irreversible read-only operation.
-M204–M215 proposals remain owner-gated; no source/test edits or runs. Next U216.
+M204–M216 proposals remain owner-gated; no source/test edits or runs. Next U217.
 
 
 CHATGPT_G2_MOBILE_PREVIEW_DEVICE_MOTION_ORIENTATION_SENSOR_AUDIT_20261211.md — Unit 216: device-motion/orientation events, permission requests and Generic Sensor readings lack dedicated checker guards/fixtures; current preview has no sensor use. M216-01 owner-gated; next U217.
+
+CHATGPT_G2_MOBILE_PREVIEW_PAYMENT_REQUEST_API_AUDIT_20261211.md — U217: Payment Request construction, payment UI and response data lack dedicated checker/fixture; current preview unused. M217-01 owner-gated; next U218.
