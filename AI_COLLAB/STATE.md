@@ -5,7 +5,7 @@ Updated: 2026-12-11 after Unit 223. Current facts; see INDEX.md for detailed evi
 ## Current gates
 - Issue #1 “MVP gate: prove a safe Python run-and-inspect workflow” remains OPEN with seven unchecked acceptance criteria.
 - WP-08/WP-09 remain BLOCKED. WP-09 execution profile A/B/D is owner-open; C requires separately approved external OS/VM boundary. No host/runtime or hostile-code boundary selected.
-- G2 Units 134–222 are source-pinned audits. M135–M223 are proposals only and owner-gated; no G2 checker/test edits or runs. Current tests NOT RUN.
+- G2 Units 134–223 are source-pinned audits. M135–M223 are proposals only and owner-gated; no G2 checker/test edits or runs. Current tests NOT RUN.
 - Report flags/duration, manifest schema/canonicalization and expiry remain OPEN; D-01..D-04 remain owner decisions.
 
 ## Product and hard constraints
