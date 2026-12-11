@@ -146,7 +146,4 @@ CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibra
 
 CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated.
 
-U221–226: WebXR, WebGPU, Web Audio, media, Web Speech, print. U227 Credential Management/WebAuthn: CHATGPT_G2_MOBILE_PREVIEW_CREDENTIAL_MANAGEMENT_WEBAUTHN_AUDIT_20261211.md. No dedicated guard/fixture or preview use; M221–M227 gated.
-
-
-CHATGPT_G2_MOBILE_PREVIEW_WEB_LOCKS_API_AUDIT_20261211.md — U228: Web Locks request/query and callback-held lock lifecycle; no dedicated checker/test guard or preview use. M228-01 owner-gated.
+U221–226: WebXR, WebGPU, Web Audio, media, Web Speech and print; U227 Credential Management/WebAuthn; U228 Web Locks. U229 StorageManager read-only estimate/persisted queries (CHATGPT_G2_MOBILE_PREVIEW_STORAGE_MANAGER_READ_ONLY_ESTIMATE_PERSISTED_AUDIT_20261211.md); U230 Permissions API query/PermissionStatus state and change observation (CHATGPT_G2_MOBILE_PREVIEW_PERMISSIONS_API_QUERY_AUDIT_20261211.md). Each scoped API is unused in preview and lacks a dedicated guard/fixture; M221–M230 owner-gated.
