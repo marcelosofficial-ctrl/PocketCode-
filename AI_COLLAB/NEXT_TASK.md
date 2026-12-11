@@ -4,7 +4,7 @@ Updated 2026-12-11 after Unit 232. Active branch: `pocketcode-ai-workflow-direct
 
 ## Current state
 
-Units 90–232 are DONE. Units 121–132 audited WP-00–WP-09; host, trust, durability, device and runtime gates remain blocked by owner decisions/evidence. Units 134–231 are source-pinned G2 audits. M135–M231 remain owner-gated; no G2 source/test edits or runs. Issue #1 is OPEN (seven unchecked criteria); WP-09 is BLOCKED. Historical model/CI evidence is SHA-bound, not current adapter/browser/device/production acceptance. See INDEX.md and CHECKPOINT.md.
+Units 90–232 are DONE. Units 121–132 audited WP-00–WP-09; host, trust, durability, device and runtime gates remain blocked by owner decisions/evidence. Units 134–232 are source-pinned G2 audits. M135–M232 remain owner-gated; no G2 source/test edits or runs. Issue #1 is OPEN (seven unchecked criteria); WP-09 is BLOCKED. Historical model/CI evidence is SHA-bound, not current adapter/browser/device/production acceptance. See INDEX.md and CHECKPOINT.md.
 
 ## Recent mobile-preview audit sequence
 
