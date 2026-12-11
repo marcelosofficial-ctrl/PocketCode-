@@ -2,10 +2,10 @@
 
 Repo: `marcelosofficial-ctrl/PocketCode-`
 Branch: `pocketcode-ai-workflow-director-research-2026-10-28`
-Updated: 2026-12-11 after U230.
+Updated: 2026-12-11 after U231.
 
-U230 audit: `5b5ed57c6aa908d129428dba806a8653181bd77c`; report: `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_PERMISSIONS_API_QUERY_AUDIT_20261211.md`. Direct `navigator.permissions.query()` / `PermissionStatus` observation has no dedicated checker predicate or focused fixture and is unused in preview. M230-01 remains owner-gated.
+U231 audit: `63f3bdc41ed3311cb3b250d8bb5f1fab8e188728`; report: `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_PUSH_API_SUBSCRIPTION_AUDIT_20261211.md`. PushManager/PushSubscription lacks API-specific guard/fixture; preview unused. Existing broad `serviceWorker` rule blocks canonical entry path. M231-01 owner-gated.
 
-Reviewed starting HEAD: `4a684b6120ae5ab2b05c58a67a107e323815d6a4`. The final branch ref was re-fetched after all continuity writes. Since U229 audit HEAD `f26f684cc854bf5432ad30f3677f8c6694dfbc2c`, branch comparison showed five documentation-only commits and no source/test changes. Exact pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`.
+Reviewed starting HEAD: `9e1c5192f837cd7616f8ab9c91e5add134517372`. Latest five: `9e1c5192f837cd7616f8ab9c91e5add134517372`, `29fbaed671bf9d991622014769108189e1296e18`, `656a180c08b1d0a0714118820eaaf92154d07dfc`, `8ee68a0d5c5872a0dc85eda0dba176d953b33300`, `a78dea7ff0ce543eea9c8ca5f5518214796555e7`.
 
-No checker/test edits or runs. Checker, tests, CI, browser, permission queries/prompts and device validation NOT RUN. Issue #1 OPEN (seven unchecked); WP-09 BLOCKED; $0 and all owner gates preserved. Next: U231.
+Pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. No source/test edits. Checker, tests, CI, browser and push API NOT RUN. Issue #1 OPEN (7 unchecked); WP-09 BLOCKED. Next: U232.
