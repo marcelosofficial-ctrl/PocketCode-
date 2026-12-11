@@ -101,14 +101,14 @@ Units 192–195: report_fields reconciliation, receipt-manifest replay, File Sys
 
 CHATGPT_G2_MOBILE_PREVIEW_CROSS_CONTEXT_MESSAGING_EGRESS_AUDIT_20261209.md — Unit 196: postMessage cross-context egress gap; M196-01 owner-gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md — Unit 197: literal bracket-notation API calls bypass invocation-specific regex shapes; M197-01 owner-gated.
+CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md — U197 computed-property API guard gap; M197-01 gated.
 
 
-CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md — Unit 198: invocation-specific forbidden-API regexes do not track aliases through assignment, destructuring or binding; M198-01 owner-gated.
+CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md — U198 API-alias guard gap; M198-01 gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_INLINE_EVENT_HANDLER_ATTRIBUTE_AUDIT_20261209.md — Unit 199: executable HTML event-handler attributes are outside the checker’s inline-script scan; M199-01 owner-gated.
+CHATGPT_G2_MOBILE_PREVIEW_INLINE_EVENT_HANDLER_ATTRIBUTE_AUDIT_20261209.md — U199 inline event-handler attributes outside script scan; M199-01 gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_IFRAME_SRCDOC_NESTED_DOCUMENT_AUDIT_20261209.md — Unit 200: iframe srcdoc nested-document markup is outside the checker’s src/href iframe predicate; M200-01 owner-gated.
+CHATGPT_G2_MOBILE_PREVIEW_IFRAME_SRCDOC_NESTED_DOCUMENT_AUDIT_20261209.md — U200 iframe srcdoc nested markup; M200-01 gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md — U201: anchor/area ping egress lacks a checker guard/fixture; M201-01 gated.
 
@@ -146,6 +146,7 @@ CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibra
 
 CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated.
 
-U221–226: WebXR, WebGPU, Web Audio, media, speech, print; U227 WebAuthn; U228 Web Locks; U229 StorageManager; U230 Permissions; U231 Push API. See per-unit audits; M221–M231 owner-gated.
+U221–232: WebXR, WebGPU, Web Audio, media, speech, print, WebAuthn, Locks, Storage, Permissions, Push, Screen Orientation; M221–M232 gated.
 
-- CHATGPT_G2_MOBILE_PREVIEW_PUSH_API_SUBSCRIPTION_AUDIT_20261211.md — U231 PushManager/PushSubscription lifecycle and endpoint/key metadata; canonical serviceWorker path remains blocked by existing broad token rule; M231-01 owner-gated.
+- CHATGPT_G2_MOBILE_PREVIEW_PUSH_API_SUBSCRIPTION_AUDIT_20261211.md — U231 PushManager/PushSubscription; broad serviceWorker guard blocks canonical path; M231-01 gated.
+- CHATGPT_G2_MOBILE_PREVIEW_SCREEN_ORIENTATION_API_AUDIT_20261211.md — U232 screen lock/state/events; M232-01 gated.
