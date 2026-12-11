@@ -90,3 +90,6 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md. Exac
 ## Unit 208 — static module-import audit
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md. Exact pins unchanged: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. Dynamic import() is guarded, but static import-from, side-effect import and re-export-from declarations in inline module scripts are not. No module script/fixture in current preview/tests; dynamic-import fixture exists. M208-01 owner-gated; no edits/runs. Next U209.
+
+
+U208: alternate clipboard-write audit CHATGPT_G2_MOBILE_PREVIEW_ALTERNATE_CLIPBOARD_WRITE_AUDIT_20261210.md; Clipboard.write()/execCommand guards absent, preview unused; M208-01 gated; next U209.
