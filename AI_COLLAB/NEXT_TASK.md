@@ -4,11 +4,11 @@ Updated 2026-12-11 after Unit 223. Active branch: `pocketcode-ai-workflow-direct
 
 ## Current state
 
-Units 90–223 are DONE. Units 121–132 audited WP-00–WP-09; host, trust, durability, device and runtime gates remain blocked by owner decisions/evidence. Units 134–222 are source-pinned G2 audits. M135–M222 remain owner-gated; no G2 source/test edits or runs. Issue #1 is OPEN (seven unchecked criteria); WP-09 is BLOCKED. Historical model/CI evidence is SHA-bound, not current adapter/browser/device/production acceptance. See INDEX.md and CHECKPOINT.md.
+Units 90–223 are DONE. Units 121–132 audited WP-00–WP-09; host, trust, durability, device and runtime gates remain blocked by owner decisions/evidence. Units 134–223 are source-pinned G2 audits. M135–M223 remain owner-gated; no G2 source/test edits or runs. Issue #1 is OPEN (seven unchecked criteria); WP-09 is BLOCKED. Historical model/CI evidence is SHA-bound, not current adapter/browser/device/production acceptance. See INDEX.md and CHECKPOINT.md.
 
 ## Recent mobile-preview audit sequence
 
-U210 geolocation; U211 inbound messages; U212 media capture/device enumeration; U213 Bluetooth/USB/Serial/HID; U214 Notifications API; U215 Web NFC; U216 motion/orientation sensors; U217 Payment Request API; U218 Screen Wake Lock API; U219 Vibration API haptic output/cancellation; U220 Gamepad API controller input/events and actuator output; U221 WebXR session and spatial tracking; U222 WebGPU compute/rendering. Each scoped audit records no dedicated guard/fixture and no current-preview use; proposals M210–M222 remain owner-gated. Alias/computed/indirect forms and distinct neighboring APIs remain outside individual scopes.
+U210 geolocation; U211 inbound messages; U212 media capture/device enumeration; U213 Bluetooth/USB/Serial/HID; U214 Notifications API; U215 Web NFC; U216 motion/orientation sensors; U217 Payment Request API; U218 Screen Wake Lock API; U219 Vibration API haptic output/cancellation; U220 Gamepad API controller input/events and actuator output; U221 WebXR session and spatial tracking; U222 WebGPU compute/rendering; U223 Web Audio graph/output and processing. Each scoped audit records no dedicated guard/fixture and no current-preview use; proposals M210–M223 remain owner-gated. Alias/computed/indirect forms and distinct neighboring APIs remain outside individual scopes.
 
 ## Slice 1 — approved scope
 
