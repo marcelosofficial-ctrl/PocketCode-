@@ -95,7 +95,7 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md. Dire
 
 ## Resume gates
 
-Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U209.
+Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U210.
 
 
 ## Unit 208 — static module dependency audit
