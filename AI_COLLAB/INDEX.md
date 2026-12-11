@@ -146,4 +146,6 @@ CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibra
 
 CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated.
 
-U221–226: WebXR, WebGPU, Web Audio, media, Web Speech and print; U227 Credential Management/WebAuthn; U228 Web Locks. U229 StorageManager read-only estimate/persisted queries (CHATGPT_G2_MOBILE_PREVIEW_STORAGE_MANAGER_READ_ONLY_ESTIMATE_PERSISTED_AUDIT_20261211.md); U230 Permissions API query/PermissionStatus state and change observation (CHATGPT_G2_MOBILE_PREVIEW_PERMISSIONS_API_QUERY_AUDIT_20261211.md). Each scoped API is unused in preview and lacks a dedicated guard/fixture; M221–M230 owner-gated.
+U221–226: WebXR, WebGPU, Web Audio, media, speech, print; U227 WebAuthn; U228 Web Locks; U229 StorageManager; U230 Permissions; U231 Push API. See per-unit audits; M221–M231 owner-gated.
+
+- CHATGPT_G2_MOBILE_PREVIEW_PUSH_API_SUBSCRIPTION_AUDIT_20261211.md — U231 PushManager/PushSubscription lifecycle and endpoint/key metadata; canonical serviceWorker path remains blocked by existing broad token rule; M231-01 owner-gated.
