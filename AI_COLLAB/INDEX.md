@@ -118,28 +118,17 @@ CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md — Unit 20
 
 CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md — Unit 203: StorageManager.persist() persistent-storage request is absent from checker/tests/current preview; distinct from U177 CacheStorage/OPFS; M203-01 owner-gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md — Unit 204: dynamic resource-capable DOM nodes and URL-bearing property/attribute sinks are not covered by the static-markup checker; current preview creates only div/span nodes; M204-01 owner-gated.
-
-CHATGPT_G2_MOBILE_PREVIEW_CSSOM_RESOURCE_LOADING_AUDIT_20261210.md — Unit 205: CSSOM rule insertion and resource-bearing declaration mutations are not checked; current preview has no CSSOM mutation; M205-01 owner-gated.
-
-CHATGPT_G2_MOBILE_PREVIEW_CONSTRUCTABLE_STYLESHEET_ADOPTION_AUDIT_20261210.md — Unit 206: constructed stylesheet replacement and document/shadow-root adoption are not checked; current preview has no API use and focused tests have no fixture; M206-01 owner-gated.
-
-CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md — Unit 207: indirect forbidden-API invocation gap; M207-01 gated.
-
-
-CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md — Unit 208: static module import/re-export gap; M208-01 gated.
-
-
-U209: alternate clipboard writes unguarded; M209-01 gated.
-
-CHATGPT_G2_MOBILE_PREVIEW_GEOLOCATION_ACCESS_AUDIT_20261210.md — Unit 210: geolocation access gap; preview unused; M210-01 gated.
-
-CHATGPT_G2_MOBILE_PREVIEW_INBOUND_MESSAGE_RECEIVE_AUDIT_20261210.md — Unit 211: inbound message-receive gap, distinct from U196 sends; M211-01 gated.
-
-CHATGPT_G2_MOBILE_PREVIEW_MEDIA_CAPTURE_DEVICE_ACCESS_AUDIT_20261210.md — Unit 212: camera/microphone/screen capture and device enumeration lack explicit guards/fixtures; preview unused; M212-01 gated.
-
-
-CHATGPT_G2_MOBILE_PREVIEW_LOCAL_PERIPHERAL_ACCESS_AUDIT_20261211.md — Unit 213: Web Bluetooth, WebUSB, Web Serial and WebHID chooser/prior-grant enumeration methods lack dedicated checker guards/fixtures; current preview has no use; M213-01 owner-gated; next U214.
-
-
-CHATGPT_G2_MOBILE_PREVIEW_NOTIFICATIONS_API_AUDIT_20261211.md — Unit 214: direct Notifications API permission state/request and non-persistent OS-notification display have no dedicated checker guard or focused fixture; current preview has no use. Persistent service-worker notifications and Push API are excluded. M214-01 owner-gated; next U215.
+Recent mobile-preview audits (individual files retain exact pins and full evidence):
+- CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md — U204 dynamic DOM resource loading.
+- CHATGPT_G2_MOBILE_PREVIEW_CSSOM_RESOURCE_LOADING_AUDIT_20261210.md — U205 CSSOM resource mutation.
+- CHATGPT_G2_MOBILE_PREVIEW_CONSTRUCTABLE_STYLESHEET_ADOPTION_AUDIT_20261210.md — U206 constructable stylesheet adoption.
+- CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md — U207 indirect invocation.
+- CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md — U208 static module imports.
+- CHATGPT_G2_MOBILE_PREVIEW_ALTERNATE_CLIPBOARD_WRITE_AUDIT_20261210.md — U209 clipboard writes.
+- CHATGPT_G2_MOBILE_PREVIEW_GEOLOCATION_ACCESS_AUDIT_20261210.md — U210 geolocation.
+- CHATGPT_G2_MOBILE_PREVIEW_INBOUND_MESSAGE_RECEIVE_AUDIT_20261210.md — U211 inbound messages.
+- CHATGPT_G2_MOBILE_PREVIEW_MEDIA_CAPTURE_DEVICE_ACCESS_AUDIT_20261210.md — U212 media capture/device enumeration.
+- CHATGPT_G2_MOBILE_PREVIEW_LOCAL_PERIPHERAL_ACCESS_AUDIT_20261211.md — U213 Bluetooth/USB/Serial/HID.
+- CHATGPT_G2_MOBILE_PREVIEW_NOTIFICATIONS_API_AUDIT_20261211.md — U214 direct Notifications API permission/display.
+- CHATGPT_G2_MOBILE_PREVIEW_WEB_NFC_ACCESS_AUDIT_20261211.md — U215 Web NFC scan, tag write and irreversible read-only operation.
+M204–M215 proposals remain owner-gated; no source/test edits or runs. Next U216.
