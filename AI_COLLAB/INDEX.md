@@ -124,14 +124,16 @@ CHATGPT_G2_MOBILE_PREVIEW_CSSOM_RESOURCE_LOADING_AUDIT_20261210.md — Unit 205:
 
 CHATGPT_G2_MOBILE_PREVIEW_CONSTRUCTABLE_STYLESHEET_ADOPTION_AUDIT_20261210.md — Unit 206: constructed stylesheet replacement and document/shadow-root adoption are not checked; current preview has no API use and focused tests have no fixture; M206-01 owner-gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md — Unit 207: direct-call forbidden-API patterns omit .call(), .apply() and Reflect.apply() invocation; no fixture/use in the 252-method suite/current preview; M207-01 owner-gated.
+CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md — Unit 207: indirect forbidden-API invocation gap; M207-01 gated.
 
 
-CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md — Unit 208: dynamic import() is guarded, but static import-from, side-effect imports and export-from re-exports in inline module scripts are not; no such fixture or use in focused tests/current preview; M208-01 owner-gated.
+CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md — Unit 208: static module import/re-export gap; M208-01 gated.
 
 
-U209: alternate Clipboard.write()/execCommand('copy') paths lack explicit clipboard guards; M209-01 owner-gated; next U210.
+U209: alternate clipboard writes unguarded; M209-01 gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_GEOLOCATION_ACCESS_AUDIT_20261210.md — Unit 210: no geolocation guard or fixture; current preview does not request location; M210-01 owner-gated.
+CHATGPT_G2_MOBILE_PREVIEW_GEOLOCATION_ACCESS_AUDIT_20261210.md — Unit 210: geolocation access gap; preview unused; M210-01 gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_INBOUND_MESSAGE_RECEIVE_AUDIT_20261210.md — Unit 211: inbound message-event listeners and onmessage handlers are not explicitly guarded; distinct from U196 outbound message sends; M211-01 owner-gated; next U212.
+CHATGPT_G2_MOBILE_PREVIEW_INBOUND_MESSAGE_RECEIVE_AUDIT_20261210.md — Unit 211: inbound message-receive gap, distinct from U196 sends; M211-01 gated.
+
+CHATGPT_G2_MOBILE_PREVIEW_MEDIA_CAPTURE_DEVICE_ACCESS_AUDIT_20261210.md — Unit 212: camera/microphone/screen capture and device enumeration lack explicit guards/fixtures; preview unused; M212-01 gated.
