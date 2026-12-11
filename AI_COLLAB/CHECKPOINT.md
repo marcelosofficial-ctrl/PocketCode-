@@ -95,7 +95,7 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_INDIRECT_API_INVOCATION_AUDIT_20261210.md. Dire
 
 ## Resume gates
 
-Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U210.
+Issue #1 remains OPEN with seven unchecked criteria. WP-09 remains BLOCKED; G2 implementation unauthorized. No runtime/provider/host/storage/transport/origin selection, paid service, provider workload, deployment, device action or PR #2/#3/#4 change. Next U211.
 
 
 ## Unit 208 — static module dependency audit
@@ -108,3 +108,8 @@ Audit: CHATGPT_G2_MOBILE_PREVIEW_STATIC_MODULE_IMPORT_AUDIT_20261210.md. Exact p
 ## Unit 209 — alternate clipboard-write audit
 
 Audit: CHATGPT_G2_MOBILE_PREVIEW_ALTERNATE_CLIPBOARD_WRITE_AUDIT_20261210.md. Pins unchanged: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. No alternate API use in preview. M209-01 owner-gated; no edits/runs. Next U210.
+
+
+## Unit 210 — geolocation access audit
+
+Audit: CHATGPT_G2_MOBILE_PREVIEW_GEOLOCATION_ACCESS_AUDIT_20261210.md. Exact pins unchanged: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a. No geolocation API/guard/fixture in those files; preview does not request location. M210-01 proposes inert geolocation-call rejection fixtures; owner-gated, no edits/runs. Next U211.
