@@ -1,13 +1,13 @@
-# Unit 211 — mobile-preview media capture and device enumeration audit
+# Unit 212 — mobile-preview media capture and device enumeration audit
 
 **Date:** 2026-12-10  
 **Branch:** `pocketcode-ai-workflow-director-research-2026-10-28`  
-**Reviewed branch HEAD:** `1d9e46620caa0fbef0bddc08409e8bd29c4e539a`  
+**Reviewed branch HEAD:** `ebc20a30c73b4c8e446f7a1693464338a4a8f6b3`  
 **Disposition:** exact-head static source/test and official-reference review only. No checker/test edits, API invocation, permission prompt, capture, recording, browser/device validation or external action.
 
 ## Scope and prior-work separation
 
-This audit checks browser access to camera/microphone input, user-selected screen capture and media-device metadata. It is a local privacy/capability boundary: it can expose audiovisual input or details about attached devices to page script after the relevant browser/user controls. It is distinct from U210 geolocation, U209 clipboard writes, U196 cross-context messaging, network/navigation egress and prior persistence/resource audits.
+This audit checks browser access to camera/microphone input, user-selected screen capture and media-device metadata. It is a local privacy/capability boundary: it can expose audiovisual input or details about attached devices to page script after the relevant browser/user controls. It is distinct from U211 inbound cross-context messaging, U210 geolocation, U209 clipboard writes and U196 outbound cross-context messaging, network/navigation egress and prior persistence/resource audits.
 
 Included API surfaces:
 - `navigator.mediaDevices.getUserMedia()` — camera/microphone (or other supported media input) stream acquisition.
@@ -51,7 +51,7 @@ Official references:
 - MDN, [MediaDevices interface and selectAudioOutput()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices)
 - MDN, [deprecated Navigator.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/getUserMedia)
 
-## M211-01 — bounded regression proposal (owner-gated)
+## M212-01 — bounded regression proposal (owner-gated)
 
 If the intake-preview contract is to remain media-device independent, consider source-only mutation fixtures for:
 - `navigator.mediaDevices.getUserMedia({audio:true, video:true})`;
@@ -63,7 +63,7 @@ If the intake-preview contract is to remain media-device independent, consider s
 
 The checker should reject these source mutations without invoking an API, opening a browser chooser, prompting for permission, capturing data or inspecting devices. Keep patterns narrow and document that static regex checks are not a complete JavaScript capability sandbox; alias/computed/indirect forms need separate explicit coverage if authorized. Do not add a broad `MediaStream` ban that could reject harmless explanatory text or unrelated code without a defined policy.
 
-**Owner gate:** M211-01 is a proposal only. It does not authorize checker/test edits, browser/device tests, permission requests, camera/microphone/screen use, or any runtime/provider/host/storage/transport/origin decision.
+**Owner gate:** M212-01 is a proposal only. It does not authorize checker/test edits, browser/device tests, permission requests, camera/microphone/screen use, or any runtime/provider/host/storage/transport/origin decision.
 
 ## Evidence and limits
 
@@ -73,4 +73,4 @@ The checker should reject these source mutations without invoking an API, openin
 - **UNCHANGED:** no source/test/preview/SECURITY/deployment edits; no owner decision, G2 implementation, spend, account, provider workload or external submission.
 - **GATE:** M211-01 remains owner-gated; G2 implementation unauthorized. Issue #1 remains OPEN with seven unchecked criteria; WP-09 remains BLOCKED.
 
-**Unit 211 result:** documented a distinct audiovisual/device-metadata privacy boundary without implying current capture or permission bypass. Next: Unit 212 — refresh the live queue and select another unreviewed boundary.
+**Unit 212 result:** documented a distinct audiovisual/device-metadata privacy boundary without implying current capture or permission bypass. Next: Unit 213 — refresh the live queue and select another unreviewed boundary.
