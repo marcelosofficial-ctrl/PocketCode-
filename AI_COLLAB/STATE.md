@@ -1,11 +1,11 @@
 # STATE: PocketCode
 
-Updated: 2026-12-11 after Unit 226. Current facts; see INDEX.md for detailed evidence.
+Updated: 2026-12-11 after Unit 227. Current facts; see INDEX.md for detailed evidence.
 
 ## Current gates
 - Issue #1 “MVP gate: prove a safe Python run-and-inspect workflow” remains OPEN with seven unchecked acceptance criteria.
 - WP-08/WP-09 remain BLOCKED. WP-09 execution profile A/B/D is owner-open; C requires separately approved external OS/VM boundary. No host/runtime or hostile-code boundary selected.
-- G2 Units 134–226 are source-pinned audits. M135–M226 are proposals only and owner-gated; no G2 checker/test edits or runs. Current tests NOT RUN.
+- G2 Units 134–227 are source-pinned audits. M135–M227 are proposals only and owner-gated; no G2 checker/test edits or runs. Current tests NOT RUN.
 - Report flags/duration, manifest schema/canonicalization and expiry remain OPEN; D-01..D-04 remain owner decisions.
 
 ## Product and hard constraints
@@ -36,8 +36,8 @@ Updated: 2026-12-11 after Unit 226. Current facts; see INDEX.md for detailed evi
 - Official Catrobat Pocket Code and POCO C++ naming/search collisions verified; Xiaomi POCO trademark scope UNKNOWN. No rename or PoCo publication pending direct clearance.
 
 ## Recent G2 coverage
-- U204 dynamic DOM resource-loading sinks; U205 CSSOM resource mutations; U206 constructable stylesheet adoption; U207 indirect API invocation; U208 static module imports; U209 alternate clipboard writes; U210 geolocation; U211 inbound message receivers; U212 media capture/device enumeration; U213 Bluetooth/USB/Serial/HID; U214 direct Notifications API permission/display; U215 Web NFC tag access (scan/write/permanent read-only); U216 device motion/orientation and Generic Sensor readings; U217 Payment Request construction, payment UI and response data; U218 Screen Wake Lock request and sentinel lifecycle; U219 Vibration API haptic output/cancellation; U220 Gamepad controller input/events and actuator output; U221 WebXR session/spatial tracking; U222 WebGPU compute/rendering; U223 Web Audio graph/output and processing. U224 HTML media playback; U225 Web Speech; U226 Window.print and print lifecycle.
-- Exact per-unit pins, findings, proposals and limits are indexed in INDEX.md and individual audit files. M135–M226 remain owner-gated. U226 found no browser print API use in the preview and no dedicated checker/test guard. No source/test edits/runs. Next U227.
+- U204 dynamic DOM resource-loading sinks; U205 CSSOM resource mutations; U206 constructable stylesheet adoption; U207 indirect API invocation; U208 static module imports; U209 alternate clipboard writes; U210 geolocation; U211 inbound message receivers; U212 media capture/device enumeration; U213 Bluetooth/USB/Serial/HID; U214 direct Notifications API permission/display; U215 Web NFC tag access (scan/write/permanent read-only); U216 device motion/orientation and Generic Sensor readings; U217 Payment Request construction, payment UI and response data; U218 Screen Wake Lock request and sentinel lifecycle; U219 Vibration API haptic output/cancellation; U220 Gamepad controller input/events and actuator output; U221 WebXR session/spatial tracking; U222 WebGPU compute/rendering; U223 Web Audio graph/output and processing. U224 HTML media playback; U225 Web Speech; U226 Window.print and print lifecycle; U227 Credential Management/WebAuthn.
+- Exact per-unit pins, findings, proposals and limits are indexed in INDEX.md and individual audit files. M135–M227 remain owner-gated. U227 found no Credential Management/WebAuthn API use in the preview and no dedicated checker/test guard. No source/test edits/runs. Next U228.
 
 ## Owner research authorization
 Public web research is pre-authorized when materially useful. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
