@@ -28,33 +28,33 @@
 ## Contracts
 | Path | Purpose / status |
 |---|---|
-| GITHUB_SURGICAL_PATCH_WORKFLOW.md | Safe exact-anchor in-memory patches using Git blobs/trees/commits with expected-head lease; procedure (S) |
-| CHATGPT_G2_CURRENT_HEAD_PURE_HELPER_READINESS_AUDIT_20261207.md | Unit 134 G2 source/test traceability; implementation unauthorized, tests NOT RUN (S) |
-| CHATGPT_G2_PURE_HELPER_TEST_DELTA_MATRIX_20261207.md | Unit 135 bounded pure-helper test design; no edits/runs, owner decisions remain OPEN (S) |
+| GITHUB_SURGICAL_PATCH_WORKFLOW.md | Exact-anchor Git blob/tree/commit patches with expected-head lease (S) |
+| CHATGPT_G2_CURRENT_HEAD_PURE_HELPER_READINESS_AUDIT_20261207.md | Unit 134 G2 traceability; implementation unauthorized (S) |
+| CHATGPT_G2_PURE_HELPER_TEST_DELTA_MATRIX_20261207.md | Unit 135 pure-helper test design; no edits/runs (S) |
 | EXECUTION_EVIDENCE_AND_RECOVERY_CONTRACT_20261106.md | Lifecycle/recovery/evidence (L) |
 | EVENT_JOURNAL_MODEL_20261106.md; FAKE_OUTBOX_MODEL_20261106.md | In-memory journal and effect-dispatch models |
 | DURABLE_ADAPTER_CONTRACT_20261106.md; CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md; CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md; CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md; CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md | Adapter contract; Units 125–127 audits |
 | RELEASE_GRANT_ADAPTER_RESEARCH_AND_REDTAM_20261107.md; RELEASE_GRANT_CONCURRENCY_AND_CRASH_CONTRACT_20261107.md | Grant adapter/concurrency research |
 | P39_OWNER_DELEGATED_DECISIONS_20261111.md | OD-01..OD-13 adopted; implementation gate remains closed |
 | P39_OD02_OD08_MODEL_COVERAGE_CROSSWALK_20261112.md | Static source/test coverage mapping for OD-02..OD-08; model-only, implementation gate closed |
-| P39_SUPPLEMENTAL_MODEL_CANONICAL_TRACEABILITY_20261112.md | Maps local grant/report model cases to canonical LOOP/CASE obligations; support only, no closure |
-| P39_OD09_OD13_MODEL_COVERAGE_CROSSWALK_20261112.md | Static source/test coverage mapping for OD-09..OD-13; lifecycle, policy barrier and receipt gaps |
+| P39_SUPPLEMENTAL_MODEL_CANONICAL_TRACEABILITY_20261112.md | Maps grant/report model cases to LOOP/CASE; support only |
+| P39_OD09_OD13_MODEL_COVERAGE_CROSSWALK_20261112.md | OD-09..13 source/test mapping; lifecycle, policy and receipt gaps |
 | P39_EXIT_OWNER_DECISION_REGISTER_20261108.md; EXIT_PROVENANCE_RESOLUTION_20261108.md; EXIT_PROVENANCE_STATIC_CONSISTENCY_AUDIT_20261108.md | Exit provenance and historical decision register |
 | EXECUTION_BOUNDARY_DURABILITY_AND_EVIDENCE_RESEARCH_20261109.md; PWA_LOCAL_STORAGE_AND_RECOVERY_CONTRACT_20261109.md | Mobile/WASM, storage and recovery |
 | GITHUB_PAGES_ORIGIN_ISOLATION_AND_LOCAL_DATA_SECURITY_20261109.md; PHONE_FIRST_EXECUTION_AND_RECOVERY_REDTEAM_20261109.md | Origin and phone-first security |
 | PYODIDE_WORKER_CONTROL_CHANNEL_REDTEAM_20261110.md | Worker-channel threats; actual topology UNKNOWN |
 | FULL_POWER_GAP_RESEARCH_20261112.md | Ranked execution, grant, storage and evidence research |
-| RESEARCH_DELTA_AND_RED_TEAM_20261113.md | Five ranked gaps, primary-source delta, reuse/licence boundaries and red-team corrections |
-| FULL_POWER_GAP_RESEARCH_20261114.md | Current-branch journal watermark/conflict attribution, signed-byte verification, relay fencing, lifecycle, browser recovery and report-v2 research delta |
-| PAGES_READ_ONLY_SOURCE_AUDIT_20261112.md | Exact Pages source/deploy artifact comparison; live response remains unknown |
-| ZERO_BUDGET_ORIGIN_OPTIONS_20261112.md | Supplemental $0 hosting-origin comparison; Cloudflare/Netlify research only, no provider selected |
+| RESEARCH_DELTA_AND_RED_TEAM_20261113.md | Ranked gaps, source delta, reuse/licence and red-team corrections |
+| FULL_POWER_GAP_RESEARCH_20261114.md | Journal integrity, relay fencing, lifecycle, browser recovery and report-v2 research |
+| PAGES_READ_ONLY_SOURCE_AUDIT_20261112.md | Pages source/deploy comparison; live response unknown |
+| ZERO_BUDGET_ORIGIN_OPTIONS_20261112.md | $0 origin comparison; Cloudflare/Netlify research only, none selected |
 | OPAQUE_ORIGIN_EXECUTION_PROTOCOL_20261112.md | Opaque-origin frame, MessageChannel, CSP, bounded I/O and teardown contract |
-| BROWSER_ARTIFACT_STORAGE_RECOVERY_CONTRACT_20261112.md | Origin trust, staged artifact durability signals, eviction recovery and export contract |
-| LIFECYCLE_TERMINATION_RECEIPT_ACCEPTANCE_20261112.md | Typed lifecycle, child/wrapper distinction, same-attempt termination and receipt acceptance contract |
-| REPORT_PROJECTION_V2_MIGRATION_AND_ACCEPTANCE_20261112.md | Pinned report formatter defect, typed projection boundary and versioned migration/regression packet |
-| GRANT_EVENT_ENVELOPE_AND_RELAY_CONTRACT_20261112.md | Versioned event envelope, atomic parity, relay fence and inbox acceptance contract |
-| GRANT_EVENT_MODEL_ACCEPTANCE_PLAN_20261112.md | 33 deterministic model scenarios for parity, integrity, relay fencing and inbox/restore |
-| P40 source/run set: P40_MODEL_ONLY_EXECUTION_PROTOCOL_20261110.md; P40_BOUNDED_MODEL_RUN_AUTHORIZATION_20261111.md; P40_EXECUTION_ATTEMPT_20261111.md; P40_SOURCE_PINNED_COVERAGE_AND_PAGES_ORIGIN_AUDIT_20261111.md | Exact-SHA model-only plan, approval, run record and coverage/origin audit |
+| BROWSER_ARTIFACT_STORAGE_RECOVERY_CONTRACT_20261112.md | Origin trust, artifact durability, eviction recovery and export |
+| LIFECYCLE_TERMINATION_RECEIPT_ACCEPTANCE_20261112.md | Typed lifecycle, child/wrapper, termination and receipt acceptance |
+| REPORT_PROJECTION_V2_MIGRATION_AND_ACCEPTANCE_20261112.md | Report formatter defect, typed projection and versioned migration packet |
+| GRANT_EVENT_ENVELOPE_AND_RELAY_CONTRACT_20261112.md | Event envelope, atomic parity, relay fence and inbox acceptance |
+| GRANT_EVENT_MODEL_ACCEPTANCE_PLAN_20261112.md | 33 model scenarios for parity, integrity, relay and inbox/restore |
+| P40 source/run set: P40_MODEL_ONLY_EXECUTION_PROTOCOL_20261110.md; P40_BOUNDED_MODEL_RUN_AUTHORIZATION_20261111.md; P40_EXECUTION_ATTEMPT_20261111.md; P40_SOURCE_PINNED_COVERAGE_AND_PAGES_ORIGIN_AUDIT_20261111.md | Exact-SHA model-only plan, approval, run and coverage/origin audit |
 | PR4_CONTINUITY_REFINEMENT_RECONCILIATION_20261109.md | PR #4 seven-file review; no owner action |
 | VERDICT_EVIDENCE_EXIT_PROVENANCE_MATRIX_20261105.md; PROVIDER_NEUTRAL_RECIPE_AND_DURABLE_TASK_MANIFEST_PROPOSAL_20261105.md | Exit matrix and manifest proposal |
 | CANONICAL_ACCEPTANCE_TRACEABILITY_20261029.md; OWNER_DECISION_REGISTER_20261029.md | LOOP/CASE traceability and earlier owner decisions |
@@ -76,20 +76,20 @@ ISSUE1_MOBILE_UI_PROCEED_NO_PROCEED_SYNTHESIS_20261204.md — defer broad UI; pr
 
 ## First-run backend comparison
 ISSUE1_OWNER_RUN_COMPARISON_PACKET_20261204.md — $0 finite Pyodide/WASM vs native CPython run packet; prepared, not authorization/evidence (S).
-ISSUE1_FINITE_ERROR_FIXTURE_EXTENSION_20261204.md — separate deterministic finite syntax-error and runtime-exception fixture definitions; desk spec only, NOT RUN and not authorization (S).
+ISSUE1_FINITE_ERROR_FIXTURE_EXTENSION_20261204.md — finite syntax/runtime error fixtures; desk-only, NOT RUN (S).
 ISSUE1_INTEGRATED_FINITE_SUITE_MATRIX_20261204.md — finite four-case suite, separate workspaces and evidence ledger; desk-only, NOT RUN (S).
 FIRST_RUN_BACKEND_COMPARISON_20261203.md — desk comparison of Pyodide/WASM and native CPython; not hands-on (S).
 
 CHATGPT_WP09_FIRST_EXECUTABLE_PROFILE_OWNER_DECISION_PACKET_20261207.md — A/B/D packet; C future capability.
 
 ## Device evidence
-Device: PYODIOS_DEVICE_BASELINE_AND_HANDS_ON_PROTOCOL_20261106.md; PHONE_DEVICE_VALIDATION_RUNBOOK_20261112.md; Unit 128 audit. WP-09 Units 130–133 CHATGPT_WP09_BROWSER_EXECUTION_BOUNDARY_READINESS_AUDIT_20261207.md; CHATGPT_WP09_PRIVATE_MESSAGEPORT_PROTOCOL_CONSISTENCY_AUDIT_20261207.md; CHATGPT_WP09_EXECUTION_TRUST_MODEL_SCOPE_AUDIT_20261207.md.
+Device: PYODIOS baseline; PHONE_DEVICE runbook; Unit 128. WP-09 Units 130–133 browser boundary, MessagePort consistency and trust-model audits.
 
 ## Research and review
-COMPETITOR_FEATURE_AND_OPEN_SOURCE_REUSE_DEEP_DIVE_20261105.md; OPEN_SOURCE_REUSE_AUDIT_20261029.md; OPEN_SOURCE_CANDIDATE_DEEP_DIVE_20261101.md; GEMINI_OPEN_SOURCE_RESEARCH_REVIEW_20261101.md; REVDEV_POCKETCODE_CROSSWALK_INDEPENDENT_REVIEW_20261101.md (XL); POCKETCODE_TASK_EVIDENCE_RECOVERY_RESEARCH_20261106.md; PRODUCT_PATH_COMPARISON_DESK_REVIEW_20261101.md (XL); RESOURCE_CONTAINMENT_AND_TEARDOWN_EVIDENCE_REVIEW_20261101.md (XL); PYODIDE/MOBILE audits.
+Competitor/reuse deep dives; Gemini review; RevDev crosswalk; task-evidence recovery; product-path comparison; resource-containment review; Pyodide/mobile audits.
 
 ## History
-RECONCILIATION_2026-11-07.md; CHATGPT_IOS_CONVERSATION_DETAIL_ERROR_RUNBOOK_20261106.md; CHAT_CONTINUITY_AND_MULTI_CHAT_OPERATING_PROTOCOL_20261106.md (superseded start-up); kit/ (templates/work kit). History files (large; read selectively).
+RECONCILIATION; iOS error runbook; superseded chat-continuity protocol; kit templates. Read history selectively.
 
 Issue #1/T8 historical audits (26–71); D-INT owner-gated; T8 bytes NOT CAPTURED (S).
 
@@ -144,9 +144,9 @@ CHATGPT_G2_MOBILE_PREVIEW_SCREEN_WAKE_LOCK_API_AUDIT_20261211.md — U218: Scree
 CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibration API output/cancellation lacks guard/fixture; preview unused; M219-01 owner-gated.
 
 
-CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated.
+CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220 Gamepad controller/actuator; no guard/fixture; M220-01 gated.
 
-U221–236: XR, GPU, audio/media, speech, print, WebAuthn, Locks, Storage, Permissions, Push, Orientation, Fullscreen, PiP, Media Session and WebRTC; M221–M236 gated.
+U221–236: XR/GPU, audio/media, speech/print, WebAuthn, Locks/storage/permissions/Push, orientation/fullscreen/PiP, Media Session, WebRTC; M221–M236 gated.
 
 - CHATGPT_G2_MOBILE_PREVIEW_PUSH_API_SUBSCRIPTION_AUDIT_20261211.md — U231; M231-01 gated.
 - CHATGPT_G2_MOBILE_PREVIEW_SCREEN_ORIENTATION_API_AUDIT_20261211.md — U232; M232-01 gated.
@@ -158,3 +158,5 @@ U221–236: XR, GPU, audio/media, speech, print, WebAuthn, Locks, Storage, Permi
 
 
 CHATGPT_G2_MOBILE_PREVIEW_WEBTRANSPORT_API_AUDIT_20261212.md — Unit 238: WebTransport session, reliable streams, unreliable datagrams and lifecycle; existing direct-identifier guard, no focused fixture or preview use; M238-01 owner-gated.
+
+- CHATGPT_G2_MOBILE_PREVIEW_WEBSOCKET_API_AUDIT_20261212.md — U239 WebSocket lifecycle; existing token guard, no focused fixture or preview use; M239-01 gated.
