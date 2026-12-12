@@ -155,3 +155,6 @@ U221–236: XR, GPU, audio/media, speech, print, WebAuthn, Locks, Storage, Permi
 - CHATGPT_G2_MOBILE_PREVIEW_MEDIA_SESSION_API_AUDIT_20261211.md — U235; M235-01 gated.
 - CHATGPT_G2_MOBILE_PREVIEW_WEBRTC_DATA_CHANNEL_AUDIT_20261212.md — U236; RTCPeerConnection guard, no channel fixture; M236-01 gated.
 - CHATGPT_G2_MOBILE_PREVIEW_EVENTSOURCE_SERVER_SENT_EVENTS_AUDIT_20261212.md — U237; EventSource guard, no focused fixture; M237-01 gated.
+
+
+CHATGPT_G2_MOBILE_PREVIEW_WEBTRANSPORT_API_AUDIT_20261212.md — Unit 238: WebTransport session, reliable streams, unreliable datagrams and lifecycle; existing direct-identifier guard, no focused fixture or preview use; M238-01 owner-gated.
