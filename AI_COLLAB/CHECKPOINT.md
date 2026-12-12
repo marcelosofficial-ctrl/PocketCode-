@@ -2,10 +2,10 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-12 after U239.
+Updated: 2026-12-12 after U240.
 
-U239 audit commit: 69a5a69434cb347bef9d7333de0110ea570ba34b; report: AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WEBSOCKET_API_AUDIT_20261212.md (blob 04508bd80dff89a1454a64c0c4712d5d2fa33377). Existing WebSocket token guard blocks canonical inline-script identifier; no focused fixture or preview use. M239-01 owner-gated.
+U240 audit report: AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WEBCODECS_API_AUDIT_20261212.md; report created in commit `1e98223b43b5a4497b962236b6a85994fa8b2e92`. Starting HEAD: `52c9df76e88d1fd89883629c4c8d4177d27f5376`; branch comparison was identical (0 ahead/behind). Source pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`.
 
-Reviewed starting HEAD: 2c6d4264148daace5703b02ee39e80abecc32940. Compared to U238 audit commit 3047c76ded277ff0a59e8ffbcc702f3aa6d5af48, branch was five commits ahead, zero behind, limited to continuity documents. Pins: checker c001976cca4e243d762e4fc3274d3f0cc6556890; tests 47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6; preview ea4715d92c53825e835a54dda21828206e8f2946; SECURITY e4009c48bd474b1106e253ea25f1f2fb769f3d7a.
+No WebCodecs-specific checker guard or test fixture; no WebCodecs API identifiers in the static preview or SECURITY.md. W3C/MDN identify native codec attack surface, capability fingerprinting and significant CPU/GPU/frame resource lifecycle requirements. M240-01 is owner-gated. No source/test/preview/SECURITY changes or runs; no codec/media/browser/device/network action.
 
-No checker/test/preview/SECURITY edits or runs. Issue #1 OPEN (seven unchecked); WP-09 BLOCKED. Next: U240.
+Issue #1 remains OPEN with seven unchecked criteria; WP-09 remains BLOCKED. Tests/CI/browser/device/runtime/provider/host validation NOT RUN. Next: U241 — refresh queue and inspect a distinct, unreviewed boundary.
