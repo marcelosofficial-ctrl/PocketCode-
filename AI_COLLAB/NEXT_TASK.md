@@ -1,14 +1,14 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-11 after Unit 233. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Refresh live HEAD before work.
+Updated 2026-12-11 after Unit 234. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. Refresh live HEAD before work.
 
 ## Current state
 
-Units 90–233 are DONE. Units 121–132 audited WP-00–WP-09; host, trust, durability, device and runtime gates remain blocked by owner decisions/evidence. Units 134–233 are source-pinned G2 audits. M135–M233 remain owner-gated; no G2 source/test edits or runs. Issue #1 is OPEN (seven unchecked criteria); WP-09 is BLOCKED. Historical model/CI evidence is SHA-bound, not current adapter/browser/device/production acceptance. See INDEX.md and CHECKPOINT.md.
+Units 90–234 are DONE. Units 121–132 audited WP-00–WP-09; host, trust, durability, device and runtime gates remain blocked by owner decisions/evidence. Units 134–234 are source-pinned G2 audits. M135–M234 remain owner-gated; no G2 source/test edits or runs. Issue #1 is OPEN (seven unchecked criteria); WP-09 is BLOCKED. Historical model/CI evidence is SHA-bound, not current adapter/browser/device/production acceptance. See INDEX.md and CHECKPOINT.md.
 
 ## Recent mobile-preview audit sequence
 
-U210 geolocation; U211 inbound messages; U212 media/device access; U213 local peripherals; U214 Notifications; U215 NFC; U216 sensors; U217 Payment Request; U218 Wake Lock; U219 Vibration; U220 Gamepad; U221 WebXR; U222 WebGPU; U223 Web Audio; U224 media playback; U225 Web Speech; U226 print; U227 WebAuthn; U228 Web Locks; U229 StorageManager; U230 Permissions; U231 PushManager/PushSubscription; U232 Screen Orientation; U233 Fullscreen API. Per-unit audits record exact guards, fixtures and preview use; M210–M233 remain owner-gated. Alias/computed/indirect forms and neighboring APIs remain separately scoped.
+U210 geolocation; U211 inbound messages; U212 media/device access; U213 local peripherals; U214 Notifications; U215 NFC; U216 sensors; U217 Payment Request; U218 Wake Lock; U219 Vibration; U220 Gamepad; U221 WebXR; U222 WebGPU; U223 Web Audio; U224 media playback; U225 Web Speech; U226 print; U227 WebAuthn; U228 Web Locks; U229 StorageManager; U230 Permissions; U231 PushManager/PushSubscription; U232 Screen Orientation; U233 Fullscreen API; U234 Picture-in-Picture. Per-unit audits record exact guards, fixtures and preview use; M210–M234 remain owner-gated; Alias/computed/indirect forms and neighboring APIs remain separately scoped.
 
 ## Slice 1 — approved scope
 
@@ -23,4 +23,4 @@ Dependency-free static phone-first intake preview: explicit source paste/edit; e
 - Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13. PR #2/#3/#4 untouched; no secrets/private data in public repo.
 - Static checks are not browser/security/runtime proof. Never claim unrun tests or CI.
 
-Next: Unit 234 — refresh live queue and inspect a distinct, unreviewed boundary.
+Next: Unit 235 — refresh live queue and inspect a distinct, unreviewed boundary.

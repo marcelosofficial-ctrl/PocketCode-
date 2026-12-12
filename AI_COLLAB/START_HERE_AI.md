@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-11; through Unit 233; next 234.
+Updated 2026-12-11; through Unit 234; next 235.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -31,7 +31,7 @@ Updated 2026-12-11; through Unit 233; next 234.
 127. [DONE] WP-06 D-03/D-07 AR-01..14 source audit; in-memory release only, no trusted tenant/auth, durable read-back or safe HTTP delivery. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. Audit: CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md.
 128. [DONE] WP-07 device/canonical readiness audit; LOOP/CASE mapped, no host/device acceptance. WP-07 BLOCKED. Audit: CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md.
 129. [DONE] WP-08 PC-EXT-02/04/08/09 source audit; RES/TDN designs only, no host/provider evidence. WP-08 BLOCKED. Audit: CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md.
-130–217. [DONE] WP-09/G2 source audits; see INDEX.md and individual reports. Coverage: model/checker identity and dispatch (U134–175); browser persistence/navigation/resources (U176–191); report, receipt, file, share, messaging and API-guard gaps (U192–209); geolocation, capture, peripherals, notifications, NFC, sensors and payment (U210–217). M135–M233 remain owner-gated; no G2 checker/test edits or runs. WP-09 BLOCKED; implementation unauthorized.
+130–217. [DONE] WP-09/G2 source audits; see INDEX.md and individual reports. Coverage: model/checker identity and dispatch (U134–175); browser persistence/navigation/resources (U176–191); report, receipt, file, share, messaging and API-guard gaps (U192–209); geolocation, capture, peripherals, notifications, NFC, sensors and payment (U210–217). M135–M234 remain owner-gated; no G2 checker/test edits or runs. WP-09 BLOCKED; implementation unauthorized.
 
 
 218. [DONE] Screen Wake Lock API audit: direct request/sentinel lifecycle lacks a dedicated checker guard/fixture; current preview unused. M218-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_SCREEN_WAKE_LOCK_API_AUDIT_20261211.md.
@@ -62,3 +62,5 @@ Updated 2026-12-11; through Unit 233; next 234.
 232. [DONE] Screen Orientation API display lock/unlock, type/angle and change-observation audit; no dedicated checker/test guard or preview use. M232-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_SCREEN_ORIENTATION_API_AUDIT_20261211.md.
 
 233. [DONE] Fullscreen API request/exit, state and change/error observation audit; no dedicated checker/test guard or preview use. M233-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_FULLSCREEN_API_AUDIT_20261211.md.
+
+234. [DONE] Picture-in-Picture API request/exit, enabled/active state and enter/leave/resize observation audit; no dedicated checker/test guard or preview use. M234-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_PICTURE_IN_PICTURE_API_AUDIT_20261211.md. Commit: `546db7783a16874d5ebab965e2a586238749a433`.
