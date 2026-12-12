@@ -160,3 +160,6 @@ U221–236: XR/GPU, audio/media, speech/print, WebAuthn, Locks/storage/permissio
 CHATGPT_G2_MOBILE_PREVIEW_WEBTRANSPORT_API_AUDIT_20261212.md — Unit 238: WebTransport session, reliable streams, unreliable datagrams and lifecycle; existing direct-identifier guard, no focused fixture or preview use; M238-01 owner-gated.
 
 - CHATGPT_G2_MOBILE_PREVIEW_WEBSOCKET_API_AUDIT_20261212.md — U239 WebSocket lifecycle; existing token guard, no focused fixture or preview use; M239-01 gated.
+
+
+- CHATGPT_G2_MOBILE_PREVIEW_WEBCODECS_API_AUDIT_20261212.md — Unit 240: WebCodecs audio/video/image codecs, raw frames/encoded chunks, asynchronous queues, capability probing, native codec security and resource lifecycle; no API-specific checker guard/fixture or preview use; M240-01 owner-gated.
