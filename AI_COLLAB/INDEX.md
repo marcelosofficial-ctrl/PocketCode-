@@ -43,7 +43,7 @@
 | EXECUTION_BOUNDARY_DURABILITY_AND_EVIDENCE_RESEARCH_20261109.md; PWA_LOCAL_STORAGE_AND_RECOVERY_CONTRACT_20261109.md | Mobile/WASM, storage and recovery |
 | GITHUB_PAGES_ORIGIN_ISOLATION_AND_LOCAL_DATA_SECURITY_20261109.md; PHONE_FIRST_EXECUTION_AND_RECOVERY_REDTEAM_20261109.md | Origin and phone-first security |
 | PYODIDE_WORKER_CONTROL_CHANNEL_REDTEAM_20261110.md | Worker-channel threats; actual topology UNKNOWN |
-| FULL_POWER_GAP_RESEARCH_20261112.md | Ranked execution, grant, storage and evidence |
+| FULL_POWER_GAP_RESEARCH_20261112.md | Ranked execution, grant, storage and evidence research |
 | RESEARCH_DELTA_AND_RED_TEAM_20261113.md | Five ranked gaps, primary-source delta, reuse/licence boundaries and red-team corrections |
 | FULL_POWER_GAP_RESEARCH_20261114.md | Current-branch journal watermark/conflict attribution, signed-byte verification, relay fencing, lifecycle, browser recovery and report-v2 research delta |
 | PAGES_READ_ONLY_SOURCE_AUDIT_20261112.md | Exact Pages source/deploy artifact comparison; live response remains unknown |
@@ -103,6 +103,7 @@ CHATGPT_G2_MOBILE_PREVIEW_CROSS_CONTEXT_MESSAGING_EGRESS_AUDIT_20261209.md — U
 
 CHATGPT_G2_MOBILE_PREVIEW_COMPUTED_PROPERTY_API_GUARD_AUDIT_20261209.md — U197 computed-property API guard gap; M197-01 gated.
 
+
 CHATGPT_G2_MOBILE_PREVIEW_ALIASED_API_GUARD_AUDIT_20261209.md — U198 API-alias guard gap; M198-01 gated.
 
 CHATGPT_G2_MOBILE_PREVIEW_INLINE_EVENT_HANDLER_ATTRIBUTE_AUDIT_20261209.md — U199 inline event-handler attributes outside script scan; M199-01 gated.
@@ -111,9 +112,11 @@ CHATGPT_G2_MOBILE_PREVIEW_IFRAME_SRCDOC_NESTED_DOCUMENT_AUDIT_20261209.md — U2
 
 CHATGPT_G2_MOBILE_PREVIEW_HYPERLINK_PING_EGRESS_AUDIT_20261209.md — U201: anchor/area ping egress lacks a checker guard/fixture; M201-01 gated.
 
+
 CHATGPT_G2_MOBILE_PREVIEW_WORKER_CONSTRUCTOR_GUARD_AUDIT_20261209.md — U202: Worker constructors bypass direct-call checks via aliases/computed globals/Reflect.construct; M202-01 gated.
 
-CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261210.md — U203 persist() request (M203-01 gated); CHATGPT_G2_MOBILE_PREVIEW_STORAGE_MANAGER_READ_ONLY_ESTIMATE_PERSISTED_AUDIT_20261211.md — U229 estimate()/persisted() read-only metadata (M229-01 gated).
+
+CHATGPT_G2_MOBILE_PREVIEW_STORAGE_PERSISTENCE_REQUEST_AUDIT_20261209.md — U203 persist() request (M203-01 gated); CHATGPT_G2_MOBILE_PREVIEW_STORAGE_MANAGER_READ_ONLY_ESTIMATE_PERSISTED_AUDIT_20261211.md — U229 estimate()/persisted() read-only metadata (M229-01 gated).
 
 Recent mobile-preview audits (individual files retain exact pins and full evidence):
 - CHATGPT_G2_MOBILE_PREVIEW_DYNAMIC_DOM_RESOURCE_LOADING_AUDIT_20261210.md — U204 dynamic DOM resource loading.
@@ -128,12 +131,23 @@ Recent mobile-preview audits (individual files retain exact pins and full eviden
 - CHATGPT_G2_MOBILE_PREVIEW_LOCAL_PERIPHERAL_ACCESS_AUDIT_20261211.md — U213 Bluetooth/USB/Serial/HID.
 - CHATGPT_G2_MOBILE_PREVIEW_NOTIFICATIONS_API_AUDIT_20261211.md — U214 direct Notifications API permission/display.
 - CHATGPT_G2_MOBILE_PREVIEW_WEB_NFC_ACCESS_AUDIT_20261211.md — U215 Web NFC scan, tag write and irreversible read-only operation.
-- CHATGPT_G2_MOBILE_PREVIEW_DEVICE_MOTION_ORIENTATION_SENSOR_AUDIT_20261211.md — U216 motion/orientation and Generic Sensor.
-- CHATGPT_G2_MOBILE_PREVIEW_PAYMENT_REQUEST_API_AUDIT_20261211.md — U217 Payment Request API.
-- CHATGPT_G2_MOBILE_PREVIEW_SCREEN_WAKE_LOCK_API_AUDIT_20261211.md — U218 Screen Wake Lock request/sentinel.
-- CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219 Vibration API output/cancellation.
-- CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220 Gamepad controller input/events and actuator output.
-- U221–232: WebXR, WebGPU, Web Audio, media, speech, print, WebAuthn, Locks, Storage, Permissions, Push, Screen Orientation; M221–M232 gated.
+
+
+
+CHATGPT_G2_MOBILE_PREVIEW_DEVICE_MOTION_ORIENTATION_SENSOR_AUDIT_20261211.md — U216: motion/orientation and Generic Sensor.
+
+CHATGPT_G2_MOBILE_PREVIEW_PAYMENT_REQUEST_API_AUDIT_20261211.md — U217: Payment Request API.
+
+
+CHATGPT_G2_MOBILE_PREVIEW_SCREEN_WAKE_LOCK_API_AUDIT_20261211.md — U218: Screen Wake Lock request/sentinel.
+
+CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibration API output/cancellation lacks guard/fixture; preview unused; M219-01 owner-gated.
+
+
+CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated.
+
+U221–232: WebXR, WebGPU, Web Audio, media, speech, print, WebAuthn, Locks, Storage, Permissions, Push, Screen Orientation; M221–M232 gated.
+
 - CHATGPT_G2_MOBILE_PREVIEW_PUSH_API_SUBSCRIPTION_AUDIT_20261211.md — U231 PushManager/PushSubscription; broad serviceWorker guard blocks canonical path; M231-01 gated.
 - CHATGPT_G2_MOBILE_PREVIEW_SCREEN_ORIENTATION_API_AUDIT_20261211.md — U232 screen lock/state/events; M232-01 gated.
 - CHATGPT_G2_MOBILE_PREVIEW_FULLSCREEN_API_AUDIT_20261211.md — U233 Fullscreen API request/exit, state and change/error events; M233-01 gated.

@@ -26,28 +26,39 @@ Updated 2026-12-11; through Unit 233; next 234.
 122. [DONE] WP-01 ChatGPT D-01..D-04 packet delta audit. All four remain OPEN; clarified CASE-04 timeout wording, D-03 case/output matrix gap, D-04 tenant/authentication/sequence boundary and distinct D-INT/OD namespaces. No owner decisions, schema freeze, tests or implementation. Audit: CHATGPT_WP01_D01_D04_DECISION_PACKET_DELTA_AUDIT_20261207.md.
 123. [DONE] WP-02 pure contract/reducer test inventory; source-pinned suites and validation gaps. No source/test edits or runs. Audit: CHATGPT_WP02_PURE_CONTRACT_REDUCER_TEST_INVENTORY_20261207.md.
 124. [DONE] WP-03 policy-at-dispatch audit; fake dispatch has no required/applied revision binding; D-05 BLOCKED. Audit: CHATGPT_WP03_POLICY_AT_DISPATCH_AUDIT_20261207.md.
-125. [DONE] WP-04 D-06/DR-01..12 audit. Fake outbox and pure reconciliation helper cover model branches only; no tenant-scoped persistence, process restart/concurrency or provider proof. D-06 proposed/owner review required; timestamp-gap packet is stale: active source/tests reject missing/invalid reconciliation times. Audit: CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md.
+125. [DONE] WP-04 D-06/DR-01..12 audit. Fake outbox and pure reconciliation helper cover model branches only; no tenant-scoped persistence, process restart/concurrency or provider proof. D-06 proposed/owner review required; WP-04 BLOCKED. Timestamp-gap packet is stale: active source/tests reject missing/invalid reconciliation times. Audit: CHATGPT_WP04_DURABLE_RESERVATION_RECOVERY_AUDIT_20261207.md.
 126. [DONE] WP-05 trusted evidence/report-history audit: producer identity is caller-supplied, tenant scope absent and report history is in-memory only. D-04/D-08 OPEN; WP-05 BLOCKED. Audit: CHATGPT_WP05_TRUSTED_EVIDENCE_REPORT_HISTORY_AUDIT_20261207.md.
 127. [DONE] WP-06 D-03/D-07 AR-01..14 source audit; in-memory release only, no trusted tenant/auth, durable read-back or safe HTTP delivery. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. Audit: CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md.
 128. [DONE] WP-07 device/canonical readiness audit; LOOP/CASE mapped, no host/device acceptance. WP-07 BLOCKED. Audit: CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md.
 129. [DONE] WP-08 PC-EXT-02/04/08/09 source audit; RES/TDN designs only, no host/provider evidence. WP-08 BLOCKED. Audit: CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md.
 130–217. [DONE] WP-09/G2 source audits; see INDEX.md and individual reports. Coverage: model/checker identity and dispatch (U134–175); browser persistence/navigation/resources (U176–191); report, receipt, file, share, messaging and API-guard gaps (U192–209); geolocation, capture, peripherals, notifications, NFC, sensors and payment (U210–217). M135–M233 remain owner-gated; no G2 checker/test edits or runs. WP-09 BLOCKED; implementation unauthorized.
 
+
 218. [DONE] Screen Wake Lock API audit: direct request/sentinel lifecycle lacks a dedicated checker guard/fixture; current preview unused. M218-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_SCREEN_WAKE_LOCK_API_AUDIT_20261211.md.
 219. [DONE] Vibration API audit: direct navigator.vibrate haptic output/cancellation lacks a dedicated checker guard/fixture; current preview unused. M219-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md.
-220. [DONE] Gamepad API audit: direct controller input/events and GamepadHapticActuator output have no dedicated checker guard/fixture; preview unused. M220-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md.
-221. [DONE] WebXR session/spatial-tracking audit: direct navigator.xr session and pose access lack checker guard/fixture; preview unused. M221-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEBXR_SESSION_SPATIAL_TRACKING_AUDIT_20261210.md.
-222. [DONE] WebGPU compute/rendering audit: direct navigator.gpu adapter/device, resource, queue and compute APIs lack checker guard/fixture; preview unused. M222-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEBGPU_COMPUTE_RENDERING_AUDIT_20261210.md.
-223. [DONE] Web Audio graph/output audit: direct AudioContext/OfflineAudioContext creation, graph processing and output lifecycle lack checker guard/fixture; preview unused. M223-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_AUDIO_OUTPUT_PROCESSING_AUDIT_20261211.md.
-224. [DONE] HTML media-element playback/autoplay audit: direct audio/video elements and play()/autoplay lack checker guard/fixture; preview unused. M224-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_HTML_MEDIA_ELEMENT_PLAYBACK_AUDIT_20261210.md.
-225. [DONE] Web Speech API recognition/synthesis audit: direct SpeechRecognition and speechSynthesis interfaces lack checker guard/fixture; preview unused. M225-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_SPEECH_API_AUDIT_20261210.md.
-226. [DONE] Window.print dialog/print lifecycle audit: direct print invocation and before/after-print hooks lack checker guard/fixture; preview unused. M226-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WINDOW_PRINT_DIALOG_AUDIT_20261211.md.
-227. [DONE] Credential Management/WebAuthn audit: navigator.credentials get/create/store and passkey ceremony APIs lack dedicated checker/test guard; preview unused. M227-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_CREDENTIAL_MANAGEMENT_WEBAUTHN_AUDIT_20261211.md.
-228. [DONE] Web Locks API request/query and callback-held lock lifecycle audit; no dedicated checker/test guard or preview use. M228-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_LOCKS_API_AUDIT_20261211.md.
-229. [DONE] StorageManager estimate()/persisted() read-only origin storage metadata audit; no dedicated checker/test guard or preview use. M229-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_STORAGE_MANAGER_READ_ONLY_ESTIMATE_PERSISTED_AUDIT_20261211.md.
-230. [DONE] Permissions API query/PermissionStatus state and change-observation audit; no dedicated checker/test guard or preview use. M230-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_PERMISSIONS_API_QUERY_AUDIT_20261211.md.
-231. [DONE] Push API subscription audit: PushManager/PushSubscription has no API-specific guard/fixture; preview unused. Existing broad serviceWorker token guard blocks the canonical path and is preserved. M231-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_PUSH_API_SUBSCRIPTION_AUDIT_20261211.md.
-232. [DONE] Screen Orientation API display lock/unlock, type/angle and change-observation audit; no dedicated checker/test guard or preview use. M232-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_SCREEN_ORIENTATION_API_AUDIT_20261211.md.
-233. [DONE] Fullscreen API request/exit, state and change/error observation audit; no dedicated checker/test guard or preview use. M233-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_FULLSCREEN_API_AUDIT_20261211.md.
 
-Next: Unit 234 — refresh the live queue and inspect a distinct, unreviewed boundary.
+
+220. [DONE] Gamepad API audit: direct controller input/events and GamepadHapticActuator output have no dedicated checker guard/fixture; preview unused. M220-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md. Commit: `802d8dd56269f56027a13d03ff4693fba0beca9f`.
+
+
+221. [DONE] WebXR session/spatial-tracking audit: direct navigator.xr session and pose access lack checker guard/fixture; preview unused. M221-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEBXR_SESSION_SPATIAL_TRACKING_AUDIT_20261210.md. Commit: `965b8f2963a3811a730968f390bb9034b5e06e3a`.
+
+
+222. [DONE] WebGPU compute/rendering audit: direct navigator.gpu adapter/device, resource, queue and compute APIs lack checker guard/fixture; preview unused. M222-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEBGPU_COMPUTE_RENDERING_AUDIT_20261210.md. Commit: `caf013dbb64529fae5c5fb71cf3a58c7c07bb175`.
+
+223. [DONE] Web Audio graph/output audit: direct AudioContext/OfflineAudioContext creation, graph processing and output lifecycle lack checker guard/fixture; preview unused. M223-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_AUDIO_OUTPUT_PROCESSING_AUDIT_20261211.md.
+224. [DONE] HTML media-element playback/autoplay audit: direct audio/video elements and play()/autoplay lack checker guard/fixture; preview unused. M224-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_HTML_MEDIA_ELEMENT_PLAYBACK_AUDIT_20261210.md. Commit: `445a72f475d895659cdd191d74c332aed1d4802e`.
+225. [DONE] Web Speech API recognition/synthesis audit: direct SpeechRecognition and speechSynthesis interfaces lack checker guard/fixture; preview unused. M225-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_SPEECH_API_AUDIT_20261210.md. Commit: `1ec035386998e562a2ae89e58a2f574c53135b81`.
+226. [DONE] Window.print dialog/print lifecycle audit: direct print invocation and before/after-print hooks lack checker guard/fixture; preview unused. M226-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WINDOW_PRINT_DIALOG_AUDIT_20261211.md. Commit: `5715182f3c6244134b8c31f08d3d5b569ecf0b0f`.
+227. [DONE] Credential Management/WebAuthn audit: navigator.credentials get/create/store and passkey ceremony APIs lack dedicated checker/test guard; preview unused. M227-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_CREDENTIAL_MANAGEMENT_WEBAUTHN_AUDIT_20261211.md.
+
+228. [DONE] Web Locks API request/query and callback-held lock lifecycle audit; no dedicated checker/test guard or preview use. M228-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_LOCKS_API_AUDIT_20261211.md.
+229. [DONE] StorageManager estimate()/persisted() read-only origin storage metadata audit; no dedicated checker/test guard or preview use. M229-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_STORAGE_MANAGER_READ_ONLY_ESTIMATE_PERSISTED_AUDIT_20261211.md. Commit: f26f684cc854bf5432ad30f3677f8c6694dfbc2c.
+
+230. [DONE] Permissions API query/PermissionStatus state and change-observation audit; no dedicated checker/test guard or preview use. M230-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_PERMISSIONS_API_QUERY_AUDIT_20261211.md.
+
+231. [DONE] Push API subscription audit: PushManager/PushSubscription has no API-specific guard/fixture; preview unused. Existing broad `serviceWorker` token guard blocks the canonical path and is preserved. M231-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_PUSH_API_SUBSCRIPTION_AUDIT_20261211.md.
+
+232. [DONE] Screen Orientation API display lock/unlock, type/angle and change-observation audit; no dedicated checker/test guard or preview use. M232-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_SCREEN_ORIENTATION_API_AUDIT_20261211.md.
+
+233. [DONE] Fullscreen API request/exit, state and change/error observation audit; no dedicated checker/test guard or preview use. M233-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_FULLSCREEN_API_AUDIT_20261211.md.
