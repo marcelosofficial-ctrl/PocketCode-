@@ -26,7 +26,7 @@ All four files were fetched from the reviewed branch head. The focused test modu
 
 ## Verified repository observations
 
-1. The checker's `FORBIDDEN_SCRIPT` tuple includes `r"\\bEventSource\\b"` at line 19. At lines 149–155, it extracts inline script blocks and applies each forbidden pattern to their joined source. A canonical direct `EventSource` identifier in an inline script is therefore rejected by an existing broad rule.
+1. The checker's `FORBIDDEN_SCRIPT` tuple includes the word-boundary EventSource identifier pattern at line 19. At lines 149–155, it extracts inline script blocks and applies each forbidden pattern to their joined source. A canonical direct `EventSource` identifier in an inline script is therefore rejected by an existing broad rule.
 2. The test module has no occurrence of `EventSource`, `text/event-stream`, SSE, `Last-Event-ID` or the scoped lifecycle identifiers. Existing generic network tests do not independently pin the EventSource rule with a focused mutation regression. The static count of 252 test methods is an inventory count, not a test run.
 3. The 224-line preview contains no EventSource/SSE reference. Its existing intake-only posture does not require server push, progress streaming or live remote updates.
 4. `SECURITY.md` requires outbound-network restriction, resource limits and cleanup before future public execution, but has no explicit SSE/EventSource rule or stream-specific authentication, replay, cross-origin and long-lived-connection policy.
