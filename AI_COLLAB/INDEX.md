@@ -163,3 +163,5 @@ CHATGPT_G2_MOBILE_PREVIEW_WEBTRANSPORT_API_AUDIT_20261212.md — Unit 238: WebTr
 
 
 - CHATGPT_G2_MOBILE_PREVIEW_WEBCODECS_API_AUDIT_20261212.md — Unit 240: WebCodecs audio/video/image codecs, raw frames/encoded chunks, asynchronous queues, capability probing, native codec security and resource lifecycle; no API-specific checker guard/fixture or preview use; M240-01 owner-gated.
+
+- CHATGPT_G2_MOBILE_PREVIEW_BATTERY_STATUS_API_AUDIT_20261212.md — Unit 241: Battery Status API (`navigator.getBattery()`/`BatteryManager`) exposes charging, charge/discharge timing, level and change events; no Battery-specific checker guard, focused fixture, preview use or explicit SECURITY.md policy. W3C privacy/fingerprinting and Permissions Policy controls; limited browser availability; M241-01 owner-gated.
