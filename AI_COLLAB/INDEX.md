@@ -146,10 +146,12 @@ CHATGPT_G2_MOBILE_PREVIEW_VIBRATION_API_AUDIT_20261211.md — U219: direct Vibra
 
 CHATGPT_G2_MOBILE_PREVIEW_GAMEPAD_API_AUDIT_20261211.md — U220: Gamepad controller input/events and actuator output lack a dedicated guard/fixture; preview unused. M220-01 gated.
 
-U221–235: XR, GPU, Audio, media, speech, print, WebAuthn, Locks, Storage, Permissions, Push, Orientation, Fullscreen, PiP, Media Session; M221–M235 gated.
+U221–236: XR, GPU, audio/media, speech, print, WebAuthn, Locks, Storage, Permissions, Push, Orientation, Fullscreen, PiP, Media Session and WebRTC; M221–M236 gated.
 
-- CHATGPT_G2_MOBILE_PREVIEW_PUSH_API_SUBSCRIPTION_AUDIT_20261211.md — U231 PushManager/PushSubscription; broad serviceWorker guard blocks canonical path; M231-01 gated.
-- CHATGPT_G2_MOBILE_PREVIEW_SCREEN_ORIENTATION_API_AUDIT_20261211.md — U232 screen lock/state/events; M232-01 gated.
-- CHATGPT_G2_MOBILE_PREVIEW_FULLSCREEN_API_AUDIT_20261211.md — U233 fullscreen request/exit/state/events; M233-01 gated.
-- CHATGPT_G2_MOBILE_PREVIEW_PICTURE_IN_PICTURE_API_AUDIT_20261211.md — U234 PiP request/exit/state/events; M234-01 gated.
-- CHATGPT_G2_MOBILE_PREVIEW_MEDIA_SESSION_API_AUDIT_20261211.md — U235 metadata, platform controls and action routing; M235-01 gated.
+- CHATGPT_G2_MOBILE_PREVIEW_PUSH_API_SUBSCRIPTION_AUDIT_20261211.md — U231 Push; serviceWorker guard; M231-01 gated.
+- CHATGPT_G2_MOBILE_PREVIEW_SCREEN_ORIENTATION_API_AUDIT_20261211.md — U232 orientation lock/state/events; M232-01 gated.
+- CHATGPT_G2_MOBILE_PREVIEW_FULLSCREEN_API_AUDIT_20261211.md — U233 fullscreen lifecycle; M233-01 gated.
+- CHATGPT_G2_MOBILE_PREVIEW_PICTURE_IN_PICTURE_API_AUDIT_20261211.md — U234 PiP lifecycle; M234-01 gated.
+- CHATGPT_G2_MOBILE_PREVIEW_MEDIA_SESSION_API_AUDIT_20261211.md — U235 Media Session metadata/actions; M235-01 gated.
+
+- CHATGPT_G2_MOBILE_PREVIEW_WEBRTC_DATA_CHANNEL_AUDIT_20261212.md — U236 WebRTC data channels; RTCPeerConnection guard, no RTCDataChannel fixture; M236-01 gated.
