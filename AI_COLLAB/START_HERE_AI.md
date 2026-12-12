@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-12; through Unit 240; next 241.
+Updated 2026-12-12; through Unit 241; next 242.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -31,7 +31,7 @@ Updated 2026-12-12; through Unit 240; next 241.
 127. [DONE] WP-06 D-03/D-07 AR-01..14 source audit; in-memory release only, no trusted tenant/auth, durable read-back or safe HTTP delivery. D-03/D-07/D-INT-05 OPEN; WP-06 BLOCKED. Audit: CHATGPT_WP06_ARTIFACT_PUBLICATION_RELEASE_AUDIT_20261207.md.
 128. [DONE] WP-07 device/canonical readiness audit; LOOP/CASE mapped, no host/device acceptance. WP-07 BLOCKED. Audit: CHATGPT_WP07_DEVICE_ACCEPTANCE_READINESS_AUDIT_20261207.md.
 129. [DONE] WP-08 PC-EXT-02/04/08/09 source audit; RES/TDN designs only, no host/provider evidence. WP-08 BLOCKED. Audit: CHATGPT_WP08_RESOURCE_CONTAINMENT_TEARDOWN_AUDIT_20261207.md.
-130–217. [DONE] WP-09/G2 source audits; see INDEX.md and individual reports. Coverage: model/checker identity and dispatch (U134–175); browser persistence/navigation/resources (U176–191); report, receipt, file, share, messaging and API-guard gaps (U192–209); geolocation, capture, peripherals, notifications, NFC, sensors and payment (U210–217). M135–M239 remain owner-gated; no G2 checker/test edits or runs. WP-09 BLOCKED; implementation unauthorized.
+130–217. [DONE] WP-09/G2 source audits; see INDEX.md and individual reports. Coverage: model/checker identity and dispatch (U134–175); browser persistence/navigation/resources (U176–191); report, receipt, file, share, messaging and API-guard gaps (U192–209); geolocation, capture, peripherals, notifications, NFC, sensors and payment (U210–217). M135–M241 remain owner-gated; no G2 checker/test edits or runs. WP-09 BLOCKED; implementation unauthorized.
 
 
 218. [DONE] Screen Wake Lock API audit: direct request/sentinel lifecycle lacks a dedicated checker guard/fixture; current preview unused. M218-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_SCREEN_WAKE_LOCK_API_AUDIT_20261211.md.
@@ -76,3 +76,8 @@ Updated 2026-12-12; through Unit 240; next 241.
 238. [DONE] WebTransport API audit: existing WebTransport token guard blocks canonical inline-script constructor spelling; no focused stream/datagram fixture or preview use. M238-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEBTRANSPORT_API_AUDIT_20261212.md. Commit: 3047c76ded277ff0a59e8ffbcc702f3aa6d5af48.
 
 239. [DONE] WebSocket API constructor, bidirectional message, buffering and close lifecycle audit. Existing WebSocket token guard blocks canonical inline-script identifier; no focused fixture or preview use. M239-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEBSOCKET_API_AUDIT_20261212.md. Commit: 69a5a69434cb347bef9d7333de0110ea570ba34b.
+
+
+240. [DONE] WebCodecs audio/video/image codec, raw frame/chunk, queue, capability-probing and resource-lifecycle audit; no API-specific checker guard/fixture or preview use. M240-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEBCODECS_API_AUDIT_20261212.md.
+
+241. [DONE] Battery Status API audit: no Battery-specific checker guard, focused fixture, preview use or explicit SECURITY.md policy. M241-01 owner-gated; battery telemetry remains outside Slice 1. Audit: CHATGPT_G2_MOBILE_PREVIEW_BATTERY_STATUS_API_AUDIT_20261212.md.
