@@ -1,11 +1,11 @@
 # STATE: PocketCode
 
-Updated: 2026-12-12 after Unit 238. Current facts; see INDEX.md for detailed evidence.
+Updated: 2026-12-12 after Unit 239. Current facts; see INDEX.md for detailed evidence.
 
 ## Current gates
 - Issue #1 “MVP gate: prove a safe Python run-and-inspect workflow” remains OPEN with seven unchecked acceptance criteria.
 - WP-08/WP-09 remain BLOCKED. WP-09 execution profile A/B/D is owner-open; C requires separately approved external OS/VM boundary. No host/runtime or hostile-code boundary selected.
-- G2 Units 134–238 are source-pinned audits. M135–M238 are proposals only and owner-gated; no G2 checker/test edits or runs. Current tests NOT RUN.
+- G2 Units 134–239 are source-pinned audits. M135–M239 are proposals only and owner-gated; no G2 checker/test edits or runs. Current tests NOT RUN.
 - Report flags/duration, manifest schema/canonicalization and expiry remain OPEN; D-01..D-04 remain owner decisions.
 
 ## Product and hard constraints
@@ -38,8 +38,8 @@ Updated: 2026-12-12 after Unit 238. Current facts; see INDEX.md for detailed evi
 ## Recent G2 coverage
 - U204–209: dynamic DOM/CSSOM/stylesheet loading, indirect/computed/aliased invocation, static module imports and alternate clipboard writes.
 - U210–238: geolocation, inbound messages, capture/devices, peripherals, notifications, NFC, sensors, payments, Wake Lock, Vibration, Gamepad, XR, GPU, audio/media/speech/print, WebAuthn, Locks/storage/permissions/Push, orientation/fullscreen/PiP, Media Session, WebRTC, EventSource/SSE and WebTransport.
-- U231–237 findings: Push has a broad serviceWorker guard; U236 has an RTCPeerConnection guard but no channel fixture; U237 has an EventSource token guard but no focused fixture. M231–M238 remain owner-gated.
-- Exact per-unit pins, findings, proposals and limits are indexed in INDEX.md and individual audit files. M135–M237 remain owner-gated; U227 found no Credential Management/WebAuthn API use in the preview and no dedicated checker/test guard. U228 found no preview use or dedicated guard/fixture; M228-01 remains owner-gated. U229 found no read-only StorageManager metadata use or dedicated guard/fixture; M229-01 remains owner-gated. U230 found no Permissions API query/status use or dedicated guard/fixture; M230-01 remains owner-gated. U231 found no Push API use or API-specific guard/fixture; the existing broad serviceWorker token guard blocks the canonical entry path. M231-01 remains owner-gated. U232 found no Screen Orientation API use or API-specific guard/fixture. M232-01 remains owner-gated. U233 found no Fullscreen API use or API-specific guard/fixture; M233-01 remains owner-gated. U234 found no Picture-in-Picture API use or API-specific guard/fixture; M234-01 remains owner-gated. U235 found no Media Session guard/fixture or preview use; M235-01 remains owner-gated. U236 found an existing RTCPeerConnection token guard but no RTCDataChannel fixture or preview use; M236-01 remains owner-gated. Next U239.
+- U231–239 findings: Push has a broad serviceWorker guard; U236 has an RTCPeerConnection guard but no channel fixture; U237 has an EventSource token guard but no focused fixture; U238 has a WebTransport token guard but no stream/datagram fixture; U239 has a WebSocket token guard but no focused fixture. M231–M239 remain owner-gated.
+- Exact per-unit pins, findings, proposals and limits are indexed in INDEX.md and individual audit files. M135–M239 remain owner-gated; U227 found no Credential Management/WebAuthn API use in the preview and no dedicated checker/test guard. U228 found no preview use or dedicated guard/fixture; M228-01 remains owner-gated. U229 found no read-only StorageManager metadata use or dedicated guard/fixture; M229-01 remains owner-gated. U230 found no Permissions API query/status use or dedicated guard/fixture; M230-01 remains owner-gated. U231 found no Push API use or API-specific guard/fixture; the existing broad serviceWorker token guard blocks the canonical entry path. M231-01 remains owner-gated. U232 found no Screen Orientation API use or API-specific guard/fixture. M232-01 remains owner-gated. U233 found no Fullscreen API use or API-specific guard/fixture; M233-01 remains owner-gated. U234 found no Picture-in-Picture API use or API-specific guard/fixture; M234-01 remains owner-gated. U235 found no Media Session guard/fixture or preview use; M235-01 remains owner-gated. U236 found an existing RTCPeerConnection token guard but no RTCDataChannel fixture or preview use; M236-01 remains owner-gated. Next U240.
 
 ## Owner research authorization
 Public web research is pre-authorized when materially useful. This does not authorize spending, account creation, provider workloads, external submissions or private-data disclosure. Repository reads/writes remain GitHub-connector work.
