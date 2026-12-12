@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-12; through Unit 239; next 240.
+Updated 2026-12-12; through Unit 240; next 241.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
