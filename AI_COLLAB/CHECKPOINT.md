@@ -17,3 +17,6 @@ U242 audit report: AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_IDLE_DETECTION_API_AUDIT_
 U242: [DONE] source-pinned audit report and all five continuity records committed. U242 was documentation-only; no implementation or owner-gated validation performed.
 
 Next: U243 — refresh live queue and inspect the next distinct unreviewed boundary.
+
+
+U243 Web MIDI API audit: `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WEB_MIDI_API_AUDIT_20261213.md`; report commit `683d1ba5a2077f1f7175f1b72857cf0b1fbcd34e`. Reviewed starting HEAD `c06531732444df8ca10a64293b322e76ad409cca`. Exact pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. No MIDI-specific guard, fixture, preview use or explicit policy. M243-01 owner-gated. Upstream standards/browser support NOT RESEARCHED; checker, tests, CI, browser/device/runtime NOT RUN. Issue #1 remains OPEN with seven unchecked criteria; WP-09 BLOCKED; PR #2/#3/#4 untouched. U243 is documentation-only. Next: U244.
