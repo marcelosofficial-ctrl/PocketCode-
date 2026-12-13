@@ -6,7 +6,7 @@ Updated: 2026-12-13 after Unit 243. Current facts; see INDEX.md for detailed evi
 - Issue #1 “MVP gate: prove a safe Python run-and-inspect workflow” remains OPEN with seven unchecked acceptance criteria.
 - WP-08/WP-09 remain BLOCKED. WP-09 execution profile A/B/D is owner-open; C requires separately approved external OS/VM boundary. No host/runtime or hostile-code boundary selected.
 - G2 Units 134–242 are source-pinned audits. M135–M242 are proposals only and owner-gated; no G2 checker/test edits or runs. Current tests NOT RUN.
-- Report flags/duration, manifest schema/canonicalization and expiry remain OPEN; D-01..D-04 remain owner decisions.
+- Report flags/duration and expiry remain OPEN. D-01..D-04 remain owner decisions. D-INT-01..05 owner selections were recorded 2026-12-13; see the interoperability decision register.
 
 ## Product and hard constraints
 - Phone-first, provider-neutral AI workflow/control plane.
@@ -48,3 +48,10 @@ Public web research is pre-authorized when materially useful. This does not auth
 
 
 - U243 Web MIDI API audit: report `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WEB_MIDI_API_AUDIT_20261213.md`, commit `683d1ba5a2077f1f7175f1b72857cf0b1fbcd34e`, reviewed starting HEAD `c06531732444df8ca10a64293b322e76ad409cca`. Exact pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. No MIDI-specific guard, fixture, preview use or explicit SECURITY policy identified. M243-01 remains owner-gated. Upstream standards/browser compatibility NOT RESEARCHED; checker/tests/CI/browser/device/runtime NOT RUN. No product code changed. Next U244.
+
+
+## Owner-selected D-INT decisions and current model-only track (2026-12-13)
+
+D-INT-01 B: execution-context manifest with canonical bytes; any UNAVAILABLE field blocks dispatch. D-INT-02 A: authorized rerun is a new attempt under same command/effect, typed authorization and coordinator-allocated identities; transport redelivery is not rerun. D-INT-03 A: newest authorized attempt is current; failures never restore older attempts; unknown ordering is UNKNOWN. D-INT-04 4A A: historical format 1 baseline; 4B B: format 2 for incompatible changes; 4C DEFER: acknowledgement out of scope. D-INT-05 B: coordinator-measured, not authenticated; producer UNKNOWN; read-back and quarantine required.
+
+Owner authorized model-only derivation for T1–T7 and T9 extension, one unit per pass. T1 abstract derivation is recorded at `AI_COLLAB/CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`. Exact approved D-INT-01B draft was not recovered; do not invent field lists, encoding, ordering, normalization or golden bytes. No test edits or runs. T2 is next; T8 is not authorized. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. U244 paused backlog.
