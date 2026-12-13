@@ -2,7 +2,7 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-12 after U241.
+Updated: 2026-12-13 after U242.
 
 U241 audit report: AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_BATTERY_STATUS_API_AUDIT_20261212.md; report commit `6569d2d5d2da924e683679dd90c3c80751cbe5a5`. Reviewed starting HEAD: `30572c86353e1bc0f9802493eac0c28e804e4b1a` (the verified U240 final branch head). Exact source pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`.
 
@@ -12,4 +12,8 @@ No source/test/preview/SECURITY edits or runs; no battery reads, device/browser 
 
 U241 continuity commits before this checkpoint: START_HERE `50fcf42aaaa25305326f308a2dd7172c5c013dc8`; STATE `94e156fc6f7b358206c5097c5729a435b633f674`; NEXT_TASK `9ef9a1001b0d098ca9d51ca65c4b07b53b5ae22b`; INDEX `e650ac5364ab2b60bcf816473487520b052f087e`. This checkpoint is the sixth U241 commit; re-fetch the branch ref after this write for its final SHA.
 
-Next: U242 — refresh live queue and inspect a distinct, unreviewed boundary.
+U242 audit report: AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_IDLE_DETECTION_API_AUDIT_20261212.md; report commit `c4b134c5102041167a15abd95bdd54e39f0398ac`. Report source pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. No dedicated Idle Detection checker guard, focused fixture, preview use or explicit SECURITY policy found. M242-01 remains owner-gated. No source/test/preview/SECURITY changes; checker, tests, CI, browser/device/runtime NOT RUN. Issue #1 OPEN with seven unchecked criteria; WP-09 BLOCKED; PR #2/#3/#4 untouched. NEXT_TASK records report and continuity sequence.
+
+U242: [DONE] source-pinned audit report and all five continuity records committed. U242 was documentation-only; no implementation or owner-gated validation performed.
+
+Next: U243 — refresh live queue and inspect the next distinct unreviewed boundary.
