@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-13; through Unit 242; next 243.
+Updated 2026-12-13; through Unit 243; next 244.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -84,3 +84,5 @@ Updated 2026-12-13; through Unit 242; next 243.
 
 
 242. [DONE] Idle Detection API audit: system-wide user-idle and screen-lock state, permission/transient-activation requirements, secure-context and Permissions Policy boundaries, 60-second minimum threshold and AbortSignal lifecycle. No Idle Detection-specific checker guard, focused fixture, preview use or explicit SECURITY.md policy identified. M242-01 remains owner-gated; no implementation or test/checker changes/runs. Audit: CHATGPT_G2_MOBILE_PREVIEW_IDLE_DETECTION_API_AUDIT_20261212.md. Report commit: c4b134c5102041167a15abd95bdd54e39f0398ac.
+
+243. [DONE] Web MIDI API audit: no MIDI-specific checker guard, focused fixture, preview use or explicit SECURITY policy. M243-01 owner-gated; no upstream standards/browser compatibility research, implementation or tests. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEB_MIDI_API_AUDIT_20261213.md. Commit: 683d1ba5a2077f1f7175f1b72857cf0b1fbcd34e.
