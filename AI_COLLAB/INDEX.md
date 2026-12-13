@@ -167,3 +167,6 @@ CHATGPT_G2_MOBILE_PREVIEW_WEBTRANSPORT_API_AUDIT_20261212.md — Unit 238: WebTr
 - CHATGPT_G2_MOBILE_PREVIEW_BATTERY_STATUS_API_AUDIT_20261212.md — Unit 241: Battery Status API (`navigator.getBattery()`/`BatteryManager`) exposes charging, charge/discharge timing, level and change events; no Battery-specific checker guard, focused fixture, preview use or explicit SECURITY.md policy. W3C privacy/fingerprinting and Permissions Policy controls; limited browser availability; M241-01 owner-gated.
 
 - CHATGPT_G2_MOBILE_PREVIEW_IDLE_DETECTION_API_AUDIT_20261212.md — Unit 242: system-wide user-idle/screen-lock state, permission and transient-activation requirements, secure-context/Permissions Policy boundary, threshold and abort lifecycle; no dedicated checker guard/fixture or preview use; M242-01 owner-gated.
+
+
+CHATGPT_G2_MOBILE_PREVIEW_WEB_MIDI_API_AUDIT_20261213.md — U243: Web MIDI device-access boundary; no MIDI-specific checker guard/fixture, preview use or explicit policy; M243-01 owner-gated.
