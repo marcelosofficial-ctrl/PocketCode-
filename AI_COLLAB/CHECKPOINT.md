@@ -20,3 +20,10 @@ Next: U243 — refresh live queue and inspect the next distinct unreviewed bound
 
 
 U243 Web MIDI API audit: `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WEB_MIDI_API_AUDIT_20261213.md`; report commit `683d1ba5a2077f1f7175f1b72857cf0b1fbcd34e`. Reviewed starting HEAD `c06531732444df8ca10a64293b322e76ad409cca`. Exact pins: checker `c001976cca4e243d762e4fc3274d3f0cc6556890`; tests `47e0d4df42071217d2bdf64c82f5a50e2ec0dfa6`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. No MIDI-specific guard, fixture, preview use or explicit policy. M243-01 owner-gated. Upstream standards/browser support NOT RESEARCHED; checker, tests, CI, browser/device/runtime NOT RUN. Issue #1 remains OPEN with seven unchecked criteria; WP-09 BLOCKED; PR #2/#3/#4 untouched. U243 is documentation-only. Next: U244.
+
+
+## Owner authorization and T1 model-only derivation — 2026-12-13
+
+Owner selections: D-INT-01 B (execution-context manifest with canonical bytes; any UNAVAILABLE field blocks dispatch); D-INT-02 A (authorized rerun is a new attempt under same command/effect, typed authorization and coordinator-allocated identities; redelivery is not rerun); D-INT-03 A (newest authorized attempt current; failure does not restore older; unknown ordering = UNKNOWN); D-INT-04 4A A (format 1 historical baseline), 4B B (format 2 for incompatible changes), 4C DEFER (acknowledgement out of scope); D-INT-05 B (coordinator-measured, not authenticated; producer UNKNOWN; read-back and quarantine required).
+
+Owner authorized model-only derivation for T1–T7 and T9 extension, one unit per pass; no test edits or execution. T1 report: `AI_COLLAB/CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`. T1 abstract invariants are recorded. The exact approved Claude D-INT-01B packet was not recovered, so concrete field list, encoding/order/normalization and golden-byte vectors remain unasserted. T2 next. T8 unauthorized; 4C deferred. U244 paused backlog. Issue #1 OPEN (seven unchecked criteria); WP-09 BLOCKED; PR #2/#3/#4 untouched. Tests/CI NOT RUN; source/tests unchanged; no production work, migration, deployment, provider workload or spend.
