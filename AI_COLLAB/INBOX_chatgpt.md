@@ -59,3 +59,8 @@ Prepared `CHATGPT_G2_PURE_HELPER_TEST_DELTA_MATRIX_20261207.md` at branch HEAD `
 
 ### Unit 188 completed — mobile preview navigation-egress checker audit (2026-12-09)
 Recorded CHATGPT_G2_MOBILE_PREVIEW_NAVIGATION_EGRESS_GUARD_AUDIT_20261209.md with exact checker/test/HTML/SECURITY pins. Existing forbidden-script patterns block fetch and several transports but omit window.open, location.assign/replace and location.href; current preview contains none. M188-01 proposes targeted mutation regressions; no source/test edits or runs, G2 implementation remains unauthorized. Issue #1 OPEN, seven criteria unchecked. Next Unit 189: refresh live queue and continue exact-head public-helper/checker inventory.
+
+
+### 2026-12-13 — Owner authorization: D-INT decisions and model-only T1–T7/T9
+
+Owner selected D-INT-01 B, D-INT-02 A, D-INT-03 A, D-INT-04 4A A / 4B B / 4C DEFER, and D-INT-05 B. The selections are recorded in the canonical decision register; this records a conversation instruction and does not claim a GitHub Issue comment. Owner authorized model-only test derivation for T1 through T7 and the T9 extension, one unit per pass. No test edits or execution are authorized. T8 is not authorized and acknowledgement under 4C is deferred. T1 report: `CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`. Abstract assertions recorded; exact approved D-INT-01B draft not recovered, so golden-byte/schema-specific assertions remain bounded. Issue #1 remains OPEN; PR #2/#3/#4 untouched; no production implementation, migration, spend, deployment or provider workload.
