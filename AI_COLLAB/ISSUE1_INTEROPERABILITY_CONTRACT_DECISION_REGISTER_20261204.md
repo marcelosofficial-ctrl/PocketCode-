@@ -1,7 +1,7 @@
 # Issue #1 — interoperability contract decision register
 
-**Date:** 2026-12-04  
-**Status:** Owner decisions pending; source-only register, NOT IMPLEMENTED / NOT RUN.  
+**Date:** 2026-12-04; owner selections recorded 2026-12-13  
+**Status:** Owner selections recorded for D-INT-01..05 as listed below; source-only register, NOT IMPLEMENTED / NOT RUN. D-INT-01 byte-level golden vectors remain bounded by recovery of the exact approved packet text.  
 **Inputs:** Units 17–19 (contract, conformance inventory, deterministic test specification).  
 **Authority:** This document identifies decisions; it makes none. No schema freeze, implementation, test edit/execution, migration, architecture selection or live proof is authorized.
 
@@ -49,6 +49,13 @@ Even after all five semantic decisions are made, pure model tests cannot prove a
 
 ## 5. Current disposition
 
-All five decisions remain **OPEN**; dependent tests remain **BLOCKED** where noted. No owner answer is inferred from prior proposals. No code/tests/workflows, canonical IDs, Issue #1 criteria, PRs or report format changed. No tests/CI/device actions, installations, accounts, workloads, deployment or spend occurred.
+Owner selections are recorded below. T1 model-only derivation is authorized and recorded in `CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`; its abstract invariants are derived, while exact golden-byte fixtures remain blocked pending the exact approved D-INT-01B draft. T2–T7 and the T9 extension are authorized for separate model-only derivation, one unit per pass. T8 is not authorized; D-INT-04 4C is deferred. No code/tests/workflows, canonical IDs, Issue #1 criteria, PRs or report format changed. No tests/CI/device actions, installations, accounts, workloads, deployment or spend occurred.
 
 Issue #1 remains OPEN; C0 BLOCKED / INCOMPLETE. Preserve LOOP-01..14, CASE-01..16, D-IDs, OD-01..13, Pyodios artifact/no-rerun and owner-controlled PR #2/#3/#4.
+
+
+## Owner decisions recorded 2026-12-13 — D-INT packet
+
+The owner selected: D-INT-01 B (execution-context manifest with canonical bytes; any UNAVAILABLE field blocks dispatch); D-INT-02 A (authorized rerun is a new attempt under the same command/effect, typed authorization and coordinator-allocated identities; redelivery is not rerun); D-INT-03 A (newest authorized attempt is current; failure never restores older; unknown ordering = UNKNOWN); D-INT-04 4A A (historical format 1 baseline), 4B B (format 2 for incompatible changes), 4C DEFER (acknowledgement out of scope); D-INT-05 B (coordinator-measured, not authenticated; producer UNKNOWN; read-back and quarantine required).
+
+These are owner selections provided in conversation; no GitHub Issue comment is claimed. T1 model-only derivation report: `CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`. Abstract assertions are recorded; exact Claude-approved D-INT-01B byte/schema draft was not recovered, so field names/order/encoding/normalization/golden vectors remain unasserted. No test edits or runs. T8 remains unauthorized; 4C deferred. Issue #1 remains OPEN.
