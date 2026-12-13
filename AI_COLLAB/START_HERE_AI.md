@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-12; through Unit 241; next 242.
+Updated 2026-12-13; through Unit 242; next 243.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -81,3 +81,6 @@ Updated 2026-12-12; through Unit 241; next 242.
 240. [DONE] WebCodecs audio/video/image codec, raw frame/chunk, queue, capability-probing and resource-lifecycle audit; no API-specific checker guard/fixture or preview use. M240-01 owner-gated. Audit: CHATGPT_G2_MOBILE_PREVIEW_WEBCODECS_API_AUDIT_20261212.md.
 
 241. [DONE] Battery Status API audit: no Battery-specific checker guard, focused fixture, preview use or explicit SECURITY.md policy. M241-01 owner-gated; battery telemetry remains outside Slice 1. Audit: CHATGPT_G2_MOBILE_PREVIEW_BATTERY_STATUS_API_AUDIT_20261212.md.
+
+
+242. [DONE] Idle Detection API audit: system-wide user-idle and screen-lock state, permission/transient-activation requirements, secure-context and Permissions Policy boundaries, 60-second minimum threshold and AbortSignal lifecycle. No Idle Detection-specific checker guard, focused fixture, preview use or explicit SECURITY.md policy identified. M242-01 remains owner-gated; no implementation or test/checker changes/runs. Audit: CHATGPT_G2_MOBILE_PREVIEW_IDLE_DETECTION_API_AUDIT_20261212.md. Report commit: c4b134c5102041167a15abd95bdd54e39f0398ac.
