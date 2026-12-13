@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-13; through Unit 243; next 244.
+Updated 2026-12-13; U243 complete; next authorized unit T1 (model-only). U244 paused backlog.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -11,6 +11,10 @@ Updated 2026-12-13; through Unit 243; next 244.
 6. No locks/threading; leave PR #2/#3/#4 untouched; files under 1,500 words; no secrets.
 7. Finish first unfinished unit; owner-open decisions remain gates, not permission to guess.
 8. Owner pre-authorizes relevant public web searches; do not ask again. Research permission does not authorize spend, account creation, provider workloads, external submissions or sharing private data.
+
+## OWNER-AUTHORIZED INTEROPERABILITY TRACK — CURRENT PRIORITY
+
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. Owner authorized model-only derivation for T1–T7 and T9 extension, one unit per pass. No test edits or execution. T1 report: `AI_COLLAB/CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`; abstract assertions recorded, exact approved D-INT-01B draft not recovered, byte-level golden vectors still bounded. T8 unauthorized; Issue #1 remains OPEN. U244 is paused backlog, not completed or discarded.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
