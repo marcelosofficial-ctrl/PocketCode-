@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-21 after live T2 reconciliation. Current facts; see INDEX.md for detailed evidence.
+Updated: 2026-12-21 after T3 model-only derivation. Current facts; see INDEX.md for detailed evidence.
 
 ## Current authoritative interoperability queue (2026-12-21)
 
-T1 and T2 model-only derivations are complete; **T3 is next**. T2 report: `AI_COLLAB/CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md`, blob `409a78ae6b816d1f4b77347a4184ae5720580e29`, checkpoint commit `70479d6b7535d2795f59f325f8a549ce6b337c96`. D-INT-02A invariants and nine abstract scenarios are recorded. Exact identifier grammar, typed authorization schema, single-use/idempotency representation, atomicity/storage/concurrency/recovery and wire bytes remain unresolved; do not invent them. T1 exact approved D-INT-01B draft was not recovered; concrete manifest fields/encoding/order/normalization/golden bytes remain bounded. Owner authorized T1–T7 and T9 extension model-only, one unit per pass; no test edits or execution. T8 unauthorized; D-INT-04 4C deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. U244 paused backlog, not completed/discarded.
+T1, T2 and T3 model-only derivations are complete; **T4 is next**. T3 report: `AI_COLLAB/CHATGPT_ISSUE1_T3_MODEL_ONLY_DERIVATION_20261221.md`. T3 derives transport redelivery versus authorized rerun and same-attempt reconciliation boundaries; exact semantic request classification remains blocked by unresolved D-INT-01B canonical manifest details. Tests/CI NOT RUN; source/tests unchanged. T2 report: `AI_COLLAB/CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md`, blob `409a78ae6b816d1f4b77347a4184ae5720580e29`, checkpoint commit `70479d6b7535d2795f59f325f8a549ce6b337c96`. D-INT-02A invariants and nine abstract scenarios are recorded. Exact identifier grammar, typed authorization schema, single-use/idempotency representation, atomicity/storage/concurrency/recovery and wire bytes remain unresolved; do not invent them. T1 exact approved D-INT-01B draft was not recovered; concrete manifest fields/encoding/order/normalization/golden bytes remain bounded. Owner authorized T1–T7 and T9 extension model-only, one unit per pass; no test edits or execution. T8 unauthorized; D-INT-04 4C deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. U244 paused backlog, not completed/discarded.
 
 
 ## Current gates

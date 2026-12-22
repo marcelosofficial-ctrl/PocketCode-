@@ -178,3 +178,8 @@ CHATGPT_G2_MOBILE_PREVIEW_WEB_MIDI_API_AUDIT_20261213.md — U243: Web MIDI devi
 - `CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md` — T2 D-INT-02A model derivation: stable command/effect identity across authorized rerun, fresh coordinator attempt identity, typed scoped authorization, redelivery distinction, replay/mismatch/fail-closed and prior-attempt invariants; nine abstract scenarios. Exact schema, identity grammar, authorization consumption/idempotency, atomicity/storage/concurrency/recovery and wire details remain unresolved. Report blob `409a78ae6b816d1f4b77347a4184ae5720580e29`; checkpoint commit `70479d6b7535d2795f59f325f8a549ce6b337c96`.
 
 T1/T2 are model-only records, not implementation proof. Tests and CI NOT RUN; source/tests unchanged. T3 is next. T8 unauthorized; D-INT-04 4C deferred. U244 paused backlog.
+
+
+## Owner-authorized Issue #1 model-only derivations (continued)
+
+- `CHATGPT_ISSUE1_T3_MODEL_ONLY_DERIVATION_20261221.md` — T3-A..T3-J abstract dispatch lifecycle assertions. Distinguishes transport redelivery and same-attempt reconciliation from explicitly authorized rerun/new attempt; records authoritative lookup adoption, same-attempt retry and fail-closed ambiguity boundaries. Changed semantic request classification remains bounded by unresolved D-INT-01B canonical manifest rules; concrete D-INT-02 authorization and durable allocation details remain unresolved. Source pins are recorded in the report. No source/test edits; tests/CI NOT RUN. T4 next.

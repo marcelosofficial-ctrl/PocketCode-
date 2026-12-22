@@ -1,8 +1,8 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-21 after live reconciliation. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. GitHub is the source of truth; refresh live HEAD before each continuation.
+Updated 2026-12-21 after T3 model-only derivation. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. GitHub is the source of truth; refresh live HEAD before each continuation.
 
-## Current priority — T3 model-only derivation
+## Current priority — T4 model-only derivation
 
 T1 report: `AI_COLLAB/CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`.
 T2 report: `AI_COLLAB/CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md`; blob `409a78ae6b816d1f4b77347a4184ae5720580e29`; checkpoint commit `70479d6b7535d2795f59f325f8a549ce6b337c96`.
@@ -27,4 +27,6 @@ Owner authorized model-only derivation for T1–T7 and the T9 extension, one uni
 
 U243 Web MIDI API audit is complete (report commit `683d1ba5a2077f1f7175f1b72857cf0b1fbcd34e`). U244 remains paused backlog, not completed or discarded; it does not displace the owner-authorized T1–T7/T9 sequence.
 
-**Next:** T3 model-only derivation. Do not start T4 in the same continuation.
+**Completed:** T3 model-only derivation, report `AI_COLLAB/CHATGPT_ISSUE1_T3_MODEL_ONLY_DERIVATION_20261221.md`. It distinguishes transport redelivery/same-attempt reconciliation from explicitly authorized rerun/new-attempt allocation; changed-semantic-request classification remains bounded by unresolved D-INT-01B canonical manifest rules. Tests/CI NOT RUN; source/tests unchanged.
+
+**Next:** T4 model-only derivation. Do not start T5 in the same continuation.
