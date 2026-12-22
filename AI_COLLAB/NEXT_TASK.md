@@ -2,7 +2,7 @@
 
 Updated 2026-12-21 after T3 model-only derivation. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. GitHub is the source of truth; refresh live HEAD before each continuation.
 
-## Current priority — T4 model-only derivation
+## Current priority — T5 model-only derivation
 
 T1 report: `AI_COLLAB/CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`.
 T2 report: `AI_COLLAB/CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md`; blob `409a78ae6b816d1f4b77347a4184ae5720580e29`; checkpoint commit `70479d6b7535d2795f59f325f8a549ce6b337c96`.
@@ -29,4 +29,6 @@ U243 Web MIDI API audit is complete (report commit `683d1ba5a2077f1f7175f1b72857
 
 **Completed:** T3 model-only derivation, report `AI_COLLAB/CHATGPT_ISSUE1_T3_MODEL_ONLY_DERIVATION_20261221.md`. It distinguishes transport redelivery/same-attempt reconciliation from explicitly authorized rerun/new-attempt allocation; changed-semantic-request classification remains bounded by unresolved D-INT-01B canonical manifest rules. Tests/CI NOT RUN; source/tests unchanged.
 
-**Next:** T4 model-only derivation. Do not start T5 in the same continuation.
+**Completed:** T4 model-only derivation, report `AI_COLLAB/CHATGPT_ISSUE1_T4_MODEL_ONLY_DERIVATION_20261221.md`. It separates correction-parent attempt lineage from same-attempt receipt predecessor lineage; A's evidence/artifacts remain A-bound and B requires its own evidence. Concrete correction-parent schema and typed authorization remain unresolved. Tests/CI NOT RUN; source/tests unchanged.
+
+**Next:** T5 model-only derivation. Do not start T6 in the same continuation.

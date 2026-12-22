@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-21; T3 model-only derivation complete; next authorized unit T4 (model-only). U244 paused backlog.
+Updated 2026-12-21; T4 model-only derivation complete; next authorized unit T5 (model-only). U244 paused backlog.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,7 +14,7 @@ Updated 2026-12-21; T3 model-only derivation complete; next authorized unit T4 (
 
 ## OWNER-AUTHORIZED INTEROPERABILITY TRACK — CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. Owner authorized model-only derivation for T1–T7 and T9 extension, one unit per pass. No test edits or execution. T1 report: `AI_COLLAB/CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`; abstract assertions recorded, exact approved D-INT-01B draft not recovered, byte-level golden vectors still bounded. T2 report: `AI_COLLAB/CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md`; command/effect identity preservation, fresh coordinator attempt identity, typed scoped authorization, redelivery distinction and replay/concurrency invariants derived at model level. No schema/wire details invented. T1/T2 tests and CI NOT RUN; source/tests unchanged. T3 report: `AI_COLLAB/CHATGPT_ISSUE1_T3_MODEL_ONLY_DERIVATION_20261221.md`; T3 is complete at abstract model level, with redelivery/rerun/reconciliation boundaries derived and D-INT-01 semantic-byte details still blocked. T4 is next. T8 unauthorized; Issue #1 remains OPEN. U244 is paused backlog, not completed or discarded.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. Owner authorized model-only derivation for T1–T7 and T9 extension, one unit per pass. No test edits or execution. T1 report: `AI_COLLAB/CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`; abstract assertions recorded, exact approved D-INT-01B draft not recovered, byte-level golden vectors still bounded. T2 report: `AI_COLLAB/CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md`; command/effect identity preservation, fresh coordinator attempt identity, typed scoped authorization, redelivery distinction and replay/concurrency invariants derived at model level. No schema/wire details invented. T1/T2 tests and CI NOT RUN; source/tests unchanged. T3 report: `AI_COLLAB/CHATGPT_ISSUE1_T3_MODEL_ONLY_DERIVATION_20261221.md`; T3 is complete at abstract model level, with redelivery/rerun/reconciliation boundaries derived and D-INT-01 semantic-byte details still blocked. T4 report: `AI_COLLAB/CHATGPT_ISSUE1_T4_MODEL_ONLY_DERIVATION_20261221.md`; correction lineage and prior-evidence isolation are derived at abstract model level. T5 is next. T8 unauthorized; Issue #1 remains OPEN. U244 is paused backlog, not completed or discarded.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.

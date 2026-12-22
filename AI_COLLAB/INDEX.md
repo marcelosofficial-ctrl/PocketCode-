@@ -183,3 +183,8 @@ T1/T2 are model-only records, not implementation proof. Tests and CI NOT RUN; so
 ## Owner-authorized Issue #1 model-only derivations (continued)
 
 - `CHATGPT_ISSUE1_T3_MODEL_ONLY_DERIVATION_20261221.md` — T3-A..T3-J abstract dispatch lifecycle assertions. Distinguishes transport redelivery and same-attempt reconciliation from explicitly authorized rerun/new attempt; records authoritative lookup adoption, same-attempt retry and fail-closed ambiguity boundaries. Changed semantic request classification remains bounded by unresolved D-INT-01B canonical manifest rules; concrete D-INT-02 authorization and durable allocation details remain unresolved. Source pins are recorded in the report. No source/test edits; tests/CI NOT RUN. T4 next.
+
+
+## Owner-authorized Issue #1 model-only derivations (continued)
+
+- `CHATGPT_ISSUE1_T4_MODEL_ONLY_DERIVATION_20261221.md` — T4-A..T4-K abstract correction lineage/evidence-isolation assertions. Separates attempt-level correction parentage from same-attempt receipt predecessor; preserves A receipts/artifacts and requires B-scoped evidence; includes identical-byte authorized rerun. Existing helper guards cover same-attempt receipt predecessor and artifact attempt binding, but no explicit correction-parent field or typed authorization is implemented. Exact D-INT-01B semantic bytes and D-INT-02 authorization/atomicity remain unresolved. No source/test edits; tests/CI NOT RUN. T5 next.
