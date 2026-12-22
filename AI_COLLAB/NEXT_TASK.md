@@ -1,12 +1,15 @@
 # NEXT TASK — PocketCode
 
-Updated 2026-12-13 after owner authorization and T1 model-only derivation. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. GitHub is the source of truth; refresh live HEAD before each continuation.
+Updated 2026-12-21 after live reconciliation. Active branch: `pocketcode-ai-workflow-director-research-2026-10-28`. GitHub is the source of truth; refresh live HEAD before each continuation.
 
-## Current priority — T2 model-only derivation
+## Current priority — T3 model-only derivation
 
-T1 is recorded in `AI_COLLAB/CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`. The abstract D-INT-01B invariants were derived without inventing field names, ordering, encoding, normalization or golden bytes. Exact approved Claude D-INT-01B packet text was not recovered; byte-level fixtures remain bounded pending that exact text.
+T1 report: `AI_COLLAB/CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`.
+T2 report: `AI_COLLAB/CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md`; blob `409a78ae6b816d1f4b77347a4184ae5720580e29`; checkpoint commit `70479d6b7535d2795f59f325f8a549ce6b337c96`.
 
-Owner selections: D-INT-01 B (execution-context manifest with canonical bytes; any UNAVAILABLE field blocks dispatch); D-INT-02 A (explicit authorized rerun creates a new attempt under same command/effect with typed authorization and coordinator-allocated identities; redelivery is not rerun); D-INT-03 A (newest authorized attempt is current; failures do not restore older attempts; unknown ordering is UNKNOWN); D-INT-04 4A A (historical format 1 baseline), 4B B (format 2 for incompatible changes), 4C DEFER (acknowledgement out of scope); D-INT-05 B (coordinator-measured, not authenticated; producer UNKNOWN; read-back and quarantine required).
+T2 is complete at the abstract model level. D-INT-02A requires stable command/effect identities across an explicitly authorized rerun, a fresh coordinator-allocated attempt, typed authorization scoped to the exact command/effect and new attempt, and no new attempt for transport redelivery. Duplicate authorization replay, mismatch/missing authorization, prior-attempt attribution and coherent allocation are fail-closed/model invariants. Exact identifier grammar, authorization schema, single-use/idempotency representation, atomicity/storage/concurrency/recovery and wire bytes remain unspecified. No production coordinator is claimed.
+
+Owner selections: D-INT-01 B (execution-context manifest with canonical bytes; any UNAVAILABLE field blocks dispatch); D-INT-02 A (authorized rerun creates a new attempt under same command/effect with typed authorization and coordinator-allocated identities; redelivery is not rerun); D-INT-03 A (newest authorized attempt is current; failures do not restore older attempts; unknown ordering is UNKNOWN); D-INT-04 4A A (historical format 1 baseline), 4B B (format 2 for incompatible changes), 4C DEFER (acknowledgement out of scope); D-INT-05 B (coordinator-measured, not authenticated; producer UNKNOWN; read-back and quarantine required).
 
 Owner authorized model-only derivation for T1–T7 and the T9 extension, one unit per pass. This is not authorization to edit or execute tests. T8 is not authorized. No production implementation, migration, source/test edits, CI, deployment, provider workload, host work or spend. $0 only.
 
@@ -20,8 +23,8 @@ Owner authorized model-only derivation for T1–T7 and the T9 extension, one uni
 - Keep VERIFIED / INFERRED / UNKNOWN / NOT RUN distinctions. CI claims require run IDs.
 - Maximum 6 commits / 25 GitHub calls per continuation; one unit per continuation; files under 1,500 words; no secrets.
 
-## Completed context
+## Completed context and queue separation
 
-U243 Web MIDI API audit is complete; report commit `683d1ba5a2077f1f7175f1b72857cf0b1fbcd34e`; U243 completion checkpoint `2e2ba27e282a751d7ce1b888654b7fd636438d9c`. U244 remains paused backlog and must not displace the owner-authorized T1–T7/T9 sequence.
+U243 Web MIDI API audit is complete (report commit `683d1ba5a2077f1f7175f1b72857cf0b1fbcd34e`). U244 remains paused backlog, not completed or discarded; it does not displace the owner-authorized T1–T7/T9 sequence.
 
-**Next:** T2 model-only derivation. Do not start T3 in the same continuation.
+**Next:** T3 model-only derivation. Do not start T4 in the same continuation.

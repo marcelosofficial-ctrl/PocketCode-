@@ -170,3 +170,11 @@ CHATGPT_G2_MOBILE_PREVIEW_WEBTRANSPORT_API_AUDIT_20261212.md — Unit 238: WebTr
 
 
 CHATGPT_G2_MOBILE_PREVIEW_WEB_MIDI_API_AUDIT_20261213.md — U243: Web MIDI device-access boundary; no MIDI-specific checker guard/fixture, preview use or explicit policy; M243-01 owner-gated.
+
+
+## Owner-authorized Issue #1 model-only derivations (2026-12-13 onward)
+
+- `CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md` — T1 abstract execution-context manifest assertions. Exact approved D-INT-01B draft not recovered; do not invent concrete fields, canonical byte rules or golden vectors.
+- `CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md` — T2 D-INT-02A model derivation: stable command/effect identity across authorized rerun, fresh coordinator attempt identity, typed scoped authorization, redelivery distinction, replay/mismatch/fail-closed and prior-attempt invariants; nine abstract scenarios. Exact schema, identity grammar, authorization consumption/idempotency, atomicity/storage/concurrency/recovery and wire details remain unresolved. Report blob `409a78ae6b816d1f4b77347a4184ae5720580e29`; checkpoint commit `70479d6b7535d2795f59f325f8a549ce6b337c96`.
+
+T1/T2 are model-only records, not implementation proof. Tests and CI NOT RUN; source/tests unchanged. T3 is next. T8 unauthorized; D-INT-04 4C deferred. U244 paused backlog.

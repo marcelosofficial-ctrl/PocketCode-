@@ -64,3 +64,10 @@ Recorded CHATGPT_G2_MOBILE_PREVIEW_NAVIGATION_EGRESS_GUARD_AUDIT_20261209.md wit
 ### 2026-12-13 — Owner authorization: D-INT decisions and model-only T1–T7/T9
 
 Owner selected D-INT-01 B, D-INT-02 A, D-INT-03 A, D-INT-04 4A A / 4B B / 4C DEFER, and D-INT-05 B. The selections are recorded in the canonical decision register; this records a conversation instruction and does not claim a GitHub Issue comment. Owner authorized model-only test derivation for T1 through T7 and the T9 extension, one unit per pass. No test edits or execution are authorized. T8 is not authorized and acknowledgement under 4C is deferred. T1 report: `CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md`. Abstract assertions recorded; exact approved D-INT-01B draft not recovered, so golden-byte/schema-specific assertions remain bounded. Issue #1 remains OPEN; PR #2/#3/#4 untouched; no production implementation, migration, spend, deployment or provider workload.
+
+
+### 2026-12-21 — Live reconciliation: T2 complete; T3 next
+
+Fetched live active branch HEAD `70479d6b7535d2795f59f325f8a549ce6b337c96`. The T2 report exists at `AI_COLLAB/CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md` (blob `409a78ae6b816d1f4b77347a4184ae5720580e29`) and is documented in CHECKPOINT.md. START_HERE_AI.md already says T2 complete / T3 next. NEXT_TASK.md, STATE.md, INDEX.md and this inbox had stale T1/T2 queue references; this commit reconciles those files without repeating or altering T2 derivation.
+
+T2 is abstract/model-only: stable command/effect identity across authorized rerun, fresh coordinator attempt, typed scoped authorization, transport-redelivery distinction, replay/mismatch/fail-closed and prior-attempt attribution; nine abstract scenarios. Exact schema/identity grammar, authorization single-use/idempotency, atomicity/storage/concurrency/recovery and wire bytes remain unresolved. No source/test edits or test/CI execution. Issue #1 OPEN, seven acceptance criteria unchecked. T8 unauthorized; 4C deferred. U244 paused backlog. **Next authorized unit: T3 model-only derivation.**
