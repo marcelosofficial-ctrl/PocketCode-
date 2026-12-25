@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-24 after U249–U254 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U255–U260 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U254 are documentation-only G2 audits. Latest new units: U249 Presentation `5209138aed269b94ae814daa26eadbecfa954d70`; U250 Badging `5d4f4b9ed875db84826845edc8b4a90455bff7b2`; U251 Shape Detection `900282a446d5fd922686e2b91a9555a6a971d4c9`; U252 Document PiP `4992bb614a9c216f9ed8056b2b3549b19afc116d`; U253 WebOTP `f16411f8faa70b696b8c5567125a1c3788a25369`; U254 Keyboard/Pointer Lock `0b923422e115ed39c83d21ce9161560765eca987`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M249-01–M254-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue unreviewed G2 browser-capability audits listed in CHECKPOINT.md.
+T1–T9 model-only derivations are complete. U244 through U260 are documentation-only G2 audits. Latest: U255 File Handling `81d7cd73a072e8843ec69c51ee390b2ce45d4e49`; U256 Installed Related Apps `a59ee88d7dbb9a9cf58ea4dda3c0c39989f8d8cb`; U257 Virtual Keyboard `44222e1e5cf225760a658c453e8be939456b299f`; U258 Device Posture `2b27893b1f0c2e1491abbdcbe82bc6d107c764cf`; U259 File System Access pickers `a5f0c890fe045d8d11c319b24c5b23560488eb7b`; U260 Cookie Store `cd8d62abe4cb1938adf84f2c74322e4b58aea36f`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M255-01–M260-01 remain owner-gated. `document.cookie` was not scanned and is the next separate unit. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U254 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U260 complete as audits. Next: `document.cookie`, then the candidates in CHECKPOINT.md.
