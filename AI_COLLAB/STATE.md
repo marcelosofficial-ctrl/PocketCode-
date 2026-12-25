@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U285–U288 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U289–U292 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U288 are documentation-only G2 audits. Latest: U285 registerProperty `5710d55cacb6f29ec908b304e284f43cda61fc8c`; U286 setTimeout `a9c0f1b84b0989b956e1e7f9f5100569a431cbad`; U287 startViewTransition `81ab108a38513eb4a44d36addb4af41cd914fc75`; U288 requestStorageAccess `204da628b4d339fbd53975c3f0d4b2a56d137800`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M285-01–M288-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: `userAgentData`, `speculationrules`, `navigation.navigate`, or `CSS.highlights`.
+T1–T9 model-only derivations are complete. U244 through U292 are documentation-only G2 audits. Latest: U289 userAgentData `646a6dbea6d2a4d892ac6f1247d50a9f2fac7744`; U290 speculationrules `b1ea627492689fd6b80a1227d4a91eaa4893556c`; U291 navigation.navigate `d15098f1ed37be09a6714fbd31b8900d517e3a91`; U292 CSS.highlights `4015c2fb29c7fe3be9a25e67132cb233a2cf5991`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M289-01–M292-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U288 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U292 complete as audits. Next G2 boundary audit.
