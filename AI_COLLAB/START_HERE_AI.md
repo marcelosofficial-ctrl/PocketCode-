@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-24; T1–T9 model-only derivations complete under owner authorization. Next: resume U244 (G2 backlog).
+Updated 2026-12-24; T1–T9 complete; U244 EyeDropper audit complete. Next: continue G2 boundary audits or owner-directed work.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,11 +14,11 @@ Updated 2026-12-24; T1–T9 model-only derivations complete under owner authoriz
 
 ## OWNER-AUTHORIZED INTEROPERABILITY TRACK — CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. Owner later authorized removal of remaining blockers and progression. T1–T9 model-only derivations are complete. T8 report: `AI_COLLAB/CHATGPT_ISSUE1_T8_MODEL_ONLY_DERIVATION_20261224.md`; format-1 verdict precedence and deterministic rendering are documented; future bounded pure golden-byte capture is authorized but not yet frozen. No source/test edits or user-code execution in the T-series. Issue #1 remains OPEN. Next authorized progression: resume U244 (paused G2 mobile-preview audit backlog).
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. Owner later authorized removal of remaining blockers and progression. T1–T9 model-only derivations are complete. T8 report: `AI_COLLAB/CHATGPT_ISSUE1_T8_MODEL_ONLY_DERIVATION_20261224.md`. U244 EyeDropper audit: `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_EYEDROPPER_API_AUDIT_20261224.md`. No source/test edits or user-code execution. Issue #1 remains OPEN. M244-01 owner-gated. Next: continue sequential G2 boundary audits or follow further owner direction.
 
 ## APPROVED QUEUE
-1. [DONE] Grant-model tests: envelope identity, transition replay/order and outbox idempotence, event preservation and unknown-identity rejection. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
-2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e, Python 3.12.16, 284/284 tests; both jobs passed and mirror skipped. Later docs-only commits are not covered.
+1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
+2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-U244 is the next G2 unit to resume. See INDEX.md for prior G2 coverage.
+G2 units through U244 are source-pinned audits. M-proposals remain owner-gated. See INDEX.md.
