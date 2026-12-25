@@ -27,5 +27,9 @@ Older product and contract rows live in git history. This file tracks the curren
 - U282 createImageBitmap — `a202300b35c122b728c0fffe7c5f1c6a52d8c4b0`. M282-01 gated.
 - U283 OffscreenCanvas — `7fbdd00c51e304c104741c184f06a0f947d426e5`. Worker ban is not this coverage. M283-01 gated.
 - U284 adoptedStyleSheets — `e08dbfca326e12557472359a24ca863bd78a308b`. M284-01 gated.
+- U285 registerProperty — `5710d55cacb6f29ec908b304e284f43cda61fc8c`. M285-01 gated.
+- U286 setTimeout — `a9c0f1b84b0989b956e1e7f9f5100569a431cbad`. M286-01 gated.
+- U287 startViewTransition — `81ab108a38513eb4a44d36addb4af41cd914fc75`. M287-01 gated.
+- U288 requestStorageAccess — `204da628b4d339fbd53975c3f0d4b2a56d137800`. M288-01 gated.
 
-Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: `registerProperty`, `setTimeout`, `startViewTransition`, `requestStorageAccess`, `userAgentData`, `speculationrules`, `navigation.navigate`, or `CSS.highlights`.
+Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: `userAgentData`, `speculationrules`, `navigation.navigate`, or `CSS.highlights`.
