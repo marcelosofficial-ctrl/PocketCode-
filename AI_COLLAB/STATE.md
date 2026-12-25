@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U255–U260 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U261–U266 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U260 are documentation-only G2 audits. Latest: U255 File Handling `81d7cd73a072e8843ec69c51ee390b2ce45d4e49`; U256 Installed Related Apps `a59ee88d7dbb9a9cf58ea4dda3c0c39989f8d8cb`; U257 Virtual Keyboard `44222e1e5cf225760a658c453e8be939456b299f`; U258 Device Posture `2b27893b1f0c2e1491abbdcbe82bc6d107c764cf`; U259 File System Access pickers `a5f0c890fe045d8d11c319b24c5b23560488eb7b`; U260 Cookie Store `cd8d62abe4cb1938adf84f2c74322e4b58aea36f`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M255-01–M260-01 remain owner-gated. `document.cookie` was not scanned and is the next separate unit. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched.
+T1–T9 model-only derivations are complete. U244 through U266 are documentation-only G2 audits. Latest: U261 `document.cookie` `87c0744acd3b41b1edc25011554923af8540cfc6`; U262 Background Fetch `8e94884cde2aa4e0cdd0d55405adff57262ce46e`; U263 EditContext `16e26ca8a6a481a60674fe919ad049aa7574fb9a`; U264 Sanitizer `f94f5e4df23a5a1db4fda8cdd6ceb12530927d21`; U265 Trusted Types `846170dc5eb1778c98647dd986eba255c7f55494`; U266 Window Controls Overlay `309c92a770efcd20abadef67cf7c2a8219a49cab`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M261-01–M266-01 remain owner-gated. The substring `cookie` is absent from the four pinned files. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: Privacy Sandbox (`sharedStorage`, `runAdAuction`), Storage Buckets, `scheduler.postTask`, or `document.domain`.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U260 complete as audits. Next: `document.cookie`, then the candidates in CHECKPOINT.md.
+T1–T9 complete. U244–U266 complete as audits. Next G2 boundary audit.
