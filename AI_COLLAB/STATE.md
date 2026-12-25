@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-24 after T8 model-only derivation under owner authorization. Current facts; see INDEX.md for detailed evidence.
+Updated: 2026-12-24 after U245–U248 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
-## Current authoritative interoperability queue (2026-12-24)
+## Current queue
 
-T1 through T9 model-only derivations are complete. T8 report: `AI_COLLAB/CHATGPT_ISSUE1_T8_MODEL_ONLY_DERIVATION_20261224.md`, commit `d17fc110f25caae1db0c1e193c53677448b21850`. T8 documents format-1 verdict precedence (nonzero exit or program_failed → FAIL; succeeded+0 → PASS; else INCOMPLETE; simulated always INCOMPLETE), deterministic rendering, Request-manifest line, escaping and bounds. Owner authorization now covers future bounded pure golden-byte capture; exact freeze not yet performed. Tests/CI NOT RUN; source/tests unchanged. Prior T1–T7 and T9 reports exist. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: resume U244.
+T1–T9 model-only derivations are complete. U244 EyeDropper through U248 Window Management are complete as documentation-only G2 audits. U245 commit `020a7727a9db9dacd9da9323ee2b34ceb0ea761f`. U246 commit `53949cc5a42cf95f3946392795712b3218cf3593`. U247 commit `a9f0320b8dd8d51fb5d8739f676f38f0408bfd27`. U248 commit `b26d03d53384aa6ce65578c70a6422ec6af0a0cc`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M244-01–M248-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue unreviewed G2 browser-capability audits.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -23,8 +23,8 @@ T1 through T9 model-only derivations are complete. T8 report: `AI_COLLAB/CHATGPT
 - Latest known green static run: 51700581396 on 9230ee7 (549 tests OK). Does not execute user code. No current-tree execution evidence claimed.
 
 ## Owner research authorization
-Public web research pre-authorized when useful. Does not authorize spend or private data disclosure. Owner has additionally authorized progression past prior model-only gates.
+Public web research is pre-authorized when useful. It does not authorize spend or private-data disclosure. Owner authorized progression past the prior model-only stop.
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. Next: U244.
+T1–T9 complete. U244–U248 complete. Next G2 boundary audit.
