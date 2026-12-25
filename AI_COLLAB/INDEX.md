@@ -46,5 +46,10 @@ Older product and contract rows live in git history. This file tracks the curren
 - U302 PerformanceObserver — `452d4fd7685bafff96d0ea85c413e5923caf4b62`. M302-01 gated.
 - U303 ReportingObserver — `0d8d196c1f36a876c27976dbf791f12976aaa624`. M303-01 gated.
 - U304 document.fonts — `d5aba6e34a51349ed633ea2a73aef044e30db75f`. M304-01 gated.
+- U305 navigator.locks — `c1fe750a73b252d611b00a79ec046174b069ffcb`. M305-01 gated.
+- U306 navigator.storage — `79852a3aa4ddad662f51f05d865947cae93915b5`. M306-01 gated.
+- U308 pictureInPictureElement — `347e138e3dd045d78f15e1059374f0e4f276ae16`. M308-01 gated.
+- U309 navigator.geolocation — `a1a728da7e9bd469bece914697450394efcdcf08`. M309-01 gated.
+- U310 navigator.mediaDevices — `1dd83b37ade6c4a256b07b477632b9d8a3df7172`. M310-01 gated.
 
-Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
+Note: scheduler.postTask was already audited as U270. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
