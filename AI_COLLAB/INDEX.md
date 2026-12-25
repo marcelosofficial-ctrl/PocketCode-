@@ -65,5 +65,8 @@ Older product and contract rows live in git history. This file tracks the curren
 - U322 navigator.presentation — `884bfa8580da48e864e338e6b6858e67e5440495`. M322-01 gated.
 - U323 caches (Cache API) — `0a8edab1a42ff7b27eef3a483bf285151d178efe`. M323-01 gated.
 - U324 navigator.wakeLock — `73ec720e1344e19b3d8c1a779742013208353548`. M324-01 gated.
+- U325 screen.orientation — `018346ce74461d89674c999a870832a00e19b386`. M325-01 gated.
+- U326 requestFullscreen — `5fa7f2810950f8b7935771e0484764ecd8f11d1b`. M326-01 gated.
+- U327 navigator.keyboard — `fa8413289a92bee5722875adbf6ec7e42220a4bc`. M327-01 gated.
 
-Note: scheduler.postTask was already audited as U270. WebAuthn was U227. PaymentRequest was U217. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
+Note: scheduler.postTask was already audited as U270. WebAuthn was U227. PaymentRequest was U217. Battery was U241. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
