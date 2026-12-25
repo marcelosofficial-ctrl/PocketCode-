@@ -2,10 +2,10 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-24 after T8.
+Updated: 2026-12-24 after U244.
 
-## 2026-12-24 — T8 model-only derivation complete under owner authorization
+## 2026-12-24 — U244 EyeDropper API audit complete
 
-Report: `AI_COLLAB/CHATGPT_ISSUE1_T8_MODEL_ONLY_DERIVATION_20261224.md`; report commit `d17fc110f25caae1db0c1e193c53677448b21850`. Reviewed starting HEAD `7003c09620a0411761ab8acd03f0453f1e06f9a4`. Owner authorized removal of remaining blockers. T8-A..T8-J document format-1 verdict precedence, deterministic rendering, Request-manifest line, escaping and bounds. Future bounded pure golden-byte capture is authorized; exact freeze not yet performed. No source/test edits; tests/CI NOT RUN. Issue #1 OPEN; 4C deferred. **Next: resume U244.**
+Report: `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_EYEDROPPER_API_AUDIT_20261224.md`; report commit `c290432da98bf66cf1bfc430584e2d3f91fd3743`. Reviewed starting HEAD `676866ad47125df6f83068c608461858de47f703`. Exact pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. No EyeDropper-specific guard, fixture, preview use or explicit SECURITY policy. M244-01 remains owner-gated. No source/test edits; tests/CI NOT RUN. Issue #1 OPEN. **Next: continue G2 boundary audits or owner-directed work.**
 
-Previous T9 checkpoint remains valid for history.
+Previous T8 checkpoint remains valid for history.
