@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-25; T1–T9 complete; U244–U345 G2 audits complete (scheduler.postTask already U270; WebAuthn U227; PaymentRequest U217; Battery U241; Vibration U219; Gamepad U220; visibilityState U320; pushState U294). Next: continue sequential G2 boundary audits.
+Updated 2026-12-25; T1–T9 complete; U244–U348 G2 audits complete (scheduler.postTask already U270; WebAuthn U227; PaymentRequest U217; Battery U241; Vibration U219; Gamepad U220; visibilityState U320; pushState U294). Next: continue sequential G2 boundary audits.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,11 +14,11 @@ Updated 2026-12-25; T1–T9 complete; U244–U345 G2 audits complete (scheduler.
 
 ## CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 model-only derivations are complete. U343 `navigator.hardwareConcurrency` through U345 `history.length` are source-pinned audits. scheduler.postTask was already covered as U270. WebAuthn was U227; PaymentRequest was U217; Battery was U241; Vibration was U219; Gamepad was U220; visibilityState was U320; pushState was U294. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. M343-01 through M345-01 remain owner-gated. Next: continue sequential boundary scan for remaining web APIs not yet covered. Do not implement M-proposals without approval. Stay on this PocketCode branch.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 model-only derivations are complete. U346 `navigator.maxTouchPoints` through U348 `location.hash` are source-pinned audits. scheduler.postTask was already covered as U270. WebAuthn was U227; PaymentRequest was U217; Battery was U241; Vibration was U219; Gamepad was U220; visibilityState was U320; pushState was U294. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. M346-01 through M348-01 remain owner-gated. Next: continue sequential boundary scan for remaining web APIs not yet covered. Do not implement M-proposals without approval. Stay on this PocketCode branch.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-G2 units through U345 are source-pinned audits. M-proposals remain owner-gated. See INDEX.md and CHECKPOINT.md.
+G2 units through U348 are source-pinned audits. M-proposals remain owner-gated. See INDEX.md and CHECKPOINT.md.
