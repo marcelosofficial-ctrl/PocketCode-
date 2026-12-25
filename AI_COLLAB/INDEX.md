@@ -31,5 +31,9 @@ Older product and contract rows live in git history. This file tracks the curren
 - U286 setTimeout — `a9c0f1b84b0989b956e1e7f9f5100569a431cbad`. M286-01 gated.
 - U287 startViewTransition — `81ab108a38513eb4a44d36addb4af41cd914fc75`. M287-01 gated.
 - U288 requestStorageAccess — `204da628b4d339fbd53975c3f0d4b2a56d137800`. M288-01 gated.
+- U289 userAgentData — `646a6dbea6d2a4d892ac6f1247d50a9f2fac7744`. M289-01 gated.
+- U290 speculationrules — `b1ea627492689fd6b80a1227d4a91eaa4893556c`. M290-01 gated.
+- U291 navigation.navigate — `d15098f1ed37be09a6714fbd31b8900d517e3a91`. M291-01 gated.
+- U292 CSS.highlights — `4015c2fb29c7fe3be9a25e67132cb233a2cf5991`. M292-01 gated.
 
-Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: `userAgentData`, `speculationrules`, `navigation.navigate`, or `CSS.highlights`.
+Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
