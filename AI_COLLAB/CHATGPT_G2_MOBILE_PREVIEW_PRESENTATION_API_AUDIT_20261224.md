@@ -21,9 +21,7 @@ Fetched from commit `55dbb11e4ee08a9b0f919f4965472ce4a87febf7`. Git blob SHAs re
 | `scripts/check_mobile_prototype.py` | `83b20938a64f38693718e3d394eca012d9a3f59b` | `FORBIDDEN_SCRIPT` |
 | `scripts/test_check_mobile_prototype.py` | `cb7d004b87f7b63bae02d79a7bf7218c997edf16` | 252 static `test_*` methods |
 | `prototypes/mobile-runner/index.html` | `ea4715d92c53825e835a54dda21828206e8f2946` | preview |
-| `SECURITY.md` | `e4009c48bd474b1106e251ea25f1f2fb769f3d7a` | planning requirements |
-
-Correction: the SECURITY blob is `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. The row above is the pin; do not use any mistyped variant.
+| `SECURITY.md` | `e4009c48bd474b1106e253ea25f1f2fb769f3d7a` | planning requirements |
 
 ## Verified repository observations
 
