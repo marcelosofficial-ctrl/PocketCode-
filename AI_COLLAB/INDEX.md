@@ -20,6 +20,7 @@
 - `CHATGPT_ISSUE1_T5_MODEL_ONLY_DERIVATION_20261221.md` — T5 reverse-completion / current projection.
 - `CHATGPT_ISSUE1_T6_MODEL_ONLY_DERIVATION_20261224.md` — T6 reserved-manifest binding into receipts.
 - `CHATGPT_ISSUE1_T7_MODEL_ONLY_DERIVATION_20261224.md` — T7 abstract publication payload binding.
-- `CHATGPT_ISSUE1_T9_MODEL_ONLY_DERIVATION_20261224.md` — T9-A..T9-J abstract artifact-attempt-receipt binding matrix. Artifacts bound to effect/attempt; same logical name cannot alias across attempts; digest/length/version/quarantine/membership/latest-receipt mismatches reject; exact staging idempotent. Real process provenance UNKNOWN. No source/test edits; tests/CI NOT RUN. Authorized model-only track finished.
+- `CHATGPT_ISSUE1_T8_MODEL_ONLY_DERIVATION_20261224.md` — T8 format-1 golden-byte and verdict-precedence derivation under owner authorization. Verdict rules, deterministic rendering, manifest line, escaping and bounds documented. Future pure golden capture authorized; freeze not yet performed. No source/test edits; tests/CI NOT RUN.
+- `CHATGPT_ISSUE1_T9_MODEL_ONLY_DERIVATION_20261224.md` — T9 abstract artifact-attempt-receipt binding matrix.
 
-T1–T7 and T9 are model-only records, not implementation proof. Tests and CI NOT RUN; source/tests unchanged. T8 unauthorized; D-INT-04 4C deferred. U244 paused backlog. Authorized model-only track finished. Next step requires owner decision.
+T1–T9 are model-only records, not implementation proof. Tests and CI NOT RUN; source/tests unchanged. D-INT-04 4C deferred. Next: resume U244.
