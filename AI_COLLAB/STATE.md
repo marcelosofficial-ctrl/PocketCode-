@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-24 after T9 model-only derivation. Current facts; see INDEX.md for detailed evidence.
+Updated: 2026-12-24 after T8 model-only derivation under owner authorization. Current facts; see INDEX.md for detailed evidence.
 
 ## Current authoritative interoperability queue (2026-12-24)
 
-T1 through T7 and T9 model-only derivations are complete. The authorized model-only track is finished. T9 report: `AI_COLLAB/CHATGPT_ISSUE1_T9_MODEL_ONLY_DERIVATION_20261224.md`, commit `c45287f375cfa36b2095ca9b63693c90562975d8`. T9 derives that artifacts are bound to their effect and attempt; same logical name cannot make A’s bytes appear as B’s; digest/length/version/quarantine/membership/latest-receipt mismatches reject; exact identical staging is idempotent. The model associates caller-supplied bytes with an attempt; it does not prove real process provenance. Tests/CI NOT RUN; source/tests unchanged. Prior T1–T7 reports exist. Owner authorized T1–T7 and T9 extension model-only, one unit per pass; no test edits or execution. T8 unauthorized; D-INT-04 4C deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. U244 paused backlog, not completed/discarded. Next step requires an owner decision.
+T1 through T9 model-only derivations are complete. T8 report: `AI_COLLAB/CHATGPT_ISSUE1_T8_MODEL_ONLY_DERIVATION_20261224.md`, commit `d17fc110f25caae1db0c1e193c53677448b21850`. T8 documents format-1 verdict precedence (nonzero exit or program_failed → FAIL; succeeded+0 → PASS; else INCOMPLETE; simulated always INCOMPLETE), deterministic rendering, Request-manifest line, escaping and bounds. Owner authorization now covers future bounded pure golden-byte capture; exact freeze not yet performed. Tests/CI NOT RUN; source/tests unchanged. Prior T1–T7 and T9 reports exist. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: resume U244.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -23,8 +23,8 @@ T1 through T7 and T9 model-only derivations are complete. The authorized model-o
 - Latest known green static run: 51700581396 on 9230ee7 (549 tests OK). Does not execute user code. No current-tree execution evidence claimed.
 
 ## Owner research authorization
-Public web research pre-authorized when useful. Does not authorize spend or private data disclosure.
+Public web research pre-authorized when useful. Does not authorize spend or private data disclosure. Owner has additionally authorized progression past prior model-only gates.
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T7 and T9 complete. T8 unauthorized. Authorized model-only track finished.
+T1–T9 complete. Next: U244.
