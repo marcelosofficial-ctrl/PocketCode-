@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U349–U351 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U352–U354 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U351 are documentation-only G2 audits. Latest: U349 navigator.platform `b49b13dbcc60517dc9cd3ca31daa7cace558a625`; U350 document.characterSet `3b14953b83f802932098df076374f647c16fd3d6`; U351 window.name `4457a4dff8af358ebd036aee4427268e9af4f9e3`. scheduler.postTask was already U270. WebAuthn was U227; PaymentRequest was U217; Battery was U241; Vibration was U219; Gamepad was U220; visibilityState was U320; pushState was U294; userAgentData was U289. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M349-01–M351-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
+T1–T9 model-only derivations are complete. U244 through U354 are documentation-only G2 audits. Latest: U352 navigator.appName `966eabba4bf900528c97e1408ab099b0e4554c4e`; U353 window.opener `234400fb43c76b6ce0d3cab6b6906ebf2653e68f`; U354 navigator.vendor `7697546b9507588c4cc6d6fdfa333cb30984bb39`. scheduler.postTask was already U270. WebAuthn was U227; PaymentRequest was U217; Battery was U241; Vibration was U219; Gamepad was U220; visibilityState was U320; pushState was U294; userAgentData was U289; designMode was U279. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M352-01–M354-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U351 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U354 complete as audits. Next G2 boundary audit.
