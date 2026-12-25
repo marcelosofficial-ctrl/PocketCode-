@@ -57,5 +57,10 @@ Older product and contract rows live in git history. This file tracks the curren
 - U314 speechSynthesis — `d6be24a03bbc84d5b4977d0a53ca7d997b7cb7ba`. M314-01 gated.
 - U315 document.hasFocus — `50c5ed0e56c00827651e58efaadcc3b15c95539e`. M315-01 gated.
 - U316 navigator.share — `6eafecdd91309b57c9ee27d45ab684eb585a6102`. M316-01 gated.
+- U317 navigator.hid — `d3c9f4d044413ef72feb71ba1ce5053ba15d5591`. M317-01 gated.
+- U318 Notification — `2f98f90e91001432336bba9c0665487f1173694d`. M318-01 gated.
+- U319 navigator.permissions — `d06bffe4a4dacf68b76b068f143a9bf068cb5e1e`. M319-01 gated.
+- U320 document.visibilityState — `2d85f089ef4be9a267dd684346c98a1a40a219a8`. M320-01 gated.
+- U321 navigator.connection — `1984263cb609db1dd3088a70d80995548226af33`. M321-01 gated.
 
 Note: scheduler.postTask was already audited as U270. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
