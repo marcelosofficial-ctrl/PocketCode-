@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U317–U321 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U322–U324 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U321 are documentation-only G2 audits. Latest: U317 navigator.hid `d3c9f4d044413ef72feb71ba1ce5053ba15d5591`; U318 Notification `2f98f90e91001432336bba9c0665487f1173694d`; U319 navigator.permissions `d06bffe4a4dacf68b76b068f143a9bf068cb5e1e`; U320 document.visibilityState `2d85f089ef4be9a267dd684346c98a1a40a219a8`; U321 navigator.connection `1984263cb609db1dd3088a70d80995548226af33`. scheduler.postTask was already U270. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M317-01–M321-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
+T1–T9 model-only derivations are complete. U244 through U324 are documentation-only G2 audits. Latest: U322 navigator.presentation `884bfa8580da48e864e338e6b6858e67e5440495`; U323 caches `0a8edab1a42ff7b27eef3a483bf285151d178efe`; U324 navigator.wakeLock `73ec720e1344e19b3d8c1a779742013208353548`. scheduler.postTask was already U270. WebAuthn was U227; PaymentRequest was U217. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M322-01–M324-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U321 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U324 complete as audits. Next G2 boundary audit.
