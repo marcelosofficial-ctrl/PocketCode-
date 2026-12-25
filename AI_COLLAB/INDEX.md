@@ -51,5 +51,11 @@ Older product and contract rows live in git history. This file tracks the curren
 - U308 pictureInPictureElement — `347e138e3dd045d78f15e1059374f0e4f276ae16`. M308-01 gated.
 - U309 navigator.geolocation — `a1a728da7e9bd469bece914697450394efcdcf08`. M309-01 gated.
 - U310 navigator.mediaDevices — `1dd83b37ade6c4a256b07b477632b9d8a3df7172`. M310-01 gated.
+- U311 navigator.bluetooth — `81db4c05dca0f3569e98e81a5b54359cd3a40173`. M311-01 gated.
+- U312 navigator.usb — `47a2c7abab1442f7636dd856df61416b87fec2f3`. M312-01 gated.
+- U313 navigator.serial — `03dc02a1871509c844fbe7495833d531fa69461f`. M313-01 gated.
+- U314 speechSynthesis — `d6be24a03bbc84d5b4977d0a53ca7d997b7cb7ba`. M314-01 gated.
+- U315 document.hasFocus — `50c5ed0e56c00827651e58efaadcc3b15c95539e`. M315-01 gated.
+- U316 navigator.share — `6eafecdd91309b57c9ee27d45ab684eb585a6102`. M316-01 gated.
 
 Note: scheduler.postTask was already audited as U270. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
