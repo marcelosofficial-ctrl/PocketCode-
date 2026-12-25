@@ -86,5 +86,8 @@ Older product and contract rows live in git history. This file tracks the curren
 - U343 navigator.hardwareConcurrency — `386bcfdaf0949a7e3181aee48e642d31c46a2acd`. M343-01 gated.
 - U344 document.activeElement — `324b65927b4d15ece87fda6250fd36018bec6497`. M344-01 gated.
 - U345 history.length — `8df03441447072151fd28bd1cf8351dc331cd009`. M345-01 gated.
+- U346 navigator.maxTouchPoints — `5748991228c96ba40cde4e17718c912d2074137f`. M346-01 gated.
+- U347 document.compatMode — `198d1d4ecbaab9f3f5e3bd953d7d74df53cd7d5a`. M347-01 gated.
+- U348 location.hash — `9bba6b876949e3f2e3d61fc859580b7af0ac9a1c`. M348-01 gated.
 
 Note: scheduler.postTask was already audited as U270. WebAuthn was U227. PaymentRequest was U217. Battery was U241. Vibration was U219. Gamepad was U220. visibilityState was U320. pushState was U294. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
