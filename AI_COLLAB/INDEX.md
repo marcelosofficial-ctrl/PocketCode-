@@ -35,5 +35,10 @@ Older product and contract rows live in git history. This file tracks the curren
 - U290 speculationrules — `b1ea627492689fd6b80a1227d4a91eaa4893556c`. M290-01 gated.
 - U291 navigation.navigate — `d15098f1ed37be09a6714fbd31b8900d517e3a91`. M291-01 gated.
 - U292 CSS.highlights — `4015c2fb29c7fe3be9a25e67132cb233a2cf5991`. M292-01 gated.
+- U294 history.pushState — `cc2e68f25b2b811749fc5b6d972ba07e36c3cd11`. M294-01 gated.
+- U295 IntersectionObserver — `2840b6a069eea951aeb6db3eb7e95ed72f36d16b`. M295-01 gated.
+- U296 ResizeObserver — `be5bf5cb53d35d78ce1ec3f46691caf3e9760858`. M296-01 gated.
+- U297 MutationObserver — `68b01c536b2c03e14a3e0dc752daa1323bde5273`. M297-01 gated.
+- U298 BroadcastChannel — `3b5d11b5fe664655ce9ad3efc25919da9424dc04`. M298-01 gated.
 
-Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
+Note: document.cookie was already audited as U261. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
