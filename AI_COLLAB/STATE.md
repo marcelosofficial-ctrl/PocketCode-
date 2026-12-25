@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-24 after T7 model-only derivation. Current facts; see INDEX.md for detailed evidence.
+Updated: 2026-12-24 after T9 model-only derivation. Current facts; see INDEX.md for detailed evidence.
 
 ## Current authoritative interoperability queue (2026-12-24)
 
-T1 through T7 model-only derivations are complete; **T9 extension is next**. T7 report: `AI_COLLAB/CHATGPT_ISSUE1_T7_MODEL_ONLY_DERIVATION_20261224.md`, commit `461904771503a645046c1ff7f268a188a955a18c`. T7 derives that publication must bind the exact rendered payload (bytes or digest+length) from an immutable receipt projection and format; same key + identical payload replays the attempt; changed payload/receipt revision/format conflicts according to decided key scope; a new key may perform a copy without re-execution; source text must not leak. Concrete key-scope decision and golden-byte fixtures remain UNKNOWN. Tests/CI NOT RUN; source/tests unchanged. T6 report: `AI_COLLAB/CHATGPT_ISSUE1_T6_MODEL_ONLY_DERIVATION_20261224.md`. Prior T1–T5 reports exist. Owner authorized T1–T7 and T9 extension model-only, one unit per pass; no test edits or execution. T8 unauthorized; D-INT-04 4C deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. U244 paused backlog, not completed/discarded.
+T1 through T7 and T9 model-only derivations are complete. The authorized model-only track is finished. T9 report: `AI_COLLAB/CHATGPT_ISSUE1_T9_MODEL_ONLY_DERIVATION_20261224.md`, commit `c45287f375cfa36b2095ca9b63693c90562975d8`. T9 derives that artifacts are bound to their effect and attempt; same logical name cannot make A’s bytes appear as B’s; digest/length/version/quarantine/membership/latest-receipt mismatches reject; exact identical staging is idempotent. The model associates caller-supplied bytes with an attempt; it does not prove real process provenance. Tests/CI NOT RUN; source/tests unchanged. Prior T1–T7 reports exist. Owner authorized T1–T7 and T9 extension model-only, one unit per pass; no test edits or execution. T8 unauthorized; D-INT-04 4C deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. U244 paused backlog, not completed/discarded. Next step requires an owner decision.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research pre-authorized when useful. Does not authorize spend or priv
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T7 complete; T9 next. T8 unauthorized.
+T1–T7 and T9 complete. T8 unauthorized. Authorized model-only track finished.
