@@ -83,5 +83,8 @@ Older product and contract rows live in git history. This file tracks the curren
 - U340 navigator.onLine — `f9d2f68e434cfe0925fcec8b3251b8324f3cfc7d`. M340-01 gated.
 - U341 document.readyState — `d7b906a50c87a050ee482a3a05aaaf974569174d`. M341-01 gated.
 - U342 window.scrollX — `0c21fe8810c2fcb473226600533dd88bfcc1825c`. M342-01 gated.
+- U343 navigator.hardwareConcurrency — `386bcfdaf0949a7e3181aee48e642d31c46a2acd`. M343-01 gated.
+- U344 document.activeElement — `324b65927b4d15ece87fda6250fd36018bec6497`. M344-01 gated.
+- U345 history.length — `8df03441447072151fd28bd1cf8351dc331cd009`. M345-01 gated.
 
-Note: scheduler.postTask was already audited as U270. WebAuthn was U227. PaymentRequest was U217. Battery was U241. Vibration was U219. Gamepad was U220. visibilityState was U320. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
+Note: scheduler.postTask was already audited as U270. WebAuthn was U227. PaymentRequest was U217. Battery was U241. Vibration was U219. Gamepad was U220. visibilityState was U320. pushState was U294. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
