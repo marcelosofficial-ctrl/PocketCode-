@@ -2,20 +2,21 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-25 after U310.
+Updated: 2026-12-25 after U316.
 
-## 2026-12-25 — U305–U310 source-pinned audits complete
+## 2026-12-25 — U311–U316 source-pinned audits complete
 
-Reviewed source pins at `55dbb11e4ee08a9b0f919f4965472ce4a87febf7`. Recomputed Git blob SHAs: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Re-scanned those bytes on 2026-12-25. Absent: `navigator.locks`, `navigator.storage`, `pictureInPictureElement`, `navigator.geolocation`, `navigator.mediaDevices`. Note: `scheduler.postTask` was already audited as U270; not re-done.
+Reviewed source pins at `2eb4c4f4c91d9e477e046ee532cd30a8f08564b7`. Recomputed Git blob SHAs: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Re-scanned those bytes on 2026-12-25. Absent: `navigator.bluetooth`, `navigator.usb`, `navigator.serial`, `window.speechSynthesis`, `document.hasFocus`, `navigator.share`. Note: `scheduler.postTask` was already audited as U270; not re-done.
 
 | Unit | Report | Commit |
 |---|---|---|
-| U305 navigator.locks | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_LOCKS_AUDIT_20261225.md` | `c1fe750a73b252d611b00a79ec046174b069ffcb` |
-| U306 navigator.storage | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_STORAGE_AUDIT_20261225.md` | `79852a3aa4ddad662f51f05d865947cae93915b5` |
-| U308 pictureInPictureElement | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_PICTURE_IN_PICTURE_AUDIT_20261225.md` | `347e138e3dd045d78f15e1059374f0e4f276ae16` |
-| U309 navigator.geolocation | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_GEOLOCATION_AUDIT_20261225.md` | `a1a728da7e9bd469bece914697450394efcdcf08` |
-| U310 navigator.mediaDevices | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_MEDIADEVICES_AUDIT_20261225.md` | `1dd83b37ade6c4a256b07b477632b9d8a3df7172` |
+| U311 navigator.bluetooth | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_BLUETOOTH_AUDIT_20261225.md` | `81db4c05dca0f3569e98e81a5b54359cd3a40173` |
+| U312 navigator.usb | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_USB_AUDIT_20261225.md` | `47a2c7abab1442f7636dd856df61416b87fec2f3` |
+| U313 navigator.serial | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_SERIAL_AUDIT_20261225.md` | `03dc02a1871509c844fbe7495833d531fa69461f` |
+| U314 speechSynthesis | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SPEECH_SYNTHESIS_AUDIT_20261225.md` | `d6be24a03bbc84d5b4977d0a53ca7d997b7cb7ba` |
+| U315 document.hasFocus | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_HASFOCUS_AUDIT_20261225.md` | `50c5ed0e56c00827651e58efaadcc3b15c95539e` |
+| U316 navigator.share | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_SHARE_AUDIT_20261225.md` | `6eafecdd91309b57c9ee27d45ab684eb585a6102` |
 
-M305-01 through M310-01 remain owner-gated. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** continue sequential G2 boundary scan for remaining uncovered web APIs (examples: `navigator.bluetooth`, `navigator.usb`, `navigator.serial`, `document.hasFocus`, `window.speechSynthesis`, `navigator.clipboard.read`, etc.). All candidates must be confirmed absent before writing the unit.
+M311-01 through M316-01 remain owner-gated. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** continue sequential G2 boundary scan for remaining uncovered web APIs (examples: `navigator.hid`, `navigator.midi` (already U243), `window.Notification`, `navigator.permissions`, `document.visibilityState`, etc.). All candidates must be confirmed absent before writing the unit.
 
-Previous U299–U304 checkpoint remains valid for history.
+Previous U305–U310 checkpoint remains valid for history.
