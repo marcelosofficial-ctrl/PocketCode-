@@ -40,5 +40,11 @@ Older product and contract rows live in git history. This file tracks the curren
 - U296 ResizeObserver — `be5bf5cb53d35d78ce1ec3f46691caf3e9760858`. M296-01 gated.
 - U297 MutationObserver — `68b01c536b2c03e14a3e0dc752daa1323bde5273`. M297-01 gated.
 - U298 BroadcastChannel — `3b5d11b5fe664655ce9ad3efc25919da9424dc04`. M298-01 gated.
+- U299 Atomics — `74de9943de43805b1b20b49b4939695d5580376a`. M299-01 gated.
+- U300 SharedArrayBuffer — `8b26340c41f3a4708cfc82c0ac8c37e77de42a05`. M300-01 gated.
+- U301 MessageChannel — `05571448722a6a0d8616d93c0343866f6aa91282`. M301-01 gated.
+- U302 PerformanceObserver — `452d4fd7685bafff96d0ea85c413e5923caf4b62`. M302-01 gated.
+- U303 ReportingObserver — `0d8d196c1f36a876c27976dbf791f12976aaa624`. M303-01 gated.
+- U304 document.fonts — `d5aba6e34a51349ed633ea2a73aef044e30db75f`. M304-01 gated.
 
-Note: document.cookie was already audited as U261. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
+Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
