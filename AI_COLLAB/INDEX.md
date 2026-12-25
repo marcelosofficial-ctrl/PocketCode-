@@ -15,17 +15,17 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits, latest units
 
-- U267 Shared Storage — `6b20f57ccded322b978b29f3891a0a162f16432e`.
-- U268 Protected Audience — `fe355cb6faa4f53056f4b143f77b80eec72301c6`.
-- U269 Storage Buckets — `2105614e15025d0eaddb1a3c03f24c512e5f39cc`.
-- U270 scheduler.postTask — `524dedfb85efcb348d98e16473b3c35de08b2b8d`.
-- U271 document.domain — `60b018d90403ac2ba7012e39a8522f4829a2cb95`.
-- U272 contenteditable — `cd56882811d8f885e7dc6759fe29da41ad210dc6`. `designMode` still not a unit.
-- U273 titlebar-area CSS — `f0309042c062bfab552f883bce9196d51f4287fb`. M273-01 gated.
-- U274 Fenced Frames — `5cec8a5f985d7e573b121ca6380a8875731b9f8b`. iframe-src rule is not this coverage. M274-01 gated.
-- U275 Topics — `0dad90650c021ee3a2a9d0abadbb9556117c5499`. M275-01 gated.
-- U276 Attribution Reporting — `e163f067e0372d98e1fae9dcecd0910d1c231a89`. M276-01 gated.
-- U277 Popover — `7b8beae14f02d20aaf725fe9a30329246d57a86d`. M277-01 gated.
-- U278 requestIdleCallback — `676cb4b6643bedf5cfc57b9ff9cb77b4a0e35a86`. M278-01 gated. `setTimeout` still not a ban.
+- U273 titlebar-area CSS — `f0309042c062bfab552f883bce9196d51f4287fb`.
+- U274 Fenced Frames — `5cec8a5f985d7e573b121ca6380a8875731b9f8b`.
+- U275 Topics — `0dad90650c021ee3a2a9d0abadbb9556117c5499`.
+- U276 Attribution Reporting — `e163f067e0372d98e1fae9dcecd0910d1c231a89`.
+- U277 Popover — `7b8beae14f02d20aaf725fe9a30329246d57a86d`.
+- U278 requestIdleCallback — `676cb4b6643bedf5cfc57b9ff9cb77b4a0e35a86`. `setTimeout` still not a ban.
+- U279 designMode — `8f234807264ea50707f25f18e5f523fd71fcd35b`. M279-01 gated.
+- U280 HTML dialog — `142975f4aaa19d9927c4f665609a67c93fdc75a9`. M280-01 gated.
+- U281 window.open — `38558434c311a2cb3c0e16e4b80e61ebb77cc99c`. M281-01 gated.
+- U282 createImageBitmap — `a202300b35c122b728c0fffe7c5f1c6a52d8c4b0`. M282-01 gated.
+- U283 OffscreenCanvas — `7fbdd00c51e304c104741c184f06a0f947d426e5`. Worker ban is not this coverage. M283-01 gated.
+- U284 adoptedStyleSheets — `e08dbfca326e12557472359a24ca863bd78a308b`. M284-01 gated.
 
-Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: `designMode`, dialog / `showModal`, `window.open`, `createImageBitmap`, `OffscreenCanvas`, `adoptedStyleSheets`, or `registerProperty`.
+Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: `registerProperty`, `setTimeout`, `startViewTransition`, `requestStorageAccess`, `userAgentData`, `speculationrules`, `navigation.navigate`, or `CSS.highlights`.
