@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-24; T1–T9 complete; U244–U254 G2 audits complete. Next: continue sequential G2 boundary audits.
+Updated 2026-12-25; T1–T9 complete; U244–U260 G2 audits complete. Next: continue sequential G2 boundary audits.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,11 +14,11 @@ Updated 2026-12-24; T1–T9 complete; U244–U254 G2 audits complete. Next: cont
 
 ## CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 model-only derivations are complete. U249 Presentation, U250 Badging, U251 Shape Detection, U252 Document Picture-in-Picture, U253 WebOTP, and U254 Keyboard/Pointer Lock are source-pinned audits. U249's corrected report commit is `5209138aed269b94ae814daa26eadbecfa954d70`. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. M249-01 through M254-01 remain owner-gated. Next unreviewed candidates already absent from the four pinned files at `55dbb11e`: File Handling (`launchQueue`), Installed Related Apps, Virtual Keyboard, Device Posture, File System Access pickers, Cookie Store, Background Fetch, EditContext, Sanitizer/Trusted Types, Privacy Sandbox (`sharedStorage` / `runAdAuction`). Do not implement M-proposals without approval.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 model-only derivations are complete. U255 File Handling through U260 Cookie Store are source-pinned audits. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. M255-01 through M260-01 remain owner-gated. U260 did not scan `document.cookie`; that is the next separate unit. Other candidates already absent from the four pinned files at `55dbb11e`: Background Fetch, EditContext, Sanitizer, Trusted Types, Privacy Sandbox (`sharedStorage` / `runAdAuction`), Window Controls Overlay. Do not implement M-proposals without approval.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-G2 units through U254 are source-pinned audits. M-proposals remain owner-gated. See INDEX.md and CHECKPOINT.md.
+G2 units through U260 are source-pinned audits. M-proposals remain owner-gated. See INDEX.md and CHECKPOINT.md.
