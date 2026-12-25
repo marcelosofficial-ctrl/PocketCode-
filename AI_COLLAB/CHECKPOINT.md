@@ -2,21 +2,21 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-25 after U266.
+Updated: 2026-12-25 after U272.
 
-## 2026-12-25 — U261–U266 source-pinned audits complete
+## 2026-12-25 — U267–U272 source-pinned audits complete
 
-Reviewed source pins at `55dbb11e4ee08a9b0f919f4965472ce4a87febf7`. Recomputed Git blob SHAs: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Re-scanned those bytes on 2026-12-25. The substring `cookie` is absent from all four files. `backgroundFetch`, `EditContext`, `Sanitizer`, `setHTML`, `trustedTypes`, and `windowControlsOverlay` are also absent.
+Reviewed source pins at `55dbb11e4ee08a9b0f919f4965472ce4a87febf7`. Recomputed Git blob SHAs: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Re-scanned those bytes on 2026-12-25. Absent: `sharedStorage`, `runAdAuction`, `interestGroup`, `storageBuckets`, `postTask`, `scheduler.`, `document.domain`, `contenteditable`.
 
 | Unit | Report | Commit |
 |---|---|---|
-| U261 document.cookie | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_DOCUMENT_COOKIE_AUDIT_20261225.md` | `87c0744acd3b41b1edc25011554923af8540cfc6` |
-| U262 Background Fetch | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_BACKGROUND_FETCH_API_AUDIT_20261225.md` | `8e94884cde2aa4e0cdd0d55405adff57262ce46e` |
-| U263 EditContext | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_EDIT_CONTEXT_API_AUDIT_20261225.md` | `16e26ca8a6a481a60674fe919ad049aa7574fb9a` |
-| U264 Sanitizer API | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SANITIZER_API_AUDIT_20261225.md` | `f94f5e4df23a5a1db4fda8cdd6ceb12530927d21` |
-| U265 Trusted Types | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_TRUSTED_TYPES_API_AUDIT_20261225.md` | `846170dc5eb1778c98647dd986eba255c7f55494` |
-| U266 Window Controls Overlay | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WINDOW_CONTROLS_OVERLAY_AUDIT_20261225.md` | `309c92a770efcd20abadef67cf7c2a8219a49cab` |
+| U267 Shared Storage | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SHARED_STORAGE_API_AUDIT_20261225.md` | `6b20f57ccded322b978b29f3891a0a162f16432e` |
+| U268 Protected Audience | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_PROTECTED_AUDIENCE_API_AUDIT_20261225.md` | `fe355cb6faa4f53056f4b143f77b80eec72301c6` |
+| U269 Storage Buckets | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_STORAGE_BUCKETS_API_AUDIT_20261225.md` | `2105614e15025d0eaddb1a3c03f24c512e5f39cc` |
+| U270 scheduler.postTask | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SCHEDULER_POSTTASK_AUDIT_20261225.md` | `524dedfb85efcb348d98e16473b3c35de08b2b8d` |
+| U271 document.domain | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_DOCUMENT_DOMAIN_AUDIT_20261225.md` | `60b018d90403ac2ba7012e39a8522f4829a2cb95` |
+| U272 contenteditable | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_CONTENTEDITABLE_AUDIT_20261225.md` | `cd56882811d8f885e7dc6759fe29da41ad210dc6` |
 
-U262: existing `fetch(` and `serviceWorker` bans are not a Background Fetch policy. U264/U265: existing `innerHTML` / `eval` bans are not Sanitizer or Trusted Types coverage. M261-01 through M266-01 remain owner-gated. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `sharedStorage`, `runAdAuction`, `storageBuckets`, `scheduler.postTask`, or `document.domain`. Also still unscanned: `contenteditable`, CSS `titlebar-area-*`.
+U267: localStorage / sessionStorage / indexedDB bans are not Shared Storage coverage. U269: the indexedDB ban is not bucket coverage. U272: the innerHTML ban is not a contenteditable ban; `designMode` was not scanned. M267-01 through M272-01 remain owner-gated. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `titlebar-area`, `fencedframe`, `browsingTopics`, `attributionSrc`, `popover` / `showPopover`, or `requestIdleCallback`. All were absent in the same scan.
 
-Previous U255–U260 checkpoint remains valid for history.
+Previous U261–U266 checkpoint remains valid for history. The mistaken electrician-repo handoff was not applied to this branch.
