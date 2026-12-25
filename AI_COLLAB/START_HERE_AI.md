@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-25; T1–T9 complete; U244–U310 G2 audits complete (scheduler.postTask already U270). Next: continue sequential G2 boundary audits.
+Updated 2026-12-25; T1–T9 complete; U244–U316 G2 audits complete (scheduler.postTask already U270). Next: continue sequential G2 boundary audits.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,11 +14,11 @@ Updated 2026-12-25; T1–T9 complete; U244–U310 G2 audits complete (scheduler.
 
 ## CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 model-only derivations are complete. U305 `navigator.locks` through U310 `navigator.mediaDevices` are source-pinned audits. scheduler.postTask was already covered as U270. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. M305-01 through M310-01 remain owner-gated. Next: continue sequential boundary scan for remaining web APIs not yet covered. Do not implement M-proposals without approval. Stay on this PocketCode branch.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 model-only derivations are complete. U311 `navigator.bluetooth` through U316 `navigator.share` are source-pinned audits. scheduler.postTask was already covered as U270. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. M311-01 through M316-01 remain owner-gated. Next: continue sequential boundary scan for remaining web APIs not yet covered. Do not implement M-proposals without approval. Stay on this PocketCode branch.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-G2 units through U310 are source-pinned audits. M-proposals remain owner-gated. See INDEX.md and CHECKPOINT.md.
+G2 units through U316 are source-pinned audits. M-proposals remain owner-gated. See INDEX.md and CHECKPOINT.md.
