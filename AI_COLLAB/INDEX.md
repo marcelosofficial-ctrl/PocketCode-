@@ -5,22 +5,20 @@
 | BOOT.md, STATE.md, NEXT_TASK.md, CHECKPOINT.md | Startup/state/task/checkpoint |
 | MAILBOX.md, INBOX_<name>.md, MOVES.tsv | AI coordination and move log (live) |
 | kit/docs/WORK_PROTOCOL.md | Work rules (live) |
-| kit/docs/PLUGIN_LESSONS.md, REUSE_BACKLOG.md | Plugin/reuse notes |
-| kit/docs/AI_LANES_AND_DISPATCH.md | Task packets/AI routing (proposed) |
 
 ## Product
-[see full prior content for product/contracts/history — unchanged]
+[see git history for the long product/contract index — not repeated here]
 
-## Owner-authorized Issue #1 model-only derivations (2026-12-13 onward)
+## Owner-authorized Issue #1 model-only derivations
 
-- `CHATGPT_ISSUE1_T1_MODEL_ONLY_DERIVATION_20261213.md` — T1 abstract execution-context manifest assertions.
-- `CHATGPT_ISSUE1_T2_MODEL_ONLY_DERIVATION_20261214.md` — T2 D-INT-02A model derivation.
-- `CHATGPT_ISSUE1_T3_MODEL_ONLY_DERIVATION_20261221.md` — T3 redelivery vs authorized rerun.
-- `CHATGPT_ISSUE1_T4_MODEL_ONLY_DERIVATION_20261221.md` — T4 correction lineage.
-- `CHATGPT_ISSUE1_T5_MODEL_ONLY_DERIVATION_20261221.md` — T5 reverse-completion / current projection.
-- `CHATGPT_ISSUE1_T6_MODEL_ONLY_DERIVATION_20261224.md` — T6 reserved-manifest binding into receipts.
-- `CHATGPT_ISSUE1_T7_MODEL_ONLY_DERIVATION_20261224.md` — T7 abstract publication payload binding.
-- `CHATGPT_ISSUE1_T8_MODEL_ONLY_DERIVATION_20261224.md` — T8 format-1 golden-byte and verdict-precedence derivation under owner authorization. Verdict rules, deterministic rendering, manifest line, escaping and bounds documented. Future pure golden capture authorized; freeze not yet performed. No source/test edits; tests/CI NOT RUN.
-- `CHATGPT_ISSUE1_T9_MODEL_ONLY_DERIVATION_20261224.md` — T9 abstract artifact-attempt-receipt binding matrix.
+- T1–T9 reports: `CHATGPT_ISSUE1_T1` through `T9` model-only derivation files. T8 adds format-1 verdict precedence; golden-byte freeze not performed. Not implementation proof. Tests/CI NOT RUN.
 
-T1–T9 are model-only records, not implementation proof. Tests and CI NOT RUN; source/tests unchanged. D-INT-04 4C deferred. Next: resume U244.
+## G2 mobile-preview audits through U248
+
+- U244 `CHATGPT_G2_MOBILE_PREVIEW_EYEDROPPER_API_AUDIT_20261224.md` — EyeDropper; M244-01 gated.
+- U245 `CHATGPT_G2_MOBILE_PREVIEW_CONTACT_PICKER_API_AUDIT_20261224.md` — Contact Picker; commit `020a7727a9db9dacd9da9323ee2b34ceb0ea761f`; M245-01 gated.
+- U246 `CHATGPT_G2_MOBILE_PREVIEW_LOCAL_FONT_ACCESS_API_AUDIT_20261224.md` — Local Font Access; commit `53949cc5a42cf95f3946392795712b3218cf3593`; M246-01 gated.
+- U247 `CHATGPT_G2_MOBILE_PREVIEW_COMPUTE_PRESSURE_API_AUDIT_20261224.md` — Compute Pressure; commit `a9f0320b8dd8d51fb5d8739f676f38f0408bfd27`; M247-01 gated.
+- U248 `CHATGPT_G2_MOBILE_PREVIEW_WINDOW_MANAGEMENT_API_AUDIT_20261224.md` — Window Management; commit `b26d03d53384aa6ce65578c70a6422ec6af0a0cc`; M248-01 gated.
+
+Pins for U245–U248: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. No API use, dedicated guard, or fixture found. Tests/CI NOT RUN. Next: another unreviewed boundary. Older G2 reports remain in this directory; this index no longer inlines every historical unit.
