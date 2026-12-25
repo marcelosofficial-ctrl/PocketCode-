@@ -71,5 +71,8 @@ Older product and contract rows live in git history. This file tracks the curren
 - U328 requestPointerLock — `8a41a180f3c0750fd4ed9b824e53db2926934476`. M328-01 gated.
 - U329 navigator.contacts — `4021219e09a098bd5bf534bbfbf11677fc0e4e41`. M329-01 gated.
 - U330 clipboard.write — `b35acc53eeb42537fc321e6af1f1cd4b55053c4e`. M330-01 gated.
+- U331 navigator.userActivation — `bead3ab7e38f388b680c3c0520843e85a7d28756`. M331-01 gated.
+- U332 exitPointerLock — `55e64ad16807e2ef0c77c344529eac1b998f0fd4`. M332-01 gated.
+- U333 screen.availWidth — `e25568db28be70bdf33d15ddb694a6f3bbfb7bc0`. M333-01 gated.
 
 Note: scheduler.postTask was already audited as U270. WebAuthn was U227. PaymentRequest was U217. Battery was U241. Vibration was U219. Gamepad was U220. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
