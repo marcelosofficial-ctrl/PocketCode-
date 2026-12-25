@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U311–U316 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U317–U321 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U316 are documentation-only G2 audits. Latest: U311 navigator.bluetooth `81db4c05dca0f3569e98e81a5b54359cd3a40173`; U312 navigator.usb `47a2c7abab1442f7636dd856df61416b87fec2f3`; U313 navigator.serial `03dc02a1871509c844fbe7495833d531fa69461f`; U314 speechSynthesis `d6be24a03bbc84d5b4977d0a53ca7d997b7cb7ba`; U315 document.hasFocus `50c5ed0e56c00827651e58efaadcc3b15c95539e`; U316 navigator.share `6eafecdd91309b57c9ee27d45ab684eb585a6102`. scheduler.postTask was already U270. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M311-01–M316-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
+T1–T9 model-only derivations are complete. U244 through U321 are documentation-only G2 audits. Latest: U317 navigator.hid `d3c9f4d044413ef72feb71ba1ce5053ba15d5591`; U318 Notification `2f98f90e91001432336bba9c0665487f1173694d`; U319 navigator.permissions `d06bffe4a4dacf68b76b068f143a9bf068cb5e1e`; U320 document.visibilityState `2d85f089ef4be9a267dd684346c98a1a40a219a8`; U321 navigator.connection `1984263cb609db1dd3088a70d80995548226af33`. scheduler.postTask was already U270. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M317-01–M321-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U316 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U321 complete as audits. Next G2 boundary audit.
