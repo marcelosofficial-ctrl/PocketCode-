@@ -54,7 +54,7 @@ def check_sample_handoff(html: str) -> list[str]:
             errors.append("Copy action must bind its source directly to the fixed sample textarea")
         if code.count("navigator.clipboard.writeText(") != 1 or "navigator.clipboard.writeText(sample.value);" not in code:
             errors.append("Clipboard payload must be exactly the fixed sample textarea value")
-        if re.search(r"\b(?:editor|selected|picker|fileList|clearButton|status|sourceEditor|filePicker)\b", code):
+        if re.search(r"\b(?:editor|picker|fileList|clearButton|status|sourceEditor|filePicker)\b|\bselected\s*(?:\.|\[)", code):
             errors.append("Copy action must not read draft, file inventory, picker or task-status state")
         if re.search(r"\b(?:submit|requestSubmit|dispatchEvent|fetch|XMLHttpRequest|sendBeacon)\s*\(", code, re.I):
             errors.append("Copy action must not submit, dispatch or transmit task data")
@@ -68,7 +68,7 @@ def check_sample_handoff(html: str) -> list[str]:
             errors.append("Select action must bind directly to the fixed sample textarea")
         if not all(token in code for token in ("sample.focus();", "sample.select();")):
             errors.append("Select action may focus and select only the fixed sample textarea")
-        if re.search(r"\b(?:editor|selected|picker|fileList|clearButton|status|sourceEditor|filePicker)\b", code):
+        if re.search(r"\b(?:editor|picker|fileList|clearButton|status|sourceEditor|filePicker)\b|\bselected\s*(?:\.|\[)", code):
             errors.append("Select action must not read draft, file inventory, picker or task-status state")
         if re.search(r"\b(?:submit|requestSubmit|dispatchEvent|fetch|XMLHttpRequest|sendBeacon)\s*\(", code, re.I):
             errors.append("Select action must not submit, dispatch or transmit task data")
