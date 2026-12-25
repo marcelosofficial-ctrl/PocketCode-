@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U337–U339 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U340–U342 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U339 are documentation-only G2 audits. Latest: U337 navigator.cookieEnabled `19502ec6b061df6ff3c1ccb126d6c773b5ccd946`; U338 document.hidden `80d927a09d1acb848027bc24547520d93758d7db`; U339 window.innerWidth `455ac949a3d5113fcf551eaadda575be1b52dbcf`. scheduler.postTask was already U270. WebAuthn was U227; PaymentRequest was U217; Battery was U241; Vibration was U219; Gamepad was U220; visibilityState was U320. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M337-01–M339-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
+T1–T9 model-only derivations are complete. U244 through U342 are documentation-only G2 audits. Latest: U340 navigator.onLine `f9d2f68e434cfe0925fcec8b3251b8324f3cfc7d`; U341 document.readyState `d7b906a50c87a050ee482a3a05aaaf974569174d`; U342 window.scrollX `0c21fe8810c2fcb473226600533dd88bfcc1825c`. scheduler.postTask was already U270. WebAuthn was U227; PaymentRequest was U217; Battery was U241; Vibration was U219; Gamepad was U220; visibilityState was U320. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M340-01–M342-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U339 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U342 complete as audits. Next G2 boundary audit.
