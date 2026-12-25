@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U279–U284 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U285–U288 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U284 are documentation-only G2 audits. Latest: U279 designMode `8f234807264ea50707f25f18e5f523fd71fcd35b`; U280 HTML dialog `142975f4aaa19d9927c4f665609a67c93fdc75a9`; U281 window.open `38558434c311a2cb3c0e16e4b80e61ebb77cc99c`; U282 createImageBitmap `a202300b35c122b728c0fffe7c5f1c6a52d8c4b0`; U283 OffscreenCanvas `7fbdd00c51e304c104741c184f06a0f947d426e5`; U284 adoptedStyleSheets `e08dbfca326e12557472359a24ca863bd78a308b`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M279-01–M284-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: `registerProperty`, `setTimeout`, `startViewTransition`, `requestStorageAccess`, `userAgentData`, `speculationrules`, `navigation.navigate`, or `CSS.highlights`.
+T1–T9 model-only derivations are complete. U244 through U288 are documentation-only G2 audits. Latest: U285 registerProperty `5710d55cacb6f29ec908b304e284f43cda61fc8c`; U286 setTimeout `a9c0f1b84b0989b956e1e7f9f5100569a431cbad`; U287 startViewTransition `81ab108a38513eb4a44d36addb4af41cd914fc75`; U288 requestStorageAccess `204da628b4d339fbd53975c3f0d4b2a56d137800`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M285-01–M288-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: `userAgentData`, `speculationrules`, `navigation.navigate`, or `CSS.highlights`.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U284 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U288 complete as audits. Next G2 boundary audit.
