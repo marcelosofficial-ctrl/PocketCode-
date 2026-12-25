@@ -71,10 +71,13 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_rejects_non_atomic_rejection_handler(self):
         html = VALID.replace("function rejectSelection(message) {", "function rejectSelection(message) { selected.splice(0, selected.length);")
-        self.assertTrue(any("reset the picker and preserve" in error for error in module.check_html(html)))
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("must not mutate" in error for error in module.check_html(html)))
 
     def test_rejects_a_rejection_path_that_bypasses_helper(self):
-        html = VALID.replace('rejectSelection("Selection rejected: choose no more than 5 files.");', 'status.textContent = "Selection rejected: choose no more than 5 files.";')
+        call = 'rejectSelection("Selection rejected: the combined inventory may contain no more than 5 entries.");'
+        html = VALID.replace(call, 'status.textContent = "Selection rejected: the combined inventory may contain no more than 5 entries.";')
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("atomic rejection helper" in error for error in module.check_html(html)))
 
     def test_rejects_early_inventory_mutation(self):
@@ -82,8 +85,15 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("must not mutate before" in error for error in module.check_html(html)))
 
     def test_rejects_clear_without_picker_reset(self):
-        html = VALID.replace('selected.splice(0, selected.length);\n    picker.value = "";', 'selected.splice(0, selected.length);')
-        self.assertTrue(any("reset both inventory and picker" in error for error in module.check_html(html)))
+        old = """      selected.splice(0, selected.length);
+    }
+    picker.value = \"\";
+    picker.focus();"""
+        html = VALID.replace(old, """      selected.splice(0, selected.length);
+    }
+    picker.focus();""")
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("Clear must reset the picker exactly once" in error for error in module.check_html(html)))
 
     def test_rejects_exclusive_size_boundary(self):
         html = VALID.replace("file.size > MAX_FILE", "file.size >= MAX_FILE")
@@ -179,7 +189,13 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
 
     def test_rejects_missing_chooser_cancellation_feedback(self):
-        html = VALID.replace('  picker.addEventListener("cancel", () => {\n    status.textContent = "File selection cancelled. Existing inventory is unchanged.";\n  });\n', "")
+        old = """picker.addEventListener(\"cancel\", () => {
+    focusArbitrationSequence += 1;
+    picker.value = \"\";
+    status.textContent = \"File selection cancelled; inventory remains at \" + describeEntryCount(selected.length) + \".\";
+  });"""
+        html = VALID.replace(old, "")
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("Chooser cancellation" in error for error in module.check_html(html)))
 
     def test_rejects_zero_byte_file_policy_regression(self):
@@ -195,11 +211,13 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("focus and select" in error for error in module.check_html(html)))
 
     def test_rejects_copy_success_claim_before_clipboard_write(self):
-        html = VALID.replace("await navigator.clipboard.writeText(sample.value);\n      document.getElementById", "document.getElementById")
+        html = VALID.replace("      await navigator.clipboard.writeText(sample.value);\n", "")
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("wait for the clipboard write" in error for error in module.check_html(html)))
 
     def test_rejects_missing_file_picker_help_reference(self):
-        html = VALID.replace('aria-describedby="fileRules"', "")
+        html = VALID.replace('aria-describedby="filePickerHelp fileRules"', 'aria-describedby="filePickerHelp"')
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("format/size instructions" in error for error in module.check_html(html)))
 
     def test_rejects_duplicate_inventory_live_announcements(self):
@@ -220,7 +238,8 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Empty selection" in error for error in module.check_html(html)))
 
     def test_requires_clear_feedback(self):
-        html = VALID.replace('status.textContent = "Selected-file inventory cleared.";', 'status.textContent = "";')
+        html = VALID.replace('"Selected-file inventory cleared; 0 entries remain."', '""')
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("Clear-selection must empty inventory" in error for error in module.check_html(html)))
 
     def test_rejects_rejection_helper_that_mutates_inventory(self):
@@ -229,14 +248,14 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("must not mutate or rerender inventory" in error for error in module.check_html(html)))
 
     def test_requires_grammatical_exact_accepted_entry_count(self):
-        html = VALID.replace('(additions.length === 1 ? " entry" : " entries")', '" selection entry/entries"')
+        html = VALID.replace('(count === 1 ? " entry" : " entries")', '" selection entry/entries"')
         self.assertNotEqual(html, VALID)
-        self.assertTrue(any("exact entry count" in error for error in module.check_html(html)))
+        self.assertTrue(any("grammatical wording" in error for error in module.check_html(html)))
 
     def test_rejects_accepted_status_that_implies_file_content_import(self):
         html = VALID.replace("file contents were not read or uploaded.", "file contents were imported.")
         self.assertNotEqual(html, VALID)
-        self.assertTrue(any("unread/unuploaded boundary" in error for error in module.check_html(html)))
+        self.assertTrue(any("metadata-only boundary" in error for error in module.check_html(html)))
 
     def test_rejected_batch_status_says_no_incoming_entries_were_added(self):
         html = VALID.replace(
@@ -271,7 +290,7 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
             1,
         )
         self.assertNotEqual(html, VALID)
-        self.assertTrue(any("exactly one replacement status" in error for error in module.check_html(html)))
+        self.assertTrue(any("replace prior status" in error for error in module.check_html(html)))
 
     def test_rejection_helper_cannot_emit_a_second_status_update(self):
         html = VALID.replace(
@@ -307,7 +326,8 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
     def test_rejects_textarea_without_label_or_aria_label(self):
         html = re.sub(r'<label class="hint" for="sourceEditor">.*?</label>', '', VALID, count=1)
         html = html.replace('id="sourceEditor" aria-describedby=', 'id="sourceEditor" aria-label="" aria-describedby=')
-        self.assertTrue(any("accessible name" in error for error in module.check_html(html)))
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("associated label" in error for error in module.check_html(html)))
 
     def test_requires_source_counter_to_be_associated_with_editor(self):
         html = VALID.replace('aria-describedby="sourceHelp sourceCount"', 'aria-describedby="sourceHelp"')
@@ -322,8 +342,15 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("filter must be distinguished" in error for error in module.check_html(html)))
 
     def test_clear_returns_focus_before_disabling_itself(self):
-        html = VALID.replace('picker.focus();\n    renderFiles();', 'renderFiles();\n    picker.focus();')
-        self.assertTrue(any("move focus to the file picker" in error for error in module.check_html(html)))
+        old = """    picker.value = \"\";
+    picker.focus();
+    if (!inventoryWasEmpty) renderFiles();"""
+        new = """    picker.value = \"\";
+    if (!inventoryWasEmpty) renderFiles();
+    picker.focus();"""
+        html = VALID.replace(old, new)
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("return focus" in error for error in module.check_html(html)))
 
     def test_rejects_picker_focus_steal_after_selection(self):
         old = '    picker.value = "";\n  });\n  picker.addEventListener("cancel"'
@@ -343,14 +370,18 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Rejection outcomes must not forcibly redirect" in error for error in module.check_html(html)))
 
     def test_rejects_focus_steal_from_cancellation_handler(self):
-        html = VALID.replace('  picker.addEventListener("cancel", () => {\n    picker.value = "";', '  picker.addEventListener("cancel", () => {\n    picker.value = "";\n    editor.focus();')
+        old = 'picker.addEventListener("cancel", () => {\n    focusArbitrationSequence += 1;\n    picker.value = "";'
+        new = old + '\n    editor.focus();'
+        html = VALID.replace(old, new)
         self.assertNotEqual(html, VALID)
-        self.assertTrue(any("Cancellation outcomes must not forcibly redirect" in error for error in module.check_html(html)))
+        self.assertTrue(any("forcibly redirect" in error for error in module.check_html(html)))
 
     def test_rejects_clear_focus_after_rerender(self):
-        html = VALID.replace('    picker.focus();\n    renderFiles();', '    renderFiles();\n    picker.focus();')
+        old = '    picker.value = "";\n    picker.focus();\n    if (!inventoryWasEmpty) renderFiles();'
+        new = '    picker.value = "";\n    if (!inventoryWasEmpty) renderFiles();\n    picker.focus();'
+        html = VALID.replace(old, new)
         self.assertNotEqual(html, VALID)
-        self.assertTrue(any("Clear must empty inventory" in error for error in module.check_html(html)))
+        self.assertTrue(any("return focus" in error for error in module.check_html(html)))
 
     def test_rejects_negative_tabindex_focus_override(self):
         html = VALID.replace('<textarea class="editor"', '<textarea tabindex="-1" class="editor"')
@@ -405,9 +436,9 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Accepted selections must render" in error for error in module.check_html(html)))
 
     def test_rejects_cancellation_that_mutates_inventory(self):
-        old = 'picker.addEventListener("cancel", () => {\n    picker.value = "";\n    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";\n  });'
-        replacement = 'picker.addEventListener("cancel", () => {\n    picker.value = "";\n    selected.splice(0, selected.length);\n    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";\n  });'
-        html = VALID.replace(old, replacement)
+        old = 'picker.addEventListener("cancel", () => {\n    focusArbitrationSequence += 1;\n    picker.value = "";\n    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";'
+        new = 'picker.addEventListener("cancel", () => {\n    focusArbitrationSequence += 1;\n    picker.value = "";\n    selected.splice(0, selected.length);\n    status.textContent = "File selection cancelled; inventory remains at " + describeEntryCount(selected.length) + ".";'
+        html = VALID.replace(old, new)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("must report only" in error for error in module.check_html(html)))
 
@@ -450,7 +481,8 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("Native file picker must be shrinkable" in error for error in module.check_html(html)))
 
     def test_rejects_filename_that_cannot_wrap(self):
-        html = VALID.replace(".file-name{min-width:0;overflow-wrap:anywhere;font-weight:700}", ".file-name{min-width:0;overflow-wrap:normal;font-weight:700}")
+        html = VALID.replace(".file-name{min-width:0;overflow-wrap:anywhere;white-space:normal;font-weight:700;unicode-bidi:isolate}", ".file-name{min-width:0;overflow-wrap:normal;white-space:normal;font-weight:700;unicode-bidi:isolate}")
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("Long selected filenames must wrap" in error for error in module.check_html(html)))
 
     def test_rejects_missing_file_input_focus_indicator(self):
@@ -459,7 +491,8 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
 
     def test_rejects_file_rows_that_do_not_stack_on_small_screens(self):
         html = VALID.replace(".file-row{align-items:flex-start;flex-direction:column;gap:3px}", ".file-row{align-items:flex-start;gap:3px}")
-        self.assertTrue(any("Narrow-screen layout" in error for error in module.check_html(html)))
+        self.assertNotEqual(html, VALID)
+        self.assertTrue(any("file rows must stack" in error for error in module.check_html(html)))
 
 
     def test_rejects_untrusted_filename_html_insertion(self):
@@ -681,9 +714,9 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("preserved inventory" in error for error in module.check_html(html)))
 
     def test_rejects_clear_announcement_before_empty_inventory_render(self):
-        old = '    picker.focus();\n    renderFiles();\n    status.textContent = "Selected-file inventory cleared; 0 entries remain.";'
-        replacement = '    picker.focus();\n    status.textContent = "Selected-file inventory cleared; 0 entries remain.";\n    renderFiles();'
-        html = VALID.replace(old, replacement)
+        old = '    if (!inventoryWasEmpty) renderFiles();\n    status.textContent = inventoryWasEmpty\n      ? "Inventory is already empty; no entries were cleared."\n      : "Selected-file inventory cleared; 0 entries remain.";'
+        new = '    status.textContent = inventoryWasEmpty\n      ? "Inventory is already empty; no entries were cleared."\n      : "Selected-file inventory cleared; 0 entries remain.";\n    if (!inventoryWasEmpty) renderFiles();'
+        html = VALID.replace(old, new)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("Clear-selection must empty inventory" in error for error in module.check_html(html)))
 
@@ -782,8 +815,10 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("invalidate pending work before focus" in error for error in module.check_html(html)))
 
     def test_copy_pending_feedback_must_precede_clipboard_await(self):
-        html = VALID.replace('    copyStatus.textContent = "Copying illustrative sample…";\n    try {', '    try {')
-        html = html.replace('      await navigator.clipboard.writeText(sample.value);', '      copyStatus.textContent = "Copying illustrative sample…";\n      await navigator.clipboard.writeText(sample.value);')
+        old = '    copyStatus.textContent = "Copying illustrative sample…";\n    try {\n      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");\n      await navigator.clipboard.writeText(sample.value);'
+        new = '    try {\n      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");\n      await navigator.clipboard.writeText(sample.value);\n      copyStatus.textContent = "Copying illustrative sample…";'
+        html = VALID.replace(old, new)
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("announce pending state" in error for error in module.check_html(html)))
 
     def test_select_status_must_follow_focus_and_selection(self):
@@ -1022,9 +1057,9 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("batch delta and resulting inventory count" in error for error in module.check_html(html)))
 
     def test_clear_feedback_cannot_precede_inventory_commit(self):
-        old = '    selected.splice(0, selected.length);\n    picker.value = "";'
-        replacement = '    status.textContent = "Selected-file inventory cleared; 0 entries remain.";\n    selected.splice(0, selected.length);\n    picker.value = "";'
-        html = VALID.replace(old, replacement, 1)
+        old = '    const inventoryWasEmpty = selected.length === 0;\n    if (!inventoryWasEmpty) {\n      selected.splice(0, selected.length);\n    }'
+        new = '    status.textContent = "Selected-file inventory cleared; 0 entries remain.";\n    const inventoryWasEmpty = selected.length === 0;\n    if (!inventoryWasEmpty) {\n      selected.splice(0, selected.length);\n    }'
+        html = VALID.replace(old, new, 1)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("Clear-selection must empty inventory" in error for error in module.check_html(html)))
 
@@ -1074,22 +1109,25 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
         self.assertTrue(any("reset the picker exactly once" in error for error in module.check_html(html)))
 
     def test_cancellation_must_not_reset_picker_twice(self):
-        html = VALID.replace('picker.addEventListener("cancel", () => {\n    picker.value = "";',
-                             'picker.addEventListener("cancel", () => {\n    picker.value = "";\n    picker.value = "";')
+        old = 'picker.addEventListener("cancel", () => {\n    focusArbitrationSequence += 1;\n    picker.value = "";'
+        new = old + '\n    picker.value = "";'
+        html = VALID.replace(old, new)
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("reset the picker exactly once" in error for error in module.check_html(html)))
 
     def test_clear_must_not_reset_picker_twice(self):
-        html = VALID.replace('selected.splice(0, selected.length);\n    picker.value = "";',
-                             'selected.splice(0, selected.length);\n    picker.value = "";\n    picker.value = "";')
+        old = '    picker.value = "";\n    picker.focus();\n    if (!inventoryWasEmpty) renderFiles();'
+        new = '    picker.value = "";\n    picker.value = "";\n    picker.focus();\n    if (!inventoryWasEmpty) renderFiles();'
+        html = VALID.replace(old, new)
+        self.assertNotEqual(html, VALID)
         self.assertTrue(any("reset the picker exactly once" in error for error in module.check_html(html)))
 
     def test_picker_lifecycle_requires_one_reset_per_terminal_outcome(self):
-        html = VALID.replace('selected.splice(0, selected.length);\n    picker.value = "";',
-                             'selected.splice(0, selected.length); /* picker reset omitted */')
+        old = '    picker.value = "";\n    picker.focus();\n    if (!inventoryWasEmpty) renderFiles();'
+        new = '    picker.focus();\n    if (!inventoryWasEmpty) renderFiles();'
+        html = VALID.replace(old, new)
         self.assertNotEqual(html, VALID)
-        self.assertTrue(any("reset exactly once for empty, accepted, rejected, cancelled and cleared outcomes" in error
-                            or "Clear must reset the picker exactly once" in error
-                            for error in module.check_html(html)))
+        self.assertTrue(any("reset exactly once" in error for error in module.check_html(html)))
 
 
     def test_clear_noop_announces_inventory_was_already_empty(self):
@@ -1280,11 +1318,9 @@ class MobilePrototypeCheckerTests(unittest.TestCase):
                             for error in module.check_html(html)))
 
     def test_clear_action_cannot_write_copy_status(self):
-        html = VALID.replace(
-            'picker.focus();\\n    if (!inventoryWasEmpty) renderFiles();',
-            'picker.focus();\\n    copyStatus.textContent = "Wrong channel";\\n    if (!inventoryWasEmpty) renderFiles();',
-            1,
-        )
+        old = '    picker.focus();\n    if (!inventoryWasEmpty) renderFiles();'
+        new = '    picker.focus();\n    copyStatus.textContent = "Wrong channel";\n    if (!inventoryWasEmpty) renderFiles();'
+        html = VALID.replace(old, new, 1)
         self.assertNotEqual(html, VALID)
         self.assertTrue(any("must not read or mutate the draft editor or generic sample" in error
                             for error in module.check_html(html)))

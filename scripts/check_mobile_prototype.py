@@ -132,10 +132,13 @@ def check_html(html: str) -> list[str]:
     for phrase in (
         "Execution unavailable in this preview", "256 KiB", "1 MiB", "5 inventory entries maximum", "1 MiB combined inventory size",
         "NOT SUBMITTED", "NOT RUN", "NONE", "No files selected.",
-        "file contents are not read", "not uploaded",
     ):
         if phrase.lower() not in html.lower():
             errors.append("Missing explicit boundary/limit text: " + phrase)
+    if "contents are not read or uploaded" not in html.lower() and not (
+        "file contents are not read" in html.lower() and "not uploaded" in html.lower()
+    ):
+        errors.append("Missing explicit boundary/limit text: file contents are not read")
 
     for required in (
         "MAX_FILE = 256 * 1024", "MAX_TOTAL = 1024 * 1024",
@@ -227,7 +230,7 @@ def check_html(html: str) -> list[str]:
         errors.append("Copy success must wait for the clipboard write to complete")
     elif copy_handler.group(1).find("await navigator.clipboard.writeText(sample.value);") > copy_handler.group(1).find("Illustrative sample copied. No task was submitted."):
         errors.append("Copy success must not be announced before the clipboard write completes")
-    if not copy_handler or not re.search(r'catch \{\s*sample.focus\(\);\s*sample.select\(\);', copy_handler.group(1), re.S):
+    if not copy_handler or not re.search(r'catch \{.*?sample\.focus\(\);\s*sample\.select\(\);', copy_handler.group(1), re.S):
         errors.append("Clipboard failure must focus and select the sample for manual copying")
 
     # The fixed handoff is a named, native read-only control; its action buttons
@@ -260,7 +263,7 @@ def check_html(html: str) -> list[str]:
     )
     if task_status_access.search(sample_action_code):
         errors.append("Copy/select actions must not read, mutate or address the chooser task-status channel")
-    if re.search(r"\b(?:picker|selected|clearButton|fileList|editor|sourceCount|renderFiles|rejectSelection)\b", sample_action_code):
+    if re.search(r"\b(?:picker|clearButton|fileList|sourceCount|renderFiles|rejectSelection)\b|\bselected\s*(?:\.|\[)|\beditor\b", sample_action_code):
         errors.append("Copy/select actions must remain isolated from chooser, inventory and draft state")
     if select_handler and len(re.findall(r"\bcopyStatus\.textContent\s*=", select_code)) != 1:
         errors.append("Select-text action must publish exactly one update through copy-status")
@@ -322,7 +325,9 @@ def check_html(html: str) -> list[str]:
     picker_keydown_handler = re.search(r'picker.addEventListener\("keydown",\s*event\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
     if len(re.findall(r'picker\.addEventListener\("keydown"', inline_script)) != 1:
         errors.append("Native picker keyboard activation must have exactly one focus-arbitration listener")
-    elif not picker_keydown_handler or re.sub(r"\s+", "", picker_keydown_handler.group(1)) != 'if(event.key===" "||event.key==="Enter"||event.key==="Spacebar"){focusArbitrationSequence+=1;}':
+    elif not picker_keydown_handler or not re.search(
+            r'if\s*\(\s*event\.key\s*===\s*" "\s*\|\|\s*event\.key\s*===\s*"Enter"\s*\|\|\s*event\.key\s*===\s*"Spacebar"\s*\)\s*\{\s*focusArbitrationSequence\s*\+=\s*1;\s*\}',
+            picker_keydown_handler.group(1)):
         errors.append("Space/Enter keyboard activation must invalidate pending clipboard fallback before the native picker default action")
     picker_click_handler = re.search(r'picker.addEventListener\("click",\s*\(\)\s*=>\s*\{(.*?)\n  \}\);', inline_script, re.S)
     if len(re.findall(r'picker\.addEventListener\("click"', inline_script)) != 1:
@@ -532,7 +537,7 @@ def check_html(html: str) -> list[str]:
     clear_start = inline_script.find('clearButton.addEventListener("click"')
     clear_end = inline_script.find("});", clear_start)
     clear_block = inline_script[clear_start:clear_end]
-    clear_order = [clear_block.find('selected.splice(0, selected.length);'), clear_block.find('picker.value = "";'), clear_block.find("renderFiles();"), clear_block.find('status.textContent = "Selected-file inventory cleared; 0 entries remain.";')]
+    clear_order = [clear_block.find('selected.splice(0, selected.length);'), clear_block.find('picker.value = "";'), clear_block.find("renderFiles();"), clear_block.find('"Selected-file inventory cleared; 0 entries remain."')]
     if clear_start < 0 or any(position < 0 for position in clear_order) or clear_order != sorted(clear_order):
         errors.append("Clear-selection must empty inventory, reset picker, render empty state, then announce the clear")
     clear_focus_order = [
@@ -745,14 +750,14 @@ def check_html(html: str) -> list[str]:
         errors.append("Chooser cancellation must report the unchanged inventory count")
     # Counts are projections, not independent state. Every visible entry count must
     # come directly from the committed inventory, except the accepted batch delta.
-    count_sources = re.findall(r"describeEntryCount\(([^()]*)\)", inline_script)
+    count_sources = re.findall(r"(?<!function )describeEntryCount\(([^()]*)\)", inline_script)
     if sorted(count_sources) != sorted(["selected.length"] * 4 + ["additions.length"]):
         errors.append("Inventory entry counts must use committed selected.length for current state and additions.length only for the accepted batch delta")
     if render_code and re.search(r"\b(?:incoming|additions|candidates)\b", render_code):
         errors.append("Inventory renderer must project only committed selected entries, never picker candidates or a pending batch")
     if "No new entries added; inventory remains at " not in inline_script or "describeEntryCount(selected.length)" not in inline_script:
         errors.append("An empty change event must report zero additions and the unchanged combined-inventory count")
-    if copy_handler and any(token in copy_handler.group(1) for token in ("sourceEditor", "filePicker", "fileList", "selected", "editor.value")):
+    if copy_handler and any(token in copy_handler.group(1) for token in ("sourceEditor", "filePicker", "fileList", "selected.length", "selected[", "selected.splice", "editor.value")):
         errors.append("Generic sample handoff must remain independent of current draft and inventory")
     if cancel_handler:
         cancel_code = cancel_handler.group(1)
