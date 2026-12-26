@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U394–U399 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U400–U405 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U399 are documentation-only G2 audits. Latest: U394 Periodic Background Sync `5b0b5606f30e0080f833a38ca3043f5af1f1498b`; U395 document.forms `531a6c03808b16565308f6ef0efef3c239cc5431`; U396 window chrome bars `770ce80f2fd4b855138290bc3e887d6078a26b57`; U397 requestVideoFrameCallback `dc5f38baa9c4915121731ecf3fb09c02c57c365b`; U398 scheduler.yield `b7b9c05309238b8d506c509a4cc0e8a8946d0f33`; U399 getSelection `87ef048334b2adda5197914a298c94ed3fe6f237`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M394-01–M399-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: location.reload, location.replace, getComputedStyle, matchMedia, visualViewport, setHTMLUnsafe, deviceMemory, or originAgentCluster.
+T1–T9 model-only derivations are complete. U244 through U405 are documentation-only G2 audits. Latest: U400 location.reload `fe4ea855e4c6cc27e6d7d7da299f1775141eceda`; U401 location.replace `94078d0aee77ba245e2762dca016c4507886a25d`; U402 getComputedStyle `43a7144a6f351e9cca046c2e3b74f21d18152e01`; U403 matchMedia `3097c14b9474831762e9f4fc31004e9dd9498534`; U404 visualViewport `f074fda602050e8f78a65eb479a3d5fb907b043b`; U405 setHTMLUnsafe `23cebc9967ad66d38fee2b2f1d3aedc797b35aab`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M400-01–M405-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: deviceMemory, originAgentCluster, location.assign, getHTML, parseHTMLUnsafe, DOMParser, createContextualFragment, or document.open.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U399 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U405 complete as audits. Next G2 boundary audit.
