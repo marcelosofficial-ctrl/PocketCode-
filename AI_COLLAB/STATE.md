@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U730–U733. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U734–U737. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U730 document.cookie `b34d8b0d5027c7349753d6972a963c106cf367c9`; U731 window.open `8fda73be6c8a1fd5c6ea43d54e09ba986bcff281`; U732 geolocation `c6642151a0190a28c186896b9c0710f03e7ca19d`; U733 postMessage `01d9ecf1ca7c22a040cd6465ec6e1ebb3c3d114f`. Prior batches U694–U729 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M730-01 through M733-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U734 MessageChannel `49a352d12a3a37a0b6c2aad0cfd7fd63ce9799e8`; U735 BroadcastChannel `29b32ec1419554f603bf49016e8efe642bdeb41e`; U736 mediaDevices `fe81a860e4358151a859b9438135ba6b7f3f2f1f`; U737 Notification `663417c6e49ac6de2cb1f2d575e8a98382764939`. Prior batches U694–U733 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M734-01 through M737-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
