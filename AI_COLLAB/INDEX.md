@@ -98,5 +98,8 @@ Older product and contract rows live in git history. This file tracks the curren
 - U355 navigator.product — `cec919d95c8499dd26c61cda5b1c14b5e1d9a123`. M355-01 gated.
 - U356 document.URL — `8ec493e5005333f1115faf53c74261a0f0e644b6`. M356-01 gated.
 - U357 window.frameElement — `58df312283a4ccb623fc1d476737ecb0f14b8b19`. M357-01 gated.
+- U358 navigator.appCodeName — `cbbf29014fc32600349701a40c3c4989180b05e8`. M358-01 gated.
+- U359 document.domain — `7d4dd8e84ebf2a37d0ac2bb54cfa17be30560ead`. M359-01 gated.
+- U360 window.parent — `5a997cdf363f8a4895d260992591f806408189d6`. M360-01 gated.
 
 Note: scheduler.postTask was already audited as U270. WebAuthn was U227. PaymentRequest was U217. Battery was U241. Vibration was U219. Gamepad was U220. visibilityState was U320. pushState was U294. userAgentData was U289. designMode was U279. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
