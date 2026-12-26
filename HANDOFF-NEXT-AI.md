@@ -1,23 +1,23 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 15:55 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 16:03 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U745, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U749, trust START_HERE.
 
 ## Just finished
 
-U742–U745. Do not redo U244–U745. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U746–U749. Do not redo U244–U749. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U742 connection — `17b2377a8bf82b630f9ff2c8984f14029a23ac07`
-- U743 battery — `61ac233ca21579e47a946ef64793db6d99f32885`
-- U744 vibrate — `a96b06522c2f0d367f4346846b407b91109b0e5d`
-- U745 speechSynthesis — `2810114933c7e0365a823f573b8edb85e1ee5a97`
+- U746 share — `fba0332764dd3509a947ffc8c8e3e36ff348da94`
+- U747 mediaSession — `c3c19725af15d7910618d99648ec94f036cd737a`
+- U748 fullscreenElement — `2761f0bcf54e240fe9ac9be47244199937e34b03`
+- U749 requestFullscreen — `80c5748be0f1ddbe994ef47e5d75760514d80546` (not U748)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M742-01 through M745-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M746-01 through M749-01 owner-gated.
 
 ## Source pins (unchanged)
 
