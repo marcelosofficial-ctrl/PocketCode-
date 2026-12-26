@@ -16,13 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-U244–U381 list: INDEX blob `6caaafbf67fe2219f57765b39c324196a9b25d36` at commit `2f69851df3da1e9536f358afe1c2dcb3a0c2cf5d`. U382–U387: index commit `6f641b0a136d561ae61ad28e2226a5e64466a31c`. U388–U393: index commit `370c3f3c9513e674fec89a2aa117eee28fc4c9b1`. Do not redo those units.
+U244–U381 list: INDEX blob `6caaafbf67fe2219f57765b39c324196a9b25d36` at commit `2f69851df3da1e9536f358afe1c2dcb3a0c2cf5d`. U382–U387: `6f641b0a136d561ae61ad28e2226a5e64466a31c`. U388–U393: `370c3f3c9513e674fec89a2aa117eee28fc4c9b1`. U394–U399: `6050371eb4150e85535c061507d3ac8d178ceb06`. Do not redo those units.
 
-- U394 Periodic Background Sync — `5b0b5606f30e0080f833a38ca3043f5af1f1498b`. serviceWorker ban is not this coverage. M394-01 gated.
-- U395 document.forms — `531a6c03808b16565308f6ef0efef3c239cc5431`. M395-01 gated.
-- U396 window chrome bars — `770ce80f2fd4b855138290bc3e887d6078a26b57`. Not U381. M396-01 gated.
-- U397 requestVideoFrameCallback — `dc5f38baa9c4915121731ecf3fb09c02c57c365b`. Not U384. M397-01 gated.
-- U398 scheduler.yield — `b7b9c05309238b8d506c509a4cc0e8a8946d0f33`. Not a U270 ban. M398-01 gated.
-- U399 getSelection — `87ef048334b2adda5197914a298c94ed3fe6f237`. selectionStart not this unit. M399-01 gated.
+- U400 location.reload — `fe4ea855e4c6cc27e6d7d7da299f1775141eceda`. Not the fetch ban. M400-01 gated.
+- U401 location.replace — `94078d0aee77ba245e2762dca016c4507886a25d`. Not U400. M401-01 gated.
+- U402 getComputedStyle — `43a7144a6f351e9cca046c2e3b74f21d18152e01`. M402-01 gated.
+- U403 matchMedia — `3097c14b9474831762e9f4fc31004e9dd9498534`. Static 560px CSS is not this API. M403-01 gated.
+- U404 visualViewport — `f074fda602050e8f78a65eb479a3d5fb907b043b`. M404-01 gated.
+- U405 setHTMLUnsafe — `23cebc9967ad66d38fee2b2f1d3aedc797b35aab`. innerHTML ban does not spell this method. M405-01 gated.
 
-Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: location.reload, location.replace, getComputedStyle, matchMedia, visualViewport, setHTMLUnsafe, deviceMemory, or originAgentCluster.
+Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: deviceMemory, originAgentCluster, location.assign, getHTML, parseHTMLUnsafe, DOMParser, createContextualFragment, or document.open.
