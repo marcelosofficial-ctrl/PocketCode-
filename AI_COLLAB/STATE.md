@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U618, U621, U623, U625, U628, and U630–U632. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U634, U637, U640, U643–U645, and U649. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U618 getHighEntropyValues `58cc8fd9a6141f0aaecf0eda2eaf533f841639cb`; U621 setAppBadge `5a1009473156f03ac6fa369bcae22e9d05277e0e`; U623 getScreenDetails `6f8e84e55544cf6a8ede014ed7c69c9434ce8676`; U625 clearAppBadge `5de2c4f3559630e09ac0d6bf5cac827aa636456e`; U628 documentPictureInPicture `bf166b0194abc9d937d703d7ed2095a14d419f79`; U630 clearMarks `d8d5db82dfdaea180d58f1af99d4a1b33a042a4e`; U631 navigator.ink `ed93a93a9ae0651861fbc0c4e6092f7f569903db`; U632 location.ancestorOrigins `8fe1fe743330983732b1802d66ceb86688d8e5df`. U619, U620, U622, U624, U626, U627, U629, and U633 were not issued because those files already exist. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M618-01, M621-01, M623-01, M625-01, M628-01, and M630-01 through M632-01 remain owner-gated. Issue #1 OPEN. Next: performance.clearMeasures, showOpenFilePicker, showSaveFilePicker, requestStorageAccessFor, document.referrer, or Atomics.
+T1–T9 model-only derivations are complete. Latest: U634 clearMeasures `6cfbdf6bbe43b482b3f3287b33ea983795e87334`; U637 requestStorageAccessFor `90cd686f1b02f83fc31bdfa0765faa4ea67c4432`; U640 MediaRecorder `dca68ee25b866a882c4a0697cbc0be613156a818`; U643 cancelIdleCallback `1799286fc98b097e57316eb7dd3d1887bb16fce2`; U644 transferControlToOffscreen `2b8e80b7092e694dda5b25351a49658ebdeb27b0`; U645 visualViewport.offsetLeft `7a2ac95bf447f4733a9936be4791f738fb20d93b`; U649 permissions.query `03ef3f8f53f962feee12e1f787412064c7852bdf`. U635, U636, U638, U639, U641, U642, and U646–U648 were not issued because those files already exist. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M634-01, M637-01, M640-01, M643-01 through M645-01, and M649-01 remain owner-gated. Issue #1 OPEN. Next: visualViewport.offsetTop, postMessage, AudioContext, performance.clearResourceTimings, window.navigation, or SpeechRecognition.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
