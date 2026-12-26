@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U694–U696, U698, U699, U702, and U703. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U704–U706. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U694 layoutWorklet `78cd9fcb68e7c36300b4dc9464dd85600ae7c82a`; U695 ViewTimeline `ab88ed71dbf0cadc127ab9a565a715e91812e8ec`; U696 orientation.unlock `8b5e604ab2b8231a930bb3ea91a39ea673ceb08e`; U698 history.back `e601d662eb6b8d065530af4d9512c99d779b7d8e`; U699 IdentityCredential `7daec5d4fc6787bc7b9003c084895d6ce63e5d99`; U702 elementsFromPoint `bb3bff3db8ad4b18bceb5b7a842f865e5ddb5a0d`; U703 animationWorklet `d2d090ecb09e30243fd6dcfbe833bd2e48276ec6`. U697, U700, and U701 were not issued because getComputedStyle, setPointerCapture, and moveBefore files already exist. `Worker(` does not spell `layoutWorklet` or `animationWorklet`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M694-01 through M696-01, M698-01, M699-01, M702-01, and M703-01 remain owner-gated. Issue #1 OPEN. Next: history.forward, releasePointerCapture, elementFromPoint, location.reload, element.getHTML, or Sanitizer.
+T1–T9 model-only derivations are complete. Latest: U704 history.forward `c29ef715d2b3006deb3ec12dc109cf4f4a602842`; U705 history.go `f7f23035a7e2914f1b66ebf07838548718051663`; U706 Sanitizer `932644062b7656dfe4ed98891877f7b7c2cf0d4f`. Prior batch U694–U703 remains valid. releasePointerCapture, elementFromPoint, location.reload, and element.getHTML already had older units and were not reissued. `Worker(` does not spell `layoutWorklet` or `animationWorklet`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M704-01 through M706-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs (e.g. setHTMLUnsafe, location.href assignment).
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
