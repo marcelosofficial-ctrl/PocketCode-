@@ -16,7 +16,7 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U706. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
+Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U709. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
 
 - U694 layoutWorklet — `78cd9fcb68e7c36300b4dc9464dd85600ae7c82a`. Not U688. Not the `Worker(` ban. M694-01 gated.
 - U695 ViewTimeline — `ab88ed71dbf0cadc127ab9a565a715e91812e8ec`. Not U691. M695-01 gated.
@@ -31,5 +31,9 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U707 setTimeout — `a369e8b66831cc387984ab83f050c89fd8140c6e`. Not U278 or U384. M707-01 gated.
 - U708 setInterval — `a09ff68bf35a9ea2c851b5aff5d76d84ef3c4374`. Not U707. M708-01 gated.
 - U709 location.href — `1eedda843c90b368822351ba43a7ec47c1ddcb4e`. Not U408, U401, or U400. M709-01 gated.
+- U710 clearTimeout — `1d8e2f7621c02efc38e313d2d9a239b32cd76dc6`. Not U707. M710-01 gated.
+- U711 clearInterval — `537661117c7c3e8526d953af5039cd7d80a99f42`. Not U708. M711-01 gated.
+- U712 atob — `f5f2cb7295f8f6aab789eee536c3bc82a139c49c`. M712-01 gated.
+- U713 btoa — `79f2a15c0ab5f77d45f9b1d36254dc2afaf27849`. Not U712. M713-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized (for example clearTimeout, clearInterval, or others).
+Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
