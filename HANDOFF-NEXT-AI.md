@@ -1,36 +1,36 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-25, about 22:05 America/Recife (UTC-3). For any future Grok, ChatGPT, Claude, or other assistant. This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-25, about 22:17 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
-- Active working branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. Do not trust this file if START_HERE names a unit past U387.
-- Resume files: `AI_COLLAB/START_HERE_AI.md`, `STATE.md`, `INDEX.md`, `CHECKPOINT.md`.
+- Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
+- Fetch live HEAD before writing. If START_HERE names a unit past U393, trust START_HERE.
+- Resume: `AI_COLLAB/START_HERE_AI.md`, `STATE.md`, `INDEX.md`, `CHECKPOINT.md`.
 
-## Current unit
+## Just finished
 
-U382–U387 are complete. Do not redo U244–U387.
+U388–U393. Do not redo U244–U393.
 
-- U382 `setInterval` — `754b35ab8cba4cafc182a9f222755bd4821f1113` (not U286 `setTimeout`)
-- U383 `queueMicrotask` — `966a6209ef68777752e53dbe93cd8a9a8a539d65`
-- U384 `requestAnimationFrame` — `adf7677872b5ae03eb9132d51e8d0f46ddd351f3` (not U278)
-- U385 `customElements` — `13b5279fcb3ba750a256aceeb559087aeccb4408`
-- U386 `attachShadow` — `d2832c9351359f1fff2eeba4c773fd4530d13ba8`
-- U387 WebAssembly — `c42072af60a934e0d2ddebbb6fe8efa1677f28cb`
+- U388 SpeechRecognition — `8d5698d4cf410fe9a5e3c4ddcf50583a04b3b5df` (not U314 speechSynthesis)
+- U389 execCommand — `a75cbae47159cb579cbb1bf9c9d7f00abcafc88e`
+- U390 WebGPU — `0177100b3351651927add190d1f3514f356f386e` (WebGL not scanned)
+- U391 crossOriginIsolated — `fcaf972fa3a3fc15dceb4b4e0f4720e6ee770f8a`
+- U392 captureStream — `94bfa0b1304cd04a00e37c64d255d591d7532c12` (MediaRecorder not scanned)
+- U393 history.back / go / forward — `dd24b6c20521933cffddb90c8f7f5e6e29522da9` (not U294 or U345)
 
-Tests/CI NOT RUN. Issue #1 remains OPEN. M382-01 through M387-01 remain owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M388-01 through M393-01 owner-gated.
 
 ## Source pins (unchanged)
 
-checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`.
+checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 `test_*`); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`.
 
 ## Next, already confirmed absent
 
-`SpeechRecognition`, `execCommand`, `navigator.gpu`, `crossOriginIsolated`, `captureStream`, `history.back`, `history.go`, `periodicSync`, `document.forms`, `window.toolbar`, `window.menubar`, `window.locationbar`. Re-scan before writing. The checker rejects `inert` only on the task-status region; that is not a finished global-`inert` unit.
+`periodicSync`, `document.forms`, `window.toolbar`, `window.menubar`, `window.locationbar`, `requestVideoFrameCallback`, `scheduler.yield`, `getSelection`, `location.reload`, `location.replace`. Re-scan before writing.
 
-Older U244–U381 rows: INDEX blob `6caaafbf67fe2219f57765b39c324196a9b25d36` in commit `2f69851df3da1e9536f358afe1c2dcb3a0c2cf5d`.
+U244–U381 index text: blob `6caaafbf67fe2219f57765b39c324196a9b25d36` in commit `2f69851df3da1e9536f358afe1c2dcb3a0c2cf5d`. U382–U387 index commit: `6f641b0a136d561ae61ad28e2226a5e64466a31c`.
 
 ## Guardrails
 
