@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U676, U677, U684, and U686–U693. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U694–U696, U698, U699, U702, and U703. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U676 PublicKeyCredential `15c0e5ff5a95593673c5702af047f190a1588a79`; U677 PaymentResponse `dc2a6c657aabd46e3b582867bee54fe6f870a6bd`; U684 FaceDetector `87127506dcc0136dc142af0765fb6a8a698491c1`; U686 OTPCredential `ed2b49c992efe68b3566a6fad9abb591e99c057f`; U687 orientation.lock `957c601ba6d78470b30bc5edb03719b7b6c82cfe`; U688 paintWorklet `c62aa2949f1d51eaf533e4efaa8e6ee370c87c94`; U689 ImageCapture `86cdac3999f8dabacd78073c53996b81190e19f4`; U690 FileSystemObserver `b89623c4ee1f4aa844b543639e10c87c51e1b59d`; U691 ScrollTimeline `1042972ef8baa3cab026c216781511a1eb588994`; U692 computedStyleMap `2cf7664c5ada648fb51ea2f9d3f566c27754d18c`; U693 traverseTo `d0eff28d66398f7b3c4d936dbbeca6890ea5839a`. U678–U683 and U685 were not issued because those files already exist. `Worker(` does not spell `paintWorklet`. `innerHTML` does not spell `parseHTMLUnsafe`, and that file already exists. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M676-01, M677-01, M684-01, and M686-01 through M693-01 remain owner-gated. Issue #1 OPEN. Next: layoutWorklet, ViewTimeline, orientation.unlock, getComputedStyle, history.back, or IdentityCredential.
+T1–T9 model-only derivations are complete. Latest: U694 layoutWorklet `78cd9fcb68e7c36300b4dc9464dd85600ae7c82a`; U695 ViewTimeline `ab88ed71dbf0cadc127ab9a565a715e91812e8ec`; U696 orientation.unlock `8b5e604ab2b8231a930bb3ea91a39ea673ceb08e`; U698 history.back `e601d662eb6b8d065530af4d9512c99d779b7d8e`; U699 IdentityCredential `7daec5d4fc6787bc7b9003c084895d6ce63e5d99`; U702 elementsFromPoint `bb3bff3db8ad4b18bceb5b7a842f865e5ddb5a0d`; U703 animationWorklet `d2d090ecb09e30243fd6dcfbe833bd2e48276ec6`. U697, U700, and U701 were not issued because getComputedStyle, setPointerCapture, and moveBefore files already exist. `Worker(` does not spell `layoutWorklet` or `animationWorklet`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M694-01 through M696-01, M698-01, M699-01, M702-01, and M703-01 remain owner-gated. Issue #1 OPEN. Next: history.forward, releasePointerCapture, elementFromPoint, location.reload, element.getHTML, or Sanitizer.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
