@@ -16,16 +16,18 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U665: INDEX blob `9a03ae1642ebef4d5ca27bd3ddf177fed3d8fd95`. Do not redo U244–U665. A scheduler.postTask file already exists. U675 was not issued.
+Through U674: INDEX blob `d24996005c0b2cb503c9d9e5f2051384c74bdac0`. Do not redo U244–U674. scheduler.yield, location.assign, CSS.highlights, navigator.serial, location.replace, navigator.hid, and parseHTMLUnsafe files already exist. U678–U683 and U685 were not issued.
 
-- U666 pageLeft — `b28f6402e2c99971f904c66ea78f9d22bf6663bc`. Not U662. M666-01 gated.
-- U667 AudioWorklet — `5f0a5a91cc3e6501d9cabf767e1bb42dd6bd6c1a`. Not U652. Not the `Worker(` ban. M667-01 gated.
-- U668 cancelVideoFrameCallback — `0d6ed92485a0a039f84424d6216b9c499d8e3431`. Not U584. M668-01 gated.
-- U669 PaymentRequest — `22ca16a3373c5e0ca7ee0a7282e32e4e8e882815`. M669-01 gated.
-- U670 navigator.credentials — `ed556a152c453699819695d74acad6a20f2378e0`. Not U649. M670-01 gated.
-- U671 history.pushState — `2b91b497e46599a8a92e0526123d5f55a9ac5ae1`. Not U654. M671-01 gated.
-- U672 history.replaceState — `c6488b5988c9f757b15d13113a29d5d666ed0176`. Not U671. M672-01 gated.
-- U673 EyeDropper — `c2348cbe32cca90193fe3e53af65711161ca3727`. M673-01 gated.
-- U674 BarcodeDetector — `050875576715e7a0697de79b2b36d47c25bc756f`. M674-01 gated.
+- U676 PublicKeyCredential — `15c0e5ff5a95593673c5702af047f190a1588a79`. Not U670. M676-01 gated.
+- U677 PaymentResponse — `dc2a6c657aabd46e3b582867bee54fe6f870a6bd`. Not U669. M677-01 gated.
+- U684 FaceDetector — `87127506dcc0136dc142af0765fb6a8a698491c1`. Not U674. M684-01 gated.
+- U686 OTPCredential — `ed2b49c992efe68b3566a6fad9abb591e99c057f`. Not U676. M686-01 gated.
+- U687 orientation.lock — `957c601ba6d78470b30bc5edb03719b7b6c82cfe`. M687-01 gated.
+- U688 paintWorklet — `c62aa2949f1d51eaf533e4efaa8e6ee370c87c94`. Not U667. M688-01 gated.
+- U689 ImageCapture — `86cdac3999f8dabacd78073c53996b81190e19f4`. Not U640. M689-01 gated.
+- U690 FileSystemObserver — `b89623c4ee1f4aa844b543639e10c87c51e1b59d`. M690-01 gated.
+- U691 ScrollTimeline — `1042972ef8baa3cab026c216781511a1eb588994`. Not U551. M691-01 gated.
+- U692 computedStyleMap — `2cf7664c5ada648fb51ea2f9d3f566c27754d18c`. M692-01 gated.
+- U693 traverseTo — `d0eff28d66398f7b3c4d936dbbeca6890ea5839a`. Not U654. M693-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: PublicKeyCredential, PaymentResponse, scheduler.yield, location.assign, CSS.highlights, or navigator.serial. Do not restate existing `FORBIDDEN_SCRIPT` bans.
+Pins unchanged. Tests/CI NOT RUN. Next: layoutWorklet, ViewTimeline, orientation.unlock, getComputedStyle, history.back, or IdentityCredential.
