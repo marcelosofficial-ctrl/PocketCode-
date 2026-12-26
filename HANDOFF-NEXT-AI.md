@@ -1,22 +1,22 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 14:40 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 14:51 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U706, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U709, trust START_HERE.
 
 ## Just finished
 
-U704–U706. Do not redo U244–U706. Do not create another getComputedStyle, setPointerCapture, or moveBefore file. releasePointerCapture, elementFromPoint, location.reload, and element.getHTML already have older units.
+U707–U709. Do not redo U244–U709. Do not create another getComputedStyle, setPointerCapture, or moveBefore file. setHTMLUnsafe (U405) and parseHTMLUnsafe (U410) already have older units.
 
-- U704 history.forward — `c29ef715d2b3006deb3ec12dc109cf4f4a602842` (not U698)
-- U705 history.go — `f7f23035a7e2914f1b66ebf07838548718051663` (not U698 or U704)
-- U706 Sanitizer — `932644062b7656dfe4ed98891877f7b7c2cf0d4f` (not U409)
+- U707 setTimeout — `a369e8b66831cc387984ab83f050c89fd8140c6e` (not U278 or U384)
+- U708 setInterval — `a09ff68bf35a9ea2c851b5aff5d76d84ef3c4374` (not U707)
+- U709 location.href — `1eedda843c90b368822351ba43a7ec47c1ddcb4e` (not U408, U401, or U400)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M704-01 through M706-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M707-01 through M709-01 owner-gated.
 
 ## Source pins (unchanged)
 
@@ -26,7 +26,7 @@ checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d
 
 ## Next, re-scan before writing
 
-Further absent APIs such as `setHTMLUnsafe`, `location.href` assignment, or other web APIs not previously unitized. Confirm absence and no existing unit file before writing.
+Further absent APIs such as `clearTimeout`, `clearInterval`, or other web APIs not previously unitized. Confirm absence and no existing unit file before writing.
 
 ## Guardrails
 
