@@ -24,5 +24,11 @@ Through U423: INDEX blob `a1cfc3e069cbef4f40f31d44ec3ba51097699a0b`. `window.ope
 - U427 requestFullscreen — `653917ea85d75422954a4ba8db41da36810aef1a`. Not U418. M427-01 gated.
 - U428 showOpenFilePicker — `e5a0723c03cfc3fd595c64f3ca0453a9371dfc7d`. M428-01 gated.
 - U429 showSaveFilePicker — `1f124ca2fc54f91fb89cdfb3281a0ca6da9eea58`. Not U428. M429-01 gated.
+- U430 requestPointerLock — `df16e4092dcfd72a0807b2b65eb9fdf27d934e6c`. Not U419. M430-01 gated.
+- U431 exitFullscreen — `6909cb332382e459ff25e0f1744d9d35aadd941d`. Not U418. M431-01 gated.
+- U432 document.visibilityState — `a17ecc4934e12a05257df7eba4dcf7881a62e1d3`. M432-01 gated.
+- U433 requestPictureInPicture — `93a3924cd67ec5a2246e5f2812b820af056ac426`. Not U423. M433-01 gated.
+- U434 document.hidden — `2a0a2036eadccdcb39038de6182a4f99a84c1506`. Not U432. M434-01 gated.
+- U435 showDirectoryPicker — `634dbf423c6b808e621bdd5e92c9d5fe78b04f41`. Not U428/U429. M435-01 gated.
 
-`replaceChildren` is used and required. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: requestPointerLock, exitFullscreen, document.visibilityState, or requestPictureInPicture.
+`replaceChildren` is used and required. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: exitPointerLock, visibilitychange, or createWritable.
