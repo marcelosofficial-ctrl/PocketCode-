@@ -1,23 +1,23 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 15:23 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 15:30 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U729, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U733, trust START_HERE.
 
 ## Just finished
 
-U726–U729. Do not redo U244–U729. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U730–U733. Do not redo U244–U733. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U726 revokeObjectURL — `58dddd17c752e3d8e633e71730c805f1ccd5df4b` (not U724)
-- U727 getRandomValues — `09714fd13611bc85b5c5915853239519e9fdcb83` (not U725)
-- U728 clipboard.write — `bb2d3ce7047650c7afb6c9f8f7002f4315709cad`
-- U729 document.domain — `e20d89c7330adea1fab9ea315e4fdb3e7f142a31`
+- U730 document.cookie — `b34d8b0d5027c7349753d6972a963c106cf367c9`
+- U731 window.open — `8fda73be6c8a1fd5c6ea43d54e09ba986bcff281`
+- U732 geolocation — `c6642151a0190a28c186896b9c0710f03e7ca19d`
+- U733 postMessage — `01d9ecf1ca7c22a040cd6465ec6e1ebb3c3d114f`
 
-Tests/CI NOT RUN. Issue #1 OPEN. M726-01 through M729-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M730-01 through M733-01 owner-gated.
 
 ## Source pins (unchanged)
 
