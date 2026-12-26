@@ -16,19 +16,11 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U577: INDEX blob `97836442423e9c6b7d026511ca8c869341b5f505`. Do not redo U244–U577. Webdriver, hardwareConcurrency, deviceMemory, document.hidden, window.opener, pictureInPictureElement, window.print, and showPopover files already exist. U585–U590, U592, and U597 were not issued. U578–U583 were left unused. Do not create another onLine file.
+Through U603: INDEX blob `a4c04bdd1de8a2f906a65db1d8d059d62de09f17`. Do not redo U244–U603. UserAgentData, crossOriginIsolated, isSecureContext, and navigator.storage files already exist. U611–U614 were not issued. U604–U609 were left unused. Do not create another onLine file.
 
-- U584 cancelAnimationFrame — `5be4db350aa1b3923f003d1d70b363c291e26f12`. Not U574. M584-01 gated.
-- U591 navigator.mediaSession — `bf7392448c1e19b4e4d84f81c1112a0dc13f9438`. M591-01 gated.
-- U593 history.scrollRestoration — `f7fb26d9df3d3bc45067b62fc6eefd549bfadd36`. Not U545. M593-01 gated.
-- U594 document.wasDiscarded — `cba9bc65afee8c2e56d66e70387f95ee86647467`. M594-01 gated.
-- U595 document.prerendering — `5fbd494ee2ad82db64966c7534d70e79cd942a6b`. Not U594. M595-01 gated.
-- U596 navigator.pdfViewerEnabled — `9a4d27f156bbe3181844d023d9d0cd87416d2a77`. M596-01 gated.
-- U598 togglePopover — `a65fb2105042b98f2e6fc80ecb1ba631f4bb6b9f`. Not U477. M598-01 gated.
-- U599 hidePopover — `42c936ed5891f907ec86bf2788412a6ca456217d`. Not U598. M599-01 gated.
-- U600 showModal — `3a9aae21dcdb6306ed0b8e08d52a76e7d7475e26`. M600-01 gated.
-- U601 document.evaluate — `fe94c33fec8bf7da32d1c35d865680b138b140c1`. M601-01 gated.
-- U602 visualViewport.scale — `1e87f199139582b79aeeb8e85512fa79da84d734`. M602-01 gated.
-- U603 performance.timeOrigin — `1351386408a2fd8c37889a1b928f556b9a7c74e2`. Not U521. M603-01 gated.
+- U610 navigator.userActivation — `7bd7535369081d490aac09f0105888052a3552ff`. Not U549. M610-01 gated.
+- U615 navigator.wakeLock — `59e6a7e42a4c950578539d55abd42086583ff01d`. Not U514. M615-01 gated.
+- U616 queryLocalFonts — `99aabc8a5d553633a0809c37c064230260540463`. Not U536. M616-01 gated.
+- U617 navigator.canShare — `55ea8e96b4b10e85035c44ea429d632a6abeacad`. Not the fetch ban. M617-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
+Pins unchanged. Tests/CI NOT RUN. Next: getHighEntropyValues, SharedArrayBuffer, document.hasStorageAccess, navigator.setAppBadge, speechSynthesis, or window.getScreenDetails.
