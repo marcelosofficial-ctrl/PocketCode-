@@ -1,25 +1,29 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 01:41 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 02:00 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U617, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U632, trust START_HERE.
 
 ## Just finished
 
-U610, U615, U616, and U617. Do not redo U244–U617. Do not create another userAgentData, crossOriginIsolated, isSecureContext, navigator.storage, webdriver, hardwareConcurrency, deviceMemory, document.hidden, window.opener, pictureInPictureElement, window.print, showPopover, platform, vendor, queueMicrotask, or onLine file.
+U618, U621, U623, U625, U628, and U630–U632. Do not redo U244–U632. Do not create another SharedArrayBuffer, hasStorageAccess, speechSynthesis, requestStorageAccess, launchQueue, contacts, cookieStore, showDirectoryPicker, or onLine file.
 
-- U610 navigator.userActivation — `7bd7535369081d490aac09f0105888052a3552ff` (not U549)
-- U615 navigator.wakeLock — `59e6a7e42a4c950578539d55abd42086583ff01d` (not U514)
-- U616 queryLocalFonts — `99aabc8a5d553633a0809c37c064230260540463` (not U536)
-- U617 navigator.canShare — `55ea8e96b4b10e85035c44ea429d632a6abeacad` (not the fetch ban, not navigator.share)
+- U618 getHighEntropyValues — `58cc8fd9a6141f0aaecf0eda2eaf533f841639cb` (not U513)
+- U621 setAppBadge — `5a1009473156f03ac6fa369bcae22e9d05277e0e`
+- U623 getScreenDetails — `6f8e84e55544cf6a8ede014ed7c69c9434ce8676` (not U567)
+- U625 clearAppBadge — `5de2c4f3559630e09ac0d6bf5cac827aa636456e` (not U621)
+- U628 documentPictureInPicture — `bf166b0194abc9d937d703d7ed2095a14d419f79`
+- U630 clearMarks — `d8d5db82dfdaea180d58f1af99d4a1b33a042a4e` (not U526)
+- U631 navigator.ink — `ed93a93a9ae0651861fbc0c4e6092f7f569903db` (not U523)
+- U632 location.ancestorOrigins — `8fe1fe743330983732b1802d66ceb86688d8e5df` (not U463)
 
-U611–U614 were not issued. Those filenames already belonged to older units. U604–U609 were left unused.
+U619, U620, U622, U624, U626, U627, U629, and U633 were not issued. Those filenames already belonged to older units.
 
-Tests/CI NOT RUN. Issue #1 OPEN. M610-01 and M615-01 through M617-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M618-01, M621-01, M623-01, M625-01, M628-01, and M630-01 through M632-01 owner-gated.
 
 ## Source pins (unchanged)
 
@@ -27,7 +31,7 @@ checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d
 
 ## Next, already confirmed absent
 
-`getHighEntropyValues`, `SharedArrayBuffer`, `document.hasStorageAccess`, `navigator.setAppBadge`, `speechSynthesis`, `window.getScreenDetails`. `indexedDB` is already forbidden. Re-scan before writing. Do not create another onLine file.
+`performance.clearMeasures`, `showOpenFilePicker`, `showSaveFilePicker`, `requestStorageAccessFor`, `document.referrer`, `Atomics`. `indexedDB` is already forbidden. Re-scan before writing.
 
 ## Guardrails
 
