@@ -16,7 +16,7 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U733. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
+Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U737. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
 
 - U694 layoutWorklet — `78cd9fcb68e7c36300b4dc9464dd85600ae7c82a`. Not U688. Not the `Worker(` ban. M694-01 gated.
 - U695 ViewTimeline — `ab88ed71dbf0cadc127ab9a565a715e91812e8ec`. Not U691. M695-01 gated.
@@ -59,5 +59,9 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U735 BroadcastChannel — `29b32ec1419554f603bf49016e8efe642bdeb41e`. Not U734. M735-01 gated.
 - U736 mediaDevices — `fe81a860e4358151a859b9438135ba6b7f3f2f1f`. M736-01 gated.
 - U737 Notification — `663417c6e49ac6de2cb1f2d575e8a98382764939`. M737-01 gated.
+- U738 permissions.query — `107e1c0364417df95151a10df4ce23eb34ee5acb`. M738-01 gated.
+- U739 screen.orientation — `ae357e2be830471b4bcd3680c32ad0d7cbded46e`. M739-01 gated.
+- U740 deviceMemory — `0301a9e03a72c9869402824b481ee42bcc29e992`. M740-01 gated.
+- U741 hardwareConcurrency — `ad6a1cbba2a239889828fcaea423475fbcbea290`. Not U740. M741-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
