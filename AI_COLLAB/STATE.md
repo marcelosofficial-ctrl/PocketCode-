@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U418–U423 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U424–U429 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U423 are documentation-only G2 audits. Latest: U418 fullscreenElement `c49af191c1378e0a9a141e1d545e3883588265b9`; U419 pointerLockElement `6ec00651ff91ff1f8a4026a2612571c712234360`; U420 document.wasDiscarded `a0bee4a1551031c9c2317dc4f5e7d7cea9eb2ae1`; U421 document.close `1692ee43ded5114af39804f2e6d26f308bcbd5e9`; U422 innerText `55caa0aefe843f25dd73912c77721df9afdc543f`; U423 pictureInPictureElement `4d29a603d28b0eb984378ca5166fc5c4fd93d53c`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M418-01–M423-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: requestFullscreen, requestPointerLock, document.visibilityState, or document.exitFullscreen.
+T1–T9 model-only derivations are complete. U244 through U429 are documentation-only G2 audits. Latest: U424 document.hasFocus `b0bc11e5530520214e2aa66fb9d47e0581cd9fad`; U425 window.print `13ed0d3888394b51fbe07d03f6b9b0337fae9f8b`; U426 window.find `48fd32d3569d42a75f90bf60ab17d59e32238481`; U427 requestFullscreen `653917ea85d75422954a4ba8db41da36810aef1a`; U428 showOpenFilePicker `e5a0723c03cfc3fd595c64f3ca0453a9371dfc7d`; U429 showSaveFilePicker `1f124ca2fc54f91fb89cdfb3281a0ca6da9eea58`. `window.opener` remains U353. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M424-01–M429-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: requestPointerLock, exitFullscreen, document.visibilityState, or requestPictureInPicture.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U423 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U429 complete as audits. Next G2 boundary audit.
