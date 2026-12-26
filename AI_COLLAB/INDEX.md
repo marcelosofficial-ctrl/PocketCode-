@@ -24,5 +24,11 @@ U244–U411 rows remain in INDEX blob `716383d479eb119a7974ca57663cc8aa72ab5338`
 - U415 outerText — `a83b351c44d8e94c699bdac8edffd183918856ff`. innerText not scanned. M415-01 gated.
 - U416 document.prerendering — `f6d75fa7273cd9f8bfc76afef13cb0f7c6d3183d`. M416-01 gated.
 - U417 XMLSerializer — `e88cdde34f9e8220491d02292d83e6fafa331339`. M417-01 gated.
+- U418 fullscreenElement — `c49af191c1378e0a9a141e1d545e3883588265b9`. M418-01 gated.
+- U419 pointerLockElement — `6ec00651ff91ff1f8a4026a2612571c712234360`. M419-01 gated.
+- U420 document.wasDiscarded — `a0bee4a1551031c9c2317dc4f5e7d7cea9eb2ae1`. M420-01 gated.
+- U421 document.close — `1692ee43ded5114af39804f2e6d26f308bcbd5e9`. Not the document.write ban. M421-01 gated.
+- U422 innerText — `55caa0aefe843f25dd73912c77721df9afdc543f`. Not U415. M422-01 gated.
+- U423 pictureInPictureElement — `4d29a603d28b0eb984378ca5166fc5c4fd93d53c`. M423-01 gated.
 
-`replaceChildren` is used and required. Do not audit it as absent. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: fullscreenElement, pointerLockElement, document.wasDiscarded, or document.close.
+`replaceChildren` is used and required. Do not audit it as absent. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: requestFullscreen, requestPointerLock, document.visibilityState, or document.exitFullscreen.
