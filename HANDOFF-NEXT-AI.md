@@ -1,23 +1,23 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 15:30 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 15:37 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U733, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U737, trust START_HERE.
 
 ## Just finished
 
-U730–U733. Do not redo U244–U733. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U734–U737. Do not redo U244–U737. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U730 document.cookie — `b34d8b0d5027c7349753d6972a963c106cf367c9`
-- U731 window.open — `8fda73be6c8a1fd5c6ea43d54e09ba986bcff281`
-- U732 geolocation — `c6642151a0190a28c186896b9c0710f03e7ca19d`
-- U733 postMessage — `01d9ecf1ca7c22a040cd6465ec6e1ebb3c3d114f`
+- U734 MessageChannel — `49a352d12a3a37a0b6c2aad0cfd7fd63ce9799e8` (not U733)
+- U735 BroadcastChannel — `29b32ec1419554f603bf49016e8efe642bdeb41e` (not U734)
+- U736 mediaDevices — `fe81a860e4358151a859b9438135ba6b7f3f2f1f`
+- U737 Notification — `663417c6e49ac6de2cb1f2d575e8a98382764939`
 
-Tests/CI NOT RUN. Issue #1 OPEN. M730-01 through M733-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M734-01 through M737-01 owner-gated.
 
 ## Source pins (unchanged)
 
