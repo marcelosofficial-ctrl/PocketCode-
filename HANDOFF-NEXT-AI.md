@@ -1,23 +1,23 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 16:43 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 16:59 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U765, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U769, trust START_HERE.
 
 ## Just finished
 
-U762–U765. Do not redo U244–U765. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U766–U769. Do not redo U244–U769. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U762 userAgent — `744d5eb1000787362dff60dcc572a80641158997`
-- U763 language — `3092bd215250eed0ea55729c60d35fd633ad8d53`
-- U764 platform — `b00551c0d52b4eba5baa04c3e875fcdd79079078` (not U762)
-- U765 screen.width — `faf31758f46f384fd204fe658822ffc36aa21df8`
+- U766 screen.height — `d420343771a5d2139e88e3f1b8708778ec1afb31` (not U765)
+- U767 innerWidth — `3fd10bc9f14f7fbebea666109d1fa0c2e4793a6b` (not U765)
+- U768 innerHeight — `deac7fc33594860257918c23fd88a11ac290d98c` (not U766 or U767)
+- U769 languages — `e867b0962e192bda933b880cbd811e7693234bf9` (not U763)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M762-01 through M765-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M766-01 through M769-01 owner-gated.
 
 ## Source pins (unchanged)
 
