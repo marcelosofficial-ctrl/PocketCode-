@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U412–U417 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U418–U423 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U417 are documentation-only G2 audits. Another chat finished U406–U411. Latest from this chat: U412 createContextualFragment `415d2f13b4c43b2e0e40dec997b17ad8cd407e3f`; U413 document.open `d4bfc77187ade9c18cfce6fe07ac8c384795dad4`; U414 document.evaluate `256e2b379faf0f0924cc47a31103fa9fde7c3a46`; U415 outerText `a83b351c44d8e94c699bdac8edffd183918856ff`; U416 document.prerendering `f6d75fa7273cd9f8bfc76afef13cb0f7c6d3183d`; U417 XMLSerializer `e88cdde34f9e8220491d02292d83e6fafa331339`. Canonical U411 is `16bd309f977233167a0fee19f30961450a1a43a6`. The DOM_PARSER filename is a pointer, not a unit. `replaceChildren` is required and used. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M412-01–M417-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: fullscreenElement, pointerLockElement, document.wasDiscarded, or document.close.
+T1–T9 model-only derivations are complete. U244 through U423 are documentation-only G2 audits. Latest: U418 fullscreenElement `c49af191c1378e0a9a141e1d545e3883588265b9`; U419 pointerLockElement `6ec00651ff91ff1f8a4026a2612571c712234360`; U420 document.wasDiscarded `a0bee4a1551031c9c2317dc4f5e7d7cea9eb2ae1`; U421 document.close `1692ee43ded5114af39804f2e6d26f308bcbd5e9`; U422 innerText `55caa0aefe843f25dd73912c77721df9afdc543f`; U423 pictureInPictureElement `4d29a603d28b0eb984378ca5166fc5c4fd93d53c`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M418-01–M423-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: requestFullscreen, requestPointerLock, document.visibilityState, or document.exitFullscreen.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U417 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U423 complete as audits. Next G2 boundary audit.
