@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U718–U721. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U722–U725. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U718 URL constructor `4a89ae3ab586ef8ea4754506e2fa1b55e6462a68`; U719 AbortSignal `a8ed89ba405089a8af8e88e5788a0f397e29dc2b`; U720 Headers `32cb21457ba39b705cf602aed2c9d9926abf6f1b`; U721 Request `68d1bfb0218ff22257f14aa6d3fd5e2271893e2c`. Prior batches U694–U717 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M718-01 through M721-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U722 Response `3e4e70cb848faf3a3a1dead80fbaf0d3e08e15cd`; U723 File constructor `99213cb061d2c73fb563e29cd54993875ba06306`; U724 createObjectURL `2cf67313dfee755f8be742c23e0a4b456aa69466`; U725 crypto.subtle `16c95869f444e129b1926c0de12df8edc4ea7918`. Prior batches U694–U721 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M722-01 through M725-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
