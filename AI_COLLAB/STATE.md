@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U738–U741. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U742–U745. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U738 permissions.query `107e1c0364417df95151a10df4ce23eb34ee5acb`; U739 screen.orientation `ae357e2be830471b4bcd3680c32ad0d7cbded46e`; U740 deviceMemory `0301a9e03a72c9869402824b481ee42bcc29e992`; U741 hardwareConcurrency `ad6a1cbba2a239889828fcaea423475fbcbea290`. Prior batches U694–U737 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M738-01 through M741-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U742 connection `17b2377a8bf82b630f9ff2c8984f14029a23ac07`; U743 battery `61ac233ca21579e47a946ef64793db6d99f32885`; U744 vibrate `a96b06522c2f0d367f4346846b407b91109b0e5d`; U745 speechSynthesis `2810114933c7e0365a823f573b8edb85e1ee5a97`. Prior batches U694–U741 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M742-01 through M745-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
