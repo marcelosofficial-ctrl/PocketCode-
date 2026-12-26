@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U466–U471 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U472–U483, with U476 and U481 not issued. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U471 are documentation-only G2 audits, except U459 and U461–U464, which were not issued. Latest: U466 startViewTransition `14d32cd0cc180da6af938e976087d6bb27e6b987`; U467 getCoalescedEvents `10e1b98a2a11b0b15a73b4102261871c37ceb98e`; U468 scrollIntoView `f49c21c418296e0303f4fad8a969914ae415717f`; U469 getBoundingClientRect `10b371639d757aecc6433807153924e8288f1611`; U470 document.cookie `c01f987ea7a2e58d696e16b1158cf24e3f276c36`; U471 document.execCommand `87240af17a05f9d2c61fc0bba7c41a5d9c9d18bd`. MessageChannel remains U301. `indexedDB` and `localStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M466-01–M471-01 remain owner-gated. Issue #1 OPEN. Next: document.designMode, or other editing APIs.
+T1–T9 model-only derivations are complete. U244 through U483 are documentation-only G2 audits, except the named gaps. Latest: U472 cookieStore `037918bd32242ce993363f462cc71227a05ad7c7`; U473 credentials.get `a4281bcde05c1cae26817a3e2ab57561f195390b`; U474 getUserMedia `bb75bb9e85fa21b4c76eecd43b9172b66d4bfafc`; U475 getDisplayMedia `6b4751b432c80221eb0f5c6563a76b75e69b1016`; U477 showPopover `c17741abdda5f4b993f43c56f039554f57ed3d81`; U478 elementFromPoint `7c43e3d1f543112a54ba32fc97df1c22c9f65ec0`; U479 insertBefore `42c7ed410138bee424aba5ade990c00d57581b58`; U480 adoptNode `b062652c1e99b7f090e7c2b4cb91acdd78d839f1`; U482 structuredClone `e5f2444bde21156b097ce890fb874b8838db1a85`; U483 navigator.webdriver `a78c6db3d4995a90f57b2154c0f787be99ba5ef5`. U476 and U481 were not issued. A designMode file already exists. `indexedDB` and `localStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M472-01 through M475-01, M477-01 through M480-01, M482-01, and M483-01 remain owner-gated. Issue #1 OPEN. Next: queryCommandState, scheduler.postTask, navigator.userActivation, isSecureContext, or hardwareConcurrency.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U471 complete as audits except the named gaps. Next G2 boundary audit.
+T1–T9 complete. U244–U483 complete as audits except the named gaps. Next G2 boundary audit.
