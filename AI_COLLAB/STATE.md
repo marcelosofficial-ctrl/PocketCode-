@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U506, U507, and U510–U514. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U516, U518, and U521–U524. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U506 watchPosition `aec4d09e23343cb21dea775a367516f2f6f8cd51`; U507 crypto.getRandomValues `fed55cc624b20b9a5f90ec5e42e03bdad51f1a8d`; U510 document.activeElement `71395ec58ab35535da5cdd96d1a70ba1781d71f3`; U511 checkVisibility `9d53d50e13d828e07ed629956f2b749fa6767edd`; U512 reportError `2afa7afa461ea7b64593c574fb01d4f0ec96a13f`; U513 navigator.userAgent `f407cde0dbf26240d0839a76f4a727df041a659e`; U514 getBattery `9d3424888e4b9a1d9100a2e0ba3d1de6527771b3`. U508, U509, and U515 were not issued because serial, HID, and screen.orientation files already exist. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M506-01, M507-01, and M510-01 through M514-01 remain owner-gated. Issue #1 OPEN. Next: crypto.randomUUID, navigator.keyboard, navigator.vibrate, document.fullscreenElement, document.pointerLockElement, or performance.now.
+T1–T9 model-only derivations are complete. Latest: U516 crypto.randomUUID `989221694b2bf6079fb90014a0d82d13de5ff7e8`; U518 navigator.vibrate `955ff0f96094d6a33bf70c8966c462f2f57ba553`; U521 performance.now `2b3abff7d87276ff9a0781bae51c9bb952d14079`; U522 caretPositionFromPoint `b82fd95cb7ce15dc9c526f199794fbf4b476a0e1`; U523 getPredictedEvents `e0fecf578814bfca097d34632551a8585a93daf5`; U524 document.readyState `bd687db94a0f51c1847a35dfd4b4bc2813ddab61`. U517, U519, U520, and U525 were not issued because those filenames already exist. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M516-01, M518-01, and M521-01 through M524-01 remain owner-gated. Issue #1 OPEN. Next: performance.mark, navigator.language, devicePixelRatio, createTreeWalker, compareDocumentPosition, or TextEncoder.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
