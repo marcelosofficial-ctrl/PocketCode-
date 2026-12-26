@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U400–U405 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U406–U411 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U405 are documentation-only G2 audits. Latest: U400 location.reload `fe4ea855e4c6cc27e6d7d7da299f1775141eceda`; U401 location.replace `94078d0aee77ba245e2762dca016c4507886a25d`; U402 getComputedStyle `43a7144a6f351e9cca046c2e3b74f21d18152e01`; U403 matchMedia `3097c14b9474831762e9f4fc31004e9dd9498534`; U404 visualViewport `f074fda602050e8f78a65eb479a3d5fb907b043b`; U405 setHTMLUnsafe `23cebc9967ad66d38fee2b2f1d3aedc797b35aab`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M400-01–M405-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: deviceMemory, originAgentCluster, location.assign, getHTML, parseHTMLUnsafe, DOMParser, createContextualFragment, or document.open.
+T1–T9 model-only derivations are complete. U244 through U411 are documentation-only G2 audits. Latest: U406 deviceMemory `3edccdfd4534bb96271155310ddba9b0a895e416`; U407 originAgentCluster `2a1e802c0185ca7dcbae60021665c727f2a2029a`; U408 location.assign `226c480a2a746cdab984c4326c085430ac74d8b4`; U409 getHTML `94d5c1de2bd650024218a6ca2363e81ab566e009`; U410 parseHTMLUnsafe `dd3b3b4f67c1a6c2e5be793ab7f7ef172cb633b3`; U411 DOMParser `16bd309f977233167a0fee19f30961450a1a43a6`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M400-01–M411-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: createContextualFragment, document.open, document.evaluate, outerText, or document.prerendering.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U405 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U411 complete as audits. Next G2 boundary audit.
