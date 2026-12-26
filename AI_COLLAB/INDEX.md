@@ -16,7 +16,7 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U745. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
+Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U749. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
 
 - U694 layoutWorklet — `78cd9fcb68e7c36300b4dc9464dd85600ae7c82a`. Not U688. Not the `Worker(` ban. M694-01 gated.
 - U695 ViewTimeline — `ab88ed71dbf0cadc127ab9a565a715e91812e8ec`. Not U691. M695-01 gated.
@@ -71,5 +71,9 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U747 mediaSession — `c3c19725af15d7910618d99648ec94f036cd737a`. M747-01 gated.
 - U748 fullscreenElement — `2761f0bcf54e240fe9ac9be47244199937e34b03`. M748-01 gated.
 - U749 requestFullscreen — `80c5748be0f1ddbe994ef47e5d75760514d80546`. Not U748. M749-01 gated.
+- U750 exitFullscreen — `ffe2db5bbb2ae43dd593289c126712545c72e5f9`. Not U749. M750-01 gated.
+- U751 pictureInPicture — `91335d1355efca7ce596a9a7b48b0174de3ae7ce`. M751-01 gated.
+- U752 wakeLock — `7ebbcf463d07d7a12ff0fca20603731f8c00185a`. M752-01 gated.
+- U753 requestPictureInPicture — `8ad725480ddc0734fb065d9a57b46be548768eb1`. Not U751. M753-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
