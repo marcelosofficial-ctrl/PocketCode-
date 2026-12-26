@@ -1,41 +1,40 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 02:27 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 02:44 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U665, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U674, trust START_HERE.
 
 ## Just finished
 
-U650, U652–U654, U658, and U660–U665. Do not redo U244–U665. Do not create another postMessage, SpeechRecognition, captureStream, setHTMLUnsafe, getDisplayMedia, or requestVideoFrameCallback file.
+U666 through U674. Do not redo U244–U674. Do not create another scheduler.postTask file.
 
-- U650 offsetTop — `aff1af7e4e1aa75abf994ff50502725b82e38c05` (not U645)
-- U652 AudioContext — `e133bed783abc84ead060a82d07f657d4e4ed397` (not U640)
-- U653 clearResourceTimings — `7743e4a74f029ac8bdfd786ec8677730e0fae0b8` (not U634)
-- U654 window.navigation — `0ef4ccc6aa2324042d700033da105e0d540334ef`
-- U658 adoptedStyleSheets — `a411f0e4909d110435058ef5194eab32d03e0778`
-- U660 OfflineAudioContext — `0ae5928d40341e88ead8379d7be797523bc9ba29` (not U652)
-- U661 CSS.registerProperty — `8feee7548ab8191fc80b6a65009caff9e8a15a62` (not U658)
-- U662 pageTop — `57eb5a43007293a3b29735454294dce3abf4423e` (not U650)
-- U663 setResourceTimingBufferSize — `6f9f87e626a889e3319b7762776930e7c33899c2` (not U653)
-- U665 fetchLater — `03806d4139e3ee6c35f4bc897f423e7b6c31300c` (not the `fetch(` ban)
+- U666 pageLeft — `b28f6402e2c99971f904c66ea78f9d22bf6663bc` (not U662)
+- U667 AudioWorklet — `5f0a5a91cc3e6501d9cabf767e1bb42dd6bd6c1a` (not U652; not the `Worker(` ban)
+- U668 cancelVideoFrameCallback — `0d6ed92485a0a039f84424d6216b9c499d8e3431` (not U584)
+- U669 PaymentRequest — `22ca16a3373c5e0ca7ee0a7282e32e4e8e882815`
+- U670 navigator.credentials — `ed556a152c453699819695d74acad6a20f2378e0` (not U649)
+- U671 history.pushState — `2b91b497e46599a8a92e0526123d5f55a9ac5ae1` (not U654)
+- U672 history.replaceState — `c6488b5988c9f757b15d13113a29d5d666ed0176` (not U671)
+- U673 EyeDropper — `c2348cbe32cca90193fe3e53af65711161ca3727`
+- U674 BarcodeDetector — `050875576715e7a0697de79b2b36d47c25bc756f`
 
-U651, U655–U657, U659, and U664 were not issued. Those filenames already belonged to older units.
+U675 was not issued. That filename already belonged to an older unit.
 
-Tests/CI NOT RUN. Issue #1 OPEN. M650-01, M652-01 through M654-01, M658-01, M660-01 through M663-01, and M665-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M666-01 through M674-01 owner-gated.
 
 ## Source pins (unchanged)
 
 checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 `test_*`); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`.
 
-`FORBIDDEN_SCRIPT` already names `fetch(`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `indexedDB`, `localStorage`, `sessionStorage`, `serviceWorker`, `eval(`, `new Function`, `importScripts(`, `Worker(`, `SharedWorker(`, `import(`, clipboard read, drop listeners, `sendBeacon(`, `WebTransport`, `RTCPeerConnection`, `FileReader`, `.arrayBuffer(`, `.stream(`, `.text(`, `innerHTML`, `outerHTML`, `insertAdjacentHTML(`, and `document.write(`. Do not write a new unit that only restates those bans.
+`FORBIDDEN_SCRIPT` already names `fetch(`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `indexedDB`, `localStorage`, `sessionStorage`, `serviceWorker`, `eval(`, `new Function`, `importScripts(`, `Worker(`, `SharedWorker(`, `import(`, clipboard read, drop listeners, `sendBeacon(`, `WebTransport`, `RTCPeerConnection`, `FileReader`, `.arrayBuffer(`, `.stream(`, `.text(`, `innerHTML`, `outerHTML`, `insertAdjacentHTML(`, and `document.write(`. Do not write a new unit that only restates those bans. `\bfetch\s*\(` does not match `fetchLater(`. `Worker(` does not match `AudioWorklet`.
 
 ## Next, already confirmed absent
 
-`visualViewport.pageLeft`, `AudioWorklet`, `cancelVideoFrameCallback`, `PaymentRequest`, `navigator.credentials`, `history.pushState`. Re-scan before writing.
+`PublicKeyCredential`, `PaymentResponse`, `scheduler.yield`, `location.assign`, `CSS.highlights`, `navigator.serial`. Re-scan before writing.
 
 ## Guardrails
 
