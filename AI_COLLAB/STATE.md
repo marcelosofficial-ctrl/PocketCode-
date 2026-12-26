@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U496, U498, U501, U503, and U505. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U506, U507, and U510–U514. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U505 are documentation-only G2 audits, except the named gaps. Latest: U496 getCurrentPosition `e1beb4aa924b8592207bbbbab99eda62224f5a45`; U498 sendBeacon `abb7f77d14299a1dece1aa6d7118d721bbc1b3e7`; U501 crypto.subtle `b6c190d8a2de2a0957ba9de382260db18018d9d0`; U503 showModal `5729da0f2a3b3e145105e7106cff2ab27cc417c9`; U505 window.origin `ac61ebf0aa377701a17551532412df3620138bc5`. U497, U499, U500, U502, and U504 were not issued because those filenames already exist. U490–U495 were left unused so the prior handoff's editing names would not clash. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. The `fetch(` ban does not spell `sendBeacon`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M496-01, M498-01, M501-01, M503-01, and M505-01 remain owner-gated. Issue #1 OPEN. Next: watchPosition, crypto.getRandomValues, navigator.serial, navigator.hid, document.activeElement, or checkVisibility.
+T1–T9 model-only derivations are complete. Latest: U506 watchPosition `aec4d09e23343cb21dea775a367516f2f6f8cd51`; U507 crypto.getRandomValues `fed55cc624b20b9a5f90ec5e42e03bdad51f1a8d`; U510 document.activeElement `71395ec58ab35535da5cdd96d1a70ba1781d71f3`; U511 checkVisibility `9d53d50e13d828e07ed629956f2b749fa6767edd`; U512 reportError `2afa7afa461ea7b64593c574fb01d4f0ec96a13f`; U513 navigator.userAgent `f407cde0dbf26240d0839a76f4a727df041a659e`; U514 getBattery `9d3424888e4b9a1d9100a2e0ba3d1de6527771b3`. U508, U509, and U515 were not issued because serial, HID, and screen.orientation files already exist. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M506-01, M507-01, and M510-01 through M514-01 remain owner-gated. Issue #1 OPEN. Next: crypto.randomUUID, navigator.keyboard, navigator.vibrate, document.fullscreenElement, document.pointerLockElement, or performance.now.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U505 complete as audits except the named gaps. Next G2 boundary audit.
+T1–T9 complete. Next G2 boundary audit.
