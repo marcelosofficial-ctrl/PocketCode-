@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U598–U603 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U610 and U615–U617. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U598 togglePopover `a65fb2105042b98f2e6fc80ecb1ba631f4bb6b9f`; U599 hidePopover `42c936ed5891f907ec86bf2788412a6ca456217d`; U600 showModal `3a9aae21dcdb6306ed0b8e08d52a76e7d7475e26`; U601 document.evaluate `fe94c33fec8bf7da32d1c35d865680b138b140c1`; U602 visualViewport.scale `1e87f199139582b79aeeb8e85512fa79da84d734`; U603 performance.timeOrigin `1351386408a2fd8c37889a1b928f556b9a7c74e2`. U585–U590, U592, and U597 were not issued. U578–U583 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M598-01 through M603-01 remain owner-gated. Issue #1 OPEN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
+T1–T9 model-only derivations are complete. Latest: U610 navigator.userActivation `7bd7535369081d490aac09f0105888052a3552ff`; U615 navigator.wakeLock `59e6a7e42a4c950578539d55abd42086583ff01d`; U616 queryLocalFonts `99aabc8a5d553633a0809c37c064230260540463`; U617 navigator.canShare `55ea8e96b4b10e85035c44ea429d632a6abeacad`. U611–U614 were not issued because userAgentData, crossOriginIsolated, isSecureContext, and navigator.storage files already exist. U604–U609 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. The `fetch(` ban does not spell `canShare`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M610-01 and M615-01 through M617-01 remain owner-gated. Issue #1 OPEN. Next: getHighEntropyValues, SharedArrayBuffer, document.hasStorageAccess, navigator.setAppBadge, speechSynthesis, or window.getScreenDetails.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
