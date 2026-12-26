@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U382–U387 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U388–U393 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U387 are documentation-only G2 audits. Another chat finished U285–U381 before this batch. Latest: U382 setInterval `754b35ab8cba4cafc182a9f222755bd4821f1113`; U383 queueMicrotask `966a6209ef68777752e53dbe93cd8a9a8a539d65`; U384 requestAnimationFrame `adf7677872b5ae03eb9132d51e8d0f46ddd351f3`; U385 customElements `13b5279fcb3ba750a256aceeb559087aeccb4408`; U386 attachShadow `d2832c9351359f1fff2eeba4c773fd4530d13ba8`; U387 WebAssembly `c42072af60a934e0d2ddebbb6fe8efa1677f28cb`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M382-01–M387-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: SpeechRecognition, execCommand, navigator.gpu, crossOriginIsolated, captureStream, history.back, periodicSync, document.forms, or window.toolbar.
+T1–T9 model-only derivations are complete. U244 through U393 are documentation-only G2 audits. Latest: U388 SpeechRecognition `8d5698d4cf410fe9a5e3c4ddcf50583a04b3b5df`; U389 execCommand `a75cbae47159cb579cbb1bf9c9d7f00abcafc88e`; U390 WebGPU `0177100b3351651927add190d1f3514f356f386e`; U391 crossOriginIsolated `fcaf972fa3a3fc15dceb4b4e0f4720e6ee770f8a`; U392 captureStream `94bfa0b1304cd04a00e37c64d255d591d7532c12`; U393 history traversal `dd24b6c20521933cffddb90c8f7f5e6e29522da9`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M388-01–M393-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: periodicSync, document.forms, window.toolbar, requestVideoFrameCallback, scheduler.yield, getSelection, location.reload, or location.replace. WebGL and MediaRecorder were not scanned.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U387 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U393 complete as audits. Next G2 boundary audit.
