@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U388–U393 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U394–U399 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U393 are documentation-only G2 audits. Latest: U388 SpeechRecognition `8d5698d4cf410fe9a5e3c4ddcf50583a04b3b5df`; U389 execCommand `a75cbae47159cb579cbb1bf9c9d7f00abcafc88e`; U390 WebGPU `0177100b3351651927add190d1f3514f356f386e`; U391 crossOriginIsolated `fcaf972fa3a3fc15dceb4b4e0f4720e6ee770f8a`; U392 captureStream `94bfa0b1304cd04a00e37c64d255d591d7532c12`; U393 history traversal `dd24b6c20521933cffddb90c8f7f5e6e29522da9`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M388-01–M393-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: periodicSync, document.forms, window.toolbar, requestVideoFrameCallback, scheduler.yield, getSelection, location.reload, or location.replace. WebGL and MediaRecorder were not scanned.
+T1–T9 model-only derivations are complete. U244 through U399 are documentation-only G2 audits. Latest: U394 Periodic Background Sync `5b0b5606f30e0080f833a38ca3043f5af1f1498b`; U395 document.forms `531a6c03808b16565308f6ef0efef3c239cc5431`; U396 window chrome bars `770ce80f2fd4b855138290bc3e887d6078a26b57`; U397 requestVideoFrameCallback `dc5f38baa9c4915121731ecf3fb09c02c57c365b`; U398 scheduler.yield `b7b9c05309238b8d506c509a4cc0e8a8946d0f33`; U399 getSelection `87ef048334b2adda5197914a298c94ed3fe6f237`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M394-01–M399-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: location.reload, location.replace, getComputedStyle, matchMedia, visualViewport, setHTMLUnsafe, deviceMemory, or originAgentCluster.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U393 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U399 complete as audits. Next G2 boundary audit.
