@@ -16,18 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U557: INDEX blob `0199f40357ca2e3033229af5ff4401cd84d04182`. Do not redo U244–U557. Platform, vendor, and queueMicrotask files already exist. U565, U566, and U571 were not issued. U558–U563 were left unused. Do not create another onLine file.
+Through U577: INDEX blob `97836442423e9c6b7d026511ca8c869341b5f505`. Do not redo U244–U577. Webdriver, hardwareConcurrency, deviceMemory, document.hidden, window.opener, pictureInPictureElement, window.print, and showPopover files already exist. U585–U590, U592, and U597 were not issued. U578–U583 were left unused. Do not create another onLine file.
 
-- U564 moveBy — `3d2986a25dc244b62996c76fc1ba0a75220f87af`. Not U546. Not U553. M564-01 gated.
-- U567 screen.colorDepth — `a0fb313608f2b27b18653630c8e2fd9ba64a8a54`. Not U528. M567-01 gated.
-- U568 navigator.maxTouchPoints — `e52a2c1d29c4795454f301be4262a28bdea82e73`. Not U523. M568-01 gated.
-- U569 getGamepads — `da6c42e67c9e96e4284626af4612708b827f2df8`. M569-01 gated.
-- U570 customElements.get — `b27ff030d1d5d9b88a12b589f1c74330b4b46ae9`. Not U556. M570-01 gated.
-- U572 screen.pixelDepth — `e63f6f0d325e0a7030db27383732213bdffc9b3f`. Not U567. M572-01 gated.
-- U573 customElements.define — `222655747b5343337677931deb83b789ce68f4bc`. Not U570. M573-01 gated.
-- U574 requestAnimationFrame — `c8cdfd0e33668479f90d4d2f8a676e58e33c6923`. M574-01 gated.
-- U575 navigator.windowControlsOverlay — `c92206b02b142cd07efbd771a298a7a4f61e75b4`. M575-01 gated.
-- U576 createDocumentFragment — `3197ed593daef57aac05d2b7e379a7e133f78949`. M576-01 gated.
-- U577 document.compatMode — `cf1bbe8cbcf9a405978eb505c7a8523c1360e2b2`. M577-01 gated.
+- U584 cancelAnimationFrame — `5be4db350aa1b3923f003d1d70b363c291e26f12`. Not U574. M584-01 gated.
+- U591 navigator.mediaSession — `bf7392448c1e19b4e4d84f81c1112a0dc13f9438`. M591-01 gated.
+- U593 history.scrollRestoration — `f7fb26d9df3d3bc45067b62fc6eefd549bfadd36`. Not U545. M593-01 gated.
+- U594 document.wasDiscarded — `cba9bc65afee8c2e56d66e70387f95ee86647467`. M594-01 gated.
+- U595 document.prerendering — `5fbd494ee2ad82db64966c7534d70e79cd942a6b`. Not U594. M595-01 gated.
+- U596 navigator.pdfViewerEnabled — `9a4d27f156bbe3181844d023d9d0cd87416d2a77`. M596-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
+Pins unchanged. Tests/CI NOT RUN. Next: togglePopover, hidePopover, showModal, document.evaluate, visualViewport.scale, or performance.timeOrigin.
