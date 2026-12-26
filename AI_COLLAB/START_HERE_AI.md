@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-26; T1–T9 complete; U244–U514 G2 audits complete, with U508, U509, and U515 not issued, plus earlier gaps. Next: continue sequential G2 boundary audits.
+Updated 2026-12-26; T1–T9 complete; U244–U524 G2 audits complete, with U517, U519, U520, and U525 not issued, plus earlier gaps. Next: continue sequential G2 boundary audits.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,11 +14,11 @@ Updated 2026-12-26; T1–T9 complete; U244–U514 G2 audits complete, with U508,
 
 ## CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U506 `watchPosition`, U507 `crypto.getRandomValues`, U510 `document.activeElement`, U511 `checkVisibility`, U512 `reportError`, U513 `navigator.userAgent`, and U514 `getBattery` are source-pinned audits. U508, U509, and U515 were not issued because serial, HID, and screen.orientation files already exist. Do not create another share, bluetooth, usb, locks, caches, designMode, Notification, or requestIdleCallback file. `indexedDB`, `localStorage`, and `sessionStorage` are already forbidden. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next already absent: `crypto.randomUUID`, `navigator.keyboard`, `navigator.vibrate`, `document.fullscreenElement`, `document.pointerLockElement`, `performance.now`. Re-scan before writing. Do not implement M-proposals without approval. Stay on this PocketCode branch.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U516 `crypto.randomUUID`, U518 `navigator.vibrate`, U521 `performance.now`, U522 `caretPositionFromPoint`, U523 `getPredictedEvents`, and U524 `document.readyState` are source-pinned audits. U517, U519, U520, and U525 were not issued because keyboard, fullscreenElement, pointerLockElement, and onLine files already exist. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next already absent: `performance.mark`, `navigator.language`, `devicePixelRatio`, `createTreeWalker`, `compareDocumentPosition`, `TextEncoder`. Re-scan before writing. Do not implement M-proposals without approval. Stay on this PocketCode branch.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-G2 units through U514 are source-pinned audits, with the gaps named above. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
+G2 units through U524 are source-pinned audits, with the gaps named above. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
