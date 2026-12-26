@@ -1,25 +1,26 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 01:09 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 01:18 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U557, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U570, trust START_HERE.
 
 ## Just finished
 
-U552–U557. Do not redo U244–U557. Do not create another window.frames, keyboard, fullscreenElement, pointerLockElement, or onLine file. U544 was not issued.
+U564, U567, U568, U569, and U570. Do not redo U244–U570. Do not create another platform, vendor, queueMicrotask, window.frames, keyboard, fullscreenElement, pointerLockElement, or onLine file.
 
-- U552 scrollBy — `13901b04d8115420e28ff174c3deb5d347a15d11` (not U545)
-- U553 resizeBy — `77f96bb54eb3f6428949709954decaf8a4f60049` (not U547)
-- U554 DecompressionStream — `d6f993b42a7489f7a6d8636b6dfe2c76a22677f8` (not U550)
-- U555 element.animate — `611ff3dfb7dbf74339da4cfc2c6bb197ed2a9737` (not U551)
-- U556 customElements.whenDefined — `d179212c34d84c314cca787bdeba15528a8dc964`
-- U557 navigator.virtualKeyboard — `443210903f4f4d14fde28ec49da97006eeb11f95`
+- U564 moveBy — `3d2986a25dc244b62996c76fc1ba0a75220f87af` (not U546, not U553)
+- U567 screen.colorDepth — `a0fb313608f2b27b18653630c8e2fd9ba64a8a54` (not U528)
+- U568 navigator.maxTouchPoints — `e52a2c1d29c4795454f301be4262a28bdea82e73` (not U523)
+- U569 getGamepads — `da6c42e67c9e96e4284626af4612708b827f2df8`
+- U570 customElements.get — `b27ff030d1d5d9b88a12b589f1c74330b4b46ae9` (not U556)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M552-01 through M557-01 owner-gated.
+U565, U566, and U571 were not issued. Those filenames already belonged to older units. U558–U563 were left unused because the previous handoff had queued `performance.getEntriesByType`, `document.fonts.ready`, and `navigator.onLine`. The onLine file already exists. Do not create another.
+
+Tests/CI NOT RUN. Issue #1 OPEN. M564-01 and M567-01 through M570-01 owner-gated.
 
 ## Source pins (unchanged)
 
@@ -27,7 +28,7 @@ checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d
 
 ## Next, already confirmed absent
 
-`performance.getEntriesByType`, `document.fonts.ready`, `navigator.onLine`. `indexedDB` is already forbidden. Re-scan before writing. An onLine file already exists. Do not create another.
+`screen.pixelDepth`, `customElements.define`, `requestAnimationFrame`, `navigator.windowControlsOverlay`, `createDocumentFragment`, `document.compatMode`. `indexedDB` is already forbidden. Re-scan before writing.
 
 ## Guardrails
 
