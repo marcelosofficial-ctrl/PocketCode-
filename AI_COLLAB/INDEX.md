@@ -16,14 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U505: INDEX blob `1fb48e7a9fb8866d909d93d6736bd81963e8375b`. Do not redo U244–U505. Serial, HID, and screen.orientation files already exist. U508, U509, and U515 were not issued.
+Through U514: INDEX blob `15b193214d49c75a12af5edf74ccccb4c0040c5a`. Do not redo U244–U514. Keyboard, fullscreenElement, pointerLockElement, and onLine files already exist. U517, U519, U520, and U525 were not issued.
 
-- U506 watchPosition — `aec4d09e23343cb21dea775a367516f2f6f8cd51`. Not U496. M506-01 gated.
-- U507 crypto.getRandomValues — `fed55cc624b20b9a5f90ec5e42e03bdad51f1a8d`. Not U501. M507-01 gated.
-- U510 document.activeElement — `71395ec58ab35535da5cdd96d1a70ba1781d71f3`. Not U478. M510-01 gated.
-- U511 checkVisibility — `9d53d50e13d828e07ed629956f2b749fa6767edd`. Not U469. M511-01 gated.
-- U512 reportError — `2afa7afa461ea7b64593c574fb01d4f0ec96a13f`. M512-01 gated.
-- U513 navigator.userAgent — `f407cde0dbf26240d0839a76f4a727df041a659e`. Not U483. M513-01 gated.
-- U514 getBattery — `9d3424888e4b9a1d9100a2e0ba3d1de6527771b3`. Not U488. M514-01 gated.
+- U516 crypto.randomUUID — `989221694b2bf6079fb90014a0d82d13de5ff7e8`. Not U507. M516-01 gated.
+- U518 navigator.vibrate — `955ff0f96094d6a33bf70c8966c462f2f57ba553`. Not U514. M518-01 gated.
+- U521 performance.now — `2b3abff7d87276ff9a0781bae51c9bb952d14079`. `performance.mark` is not this unit. M521-01 gated.
+- U522 caretPositionFromPoint — `b82fd95cb7ce15dc9c526f199794fbf4b476a0e1`. Not U478. M522-01 gated.
+- U523 getPredictedEvents — `e0fecf578814bfca097d34632551a8585a93daf5`. Not U467. M523-01 gated.
+- U524 document.readyState — `bd687db94a0f51c1847a35dfd4b4bc2813ddab61`. M524-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: crypto.randomUUID, navigator.keyboard, navigator.vibrate, document.fullscreenElement, document.pointerLockElement, or performance.now.
+Pins unchanged. Tests/CI NOT RUN. Next: performance.mark, navigator.language, devicePixelRatio, createTreeWalker, compareDocumentPosition, or TextEncoder.
