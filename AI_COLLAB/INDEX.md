@@ -16,20 +16,17 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U453: INDEX blob `1f7f2585668856475e9be66d41275cef74e145fe`. MessageChannel is U301. Do not redo U244–U453. U459 and U461–U464 were not issued.
+Through U471: INDEX blob `ac01e2a0e96d0ac8f98888b385344b7c4a70bb99`. MessageChannel is U301. Do not redo U244–U471. U476 and U481 were not issued. Notification and requestIdleCallback files already exist. A designMode file already exists.
 
-- U454 storage.estimate — `529d5b914bd1dcb34b58e9eec08a921a865644e9`. Not the indexedDB ban. M454-01 gated.
-- U455 storage.persist — `f7f0199ca5cae410e187c638102fa1f6745b99f9`. M455-01 gated.
-- U456 importNode — `12d73835aa7423e9d78956afcc9254b3c494c809`. M456-01 gated.
-- U457 moveBefore — `055d3213bfb668d3cece4a38b5c0edff1d2fffbb`. replaceChildren stays required. M457-01 gated.
-- U458 webkitdirectory — `f81218655ae7de6ef018f57d70397ac0e2517c2f`. Not U435. M458-01 gated.
-- U460 postMessage — `8540e459a4065c175e31e1ea1fe973d80e7db43a`. M460-01 gated.
-- U465 contentWindow — `1a9cb0ec7fe92d73efd2570ed5834174ae53b1bd`. M465-01 gated.
-- U466 startViewTransition — `14d32cd0cc180da6af938e976087d6bb27e6b987`. M466-01 gated.
-- U467 getCoalescedEvents — `10e1b98a2a11b0b15a73b4102261871c37ceb98e`. M467-01 gated.
-- U468 scrollIntoView — `f49c21c418296e0303f4fad8a969914ae415717f`. M468-01 gated.
-- U469 getBoundingClientRect — `10b371639d757aecc6433807153924e8288f1611`. M469-01 gated.
-- U470 document.cookie — `c01f987ea7a2e58d696e16b1158cf24e3f276c36`. M470-01 gated.
-- U471 document.execCommand — `87240af17a05f9d2c61fc0bba7c41a5d9c9d18bd`. M471-01 gated.
+- U472 cookieStore — `037918bd32242ce993363f462cc71227a05ad7c7`. Not U470. M472-01 gated.
+- U473 credentials.get — `a4281bcde05c1cae26817a3e2ab57561f195390b`. M473-01 gated.
+- U474 getUserMedia — `bb75bb9e85fa21b4c76eecd43b9172b66d4bfafc`. M474-01 gated.
+- U475 getDisplayMedia — `6b4751b432c80221eb0f5c6563a76b75e69b1016`. Not U474. M475-01 gated.
+- U477 showPopover — `c17741abdda5f4b993f43c56f039554f57ed3d81`. M477-01 gated.
+- U478 elementFromPoint — `7c43e3d1f543112a54ba32fc97df1c22c9f65ec0`. Not U469. M478-01 gated.
+- U479 insertBefore — `42c7ed410138bee424aba5ade990c00d57581b58`. replaceChildren stays required. M479-01 gated.
+- U480 adoptNode — `b062652c1e99b7f090e7c2b4cb91acdd78d839f1`. Not U456. M480-01 gated.
+- U482 structuredClone — `e5f2444bde21156b097ce890fb874b8838db1a85`. Not U460. M482-01 gated.
+- U483 navigator.webdriver — `a78c6db3d4995a90f57b2154c0f787be99ba5ef5`. M483-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: document.designMode, or other editing APIs. indexedDB is already forbidden.
+Pins unchanged. Tests/CI NOT RUN. Next: queryCommandState, scheduler.postTask, navigator.userActivation, isSecureContext, or hardwareConcurrency. indexedDB is already forbidden.
