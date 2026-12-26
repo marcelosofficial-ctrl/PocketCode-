@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U436–U441 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U442–U447 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U441 are documentation-only G2 audits. Latest: U436 exitPointerLock `43c7025350f7ee9145da4bfc5844bf3c9b981675`; U437 visibilitychange `628e4c349e5cf39bf45f41f879dc5cbe1fa0071b`; U438 createWritable `423005cf18ec6256d04b5eb88a48b061e67e4545`; U439 getFile `fdb98a8de97783f1841f5fade0e7ac5f5a18debb`; U440 exitPictureInPicture `b11c734a23b14e1ec76fe3c90518ded4f3406a01`; U441 hasStorageAccess `8a4f990553f8604e594122575d7a5426ccf202ae`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M436-01–M441-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: requestStorageAccess, or other File System Access handle methods.
+T1–T9 model-only derivations are complete. U244 through U447 are documentation-only G2 audits. Latest from this chat: U442 fullscreenchange `47405cc20cda73461eecd11e40c8fecb19671d95`; U443 pointerlockchange `a4298ea0504889a3020cc77e0392fd10a911c220`; U444 pictureInPictureEnabled `ad298016464649a64fb32dacb29acd420fafa097`; U445 fullscreenerror `421472257cce645fd33ccb980c3659f8f6d270d9`; U446 pointerlockerror `f6819ca04981f82cd2358901bf89e51d423df171`; U447 enterpictureinpicture `5e54ebb0abb528c80afcb248a7a2f912336a8967`. Another chat finished U436–U441. The VISIBILITY_STATE filename is a pointer to canonical U432 `a17ecc49`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M442-01–M447-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: leavepictureinpicture, setPointerCapture, releasePointerCapture, requestStorageAccess, navigator.storage, or launchQueue.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U441 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U447 complete as audits. Next G2 boundary audit.
