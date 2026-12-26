@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U552–U557 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U564 and U567–U570. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U552 scrollBy `13901b04d8115420e28ff174c3deb5d347a15d11`; U553 resizeBy `77f96bb54eb3f6428949709954decaf8a4f60049`; U554 DecompressionStream `d6f993b42a7489f7a6d8636b6dfe2c76a22677f8`; U555 element.animate `611ff3dfb7dbf74339da4cfc2c6bb197ed2a9737`; U556 customElements.whenDefined `d179212c34d84c314cca787bdeba15528a8dc964`; U557 navigator.virtualKeyboard `443210903f4f4d14fde28ec49da97006eeb11f95`. U544 was not issued. U538–U543 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M552-01 through M557-01 remain owner-gated. Issue #1 OPEN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
+T1–T9 model-only derivations are complete. Latest: U564 moveBy `3d2986a25dc244b62996c76fc1ba0a75220f87af`; U567 screen.colorDepth `a0fb313608f2b27b18653630c8e2fd9ba64a8a54`; U568 navigator.maxTouchPoints `e52a2c1d29c4795454f301be4262a28bdea82e73`; U569 getGamepads `da6c42e67c9e96e4284626af4612708b827f2df8`; U570 customElements.get `b27ff030d1d5d9b88a12b589f1c74330b4b46ae9`. U565, U566, and U571 were not issued because platform, vendor, and queueMicrotask files already exist. U558–U563 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M564-01 and M567-01 through M570-01 remain owner-gated. Issue #1 OPEN. Next: screen.pixelDepth, customElements.define, requestAnimationFrame, navigator.windowControlsOverlay, createDocumentFragment, or document.compatMode.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
