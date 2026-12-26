@@ -119,5 +119,8 @@ Older product and contract rows live in git history. This file tracks the curren
 - U376 navigator.javaEnabled — `a517c8e3dc00ed535181d5ac431baf697792512e`. M376-01 gated.
 - U377 document.defaultView — `9420623fc49e2fce5bd52bdae974a03961853ea5`. M377-01 gated.
 - U378 window.external — `da673a5f0cb55cd70c17dadacfcdd0c6e38ec076`. M378-01 gated.
+- U379 navigator.taintEnabled — `bb3e5ece18515465b5fe9224b03a0be1699834a4`. M379-01 gated.
+- U380 document.doctype — `abc684a52db1ef59d561c58fb23262d930a6277f`. M380-01 gated.
+- U381 window.statusbar — `874be216fe6531e1ac5847304f8db55a8514137b`. M381-01 gated.
 
 Note: scheduler.postTask was already audited as U270. WebAuthn was U227. PaymentRequest was U217. Battery was U241. Vibration was U219. Gamepad was U220. visibilityState was U320. pushState was U294. userAgentData was U289. designMode was U279. cookieEnabled was U337. Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: continue sequential G2 boundary scan for remaining uncovered web APIs.
