@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U710–U713. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U714–U717. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U710 clearTimeout `1d8e2f7621c02efc38e313d2d9a239b32cd76dc6`; U711 clearInterval `537661117c7c3e8526d953af5039cd7d80a99f42`; U712 atob `f5f2cb7295f8f6aab789eee536c3bc82a139c49c`; U713 btoa `79f2a15c0ab5f77d45f9b1d36254dc2afaf27849`. Prior batches U694–U709 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M710-01 through M713-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U714 URLSearchParams `98232b2bde56fb6cb218faff51b53d4a6f44f03d`; U715 AbortController `ab5d34109a0c39ceabf3c96667d7bc5d8930a660`; U716 FormData `afc2b8a6169efcf190cecf361943e7efd067ee5f`; U717 Blob `0ffddd4f7d4b7841027fa82b6692b0b65dd9e6a8`. Prior batches U694–U713 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M714-01 through M717-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
