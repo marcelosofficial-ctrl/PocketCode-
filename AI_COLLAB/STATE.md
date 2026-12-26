@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-25 after U448–U453 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-25 after U454–U458, U460, and U465. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. U244 through U453 are documentation-only G2 audits. Latest: U448 leavepictureinpicture `6e48040bc04b38abaa1eea481966ec9f04e04a54`; U449 setPointerCapture `43ef1f025b83c8b973df52b7c1f299b17bd33020`; U450 releasePointerCapture `5c4027e595e03db1349ae722baaaf13be93eceda`; U451 requestStorageAccess `b882cda03b75974f7c90a0699e0138ce809e49d5`; U452 navigator.storage `d50477a0565c7f540d57a306a13735af87ae0ac5`; U453 launchQueue `e977db2e7c2fe0cf955235f74d0330e3c21a691a`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M448-01–M453-01 remain owner-gated. D-INT-04 4C remains deferred. Issue #1 OPEN, seven criteria unchecked. PR #2/#3/#4 untouched. Next: storage.estimate, storage.persist, importNode, moveBefore, or webkitdirectory.
+T1–T9 model-only derivations are complete. U244 through U465 are documentation-only G2 audits, except U459 and U461–U464, which were not issued. Latest: U454 storage.estimate `529d5b914bd1dcb34b58e9eec08a921a865644e9`; U455 storage.persist `f7f0199ca5cae410e187c638102fa1f6745b99f9`; U456 importNode `12d73835aa7423e9d78956afcc9254b3c494c809`; U457 moveBefore `055d3213bfb668d3cece4a38b5c0edff1d2fffbb`; U458 webkitdirectory `f81218655ae7de6ef018f57d70397ac0e2517c2f`; U460 postMessage `8540e459a4065c175e31e1ea1fe973d80e7db43a`; U465 contentWindow `1a9cb0ec7fe92d73efd2570ed5834174ae53b1bd`. MessageChannel remains U301. `indexedDB` and `localStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M454-01–M458-01, M460-01, and M465-01 remain owner-gated. Issue #1 OPEN. Next: startViewTransition, getCoalescedEvents, scrollIntoView, getBoundingClientRect, or document.cookie.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
@@ -27,4 +27,4 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
-T1–T9 complete. U244–U453 complete as audits. Next G2 boundary audit.
+T1–T9 complete. U244–U465 complete as audits except the named gaps. Next G2 boundary audit.
