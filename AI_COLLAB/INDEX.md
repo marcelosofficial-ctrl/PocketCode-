@@ -30,5 +30,11 @@ Through U514: INDEX blob `15b193214d49c75a12af5edf74ccccb4c0040c5a`. Do not redo
 - U529 createTreeWalker — `ea84d2a06cbbbfb014f50e88f0a653980a00376b`. M529-01 gated.
 - U530 compareDocumentPosition — `dd1bb066dacd90e2a9d1bb989bb2847c1e69ba68`. M530-01 gated.
 - U531 TextEncoder — `41987914a6c3d1c83b91bf0f5a26ce69afdcb3fa`. M531-01 gated.
+- U532 performance.measure — `d009bdd2d4e1ee56fa1b55758180e215631365fc`. Not U526. M532-01 gated.
+- U533 navigator.languages — `51973d2b9a24a522f42434867304663b9ed93f87`. Not U527. M533-01 gated.
+- U534 TextDecoder — `bc04280e5e020948515717fdf083b1f19e0f1c01`. Not U531. M534-01 gated.
+- U535 performance.getEntries — `fea53aed941b331fb3cad6dc9fb0a7149ea30b03`. Not U526. M535-01 gated.
+- U536 document.fonts — `b2c8df0ca9fdd8e286ed26e9af0fc5f69516cd11`. M536-01 gated.
+- U537 navigator.connection — `d884a4eca3029e2015262f910fc55629cb75774c`. M537-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: performance.measure, navigator.languages, or TextDecoder.
+Pins unchanged. Tests/CI NOT RUN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
