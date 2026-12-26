@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U572–U577 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U584, U591, and U593–U596. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U572 screen.pixelDepth `e63f6f0d325e0a7030db27383732213bdffc9b3f`; U573 customElements.define `222655747b5343337677931deb83b789ce68f4bc`; U574 requestAnimationFrame `c8cdfd0e33668479f90d4d2f8a676e58e33c6923`; U575 navigator.windowControlsOverlay `c92206b02b142cd07efbd771a298a7a4f61e75b4`; U576 createDocumentFragment `3197ed593daef57aac05d2b7e379a7e133f78949`; U577 document.compatMode `cf1bbe8cbcf9a405978eb505c7a8523c1360e2b2`. U565, U566, and U571 were not issued. U558–U563 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M572-01 through M577-01 remain owner-gated. Issue #1 OPEN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
+T1–T9 model-only derivations are complete. Latest: U584 cancelAnimationFrame `5be4db350aa1b3923f003d1d70b363c291e26f12`; U591 navigator.mediaSession `bf7392448c1e19b4e4d84f81c1112a0dc13f9438`; U593 history.scrollRestoration `f7fb26d9df3d3bc45067b62fc6eefd549bfadd36`; U594 document.wasDiscarded `cba9bc65afee8c2e56d66e70387f95ee86647467`; U595 document.prerendering `5fbd494ee2ad82db64966c7534d70e79cd942a6b`; U596 navigator.pdfViewerEnabled `9a4d27f156bbe3181844d023d9d0cd87416d2a77`. U585–U590, U592, and U597 were not issued because those files already exist. U578–U583 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M584-01, M591-01, and M593-01 through M596-01 remain owner-gated. Issue #1 OPEN. Next: togglePopover, hidePopover, showModal, document.evaluate, visualViewport.scale, or performance.timeOrigin.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
