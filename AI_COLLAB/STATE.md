@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U584, U591, and U593–U596. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U598–U603 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U584 cancelAnimationFrame `5be4db350aa1b3923f003d1d70b363c291e26f12`; U591 navigator.mediaSession `bf7392448c1e19b4e4d84f81c1112a0dc13f9438`; U593 history.scrollRestoration `f7fb26d9df3d3bc45067b62fc6eefd549bfadd36`; U594 document.wasDiscarded `cba9bc65afee8c2e56d66e70387f95ee86647467`; U595 document.prerendering `5fbd494ee2ad82db64966c7534d70e79cd942a6b`; U596 navigator.pdfViewerEnabled `9a4d27f156bbe3181844d023d9d0cd87416d2a77`. U585–U590, U592, and U597 were not issued because those files already exist. U578–U583 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M584-01, M591-01, and M593-01 through M596-01 remain owner-gated. Issue #1 OPEN. Next: togglePopover, hidePopover, showModal, document.evaluate, visualViewport.scale, or performance.timeOrigin.
+T1–T9 model-only derivations are complete. Latest: U598 togglePopover `a65fb2105042b98f2e6fc80ecb1ba631f4bb6b9f`; U599 hidePopover `42c936ed5891f907ec86bf2788412a6ca456217d`; U600 showModal `3a9aae21dcdb6306ed0b8e08d52a76e7d7475e26`; U601 document.evaluate `fe94c33fec8bf7da32d1c35d865680b138b140c1`; U602 visualViewport.scale `1e87f199139582b79aeeb8e85512fa79da84d734`; U603 performance.timeOrigin `1351386408a2fd8c37889a1b928f556b9a7c74e2`. U585–U590, U592, and U597 were not issued. U578–U583 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M598-01 through M603-01 remain owner-gated. Issue #1 OPEN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
