@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U610 and U615–U617. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U618, U621, U623, U625, U628, and U630–U632. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U610 navigator.userActivation `7bd7535369081d490aac09f0105888052a3552ff`; U615 navigator.wakeLock `59e6a7e42a4c950578539d55abd42086583ff01d`; U616 queryLocalFonts `99aabc8a5d553633a0809c37c064230260540463`; U617 navigator.canShare `55ea8e96b4b10e85035c44ea429d632a6abeacad`. U611–U614 were not issued because userAgentData, crossOriginIsolated, isSecureContext, and navigator.storage files already exist. U604–U609 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. The `fetch(` ban does not spell `canShare`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M610-01 and M615-01 through M617-01 remain owner-gated. Issue #1 OPEN. Next: getHighEntropyValues, SharedArrayBuffer, document.hasStorageAccess, navigator.setAppBadge, speechSynthesis, or window.getScreenDetails.
+T1–T9 model-only derivations are complete. Latest: U618 getHighEntropyValues `58cc8fd9a6141f0aaecf0eda2eaf533f841639cb`; U621 setAppBadge `5a1009473156f03ac6fa369bcae22e9d05277e0e`; U623 getScreenDetails `6f8e84e55544cf6a8ede014ed7c69c9434ce8676`; U625 clearAppBadge `5de2c4f3559630e09ac0d6bf5cac827aa636456e`; U628 documentPictureInPicture `bf166b0194abc9d937d703d7ed2095a14d419f79`; U630 clearMarks `d8d5db82dfdaea180d58f1af99d4a1b33a042a4e`; U631 navigator.ink `ed93a93a9ae0651861fbc0c4e6092f7f569903db`; U632 location.ancestorOrigins `8fe1fe743330983732b1802d66ceb86688d8e5df`. U619, U620, U622, U624, U626, U627, U629, and U633 were not issued because those files already exist. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M618-01, M621-01, M623-01, M625-01, M628-01, and M630-01 through M632-01 remain owner-gated. Issue #1 OPEN. Next: performance.clearMeasures, showOpenFilePicker, showSaveFilePicker, requestStorageAccessFor, document.referrer, or Atomics.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
