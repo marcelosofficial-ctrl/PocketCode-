@@ -16,7 +16,7 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U721. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
+Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U725. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
 
 - U694 layoutWorklet — `78cd9fcb68e7c36300b4dc9464dd85600ae7c82a`. Not U688. Not the `Worker(` ban. M694-01 gated.
 - U695 ViewTimeline — `ab88ed71dbf0cadc127ab9a565a715e91812e8ec`. Not U691. M695-01 gated.
@@ -47,5 +47,9 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U723 File constructor — `99213cb061d2c73fb563e29cd54993875ba06306`. Not U717. M723-01 gated.
 - U724 createObjectURL — `2cf67313dfee755f8be742c23e0a4b456aa69466`. Not U718. M724-01 gated.
 - U725 crypto.subtle — `16c95869f444e129b1926c0de12df8edc4ea7918`. M725-01 gated.
+- U726 revokeObjectURL — `58dddd17c752e3d8e633e71730c805f1ccd5df4b`. Not U724. M726-01 gated.
+- U727 getRandomValues — `09714fd13611bc85b5c5915853239519e9fdcb83`. Not U725. M727-01 gated.
+- U728 clipboard.write — `bb2d3ce7047650c7afb6c9f8f7002f4315709cad`. M728-01 gated.
+- U729 document.domain — `e20d89c7330adea1fab9ea315e4fdb3e7f142a31`. M729-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
