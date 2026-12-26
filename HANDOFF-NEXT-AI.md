@@ -1,23 +1,23 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 15:11 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 15:19 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U721, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U725, trust START_HERE.
 
 ## Just finished
 
-U718–U721. Do not redo U244–U721. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U722–U725. Do not redo U244–U725. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U718 URL constructor — `4a89ae3ab586ef8ea4754506e2fa1b55e6462a68` (not U714)
-- U719 AbortSignal — `a8ed89ba405089a8af8e88e5788a0f397e29dc2b` (not U715)
-- U720 Headers — `32cb21457ba39b705cf602aed2c9d9926abf6f1b`
-- U721 Request — `68d1bfb0218ff22257f14aa6d3fd5e2271893e2c` (not U720)
+- U722 Response — `3e4e70cb848faf3a3a1dead80fbaf0d3e08e15cd` (not U721)
+- U723 File constructor — `99213cb061d2c73fb563e29cd54993875ba06306` (not U717)
+- U724 createObjectURL — `2cf67313dfee755f8be742c23e0a4b456aa69466` (not U718)
+- U725 crypto.subtle — `16c95869f444e129b1926c0de12df8edc4ea7918`
 
-Tests/CI NOT RUN. Issue #1 OPEN. M718-01 through M721-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M722-01 through M725-01 owner-gated.
 
 ## Source pins (unchanged)
 
