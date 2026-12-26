@@ -1,23 +1,23 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 16:24 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 16:30 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U757, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U761, trust START_HERE.
 
 ## Just finished
 
-U754–U757. Do not redo U244–U757. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U758–U761. Do not redo U244–U761. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U754 exitPictureInPicture — `a9c15fef84cbe2621c4ba16204afacc03e1db5c9` (not U753)
-- U755 storage manager — `ab2f9614fbfc3ef3a35d2b76ecd95d7db83f15f4`
-- U756 locks — `ec9a3adcdf4527c4f8984490f8938f52e4a4c006`
-- U757 hasFocus — `620ea35dd1ef2e91fb629f97383109ba8c7168b7`
+- U758 visibilityState — `60889cf85d04ea09bfdbc0aa840837131b616a94` (not U757)
+- U759 onLine — `e0dd4943a247aac37a2488b8accef52aa8e20535`
+- U760 devicePixelRatio — `63ef3ab52bb711ab5b05b121a35bde2c0fd7c147`
+- U761 matchMedia — `f612cab0c70784076bfd5d361f4f3034494d8621` (not U760)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M754-01 through M757-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M758-01 through M761-01 owner-gated.
 
 ## Source pins (unchanged)
 
