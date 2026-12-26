@@ -24,5 +24,11 @@ Through U441: INDEX blob `ccd2a60c74152b1ae43f5216ed774e7f24deada6`. `VISIBILITY
 - U445 fullscreenerror — `421472257cce645fd33ccb980c3659f8f6d270d9`. Not U442. M445-01 gated.
 - U446 pointerlockerror — `f6819ca04981f82cd2358901bf89e51d423df171`. Not U443. M446-01 gated.
 - U447 enterpictureinpicture — `5e54ebb0abb528c80afcb248a7a2f912336a8967`. Not U433. M447-01 gated.
+- U448 leavepictureinpicture — `6e48040bc04b38abaa1eea481966ec9f04e04a54`. Not U447. M448-01 gated.
+- U449 setPointerCapture — `43ef1f025b83c8b973df52b7c1f299b17bd33020`. Not U430. M449-01 gated.
+- U450 releasePointerCapture — `5c4027e595e03db1349ae722baaaf13be93eceda`. Not U449. M450-01 gated.
+- U451 requestStorageAccess — `b882cda03b75974f7c90a0699e0138ce809e49d5`. Not U441. M451-01 gated.
+- U452 navigator.storage — `d50477a0565c7f540d57a306a13735af87ae0ac5`. M452-01 gated.
+- U453 launchQueue — `e977db2e7c2fe0cf955235f74d0330e3c21a691a`. Not U428/U429. M453-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: leavepictureinpicture, setPointerCapture, releasePointerCapture, requestStorageAccess, navigator.storage, or launchQueue.
+Pins unchanged. Tests/CI NOT RUN. Next: storage.estimate, storage.persist, importNode, moveBefore, or webkitdirectory.
