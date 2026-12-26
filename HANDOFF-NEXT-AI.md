@@ -1,23 +1,23 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 17:07 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 17:17 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U773, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U777, trust START_HERE.
 
 ## Just finished
 
-U770–U773. Do not redo U244–U773. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U774–U777. Do not redo U244–U777. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U770 outerWidth — `52597a8380f58c05adecc92aa1cf2fb2038869d8` (not U767)
-- U771 outerHeight — `ced6d7d8c745933d5c35d3046f680394eb7de280` (not U768 or U770)
-- U772 cookieEnabled — `5df59f202a210f52857313af6466432a4d27012b` (not U730)
-- U773 maxTouchPoints — `130d7b8986ffc7a1e263d2003467a0ab56c79cf9`
+- U774 vendor — `193ff646a8e3b96fb8c9851a0a6ec0ef06c845e1` (not U762)
+- U775 appName — `f9ac89028b132bd4b10f6dc042f0b04c489f90e1` (not U774)
+- U776 appVersion — `e7f120b3548e35693b0c6230c84a0f505859a4d7` (not U775)
+- U777 referrer — `c08e0ff8f01d11a6e9b349173d09a4ebf33b8b8c`
 
-Tests/CI NOT RUN. Issue #1 OPEN. M770-01 through M773-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M774-01 through M777-01 owner-gated.
 
 ## Source pins (unchanged)
 
