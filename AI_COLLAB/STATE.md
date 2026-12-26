@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U545–U551. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U552–U557 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U545 scrollTo `644c5d497b7847c3d81784f22e7e30cf6a201a27`; U546 moveTo `8caafedfe7536bdae8c3337b3ffe4c068690f23d`; U547 resizeTo `6da46475cc03dfba3eaedfe5d998842732ade5ab`; U548 fragmentDirective `44cfdeb1c7c1d30cfb0729ebde43252e3a88ef90`; U549 isInputPending `e6fa1d6c67e14d414891dab304a82fc80394c90e`; U550 CompressionStream `90c848423df69779c883e27b8cdd1562d05a44ef`; U551 getAnimations `af93396b5d8c9c8c6dfa135b51a4c683317ed94f`. U544 was not issued because a window.frames file already exists. U538–U543 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. The `fetch(` ban does not spell `CompressionStream`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M545-01 through M551-01 remain owner-gated. Issue #1 OPEN. Next: scrollBy, resizeBy, DecompressionStream, element.animate, customElements.whenDefined, or navigator.virtualKeyboard.
+T1–T9 model-only derivations are complete. Latest: U552 scrollBy `13901b04d8115420e28ff174c3deb5d347a15d11`; U553 resizeBy `77f96bb54eb3f6428949709954decaf8a4f60049`; U554 DecompressionStream `d6f993b42a7489f7a6d8636b6dfe2c76a22677f8`; U555 element.animate `611ff3dfb7dbf74339da4cfc2c6bb197ed2a9737`; U556 customElements.whenDefined `d179212c34d84c314cca787bdeba15528a8dc964`; U557 navigator.virtualKeyboard `443210903f4f4d14fde28ec49da97006eeb11f95`. U544 was not issued. U538–U543 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M552-01 through M557-01 remain owner-gated. Issue #1 OPEN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
