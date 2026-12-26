@@ -2,23 +2,23 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-25 after U423.
+Updated: 2026-12-25 after U429.
 
-## 2026-12-25 — U418–U423 source-pinned audits complete
+## 2026-12-25 — U424–U429 source-pinned audits complete
 
-Live head before this batch was `087829e1e219e684f467d64c97b4cf0909ae6ad9` (after U417). This batch did not redo U412–U417.
+Live head before this batch was `063f623b7b13b087d9b04e0d3f6474a9e232fb7f` (handoff after U423). This batch did not redo U418–U423. `window.opener` already exists as U353. It was not given a new number.
 
-Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Re-scanned on 2026-12-25. Absent: `fullscreenElement`, `pointerLockElement`, `wasDiscarded`, `document.close`, `innerText`, `pictureInPictureElement`. The checker forbids `document.write`. `replaceChildren` is present and allowed.
+Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Absent: `document.hasFocus`, `window.print`, `window.find`, `requestFullscreen`, `exitFullscreen`, `webkitRequestFullscreen`, `showOpenFilePicker`, `showSaveFilePicker`, `showDirectoryPicker`, `createWritable`.
 
 | Unit | Report | Commit |
 |---|---|---|
-| U418 fullscreenElement | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_FULLSCREEN_ELEMENT_AUDIT_20261225.md` | `c49af191c1378e0a9a141e1d545e3883588265b9` |
-| U419 pointerLockElement | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_POINTER_LOCK_ELEMENT_AUDIT_20261225.md` | `6ec00651ff91ff1f8a4026a2612571c712234360` |
-| U420 document.wasDiscarded | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_DOCUMENT_WAS_DISCARDED_AUDIT_20261225.md` | `a0bee4a1551031c9c2317dc4f5e7d7cea9eb2ae1` |
-| U421 document.close | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_DOCUMENT_CLOSE_AUDIT_20261225.md` | `1692ee43ded5114af39804f2e6d26f308bcbd5e9` |
-| U422 innerText | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_INNER_TEXT_AUDIT_20261225.md` | `55caa0aefe843f25dd73912c77721df9afdc543f` |
-| U423 pictureInPictureElement | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_PICTURE_IN_PICTURE_ELEMENT_AUDIT_20261225.md` | `4d29a603d28b0eb984378ca5166fc5c4fd93d53c` |
+| U424 document.hasFocus | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_DOCUMENT_HAS_FOCUS_AUDIT_20261225.md` | `b0bc11e5530520214e2aa66fb9d47e0581cd9fad` |
+| U425 window.print | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WINDOW_PRINT_AUDIT_20261225.md` | `13ed0d3888394b51fbe07d03f6b9b0337fae9f8b` |
+| U426 window.find | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WINDOW_FIND_AUDIT_20261225.md` | `48fd32d3569d42a75f90bf60ab17d59e32238481` |
+| U427 requestFullscreen | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_REQUEST_FULLSCREEN_AUDIT_20261225.md` | `653917ea85d75422954a4ba8db41da36810aef1a` |
+| U428 showOpenFilePicker | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SHOW_OPEN_FILE_PICKER_AUDIT_20261225.md` | `e5a0723c03cfc3fd595c64f3ca0453a9371dfc7d` |
+| U429 showSaveFilePicker | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SHOW_SAVE_FILE_PICKER_AUDIT_20261225.md` | `1f124ca2fc54f91fb89cdfb3281a0ca6da9eea58` |
 
-U421 is not the `document.write` ban. U422 is not U415. M418-01 through M423-01 remain owner-gated. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `requestFullscreen`, `requestPointerLock`, `document.visibilityState`, or `document.exitFullscreen`.
+U427 is not U418. U429 is not U428. The file input remains the allowed import. M424-01 through M429-01 remain owner-gated. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `requestPointerLock`, `exitFullscreen`, `exitPointerLock`, `document.visibilityState`, `visibilitychange`, or `requestPictureInPicture`.
 
-Previous U412–U417 checkpoint remains valid for history.
+Previous U418–U423 checkpoint remains valid for history.
