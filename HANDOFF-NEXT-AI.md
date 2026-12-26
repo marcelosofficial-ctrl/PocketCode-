@@ -1,45 +1,41 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Written 2026-12-25, about 21:50 America/Recife (UTC-3), by CHOOM. For any future Grok, ChatGPT, Claude, or other assistant.
+Updated 2026-12-25, about 22:05 America/Recife (UTC-3). For any future Grok, ChatGPT, Claude, or other assistant. This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Active working branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Live head when this note was written: `06680b76be541cfb3d64f841523af9656ae23771` — docs(pocketcode): index U376-U378 G2 audits.
-- Resume files on this branch:
-  - `AI_COLLAB/START_HERE_AI.md` (updated in `9c39258815d978407a3c0a5eaaf1109f1418f47c`)
-  - `AI_COLLAB/STATE.md`
-  - `AI_COLLAB/INDEX.md`
-  - `AI_COLLAB/CHECKPOINT.md`
-- This handoff was added only on the working branch. Do not copy it onto `main`.
+- Fetch live HEAD before writing. Do not trust this file if START_HERE names a unit past U387.
+- Resume files: `AI_COLLAB/START_HERE_AI.md`, `STATE.md`, `INDEX.md`, `CHECKPOINT.md`.
 
 ## Current unit
 
-U376–U378 G2 source-pinned audits are complete:
+U382–U387 are complete. Do not redo U244–U387.
 
-- U376 `navigator.javaEnabled` — `a517c8e3dc00ed535181d5ac431baf697792512e`
-- U377 `document.defaultView` — `9420623fc49e2fce5bd52bdae974a03961853ea5`
-- U378 `window.external` — `da673a5f0cb55cd70c17dadacfcdd0c6e38ec076`
+- U382 `setInterval` — `754b35ab8cba4cafc182a9f222755bd4821f1113` (not U286 `setTimeout`)
+- U383 `queueMicrotask` — `966a6209ef68777752e53dbe93cd8a9a8a539d65`
+- U384 `requestAnimationFrame` — `adf7677872b5ae03eb9132d51e8d0f46ddd351f3` (not U278)
+- U385 `customElements` — `13b5279fcb3ba750a256aceeb559087aeccb4408`
+- U386 `attachShadow` — `d2832c9351359f1fff2eeba4c773fd4530d13ba8`
+- U387 WebAssembly — `c42072af60a934e0d2ddebbb6fe8efa1677f28cb`
 
-Next named by START_HERE: continue the sequential G2 boundary scan for remaining web APIs not yet covered.
+Tests/CI NOT RUN. Issue #1 remains OPEN. M382-01 through M387-01 remain owner-gated.
 
-Tests/CI for these audits: NOT RUN. Issue #1 remains OPEN. M376-01 through M378-01 remain owner-gated.
+## Source pins (unchanged)
+
+checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`.
+
+## Next, already confirmed absent
+
+`SpeechRecognition`, `execCommand`, `navigator.gpu`, `crossOriginIsolated`, `captureStream`, `history.back`, `history.go`, `periodicSync`, `document.forms`, `window.toolbar`, `window.menubar`, `window.locationbar`. Re-scan before writing. The checker rejects `inert` only on the task-status region; that is not a finished global-`inert` unit.
+
+Older U244–U381 rows: INDEX blob `6caaafbf67fe2219f57765b39c324196a9b25d36` in commit `2f69851df3da1e9536f358afe1c2dcb3a0c2cf5d`.
 
 ## Guardrails
 
-- NEVER merge to `main`.
-- Never put PocketCode on the public profile.
-- Leave PR #2/#3/#4 untouched.
-- M-proposals stay owner-gated. Do not implement them without approval.
-- Stay on `pocketcode-ai-workflow-director-research-2026-10-28`.
-- Do not touch RevDev or LingoMingle from this project.
-- One unit per continue unless the owner explicitly authorized a multi-unit pass. CHOOM's manager notes allow substantial verified multi-unit progress, but do not skip verification and do not implement gated proposals.
-
-## Exact next steps
-
-1. Fetch the live head of `pocketcode-ai-workflow-director-research-2026-10-28`. If it moved past `06680b76`, trust the newer START_HERE / STATE.
-2. Read `AI_COLLAB/START_HERE_AI.md`, then `AI_COLLAB/STATE.md`.
-3. Continue the next uncovered G2 boundary audit. Do not redo U376–U378.
-4. Do not edit checker, test, preview, or SECURITY files unless a later authorized unit says so.
-5. Commit the audit, update START_HERE / STATE / checkpoint, and name the next API.
+- NEVER merge to `main`. Never put PocketCode on the public profile.
+- Leave PR #2/#3/#4 untouched. Do not touch RevDev or LingoMingle.
+- Do not edit checker, tests, preview, or SECURITY unless a later authorized unit says so.
+- Do not implement M-proposals without owner approval.
+- Label VERIFIED / INFERRED / UNKNOWN / NOT RUN. Fetch HEAD first.
