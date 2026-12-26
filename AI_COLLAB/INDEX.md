@@ -16,16 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-U244–U381 commit list remains in INDEX blob `6caaafbf67fe2219f57765b39c324196a9b25d36` at commit `2f69851df3da1e9536f358afe1c2dcb3a0c2cf5d`. Do not redo those units. Notable earlier covers: setTimeout U286, requestIdleCallback U278, scheduler.postTask U270, WebAuthn U227, window.open U281.
+U244–U381 commit list remains in INDEX blob `6caaafbf67fe2219f57765b39c324196a9b25d36` at commit `2f69851df3da1e9536f358afe1c2dcb3a0c2cf5d`. U382–U387 are in the previous INDEX commit `6f641b0a136d561ae61ad28e2226a5e64466a31c`. Do not redo those units.
 
-- U379 navigator.taintEnabled — `bb3e5ece18515465b5fe9224b03a0be1699834a4`.
-- U380 document.doctype — `abc684a52db1ef59d561c58fb23262d930a6277f`.
-- U381 window.statusbar — `874be216fe6531e1ac5847304f8db55a8514137b`.
-- U382 setInterval — `754b35ab8cba4cafc182a9f222755bd4821f1113`. Not U286. M382-01 gated.
-- U383 queueMicrotask — `966a6209ef68777752e53dbe93cd8a9a8a539d65`. M383-01 gated.
-- U384 requestAnimationFrame — `adf7677872b5ae03eb9132d51e8d0f46ddd351f3`. Not U278. M384-01 gated.
-- U385 customElements — `13b5279fcb3ba750a256aceeb559087aeccb4408`. M385-01 gated.
-- U386 attachShadow — `d2832c9351359f1fff2eeba4c773fd4530d13ba8`. Not U385. M386-01 gated.
-- U387 WebAssembly — `c42072af60a934e0d2ddebbb6fe8efa1677f28cb`. eval ban is not this coverage. M387-01 gated.
+- U388 SpeechRecognition — `8d5698d4cf410fe9a5e3c4ddcf50583a04b3b5df`. Not U314. M388-01 gated.
+- U389 execCommand — `a75cbae47159cb579cbb1bf9c9d7f00abcafc88e`. Not the innerHTML ban. M389-01 gated.
+- U390 WebGPU — `0177100b3351651927add190d1f3514f356f386e`. WebGL not scanned. M390-01 gated.
+- U391 crossOriginIsolated — `fcaf972fa3a3fc15dceb4b4e0f4720e6ee770f8a`. M391-01 gated.
+- U392 captureStream — `94bfa0b1304cd04a00e37c64d255d591d7532c12`. MediaRecorder not scanned. M392-01 gated.
+- U393 history traversal — `dd24b6c20521933cffddb90c8f7f5e6e29522da9`. Not U294 or U345. M393-01 gated.
 
-Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: SpeechRecognition, execCommand, navigator.gpu, crossOriginIsolated, captureStream, history.back, periodicSync, document.forms, or window.toolbar.
+Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: periodicSync, document.forms, window.toolbar, requestVideoFrameCallback, scheduler.yield, getSelection, location.reload, or location.replace.
