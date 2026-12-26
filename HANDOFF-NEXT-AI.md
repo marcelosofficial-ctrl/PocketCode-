@@ -1,23 +1,23 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 14:58 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 15:05 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U713, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U717, trust START_HERE.
 
 ## Just finished
 
-U710–U713. Do not redo U244–U713. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U714–U717. Do not redo U244–U717. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U710 clearTimeout — `1d8e2f7621c02efc38e313d2d9a239b32cd76dc6` (not U707)
-- U711 clearInterval — `537661117c7c3e8526d953af5039cd7d80a99f42` (not U708)
-- U712 atob — `f5f2cb7295f8f6aab789eee536c3bc82a139c49c`
-- U713 btoa — `79f2a15c0ab5f77d45f9b1d36254dc2afaf27849` (not U712)
+- U714 URLSearchParams — `98232b2bde56fb6cb218faff51b53d4a6f44f03d`
+- U715 AbortController — `ab5d34109a0c39ceabf3c96667d7bc5d8930a660`
+- U716 FormData — `afc2b8a6169efcf190cecf361943e7efd067ee5f`
+- U717 Blob — `0ffddd4f7d4b7841027fa82b6692b0b65dd9e6a8` (not U716)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M710-01 through M713-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M714-01 through M717-01 owner-gated.
 
 ## Source pins (unchanged)
 
