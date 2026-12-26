@@ -24,5 +24,11 @@ U244–U381 list: INDEX blob `6caaafbf67fe2219f57765b39c324196a9b25d36` at commi
 - U403 matchMedia — `3097c14b9474831762e9f4fc31004e9dd9498534`. Static 560px CSS is not this API. M403-01 gated.
 - U404 visualViewport — `f074fda602050e8f78a65eb479a3d5fb907b043b`. M404-01 gated.
 - U405 setHTMLUnsafe — `23cebc9967ad66d38fee2b2f1d3aedc797b35aab`. innerHTML ban does not spell this method. M405-01 gated.
+- U406 deviceMemory — `3edccdfd4534bb96271155310ddba9b0a895e416`. M406-01 gated.
+- U407 originAgentCluster — `2a1e802c0185ca7dcbae60021665c727f2a2029a`. M407-01 gated.
+- U408 location.assign — `226c480a2a746cdab984c4326c085430ac74d8b4`. Not U400/U401. M408-01 gated.
+- U409 getHTML — `94d5c1de2bd650024218a6ca2363e81ab566e009`. Not U405. M409-01 gated.
+- U410 parseHTMLUnsafe — `dd3b3b4f67c1a6c2e5be793ab7f7ef172cb633b3`. Not U405. M410-01 gated.
+- U411 DOMParser — `16bd309f977233167a0fee19f30961450a1a43a6`. Not U405/U410. M411-01 gated.
 
-Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: deviceMemory, originAgentCluster, location.assign, getHTML, parseHTMLUnsafe, DOMParser, createContextualFragment, or document.open.
+Pins: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16`; preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Tests/CI NOT RUN. Next: createContextualFragment, document.open, document.evaluate, outerText, or document.prerendering.
