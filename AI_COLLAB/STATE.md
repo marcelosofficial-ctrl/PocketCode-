@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U666–U674. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U676, U677, U684, and U686–U693. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U666 pageLeft `b28f6402e2c99971f904c66ea78f9d22bf6663bc`; U667 AudioWorklet `5f0a5a91cc3e6501d9cabf767e1bb42dd6bd6c1a`; U668 cancelVideoFrameCallback `0d6ed92485a0a039f84424d6216b9c499d8e3431`; U669 PaymentRequest `22ca16a3373c5e0ca7ee0a7282e32e4e8e882815`; U670 navigator.credentials `ed556a152c453699819695d74acad6a20f2378e0`; U671 history.pushState `2b91b497e46599a8a92e0526123d5f55a9ac5ae1`; U672 history.replaceState `c6488b5988c9f757b15d13113a29d5d666ed0176`; U673 EyeDropper `c2348cbe32cca90193fe3e53af65711161ca3727`; U674 BarcodeDetector `050875576715e7a0697de79b2b36d47c25bc756f`. U675 was not issued because a scheduler.postTask file already exists. `Worker(` is forbidden and does not spell `AudioWorklet`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M666-01 through M674-01 remain owner-gated. Issue #1 OPEN. Next: PublicKeyCredential, PaymentResponse, scheduler.yield, location.assign, CSS.highlights, or navigator.serial.
+T1–T9 model-only derivations are complete. Latest: U676 PublicKeyCredential `15c0e5ff5a95593673c5702af047f190a1588a79`; U677 PaymentResponse `dc2a6c657aabd46e3b582867bee54fe6f870a6bd`; U684 FaceDetector `87127506dcc0136dc142af0765fb6a8a698491c1`; U686 OTPCredential `ed2b49c992efe68b3566a6fad9abb591e99c057f`; U687 orientation.lock `957c601ba6d78470b30bc5edb03719b7b6c82cfe`; U688 paintWorklet `c62aa2949f1d51eaf533e4efaa8e6ee370c87c94`; U689 ImageCapture `86cdac3999f8dabacd78073c53996b81190e19f4`; U690 FileSystemObserver `b89623c4ee1f4aa844b543639e10c87c51e1b59d`; U691 ScrollTimeline `1042972ef8baa3cab026c216781511a1eb588994`; U692 computedStyleMap `2cf7664c5ada648fb51ea2f9d3f566c27754d18c`; U693 traverseTo `d0eff28d66398f7b3c4d936dbbeca6890ea5839a`. U678–U683 and U685 were not issued because those files already exist. `Worker(` does not spell `paintWorklet`. `innerHTML` does not spell `parseHTMLUnsafe`, and that file already exists. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M676-01, M677-01, M684-01, and M686-01 through M693-01 remain owner-gated. Issue #1 OPEN. Next: layoutWorklet, ViewTimeline, orientation.unlock, getComputedStyle, history.back, or IdentityCredential.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
