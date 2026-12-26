@@ -16,7 +16,7 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U761. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
+Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U765. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
 
 - U694 layoutWorklet — `78cd9fcb68e7c36300b4dc9464dd85600ae7c82a`. Not U688. Not the `Worker(` ban. M694-01 gated.
 - U695 ViewTimeline — `ab88ed71dbf0cadc127ab9a565a715e91812e8ec`. Not U691. M695-01 gated.
@@ -87,5 +87,9 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U763 language — `3092bd215250eed0ea55729c60d35fd633ad8d53`. M763-01 gated.
 - U764 platform — `b00551c0d52b4eba5baa04c3e875fcdd79079078`. Not U762. M764-01 gated.
 - U765 screen.width — `faf31758f46f384fd204fe658822ffc36aa21df8`. M765-01 gated.
+- U766 screen.height — `d420343771a5d2139e88e3f1b8708778ec1afb31`. Not U765. M766-01 gated.
+- U767 innerWidth — `3fd10bc9f14f7fbebea666109d1fa0c2e4793a6b`. Not U765. M767-01 gated.
+- U768 innerHeight — `deac7fc33594860257918c23fd88a11ac290d98c`. Not U766 or U767. M768-01 gated.
+- U769 languages — `e867b0962e192bda933b880cbd811e7693234bf9`. Not U763. M769-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
