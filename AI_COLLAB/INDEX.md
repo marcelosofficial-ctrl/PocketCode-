@@ -28,5 +28,11 @@ Through U471: INDEX blob `ac01e2a0e96d0ac8f98888b385344b7c4a70bb99`. MessageChan
 - U480 adoptNode — `b062652c1e99b7f090e7c2b4cb91acdd78d839f1`. Not U456. M480-01 gated.
 - U482 structuredClone — `e5f2444bde21156b097ce890fb874b8838db1a85`. Not U460. M482-01 gated.
 - U483 navigator.webdriver — `a78c6db3d4995a90f57b2154c0f787be99ba5ef5`. M483-01 gated.
+- U484 queryCommandState — `b84e75e750083d896ba7450fdef4024e3d88f955`. Not U471. M484-01 gated.
+- U485 scheduler.postTask — `c562b6786a9a17c090f070cf74327ea61dd23f3f`. M485-01 gated.
+- U486 navigator.userActivation — `c0381ebdadb550c09b0a2d00fd8219996f8e2216`. M486-01 gated.
+- U487 isSecureContext — `a8d7fc74d85db490b656f92c6fdde562e260cd8f`. M487-01 gated.
+- U488 hardwareConcurrency — `947b77bddb7d67d3aeb5ab79a51896465a7830c0`. M488-01 gated.
+- U489 queryCommandEnabled — `86e786fbf7d911227b2e70fbe382451ed4848466`. Not U484. M489-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: queryCommandState, scheduler.postTask, navigator.userActivation, isSecureContext, or hardwareConcurrency. indexedDB is already forbidden.
+Pins unchanged. Tests/CI NOT RUN. Next: queryCommandIndeterm, or other editing APIs. indexedDB is already forbidden.
