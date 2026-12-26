@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U734–U737. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U738–U741. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U734 MessageChannel `49a352d12a3a37a0b6c2aad0cfd7fd63ce9799e8`; U735 BroadcastChannel `29b32ec1419554f603bf49016e8efe642bdeb41e`; U736 mediaDevices `fe81a860e4358151a859b9438135ba6b7f3f2f1f`; U737 Notification `663417c6e49ac6de2cb1f2d575e8a98382764939`. Prior batches U694–U733 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M734-01 through M737-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U738 permissions.query `107e1c0364417df95151a10df4ce23eb34ee5acb`; U739 screen.orientation `ae357e2be830471b4bcd3680c32ad0d7cbded46e`; U740 deviceMemory `0301a9e03a72c9869402824b481ee42bcc29e992`; U741 hardwareConcurrency `ad6a1cbba2a239889828fcaea423475fbcbea290`. Prior batches U694–U737 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M738-01 through M741-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
