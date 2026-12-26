@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U762–U765. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U766–U769. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U762 userAgent `744d5eb1000787362dff60dcc572a80641158997`; U763 language `3092bd215250eed0ea55729c60d35fd633ad8d53`; U764 platform `b00551c0d52b4eba5baa04c3e875fcdd79079078`; U765 screen.width `faf31758f46f384fd204fe658822ffc36aa21df8`. Prior batches U694–U761 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M762-01 through M765-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U766 screen.height `d420343771a5d2139e88e3f1b8708778ec1afb31`; U767 innerWidth `3fd10bc9f14f7fbebea666109d1fa0c2e4793a6b`; U768 innerHeight `deac7fc33594860257918c23fd88a11ac290d98c`; U769 languages `e867b0962e192bda933b880cbd811e7693234bf9`. Prior batches U694–U765 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M766-01 through M769-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
