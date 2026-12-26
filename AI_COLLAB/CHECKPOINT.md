@@ -2,29 +2,26 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-26 after U665.
+Updated: 2026-12-26 after U674.
 
-## 2026-12-26 — U650, U652–U654, U658, and U660–U665
+## 2026-12-26 — U666–U674
 
-Live head before this batch was `5f9eb1ccd9ed74ea50925b257fa0073ce4436bde` (after U649). This batch did not redo U634–U649. U651, U655–U657, U659, and U664 were not issued: postMessage, SpeechRecognition, captureStream, setHTMLUnsafe, getDisplayMedia, and requestVideoFrameCallback files already exist.
+Live head before this batch was `8b7c13d70a999e75f2f473e489a4c0d62c47a3c5` (after U665). This batch did not redo U650–U665. U675 was not issued: a scheduler.postTask file already exists.
 
-Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`.
-
-Re-read of `FORBIDDEN_SCRIPT` on 2026-12-26 confirms `fetch(`, `sendBeacon(`, `WebSocket`, `EventSource`, `RTCPeerConnection`, and `innerHTML` are already forbidden. `\bfetch\s*\(` does not match `fetchLater(`.
+Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. The prior re-read of `FORBIDDEN_SCRIPT` still stands. `Worker(` does not spell `AudioWorklet`.
 
 | Unit | Report | Commit |
 |---|---|---|
-| U650 offsetTop | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_VISUAL_VIEWPORT_OFFSET_TOP_AUDIT_20261225.md` | `aff1af7e4e1aa75abf994ff50502725b82e38c05` |
-| U652 AudioContext | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_AUDIO_CONTEXT_AUDIT_20261225.md` | `e133bed783abc84ead060a82d07f657d4e4ed397` |
-| U653 clearResourceTimings | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_CLEAR_RESOURCE_TIMINGS_AUDIT_20261225.md` | `7743e4a74f029ac8bdfd786ec8677730e0fae0b8` |
-| U654 window.navigation | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WINDOW_NAVIGATION_AUDIT_20261225.md` | `0ef4ccc6aa2324042d700033da105e0d540334ef` |
-| U658 adoptedStyleSheets | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_ADOPTED_STYLE_SHEETS_AUDIT_20261225.md` | `a411f0e4909d110435058ef5194eab32d03e0778` |
-| U660 OfflineAudioContext | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_OFFLINE_AUDIO_CONTEXT_AUDIT_20261225.md` | `0ae5928d40341e88ead8379d7be797523bc9ba29` |
-| U661 CSS.registerProperty | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_CSS_REGISTER_PROPERTY_AUDIT_20261225.md` | `8feee7548ab8191fc80b6a65009caff9e8a15a62` |
-| U662 pageTop | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_VISUAL_VIEWPORT_PAGE_TOP_AUDIT_20261225.md` | `57eb5a43007293a3b29735454294dce3abf4423e` |
-| U663 setResourceTimingBufferSize | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SET_RESOURCE_TIMING_BUFFER_SIZE_AUDIT_20261225.md` | `6f9f87e626a889e3319b7762776930e7c33899c2` |
-| U665 fetchLater | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_FETCH_LATER_AUDIT_20261225.md` | `03806d4139e3ee6c35f4bc897f423e7b6c31300c` |
+| U666 pageLeft | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_VISUAL_VIEWPORT_PAGE_LEFT_AUDIT_20261225.md` | `b28f6402e2c99971f904c66ea78f9d22bf6663bc` |
+| U667 AudioWorklet | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_AUDIO_WORKLET_AUDIT_20261225.md` | `5f0a5a91cc3e6501d9cabf767e1bb42dd6bd6c1a` |
+| U668 cancelVideoFrameCallback | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_CANCEL_VIDEO_FRAME_CALLBACK_AUDIT_20261225.md` | `0d6ed92485a0a039f84424d6216b9c499d8e3431` |
+| U669 PaymentRequest | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_PAYMENT_REQUEST_AUDIT_20261225.md` | `22ca16a3373c5e0ca7ee0a7282e32e4e8e882815` |
+| U670 navigator.credentials | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_CREDENTIALS_AUDIT_20261225.md` | `ed556a152c453699819695d74acad6a20f2378e0` |
+| U671 history.pushState | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_HISTORY_PUSH_STATE_AUDIT_20261225.md` | `2b91b497e46599a8a92e0526123d5f55a9ac5ae1` |
+| U672 history.replaceState | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_HISTORY_REPLACE_STATE_AUDIT_20261225.md` | `c6488b5988c9f757b15d13113a29d5d666ed0176` |
+| U673 EyeDropper | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_EYE_DROPPER_AUDIT_20261225.md` | `c2348cbe32cca90193fe3e53af65711161ca3727` |
+| U674 BarcodeDetector | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_BARCODE_DETECTOR_AUDIT_20261225.md` | `050875576715e7a0697de79b2b36d47c25bc756f` |
 
-U650 is not U645. U653 is not U634. U660 is not U652. U662 is not U650. U663 is not U653. U665 is not the `fetch(` ban. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `visualViewport.pageLeft`, `AudioWorklet`, `cancelVideoFrameCallback`, `PaymentRequest`, `navigator.credentials`, or `history.pushState`.
+U666 is not U662. U667 is not U652. U668 is not U584. U670 is not U649. U671 is not U654. U672 is not U671. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `PublicKeyCredential`, `PaymentResponse`, `scheduler.yield`, `location.assign`, `CSS.highlights`, or `navigator.serial`.
 
-Previous U634–U649 checkpoint remains valid for history.
+Previous U650–U665 checkpoint remains valid for history.
