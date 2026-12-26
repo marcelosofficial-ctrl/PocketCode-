@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-26; T1–T9 complete; U244–U617 G2 audits complete, with U604–U609 and U611–U614 not issued, plus earlier gaps. Next: continue sequential G2 boundary audits.
+Updated 2026-12-26; T1–T9 complete; U244–U632 G2 audits complete, with U619, U620, U622, U624, U626, U627, U629, and U633 not issued, plus earlier gaps. Next: continue sequential G2 boundary audits.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,11 +14,11 @@ Updated 2026-12-26; T1–T9 complete; U244–U617 G2 audits complete, with U604�
 
 ## CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U610 `navigator.userActivation`, U615 `navigator.wakeLock`, U616 `queryLocalFonts`, and U617 `navigator.canShare` are source-pinned audits. Do not create another userAgentData, crossOriginIsolated, isSecureContext, navigator.storage, or onLine file. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next already absent: `getHighEntropyValues`, `SharedArrayBuffer`, `document.hasStorageAccess`, `navigator.setAppBadge`, `speechSynthesis`, `window.getScreenDetails`. Re-scan before writing. Do not implement M-proposals without approval. Stay on this PocketCode branch.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U618 `getHighEntropyValues`, U621 `setAppBadge`, U623 `getScreenDetails`, U625 `clearAppBadge`, U628 `documentPictureInPicture`, U630 `clearMarks`, U631 `navigator.ink`, and U632 `location.ancestorOrigins` are source-pinned audits. Do not create another SharedArrayBuffer, hasStorageAccess, speechSynthesis, requestStorageAccess, launchQueue, contacts, cookieStore, showDirectoryPicker, or onLine file. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next already absent: `performance.clearMeasures`, `showOpenFilePicker`, `showSaveFilePicker`, `requestStorageAccessFor`, `document.referrer`, `Atomics`. Re-scan before writing. Do not implement M-proposals without approval. Stay on this PocketCode branch.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-G2 units through U617 are source-pinned audits, with the gaps named above. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
+G2 units through U632 are source-pinned audits, with the gaps named above. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
