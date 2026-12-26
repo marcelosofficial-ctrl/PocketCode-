@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-26; T1–T9 complete; U244–U551 G2 audits complete, with U538–U544 not issued, plus earlier gaps. Next: continue sequential G2 boundary audits.
+Updated 2026-12-26; T1–T9 complete; U244–U557 G2 audits complete, with U538–U544 not issued, plus earlier gaps. Next: continue sequential G2 boundary audits.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,11 +14,11 @@ Updated 2026-12-26; T1–T9 complete; U244–U551 G2 audits complete, with U538�
 
 ## CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U545 `scrollTo` through U551 `getAnimations` are source-pinned audits. U544 was not issued because a window.frames file already exists. Do not create another onLine, keyboard, fullscreenElement, or pointerLockElement file. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next already absent: `scrollBy`, `resizeBy`, `DecompressionStream`, `element.animate`, `customElements.whenDefined`, `navigator.virtualKeyboard`. Re-scan before writing. Do not implement M-proposals without approval. Stay on this PocketCode branch.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U552 `scrollBy` through U557 `navigator.virtualKeyboard` are source-pinned audits. U544 was not issued because a window.frames file already exists. Do not create another onLine, keyboard, fullscreenElement, or pointerLockElement file. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. M552-01 through M557-01 remain owner-gated. Next already absent: `performance.getEntriesByType`, `document.fonts.ready`, `navigator.onLine`. Re-scan before writing. Do not implement M-proposals without approval. Stay on this PocketCode branch.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-G2 units through U551 are source-pinned audits, with the gaps named above. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
+G2 units through U557 are source-pinned audits, with the gaps named above. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
