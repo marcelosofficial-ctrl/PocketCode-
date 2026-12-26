@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-26; T1–T9 complete; U244–U665 G2 audits complete, with U651, U655–U657, and U659 and U664 not issued, plus earlier gaps. Next: continue sequential G2 boundary audits.
+Updated 2026-12-26; T1–T9 complete; U244–U674 G2 audits complete, with U675 not issued, plus earlier gaps. Next: continue sequential G2 boundary audits.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,11 +14,11 @@ Updated 2026-12-26; T1–T9 complete; U244–U665 G2 audits complete, with U651,
 
 ## CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U650 `offsetTop`, U652 `AudioContext`, U653 `clearResourceTimings`, U654 `window.navigation`, U658 `adoptedStyleSheets`, U660 `OfflineAudioContext`, U661 `CSS.registerProperty`, U662 `pageTop`, U663 `setResourceTimingBufferSize`, and U665 `fetchLater` are source-pinned audits. Do not create another postMessage, SpeechRecognition, captureStream, setHTMLUnsafe, getDisplayMedia, or requestVideoFrameCallback file. `fetch`, `sendBeacon`, `WebSocket`, `EventSource`, `RTCPeerConnection`, and `innerHTML` are already in `FORBIDDEN_SCRIPT`. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next already absent: `visualViewport.pageLeft`, `AudioWorklet`, `cancelVideoFrameCallback`, `PaymentRequest`, `navigator.credentials`, `history.pushState`. Re-scan before writing. Do not implement M-proposals without approval. Stay on this PocketCode branch.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U666 `pageLeft` through U674 `BarcodeDetector` are source-pinned audits. U675 was not issued: `scheduler.postTask` already has a file. Do not restate `FORBIDDEN_SCRIPT` bans (`fetch(`, `sendBeacon`, `WebSocket`, `EventSource`, `RTCPeerConnection`, `innerHTML`, and the rest listed in HANDOFF). No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next already absent: `PublicKeyCredential`, `PaymentResponse`, `scheduler.yield`, `location.assign`, `CSS.highlights`, `navigator.serial`. Re-scan before writing. Do not implement M-proposals without approval. Stay on this PocketCode branch.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-G2 units through U665 are source-pinned audits, with the gaps named above. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
+G2 units through U674 are source-pinned audits, with the gaps named above. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
