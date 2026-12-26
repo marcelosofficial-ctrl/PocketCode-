@@ -2,23 +2,21 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-26 after U603.
+Updated: 2026-12-26 after U617.
 
-## 2026-12-26 — U598–U603 source-pinned audits complete
+## 2026-12-26 — U610 and U615–U617
 
-Live head before this batch was `f89ab6db343cb83163d16eea842dd392f05f8508` (after U596). This batch did not redo U584–U596.
+Another chat had finished U598–U603. This batch did not redo them. U604–U609 were left unused. U611–U614 were not issued: userAgentData, crossOriginIsolated, isSecureContext, and navigator.storage files already exist. An onLine file already exists. Do not create another.
 
-Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Re-scanned on 2026-12-25. Absent: `togglePopover`, `hidePopover`, `showModal`, `document.evaluate`, `visualViewport.scale`, `performance.timeOrigin`.
+Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. The checker forbids `\bfetch\s*\(`. That pattern does not spell `canShare`.
 
 | Unit | Report | Commit |
 |---|---|---|
-| U598 togglePopover | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_TOGGLE_POPOVER_AUDIT_20261225.md` | `a65fb2105042b98f2e6fc80ecb1ba631f4bb6b9f` |
-| U599 hidePopover | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_HIDE_POPOVER_AUDIT_20261225.md` | `42c936ed5891f907ec86bf2788412a6ca456217d` |
-| U600 showModal | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SHOW_MODAL_SEQUENTIAL_AUDIT_20261225.md` | `3a9aae21dcdb6306ed0b8e08d52a76e7d7475e26` |
-| U601 document.evaluate | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_DOCUMENT_EVALUATE_SEQUENTIAL_AUDIT_20261225.md` | `fe94c33fec8bf7da32d1c35d865680b138b140c1` |
-| U602 visualViewport.scale | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_VISUAL_VIEWPORT_SCALE_AUDIT_20261225.md` | `1e87f199139582b79aeeb8e85512fa79da84d734` |
-| U603 performance.timeOrigin | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_PERFORMANCE_TIME_ORIGIN_AUDIT_20261225.md` | `1351386408a2fd8c37889a1b928f556b9a7c74e2` |
+| U610 navigator.userActivation | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_USER_ACTIVATION_AUDIT_20261225.md` | `7bd7535369081d490aac09f0105888052a3552ff` |
+| U615 navigator.wakeLock | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_WAKE_LOCK_AUDIT_20261225.md` | `59e6a7e42a4c950578539d55abd42086583ff01d` |
+| U616 queryLocalFonts | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_QUERY_LOCAL_FONTS_AUDIT_20261225.md` | `99aabc8a5d553633a0809c37c064230260540463` |
+| U617 navigator.canShare | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_CAN_SHARE_AUDIT_20261225.md` | `55ea8e96b4b10e85035c44ea429d632a6abeacad` |
 
-U598 is not U477. U599 is not U598. U603 is not U521. M598-01 through M603-01 remain owner-gated. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `performance.getEntriesByType`, `document.fonts.ready`, or `navigator.onLine`.
+U610 is not U549. U615 is not U514. U616 is not U536. U617 is not `navigator.share` and is not the fetch ban. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `getHighEntropyValues`, `SharedArrayBuffer`, `document.hasStorageAccess`, `navigator.setAppBadge`, `speechSynthesis`, or `window.getScreenDetails`.
 
-Previous U584–U596 checkpoint remains valid for history.
+Previous U598–U603 checkpoint remains valid for history.
