@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U707–U709. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U710–U713. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U707 setTimeout `a369e8b66831cc387984ab83f050c89fd8140c6e`; U708 setInterval `a09ff68bf35a9ea2c851b5aff5d76d84ef3c4374`; U709 location.href `1eedda843c90b368822351ba43a7ec47c1ddcb4e`. Prior batches U694–U706 remain valid. setHTMLUnsafe (U405) and parseHTMLUnsafe (U410) already had older units and were not reissued. `Worker(` does not spell `layoutWorklet` or `animationWorklet`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M707-01 through M709-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs (e.g. clearTimeout, clearInterval, or others not previously unitized).
+T1–T9 model-only derivations are complete. Latest: U710 clearTimeout `1d8e2f7621c02efc38e313d2d9a239b32cd76dc6`; U711 clearInterval `537661117c7c3e8526d953af5039cd7d80a99f42`; U712 atob `f5f2cb7295f8f6aab789eee536c3bc82a139c49c`; U713 btoa `79f2a15c0ab5f77d45f9b1d36254dc2afaf27849`. Prior batches U694–U709 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M710-01 through M713-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
