@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U564 and U567–U570. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U572–U577 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U564 moveBy `3d2986a25dc244b62996c76fc1ba0a75220f87af`; U567 screen.colorDepth `a0fb313608f2b27b18653630c8e2fd9ba64a8a54`; U568 navigator.maxTouchPoints `e52a2c1d29c4795454f301be4262a28bdea82e73`; U569 getGamepads `da6c42e67c9e96e4284626af4612708b827f2df8`; U570 customElements.get `b27ff030d1d5d9b88a12b589f1c74330b4b46ae9`. U565, U566, and U571 were not issued because platform, vendor, and queueMicrotask files already exist. U558–U563 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M564-01 and M567-01 through M570-01 remain owner-gated. Issue #1 OPEN. Next: screen.pixelDepth, customElements.define, requestAnimationFrame, navigator.windowControlsOverlay, createDocumentFragment, or document.compatMode.
+T1–T9 model-only derivations are complete. Latest: U572 screen.pixelDepth `e63f6f0d325e0a7030db27383732213bdffc9b3f`; U573 customElements.define `222655747b5343337677931deb83b789ce68f4bc`; U574 requestAnimationFrame `c8cdfd0e33668479f90d4d2f8a676e58e33c6923`; U575 navigator.windowControlsOverlay `c92206b02b142cd07efbd771a298a7a4f61e75b4`; U576 createDocumentFragment `3197ed593daef57aac05d2b7e379a7e133f78949`; U577 document.compatMode `cf1bbe8cbcf9a405978eb505c7a8523c1360e2b2`. U565, U566, and U571 were not issued. U558–U563 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M572-01 through M577-01 remain owner-gated. Issue #1 OPEN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
