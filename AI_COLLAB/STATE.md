@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U532–U537 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U545–U551. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U532 performance.measure `d009bdd2d4e1ee56fa1b55758180e215631365fc`; U533 navigator.languages `51973d2b9a24a522f42434867304663b9ed93f87`; U534 TextDecoder `bc04280e5e020948515717fdf083b1f19e0f1c01`; U535 performance.getEntries `fea53aed941b331fb3cad6dc9fb0a7149ea30b03`; U536 document.fonts `b2c8df0ca9fdd8e286ed26e9af0fc5f69516cd11`; U537 navigator.connection `d884a4eca3029e2015262f910fc55629cb75774c`. U517, U519, U520, and U525 were not issued. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M532-01 through M537-01 remain owner-gated. Issue #1 OPEN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
+T1–T9 model-only derivations are complete. Latest: U545 scrollTo `644c5d497b7847c3d81784f22e7e30cf6a201a27`; U546 moveTo `8caafedfe7536bdae8c3337b3ffe4c068690f23d`; U547 resizeTo `6da46475cc03dfba3eaedfe5d998842732ade5ab`; U548 fragmentDirective `44cfdeb1c7c1d30cfb0729ebde43252e3a88ef90`; U549 isInputPending `e6fa1d6c67e14d414891dab304a82fc80394c90e`; U550 CompressionStream `90c848423df69779c883e27b8cdd1562d05a44ef`; U551 getAnimations `af93396b5d8c9c8c6dfa135b51a4c683317ed94f`. U544 was not issued because a window.frames file already exists. U538–U543 were left unused. An onLine file already exists. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. The `fetch(` ban does not spell `CompressionStream`. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M545-01 through M551-01 remain owner-gated. Issue #1 OPEN. Next: scrollBy, resizeBy, DecompressionStream, element.animate, customElements.whenDefined, or navigator.virtualKeyboard.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
