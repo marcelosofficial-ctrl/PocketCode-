@@ -24,5 +24,11 @@ Through U514: INDEX blob `15b193214d49c75a12af5edf74ccccb4c0040c5a`. Do not redo
 - U522 caretPositionFromPoint — `b82fd95cb7ce15dc9c526f199794fbf4b476a0e1`. Not U478. M522-01 gated.
 - U523 getPredictedEvents — `e0fecf578814bfca097d34632551a8585a93daf5`. Not U467. M523-01 gated.
 - U524 document.readyState — `bd687db94a0f51c1847a35dfd4b4bc2813ddab61`. M524-01 gated.
+- U526 performance.mark — `cb969c3739bad15d1c1c9329c29dde1ed6b838b2`. Not U521. M526-01 gated.
+- U527 navigator.language — `dae225429e48a5589762da9aaa0904860c55ed94`. M527-01 gated.
+- U528 devicePixelRatio — `8612bed2ab2fe72d8ab227a076bb8ab9a7cb18bb`. M528-01 gated.
+- U529 createTreeWalker — `ea84d2a06cbbbfb014f50e88f0a653980a00376b`. M529-01 gated.
+- U530 compareDocumentPosition — `dd1bb066dacd90e2a9d1bb989bb2847c1e69ba68`. M530-01 gated.
+- U531 TextEncoder — `41987914a6c3d1c83b91bf0f5a26ce69afdcb3fa`. M531-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: performance.mark, navigator.language, devicePixelRatio, createTreeWalker, compareDocumentPosition, or TextEncoder.
+Pins unchanged. Tests/CI NOT RUN. Next: performance.measure, navigator.languages, or TextDecoder.
