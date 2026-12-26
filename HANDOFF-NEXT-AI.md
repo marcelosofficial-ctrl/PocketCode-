@@ -1,23 +1,23 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 16:59 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 17:07 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U769, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U773, trust START_HERE.
 
 ## Just finished
 
-U766–U769. Do not redo U244–U769. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U770–U773. Do not redo U244–U773. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U766 screen.height — `d420343771a5d2139e88e3f1b8708778ec1afb31` (not U765)
-- U767 innerWidth — `3fd10bc9f14f7fbebea666109d1fa0c2e4793a6b` (not U765)
-- U768 innerHeight — `deac7fc33594860257918c23fd88a11ac290d98c` (not U766 or U767)
-- U769 languages — `e867b0962e192bda933b880cbd811e7693234bf9` (not U763)
+- U770 outerWidth — `52597a8380f58c05adecc92aa1cf2fb2038869d8` (not U767)
+- U771 outerHeight — `ced6d7d8c745933d5c35d3046f680394eb7de280` (not U768 or U770)
+- U772 cookieEnabled — `5df59f202a210f52857313af6466432a4d27012b` (not U730)
+- U773 maxTouchPoints — `130d7b8986ffc7a1e263d2003467a0ab56c79cf9`
 
-Tests/CI NOT RUN. Issue #1 OPEN. M766-01 through M769-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M770-01 through M773-01 owner-gated.
 
 ## Source pins (unchanged)
 
