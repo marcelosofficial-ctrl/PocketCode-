@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U526–U531 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U532–U537 source-pinned audits. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U526 performance.mark `cb969c3739bad15d1c1c9329c29dde1ed6b838b2`; U527 navigator.language `dae225429e48a5589762da9aaa0904860c55ed94`; U528 devicePixelRatio `8612bed2ab2fe72d8ab227a076bb8ab9a7cb18bb`; U529 createTreeWalker `ea84d2a06cbbbfb014f50e88f0a653980a00376b`; U530 compareDocumentPosition `dd1bb066dacd90e2a9d1bb989bb2847c1e69ba68`; U531 TextEncoder `41987914a6c3d1c83b91bf0f5a26ce69afdcb3fa`. U517, U519, U520, and U525 were not issued. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M526-01 through M531-01 remain owner-gated. Issue #1 OPEN. Next: performance.measure, navigator.languages, or TextDecoder.
+T1–T9 model-only derivations are complete. Latest: U532 performance.measure `d009bdd2d4e1ee56fa1b55758180e215631365fc`; U533 navigator.languages `51973d2b9a24a522f42434867304663b9ed93f87`; U534 TextDecoder `bc04280e5e020948515717fdf083b1f19e0f1c01`; U535 performance.getEntries `fea53aed941b331fb3cad6dc9fb0a7149ea30b03`; U536 document.fonts `b2c8df0ca9fdd8e286ed26e9af0fc5f69516cd11`; U537 navigator.connection `d884a4eca3029e2015262f910fc55629cb75774c`. U517, U519, U520, and U525 were not issued. `indexedDB`, `localStorage`, and `sessionStorage` remain forbidden. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M532-01 through M537-01 remain owner-gated. Issue #1 OPEN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
