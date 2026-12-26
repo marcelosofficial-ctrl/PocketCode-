@@ -1,25 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 01:20 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 01:32 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U577, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U596, trust START_HERE.
 
 ## Just finished
 
-U572–U577. Do not redo U244–U577. Do not create another platform, vendor, queueMicrotask, window.frames, keyboard, fullscreenElement, pointerLockElement, or onLine file.
+U584, U591, and U593–U596. Do not redo U244–U596. Do not create another webdriver, hardwareConcurrency, deviceMemory, document.hidden, window.opener, pictureInPictureElement, window.print, showPopover, platform, vendor, queueMicrotask, or onLine file.
 
-- U572 screen.pixelDepth — `e63f6f0d325e0a7030db27383732213bdffc9b3f` (not U567)
-- U573 customElements.define — `222655747b5343337677931deb83b789ce68f4bc` (not U570)
-- U574 requestAnimationFrame — `c8cdfd0e33668479f90d4d2f8a676e58e33c6923`
-- U575 navigator.windowControlsOverlay — `c92206b02b142cd07efbd771a298a7a4f61e75b4`
-- U576 createDocumentFragment — `3197ed593daef57aac05d2b7e379a7e133f78949`
-- U577 document.compatMode — `cf1bbe8cbcf9a405978eb505c7a8523c1360e2b2`
+- U584 cancelAnimationFrame — `5be4db350aa1b3923f003d1d70b363c291e26f12` (not U574)
+- U591 navigator.mediaSession — `bf7392448c1e19b4e4d84f81c1112a0dc13f9438`
+- U593 history.scrollRestoration — `f7fb26d9df3d3bc45067b62fc6eefd549bfadd36` (not U545)
+- U594 document.wasDiscarded — `cba9bc65afee8c2e56d66e70387f95ee86647467`
+- U595 document.prerendering — `5fbd494ee2ad82db64966c7534d70e79cd942a6b` (not U594)
+- U596 navigator.pdfViewerEnabled — `9a4d27f156bbe3181844d023d9d0cd87416d2a77`
 
-Tests/CI NOT RUN. Issue #1 OPEN. M572-01 through M577-01 owner-gated.
+U585–U590, U592, and U597 were not issued. Those filenames already belonged to older units. U578–U583 were left unused.
+
+Tests/CI NOT RUN. Issue #1 OPEN. M584-01, M591-01, and M593-01 through M596-01 owner-gated.
 
 ## Source pins (unchanged)
 
@@ -27,7 +29,7 @@ checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d
 
 ## Next, already confirmed absent
 
-`performance.getEntriesByType`, `document.fonts.ready`, `navigator.onLine`. `indexedDB` is already forbidden. Re-scan before writing. An onLine file already exists. Do not create another.
+`togglePopover`, `hidePopover`, `showModal`, `document.evaluate`, `visualViewport.scale`, `performance.timeOrigin`. `indexedDB` is already forbidden. Re-scan before writing. Do not create another onLine file.
 
 ## Guardrails
 
