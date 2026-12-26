@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U750–U753. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U754–U757. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U750 exitFullscreen `ffe2db5bbb2ae43dd593289c126712545c72e5f9`; U751 pictureInPicture `91335d1355efca7ce596a9a7b48b0174de3ae7ce`; U752 wakeLock `7ebbcf463d07d7a12ff0fca20603731f8c00185a`; U753 requestPictureInPicture `8ad725480ddc0734fb065d9a57b46be548768eb1`. Prior batches U694–U749 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M750-01 through M753-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U754 exitPictureInPicture `a9c15fef84cbe2621c4ba16204afacc03e1db5c9`; U755 storage manager `ab2f9614fbfc3ef3a35d2b76ecd95d7db83f15f4`; U756 locks `ec9a3adcdf4527c4f8984490f8938f52e4a4c006`; U757 hasFocus `620ea35dd1ef2e91fb629f97383109ba8c7168b7`. Prior batches U694–U753 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M754-01 through M757-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
