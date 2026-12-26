@@ -2,23 +2,22 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-26 after U557.
+Updated: 2026-12-26 after U570.
 
-## 2026-12-26 — U552–U557 source-pinned audits complete
+## 2026-12-26 — U564 and U567–U570
 
-Live head before this batch was `b4b80b227069c9a18e37a80c0a9449e94f627e68` (after U551). This batch did not redo U545–U551.
+Another chat had finished U552–U557. This batch did not redo them. U558–U563 were left unused because that handoff had queued other names. U565, U566, and U571 were not issued: platform, vendor, and queueMicrotask files already exist. An onLine file already exists. Do not create another.
 
-Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Re-scanned on 2026-12-25. Absent: `scrollBy`, `resizeBy`, `DecompressionStream`, `element.animate`, `customElements.whenDefined`, `navigator.virtualKeyboard`.
+Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`.
 
 | Unit | Report | Commit |
 |---|---|---|
-| U552 scrollBy | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SCROLL_BY_AUDIT_20261225.md` | `13901b04d8115420e28ff174c3deb5d347a15d11` |
-| U553 resizeBy | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_RESIZE_BY_AUDIT_20261225.md` | `77f96bb54eb3f6428949709954decaf8a4f60049` |
-| U554 DecompressionStream | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_DECOMPRESSION_STREAM_AUDIT_20261225.md` | `d6f993b42a7489f7a6d8636b6dfe2c76a22677f8` |
-| U555 element.animate | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_ELEMENT_ANIMATE_AUDIT_20261225.md` | `611ff3dfb7dbf74339da4cfc2c6bb197ed2a9737` |
-| U556 customElements.whenDefined | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_CUSTOM_ELEMENTS_WHEN_DEFINED_AUDIT_20261225.md` | `d179212c34d84c314cca787bdeba15528a8dc964` |
-| U557 navigator.virtualKeyboard | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_VIRTUAL_KEYBOARD_AUDIT_20261225.md` | `443210903f4f4d14fde28ec49da97006eeb11f95` |
+| U564 moveBy | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_MOVE_BY_AUDIT_20261225.md` | `3d2986a25dc244b62996c76fc1ba0a75220f87af` |
+| U567 screen.colorDepth | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SCREEN_COLOR_DEPTH_AUDIT_20261225.md` | `a0fb313608f2b27b18653630c8e2fd9ba64a8a54` |
+| U568 navigator.maxTouchPoints | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_MAX_TOUCH_POINTS_AUDIT_20261225.md` | `e52a2c1d29c4795454f301be4262a28bdea82e73` |
+| U569 getGamepads | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_GET_GAMEPADS_AUDIT_20261225.md` | `da6c42e67c9e96e4284626af4612708b827f2df8` |
+| U570 customElements.get | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_CUSTOM_ELEMENTS_GET_AUDIT_20261225.md` | `b27ff030d1d5d9b88a12b589f1c74330b4b46ae9` |
 
-U552 is not U545. U553 is not U547. U554 is not U550. U555 is not U551. M552-01 through M557-01 remain owner-gated. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `performance.getEntriesByType`, `document.fonts.ready`, or `navigator.onLine`.
+U564 is not U546 or U553. U567 is not U528. U568 is not U523. U570 is not U556. `pixelDepth` and `customElements.define` were not these units. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `screen.pixelDepth`, `customElements.define`, `requestAnimationFrame`, `navigator.windowControlsOverlay`, `createDocumentFragment`, or `document.compatMode`.
 
-Previous U545–U551 checkpoint remains valid for history.
+Previous U552–U557 checkpoint remains valid for history.
