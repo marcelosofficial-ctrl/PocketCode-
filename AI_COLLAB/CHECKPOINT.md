@@ -2,24 +2,23 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-26 after U551.
+Updated: 2026-12-26 after U557.
 
-## 2026-12-26 — U545–U551
+## 2026-12-26 — U552–U557 source-pinned audits complete
 
-Another chat had finished U532–U537. This batch did not redo them. U538–U543 were left unused because that handoff had queued other names. U544 was not issued: a window.frames file already exists. An onLine file already exists. Do not create another.
+Live head before this batch was `b4b80b227069c9a18e37a80c0a9449e94f627e68` (after U551). This batch did not redo U545–U551.
 
-Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. The checker forbids `\bfetch\s*\(`. That pattern does not spell `CompressionStream`.
+Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. Re-scanned on 2026-12-25. Absent: `scrollBy`, `resizeBy`, `DecompressionStream`, `element.animate`, `customElements.whenDefined`, `navigator.virtualKeyboard`.
 
 | Unit | Report | Commit |
 |---|---|---|
-| U545 scrollTo | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SCROLL_TO_AUDIT_20261225.md` | `644c5d497b7847c3d81784f22e7e30cf6a201a27` |
-| U546 moveTo | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_MOVE_TO_AUDIT_20261225.md` | `8caafedfe7536bdae8c3337b3ffe4c068690f23d` |
-| U547 resizeTo | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_RESIZE_TO_AUDIT_20261225.md` | `6da46475cc03dfba3eaedfe5d998842732ade5ab` |
-| U548 fragmentDirective | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_FRAGMENT_DIRECTIVE_AUDIT_20261225.md` | `44cfdeb1c7c1d30cfb0729ebde43252e3a88ef90` |
-| U549 isInputPending | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_IS_INPUT_PENDING_AUDIT_20261225.md` | `e6fa1d6c67e14d414891dab304a82fc80394c90e` |
-| U550 CompressionStream | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_COMPRESSION_STREAM_AUDIT_20261225.md` | `90c848423df69779c883e27b8cdd1562d05a44ef` |
-| U551 getAnimations | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_GET_ANIMATIONS_AUDIT_20261225.md` | `af93396b5d8c9c8c6dfa135b51a4c683317ed94f` |
+| U552 scrollBy | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_SCROLL_BY_AUDIT_20261225.md` | `13901b04d8115420e28ff174c3deb5d347a15d11` |
+| U553 resizeBy | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_RESIZE_BY_AUDIT_20261225.md` | `77f96bb54eb3f6428949709954decaf8a4f60049` |
+| U554 DecompressionStream | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_DECOMPRESSION_STREAM_AUDIT_20261225.md` | `d6f993b42a7489f7a6d8636b6dfe2c76a22677f8` |
+| U555 element.animate | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_ELEMENT_ANIMATE_AUDIT_20261225.md` | `611ff3dfb7dbf74339da4cfc2c6bb197ed2a9737` |
+| U556 customElements.whenDefined | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_CUSTOM_ELEMENTS_WHEN_DEFINED_AUDIT_20261225.md` | `d179212c34d84c314cca787bdeba15528a8dc964` |
+| U557 navigator.virtualKeyboard | `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_NAVIGATOR_VIRTUAL_KEYBOARD_AUDIT_20261225.md` | `443210903f4f4d14fde28ec49da97006eeb11f95` |
 
-U545 is not U468. U547 is not U546. U549 is not U485. U550 is not the fetch ban. U551 is not U466. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `scrollBy`, `resizeBy`, `DecompressionStream`, `element.animate`, `customElements.whenDefined`, or `navigator.virtualKeyboard`.
+U552 is not U545. U553 is not U547. U554 is not U550. U555 is not U551. M552-01 through M557-01 remain owner-gated. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** `performance.getEntriesByType`, `document.fonts.ready`, or `navigator.onLine`.
 
-Previous U532–U537 checkpoint remains valid for history.
+Previous U545–U551 checkpoint remains valid for history.
