@@ -1,25 +1,25 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-25, about 23:20 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-25, about 23:31 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U435, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U441, trust START_HERE.
 
 ## Just finished
 
-U430–U435. Do not redo U244–U435. Do not redo `window.opener` (U353).
+U436–U441. Do not redo U244–U441. Do not redo `window.opener` (U353).
 
-- U430 requestPointerLock — `df16e4092dcfd72a0807b2b65eb9fdf27d934e6c` (not U419)
-- U431 exitFullscreen — `6909cb332382e459ff25e0f1744d9d35aadd941d` (not U418)
-- U432 document.visibilityState — `a17ecc4934e12a05257df7eba4dcf7881a62e1d3`
-- U433 requestPictureInPicture — `93a3924cd67ec5a2246e5f2812b820af056ac426` (not U423)
-- U434 document.hidden — `2a0a2036eadccdcb39038de6182a4f99a84c1506` (not U432)
-- U435 showDirectoryPicker — `634dbf423c6b808e621bdd5e92c9d5fe78b04f41` (not U428/U429)
+- U436 exitPointerLock — `43c7025350f7ee9145da4bfc5844bf3c9b981675` (not U430)
+- U437 visibilitychange — `628e4c349e5cf39bf45f41f879dc5cbe1fa0071b` (not U432)
+- U438 createWritable — `423005cf18ec6256d04b5eb88a48b061e67e4545` (not U429)
+- U439 getFile — `fdb98a8de97783f1841f5fade0e7ac5f5a18debb` (not U428)
+- U440 exitPictureInPicture — `b11c734a23b14e1ec76fe3c90518ded4f3406a01` (not U433)
+- U441 hasStorageAccess — `8a4f990553f8604e594122575d7a5426ccf202ae`
 
-Tests/CI NOT RUN. Issue #1 OPEN. M430-01 through M435-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M436-01 through M441-01 owner-gated.
 
 ## Source pins (unchanged)
 
@@ -27,7 +27,7 @@ checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d
 
 ## Next, already confirmed absent
 
-`exitPointerLock`, `visibilitychange`, `createWritable`. Re-scan before writing.
+`requestStorageAccess`, other File System Access handle methods. Re-scan before writing.
 
 ## Guardrails
 
