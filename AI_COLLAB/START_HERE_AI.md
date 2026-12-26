@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-25; T1–T9 complete; U244–U381 G2 audits complete (scheduler.postTask already U270; WebAuthn U227; PaymentRequest U217; Battery U241; Vibration U219; Gamepad U220; visibilityState U320; pushState U294; userAgentData U289; designMode U279). Next: continue sequential G2 boundary audits.
+Updated 2026-12-25; T1–T9 complete; U244–U387 G2 audits complete. Next: continue sequential G2 boundary audits.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,11 +14,11 @@ Updated 2026-12-25; T1–T9 complete; U244–U381 G2 audits complete (scheduler.
 
 ## CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 model-only derivations are complete. U379 `navigator.taintEnabled` through U381 `window.statusbar` are source-pinned audits. scheduler.postTask was already covered as U270. WebAuthn was U227; PaymentRequest was U217; Battery was U241; Vibration was U219; Gamepad was U220; visibilityState was U320; pushState was U294; userAgentData was U289; designMode was U279. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. M379-01 through M381-01 remain owner-gated. Next: continue sequential boundary scan for remaining web APIs not yet covered. Do not implement M-proposals without approval. Stay on this PocketCode branch.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 model-only derivations are complete. U382 `setInterval` through U387 WebAssembly are source-pinned audits. Do not redo U270 scheduler.postTask, U286 setTimeout, U278 requestIdleCallback, U284 adoptedStyleSheets, or U379–U381. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. M382-01 through M387-01 remain owner-gated. Next candidates already absent from the four pinned files: `SpeechRecognition`, `execCommand`, `navigator.gpu`, `crossOriginIsolated`, `captureStream`, `history.back`, `history.go`, `periodicSync`, `document.forms`, `window.toolbar`. Do not implement M-proposals without approval. Stay on this PocketCode branch.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-G2 units through U381 are source-pinned audits. M-proposals remain owner-gated. See INDEX.md and CHECKPOINT.md.
+G2 units through U387 are source-pinned audits. M-proposals remain owner-gated. See INDEX.md and CHECKPOINT.md. Read HANDOFF-NEXT-AI.md if this chat is new.
