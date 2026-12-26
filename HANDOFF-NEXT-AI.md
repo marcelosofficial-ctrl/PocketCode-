@@ -1,27 +1,25 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-25, about 23:32 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-25, about 23:40 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U447, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U453, trust START_HERE.
 
 ## Just finished
 
-U442–U447. Do not redo U244–U447. Do not redo `window.opener` (U353).
+U448–U453. Do not redo U244–U453. Do not redo `window.opener` (U353).
 
-- U442 fullscreenchange — `47405cc20cda73461eecd11e40c8fecb19671d95`
-- U443 pointerlockchange — `a4298ea0504889a3020cc77e0392fd10a911c220`
-- U444 pictureInPictureEnabled — `ad298016464649a64fb32dacb29acd420fafa097`
-- U445 fullscreenerror — `421472257cce645fd33ccb980c3659f8f6d270d9`
-- U446 pointerlockerror — `f6819ca04981f82cd2358901bf89e51d423df171`
-- U447 enterpictureinpicture — `5e54ebb0abb528c80afcb248a7a2f912336a8967`
+- U448 leavepictureinpicture — `6e48040bc04b38abaa1eea481966ec9f04e04a54` (not U447)
+- U449 setPointerCapture — `43ef1f025b83c8b973df52b7c1f299b17bd33020` (not U430)
+- U450 releasePointerCapture — `5c4027e595e03db1349ae722baaaf13be93eceda` (not U449)
+- U451 requestStorageAccess — `b882cda03b75974f7c90a0699e0138ce809e49d5` (not U441)
+- U452 navigator.storage — `d50477a0565c7f540d57a306a13735af87ae0ac5`
+- U453 launchQueue — `e977db2e7c2fe0cf955235f74d0330e3c21a691a` (not U428/U429)
 
-`CHATGPT_G2_MOBILE_PREVIEW_VISIBILITY_STATE_AUDIT_20261225.md` is a pointer. Canonical U432 is `a17ecc4934e12a05257df7eba4dcf7881a62e1d3`.
-
-Tests/CI NOT RUN. Issue #1 OPEN. M442-01 through M447-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M448-01 through M453-01 owner-gated.
 
 ## Source pins (unchanged)
 
@@ -29,7 +27,7 @@ checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d
 
 ## Next, already confirmed absent
 
-`leavepictureinpicture`, `setPointerCapture`, `releasePointerCapture`, `requestStorageAccess`, `navigator.storage`, `storage.estimate`, `storage.persist`, `launchQueue`, `importNode`, `moveBefore`, `webkitdirectory`. Re-scan before writing.
+`storage.estimate`, `storage.persist`, `importNode`, `moveBefore`, `webkitdirectory`. Re-scan before writing.
 
 ## Guardrails
 
