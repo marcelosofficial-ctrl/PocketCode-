@@ -1,26 +1,26 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-25, about 22:28 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-25, about 22:42 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U399, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U405, trust START_HERE.
 - Resume: `AI_COLLAB/START_HERE_AI.md`, `STATE.md`, `INDEX.md`, `CHECKPOINT.md`.
 
 ## Just finished
 
-U394–U399. Do not redo U244–U399.
+U400–U405. Do not redo U244–U405.
 
-- U394 Periodic Background Sync — `5b0b5606f30e0080f833a38ca3043f5af1f1498b`
-- U395 document.forms — `531a6c03808b16565308f6ef0efef3c239cc5431`
-- U396 toolbar / menubar / locationbar — `770ce80f2fd4b855138290bc3e887d6078a26b57` (not U381 statusbar)
-- U397 requestVideoFrameCallback — `dc5f38baa9c4915121731ecf3fb09c02c57c365b` (not U384)
-- U398 scheduler.yield — `b7b9c05309238b8d506c509a4cc0e8a8946d0f33`
-- U399 getSelection — `87ef048334b2adda5197914a298c94ed3fe6f237`
+- U400 location.reload — `fe4ea855e4c6cc27e6d7d7da299f1775141eceda`
+- U401 location.replace — `94078d0aee77ba245e2762dca016c4507886a25d`
+- U402 getComputedStyle — `43a7144a6f351e9cca046c2e3b74f21d18152e01`
+- U403 matchMedia — `3097c14b9474831762e9f4fc31004e9dd9498534`
+- U404 visualViewport — `f074fda602050e8f78a65eb479a3d5fb907b043b`
+- U405 setHTMLUnsafe — `23cebc9967ad66d38fee2b2f1d3aedc797b35aab` (innerHTML ban does not spell this name)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M394-01 through M399-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M400-01 through M405-01 owner-gated.
 
 ## Source pins (unchanged)
 
@@ -28,9 +28,9 @@ checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d
 
 ## Next, already confirmed absent
 
-`location.reload`, `location.replace`, `getComputedStyle`, `matchMedia`, `visualViewport`, `setHTMLUnsafe`, `deviceMemory`, `originAgentCluster`. Also absent, not yet units: `<form`, `selectionStart`, `personalbar`, `scrollbars`, `document.prerendering`, `document.wasDiscarded`, `fullscreenElement`, `pointerLockElement`, `getAnimations`, `CSS.paintWorklet`, `FontFace`, `checkVisibility`, `navigation.canGoBack`, `document.timeline`. Re-scan before writing.
+`deviceMemory`, `originAgentCluster`, `location.assign`, `getHTML`, `parseHTMLUnsafe`, `DOMParser`, `createContextualFragment`, `document.open`, `document.evaluate`, `outerText`. Re-scan before writing.
 
-Older index commits: `2f69851df3da1e9536f358afe1c2dcb3a0c2cf5d` (through U381), `6f641b0a136d561ae61ad28e2226a5e64466a31c` (through U387), `370c3f3c9513e674fec89a2aa117eee28fc4c9b1` (through U393).
+Older index commits: `2f69851` through U381, `6f641b0a` through U387, `370c3f3c` through U393, `6050371e` through U399.
 
 ## Guardrails
 
