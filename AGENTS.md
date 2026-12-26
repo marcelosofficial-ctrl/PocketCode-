@@ -10,6 +10,14 @@ You are not in the PocketCode repository. An empty `sources/` folder is not the 
 
 These rules apply to ChatGPT, Claude, Gemini, human contributors, and automation. This file is the common entry point; provider-specific instruction files should link here rather than contradict it.
 
+## Shared AI operating master — cold starts and continuation
+
+On a cold boot, new account/chat, or when the master version changes, fetch and read the latest private [MARCELO AI OPERATING SYSTEM master](https://github.com/marcelosofficial-ctrl/marcelosofficial-ctrl-development/blob/main/RESEARCH/LAUREN_TAN_AI_SYSTEMS/MASTER_AI_OPERATING_SPEC_2026-12-26.md) from GitHub before continuing. Do not rely on a remembered copy. If this account cannot access the private repository, report `UNKNOWN / NOT DONE` and ask the owner to authorize access; do not claim the master was reviewed.
+
+Use the master to improve the existing PocketCode workflow, not replace its contracts or create a second queue. For substantial work, restate intent and define an observable done condition, scope, allowed actions, approval gates and validation. Use one primary writer for shared state; other workers are reviewers unless tasks are genuinely independent and isolated. Classify proposed improvements as ADOPT, ADAPT, DEFER or REJECT against the project's current decisions. Implement only additive, reversible, evidence-backed changes.
+
+**PocketCode-specific precedence:** this branch's `AI_COLLAB/START_HERE_AI.md` remains the authoritative queue; do the first unfinished unit and preserve all completed work. Keep the $0 budget, phone-first/provider-neutral direction, no workspace/Codex handoff, no other-chat messaging, no private-data sharing, no paid providers/hosts, no runtime selection beyond owner-approved no-spend preview, no implementation of owner-gated M-proposals, and no changes to PR #2/#3/#4 or protected preview/test/security surfaces. PocketCode and RevDev remain separate. Never merge to `main`. Unknown evidence must not become PASS/FAIL by inference. Follow the existing per-turn and file-size limits.
+
 ## Start here (read this before anything else)
 1. Read `AI_COLLAB/START_HERE_AI.md` first. It is the queue. Do the first unit that is not DONE. Owner-open decisions there stay gates. Do not treat the November handoffs as a second queue.
 2. Then read `AI_COLLAB/BOOT.md` on the active branch, then `AI_COLLAB/STATE.md`, `AI_COLLAB/NEXT_TASK.md` and your own `AI_COLLAB/INBOX_<name>.md`. Use `AI_COLLAB/INDEX.md` to find anything else.
