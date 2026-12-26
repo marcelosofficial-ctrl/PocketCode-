@@ -1,25 +1,25 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 01:36 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 01:41 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U603, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U617, trust START_HERE.
 
 ## Just finished
 
-U598–U603. Do not redo U244–U603. Do not create another webdriver, hardwareConcurrency, deviceMemory, document.hidden, window.opener, pictureInPictureElement, window.print, showPopover, platform, vendor, queueMicrotask, or onLine file.
+U610, U615, U616, and U617. Do not redo U244–U617. Do not create another userAgentData, crossOriginIsolated, isSecureContext, navigator.storage, webdriver, hardwareConcurrency, deviceMemory, document.hidden, window.opener, pictureInPictureElement, window.print, showPopover, platform, vendor, queueMicrotask, or onLine file.
 
-- U598 togglePopover — `a65fb2105042b98f2e6fc80ecb1ba631f4bb6b9f` (not U477)
-- U599 hidePopover — `42c936ed5891f907ec86bf2788412a6ca456217d` (not U598)
-- U600 showModal — `3a9aae21dcdb6306ed0b8e08d52a76e7d7475e26`
-- U601 document.evaluate — `fe94c33fec8bf7da32d1c35d865680b138b140c1`
-- U602 visualViewport.scale — `1e87f199139582b79aeeb8e85512fa79da84d734`
-- U603 performance.timeOrigin — `1351386408a2fd8c37889a1b928f556b9a7c74e2` (not U521)
+- U610 navigator.userActivation — `7bd7535369081d490aac09f0105888052a3552ff` (not U549)
+- U615 navigator.wakeLock — `59e6a7e42a4c950578539d55abd42086583ff01d` (not U514)
+- U616 queryLocalFonts — `99aabc8a5d553633a0809c37c064230260540463` (not U536)
+- U617 navigator.canShare — `55ea8e96b4b10e85035c44ea429d632a6abeacad` (not the fetch ban, not navigator.share)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M598-01 through M603-01 owner-gated.
+U611–U614 were not issued. Those filenames already belonged to older units. U604–U609 were left unused.
+
+Tests/CI NOT RUN. Issue #1 OPEN. M610-01 and M615-01 through M617-01 owner-gated.
 
 ## Source pins (unchanged)
 
@@ -27,7 +27,7 @@ checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d
 
 ## Next, already confirmed absent
 
-`performance.getEntriesByType`, `document.fonts.ready`, `navigator.onLine`. `indexedDB` is already forbidden. Re-scan before writing. An onLine file already exists. Do not create another.
+`getHighEntropyValues`, `SharedArrayBuffer`, `document.hasStorageAccess`, `navigator.setAppBadge`, `speechSynthesis`, `window.getScreenDetails`. `indexedDB` is already forbidden. Re-scan before writing. Do not create another onLine file.
 
 ## Guardrails
 
