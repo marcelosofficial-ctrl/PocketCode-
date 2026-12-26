@@ -16,7 +16,7 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U769. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
+Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U773. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
 
 - U694 layoutWorklet — `78cd9fcb68e7c36300b4dc9464dd85600ae7c82a`. Not U688. Not the `Worker(` ban. M694-01 gated.
 - U695 ViewTimeline — `ab88ed71dbf0cadc127ab9a565a715e91812e8ec`. Not U691. M695-01 gated.
@@ -95,5 +95,9 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U771 outerHeight — `ced6d7d8c745933d5c35d3046f680394eb7de280`. Not U768 or U770. M771-01 gated.
 - U772 cookieEnabled — `5df59f202a210f52857313af6466432a4d27012b`. Not U730. M772-01 gated.
 - U773 maxTouchPoints — `130d7b8986ffc7a1e263d2003467a0ab56c79cf9`. M773-01 gated.
+- U774 vendor — `193ff646a8e3b96fb8c9851a0a6ec0ef06c845e1`. Not U762. M774-01 gated.
+- U775 appName — `f9ac89028b132bd4b10f6dc042f0b04c489f90e1`. Not U774. M775-01 gated.
+- U776 appVersion — `e7f120b3548e35693b0c6230c84a0f505859a4d7`. Not U775. M776-01 gated.
+- U777 referrer — `c08e0ff8f01d11a6e9b349173d09a4ebf33b8b8c`. M777-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
