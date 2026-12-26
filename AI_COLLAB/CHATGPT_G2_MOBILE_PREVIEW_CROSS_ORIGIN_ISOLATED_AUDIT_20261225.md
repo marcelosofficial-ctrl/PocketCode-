@@ -20,7 +20,7 @@ The pinned preview does not read `crossOriginIsolated`. That identifier is absen
 | `prototypes/mobile-runner/index.html` | `ea4715d92c53825e835a54dda21828206e8f2946` | preview |
 | `SECURITY.md` | `e4009c48bd474b1106e253ea25f1f2fb769f3d7a` | planning requirements |
 
-`crossOriginIsolated` was re-scanned across those bytes on 2026-12-25. The four files also do not contain `Cross-Origin-Opener-Policy` or `Cross-Origin-Embedder-Policy`. Those header names were checked in the same pass.
+`crossOriginIsolated` was re-scanned across those bytes on 2026-12-25. A follow-up scan of the same four pinned bytes found no `Cross-Origin-Opener-Policy` and no `Cross-Origin-Embedder-Policy`.
 
 ## Verified repository observations
 
