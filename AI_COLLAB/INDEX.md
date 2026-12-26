@@ -16,17 +16,16 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U649: INDEX blob `aa0549af640964c068a8ff0d7f663358b178d021`. Do not redo U244–U649. postMessage, SpeechRecognition, captureStream, setHTMLUnsafe, getDisplayMedia, and requestVideoFrameCallback files already exist. U651, U655–U657, U659, and U664 were not issued.
+Through U665: INDEX blob `9a03ae1642ebef4d5ca27bd3ddf177fed3d8fd95`. Do not redo U244–U665. A scheduler.postTask file already exists. U675 was not issued.
 
-- U650 offsetTop — `aff1af7e4e1aa75abf994ff50502725b82e38c05`. Not U645. M650-01 gated.
-- U652 AudioContext — `e133bed783abc84ead060a82d07f657d4e4ed397`. Not U640. M652-01 gated.
-- U653 clearResourceTimings — `7743e4a74f029ac8bdfd786ec8677730e0fae0b8`. Not U634. M653-01 gated.
-- U654 window.navigation — `0ef4ccc6aa2324042d700033da105e0d540334ef`. M654-01 gated.
-- U658 adoptedStyleSheets — `a411f0e4909d110435058ef5194eab32d03e0778`. M658-01 gated.
-- U660 OfflineAudioContext — `0ae5928d40341e88ead8379d7be797523bc9ba29`. Not U652. M660-01 gated.
-- U661 CSS.registerProperty — `8feee7548ab8191fc80b6a65009caff9e8a15a62`. Not U658. M661-01 gated.
-- U662 pageTop — `57eb5a43007293a3b29735454294dce3abf4423e`. Not U650. M662-01 gated.
-- U663 setResourceTimingBufferSize — `6f9f87e626a889e3319b7762776930e7c33899c2`. Not U653. M663-01 gated.
-- U665 fetchLater — `03806d4139e3ee6c35f4bc897f423e7b6c31300c`. Not the `fetch(` ban. M665-01 gated.
+- U666 pageLeft — `b28f6402e2c99971f904c66ea78f9d22bf6663bc`. Not U662. M666-01 gated.
+- U667 AudioWorklet — `5f0a5a91cc3e6501d9cabf767e1bb42dd6bd6c1a`. Not U652. Not the `Worker(` ban. M667-01 gated.
+- U668 cancelVideoFrameCallback — `0d6ed92485a0a039f84424d6216b9c499d8e3431`. Not U584. M668-01 gated.
+- U669 PaymentRequest — `22ca16a3373c5e0ca7ee0a7282e32e4e8e882815`. M669-01 gated.
+- U670 navigator.credentials — `ed556a152c453699819695d74acad6a20f2378e0`. Not U649. M670-01 gated.
+- U671 history.pushState — `2b91b497e46599a8a92e0526123d5f55a9ac5ae1`. Not U654. M671-01 gated.
+- U672 history.replaceState — `c6488b5988c9f757b15d13113a29d5d666ed0176`. Not U671. M672-01 gated.
+- U673 EyeDropper — `c2348cbe32cca90193fe3e53af65711161ca3727`. M673-01 gated.
+- U674 BarcodeDetector — `050875576715e7a0697de79b2b36d47c25bc756f`. M674-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: visualViewport.pageLeft, AudioWorklet, cancelVideoFrameCallback, PaymentRequest, navigator.credentials, or history.pushState. Do not queue `sendBeacon`, `WebSocket`, `EventSource`, `RTCPeerConnection`, or `innerHTML`; those names are already forbidden.
+Pins unchanged. Tests/CI NOT RUN. Next: PublicKeyCredential, PaymentResponse, scheduler.yield, location.assign, CSS.highlights, or navigator.serial. Do not restate existing `FORBIDDEN_SCRIPT` bans.
