@@ -25,5 +25,11 @@ Through U537: INDEX blob `b631fcba606370c1f9aa662974c7472e5c28ce73`. Do not redo
 - U549 isInputPending — `e6fa1d6c67e14d414891dab304a82fc80394c90e`. Not U485. M549-01 gated.
 - U550 CompressionStream — `90c848423df69779c883e27b8cdd1562d05a44ef`. Not the fetch ban. M550-01 gated.
 - U551 getAnimations — `af93396b5d8c9c8c6dfa135b51a4c683317ed94f`. Not U466. M551-01 gated.
+- U552 scrollBy — `13901b04d8115420e28ff174c3deb5d347a15d11`. Not U545. M552-01 gated.
+- U553 resizeBy — `77f96bb54eb3f6428949709954decaf8a4f60049`. Not U547. M553-01 gated.
+- U554 DecompressionStream — `d6f993b42a7489f7a6d8636b6dfe2c76a22677f8`. Not U550. M554-01 gated.
+- U555 element.animate — `611ff3dfb7dbf74339da4cfc2c6bb197ed2a9737`. Not U551. M555-01 gated.
+- U556 customElements.whenDefined — `d179212c34d84c314cca787bdeba15528a8dc964`. M556-01 gated.
+- U557 navigator.virtualKeyboard — `443210903f4f4d14fde28ec49da97006eeb11f95`. M557-01 gated.
 
-Pins unchanged. Tests/CI NOT RUN. Next: scrollBy, resizeBy, DecompressionStream, element.animate, customElements.whenDefined, or navigator.virtualKeyboard.
+Pins unchanged. Tests/CI NOT RUN. Next: performance.getEntriesByType, document.fonts.ready, or navigator.onLine.
