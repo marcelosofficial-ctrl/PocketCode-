@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U976–U983. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U984–U991. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U976 getRootNode `6894c962230b9f0a99ea28c86a675fba0c81e096`; U977 shadowRoot `e4f24f1b1a706ddb76ebba7d2c3c40e2d9550258`; U978 attachShadow `0e29df0dad1cc4dda6ff988991ac84c84a248e29`; U979 getElementById `201158b073d8c3474f3c51b3afe4c4c419bddd93`; U980 getElementsByClassName `622a99e4366b568e5abd83bf04751fa534dd1843`; U981 querySelector `85769823abd588e6a1ec99749475409e8f816bbe`; U982 querySelectorAll `99edf4ae8128c63fbddce971fa71e59d505c18e4`; U983 assignedNodes `8960048702461ae1228d5459445883fea14ba175`. Prior batches U694–U975 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M976-01 through M983-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U984 host `ab485f2d925884185b7ea30c467e3d6aab1c33d3`; U985 assignedSlot `a260650f2bf00809dc35be368bf11032977df50c`; U986 mode `5fbe15f7d1b6931f705bd486d25b929c5a409b1d`; U987 cloneNode `bec3dcfc058d7d16e2a141fa3f28f06613e3bc0d`; U988 createRange `b70a1886e2f8631e6bbe930ad734732caa7aa5e7`; U989 getSelection `095c7549bec682d337e08b14a7dff7915cd92efd`; U990 remove `5ca28f16da57c75e2c3dab166d13160f6d79fc84`; U991 append `ce61e68317781879932e1dace298449a9587320b`. Prior batches U694–U983 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M984-01 through M991-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
