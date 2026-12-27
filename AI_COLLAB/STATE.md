@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U828–U832. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U833–U837. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U828 performance.getEntriesByType `be7df89d7ef004c85666a6ff6b504f2848840c68`; U829 performance.getEntriesByName `20613f78e8435b169245217ed19e1bde19842744`; U830 navigator.permissions `0f52acd3f73030242baf8cf23ea0f4250a1fd60f`; U831 document.adoptNode `bccd4f10b457eaa9303998880398cd5ccc18db0a`; U832 structuredClone `0cfe48e504e54f243892be9efd3f766f6320e326`. Prior batches U694–U827 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M828-01 through M832-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U833 document.importNode `c769f9226540c4a035890cc067a49dc968111217`; U834 document.createDocumentFragment `4483611a74804f927b88a0aa853504cc3549598a`; U835 queueMicrotask `deb66cc11d244784d97e07138e90a84bc3960a10`; U836 performance.navigation `96e23fbf68d3ba2b7e7ce85d8cdf1f3ac0727b76`; U837 navigator.storage `bc36068c1dd537c7892d6fcaa04db1c13f14f293`. Prior batches U694–U832 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M833-01 through M837-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
