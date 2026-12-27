@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U774–U777. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U778–U782. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U774 vendor `193ff646a8e3b96fb8c9851a0a6ec0ef06c845e1`; U775 appName `f9ac89028b132bd4b10f6dc042f0b04c489f90e1`; U776 appVersion `e7f120b3548e35693b0c6230c84a0f505859a4d7`; U777 referrer `c08e0ff8f01d11a6e9b349173d09a4ebf33b8b8c`. Prior batches U694–U773 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M774-01 through M777-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U778 product `922be4d7cd5b82d2606ff9d3a03a224e7d86789a`; U779 appCodeName `96004cb5b9932dc1e584949994e2e1b59e50e8ac`; U780 availWidth `ab74af94c7793a6df970d27812f2157dbc9e217d`; U781 availHeight `0be67ae09ad61d9ff0969ed477ca3010134c5635`; U782 colorDepth `f913ff9e7c3879353a03fbb6f88e5807fe49be21`. Prior batches U694–U777 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M778-01 through M782-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
