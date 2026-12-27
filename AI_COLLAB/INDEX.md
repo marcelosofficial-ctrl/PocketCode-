@@ -185,5 +185,13 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U861 getBoundingClientRect — `e89fce324d5e74c2dadd7c5da2aca7a46cd011ed`. M861-01 gated.
 - U862 cloneNode — `8bbb314d951bc3dd789a9ee90fd7ba7dfc526229`. Not U831 or U833. M862-01 gated.
 - U863 document.createAttribute — `f2e676844bb08774deb70832d4813a0966bf7d82`. Not U838. M863-01 gated.
+- U864 history.state — `a9b2adffc56dac7ef9aa13503d524c1305de6327`. Not U859. M864-01 gated.
+- U865 window.opener — `6d35ec95702700277d339da2b0aa1463f8c86357`. Not U731. M865-01 gated.
+- U866 window.parent — `ae626c2bf59cfad34c65880c77e1b8fedae015f5`. Not U865. M866-01 gated.
+- U867 document.createAttributeNS — `91fc9566f93398c69c45fe92169631cb1ead8011`. Not U863 or U838. M867-01 gated.
+- U868 querySelector — `e0a1d6683bccd768216fc5923eb8c6d642f18972`. M868-01 gated.
+- U869 scrollIntoView — `74bcc6134d115230824616e6904b6cb70a19813d`. M869-01 gated.
+- U870 CustomEvent — `17929e14440e6328c0f8eec9f4c0e10ed7e33470`. M870-01 gated.
+- U871 dispatchEvent — `d8aded43febf024b883b9d7e18aff41b4ecb4cac`. Not U870. M871-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
