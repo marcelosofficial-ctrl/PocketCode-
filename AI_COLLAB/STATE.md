@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U936–U943. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U944–U951. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U936 scrollLeft `91589d92e9a7d1c3ca7fbd4de58ebc66080f3348`; U937 scrollTop `da52094ee519a5ff937ed1ae929d6e93ce3f9cbd`; U938 scrollTo `bfb0072d701913407ebde857f27a6bc454eb5322`; U939 scrollBy `1a78d2eb87b1b3730abe107dc1faf82cb906387c`; U940 offsetParent `1cea72b1b38b6ff7e81fd4d3e3aa0b3ef533d2fb`; U941 getClientRects `b494ca9c4511f641d8e9c05a62a73012f5c13261`; U942 lookupPrefix `5edde936d410e878150ff4eb6a51ee7efc7a7888`; U943 prefix `cfe7d801745ee687a812c3ea840769ae297f10c1`. Prior batches U694–U935 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M936-01 through M943-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U944 getAttributeNode `ed3daadb52837da6330430655e7aa58a5e953753`; U945 setAttributeNode `32ab97f8dae75121e340470ec9daf968cb8bd221`; U946 removeAttributeNode `af3a02e0ac71e549c3b86aa613d15dfcf0f8847a`; U947 getAttributeNodeNS `9a2e96e14a4d2614d678877d6f3e5cf602fcd2b7`; U948 setAttributeNodeNS `bca800890d9be52a3126d04b4a0dbf712696855e`; U949 lookupNamespaceURI `51346d30b0ab184e89db39c22813bcb0105574aa`; U950 isDefaultNamespace `c77a152c42c3162c52c45cfe85af73fc4a28bd28`; U951 createEvent `8bc4d7adb380ee1a827a5fb4c98f6c4e07606a84`. Prior batches U694–U943 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M944-01 through M951-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
