@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U808–U812. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U813–U817. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U808 performance.now `8568b0640efba18be8674b6667f44ecb14a68e01`; U809 performance.timeOrigin `6fc56a5416268cdccfa23b043f528ec5019d9542`; U810 navigator.doNotTrack `9c3dbb9aa0c8b27d3e268966b128f86da34c52eb`; U811 document.baseURI `5de0c9f64dc3a293f1ac834a0f2ab5ff8136c2c3`; U812 document.documentElement `483b2e23f95b544ee84a2a9a515ee0ab747d1d2a`. Prior batches U694–U807 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M808-01 through M812-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U813 document.body `bca275b95215c75d1430633cd95c2b45f979a25e`; U814 document.head `c0fcf267084356ec91bcab8e907a41ae7aee1850`; U815 document.forms `1c3a3790b9b26be234b65a32a93141acd0d9e6c2`; U816 document.images `8216ca003128d941f6d5ae7566e18c2497786193`; U817 document.links `8559970125d7da87b147ca592ed2223f7a846080`. Prior batches U694–U812 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M813-01 through M817-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
