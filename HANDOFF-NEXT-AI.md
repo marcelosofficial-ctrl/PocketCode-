@@ -1,27 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-27, about 14:45 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-27, about 14:54 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U991, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U999, trust START_HERE.
 
 ## Just finished
 
-U984–U991. Do not redo U244–U991. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U992–U999. Do not redo U244–U999. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U984 host — `ab485f2d925884185b7ea30c467e3d6aab1c33d3` (not U977)
-- U985 assignedSlot — `a260650f2bf00809dc35be368bf11032977df50c` (not U983)
-- U986 mode — `5fbe15f7d1b6931f705bd486d25b929c5a409b1d` (not U978)
-- U987 cloneNode — `bec3dcfc058d7d16e2a141fa3f28f06613e3bc0d` (not U952)
-- U988 createRange — `b70a1886e2f8631e6bbe930ad734732caa7aa5e7` (not prior selection)
-- U989 getSelection — `095c7549bec682d337e08b14a7dff7915cd92efd` (not U988)
-- U990 remove — `5ca28f16da57c75e2c3dab166d13160f6d79fc84` (not prior removeChild)
-- U991 append — `ce61e68317781879932e1dace298449a9587320b` (not U912)
+- U992 prepend — `1f80029b55b34bf858a7fffd895808b23274e589` (not U991)
+- U993 replaceChildren — `d56cac4cda3e445e3fd42baadd0da5652144dd02` (not prior replaceChild)
+- U994 replaceWith — `c0f0a062f7f8a63f89d9b78df5b5b0ca6a4055e3` (not prior replaceChild)
+- U995 getBoundingClientRect — `0f5462124372bd9e45a1a9be372533ffddb40e1d` (not U851)
+- U996 scrollIntoView — `cf4dbf89bdc4ddbb6f279cb3ce0520797443877d` (not U970)
+- U997 id — `10b00f63873d696e6edb356b30da9146e33e6807` (not U979)
+- U998 select — `55df5e6c7cdc295d4837605e4e2fe9e8c1f557f5` (not U989)
+- U999 setSelectionRange — `a50e4007e000998ca642a1e91bc4ee730a0674db` (not U998)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M984-01 through M991-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M992-01 through M999-01 owner-gated.
 
 ## Source pins (unchanged)
 
