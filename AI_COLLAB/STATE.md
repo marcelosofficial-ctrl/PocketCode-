@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U896–U903. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U904–U911. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U896 outerText `cff04e54ea2e955594ea5671da3270607fb37485`; U897 nodeName `7d534308de1259d3942881e12b640d90b36239f6`; U898 tagName `16f838706c647809c67eac3d1023c24f2d23124a`; U899 getAttribute `2f58cb2cfafc57529f60d1a4f2537f21148d2e0d`; U900 setAttribute `397701fed61c965bbeb066f2f7fcf62bb019371a`; U901 removeAttribute `7c4c2cf3eb82ee2cfc2c679c66ad147308760256`; U902 hasAttribute `1d21489335a2fc8a0d0b589e358c528183c201fe`; U903 className `c78b0372dc1bd4bd2c37a1bcc42459db5caf0ef6`. Prior batches U694–U895 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M896-01 through M903-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U904 parentNode `faca1f030146d240540b3c7c5ef5fd77385e45a2`; U905 parentElement `b306f660cbf32bb4155cc59bdd14e819c895540f`; U906 nextSibling `7a00ee124e61aba9535e3f0bb8ee16110c51e57b`; U907 previousSibling `23e20d466b9b6237dfbb42552b64c05b36716ab5`; U908 firstChild `dcb13a31e71850edb996481a4c4d57e62ad1c92d`; U909 lastChild `fc3052309bd6a262103c2d113a9c3ffd28d70d76`; U910 childNodes `2d717e0af363d870f6d0b079ecb9b58a6957973b`; U911 children `06881c263406bf9e2949624d83e4df479acdf2be`. Prior batches U694–U903 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M904-01 through M911-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
