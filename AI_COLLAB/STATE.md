@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U843–U848. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U849–U855. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U843 cancelIdleCallback `49a5cdb4a23fc778e7d41c8256999b95592db5a6`; U844 requestAnimationFrame `66189e28095eeae9c540e58070e677633f6c8e80`; U845 MutationObserver `ef2286c4d0e7354d4f8a873c9dbec47fed44d48e`; U846 IntersectionObserver `3e9817924f2f282afda1cbd016a038745fe525fe`; U847 crypto.randomUUID `a95c8477a0275bfeb9d7339b0f30932b09ef559c`; U848 TextEncoder `81d40543802d5a6c63bc479852b5a2ce9dee56e4`. Prior batches U694–U842 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M843-01 through M848-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U849 cancelAnimationFrame `a4a9b45d0528307ad4daf5eb4953c011ec20d8b7`; U850 ResizeObserver `99396a9cc1bf41b86f2e3e70def37141c5ecf477`; U851 PerformanceObserver `78f3c0fc1b82b61d5ea6ef87bf636013c7280aa6`; U852 TextDecoder `43554f29377e4d9cc7082fec210ca10034b2e151`; U853 performance.memory `7325dab053083c9ee223c353b651d0e040717ae0`; U854 fetchLater `04f95610b02dfec2320985cd022f3726a14aaec2`; U855 DOMParser `6ed51430387659f6029f853df1d7972041b9ef88`. Prior batches U694–U848 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M849-01 through M855-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
