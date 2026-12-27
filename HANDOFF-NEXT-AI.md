@@ -1,27 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-27, about 14:36 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-27, about 14:45 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U983, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U991, trust START_HERE.
 
 ## Just finished
 
-U976–U983. Do not redo U244–U983. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U984–U991. Do not redo U244–U991. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U976 getRootNode — `6894c962230b9f0a99ea28c86a675fba0c81e096` (not U904/U927)
-- U977 shadowRoot — `e4f24f1b1a706ddb76ebba7d2c3c40e2d9550258` (not U976)
-- U978 attachShadow — `0e29df0dad1cc4dda6ff988991ac84c84a248e29` (not U977)
-- U979 getElementById — `201158b073d8c3474f3c51b3afe4c4c419bddd93` (not prior querySelector)
-- U980 getElementsByClassName — `622a99e4366b568e5abd83bf04751fa534dd1843` (not U962/U959)
-- U981 querySelector — `85769823abd588e6a1ec99749475409e8f816bbe` (not U882/U877)
-- U982 querySelectorAll — `99edf4ae8128c63fbddce971fa71e59d505c18e4` (not U981)
-- U983 assignedNodes — `8960048702461ae1228d5459445883fea14ba175` (not U977/U978)
+- U984 host — `ab485f2d925884185b7ea30c467e3d6aab1c33d3` (not U977)
+- U985 assignedSlot — `a260650f2bf00809dc35be368bf11032977df50c` (not U983)
+- U986 mode — `5fbe15f7d1b6931f705bd486d25b929c5a409b1d` (not U978)
+- U987 cloneNode — `bec3dcfc058d7d16e2a141fa3f28f06613e3bc0d` (not U952)
+- U988 createRange — `b70a1886e2f8631e6bbe930ad734732caa7aa5e7` (not prior selection)
+- U989 getSelection — `095c7549bec682d337e08b14a7dff7915cd92efd` (not U988)
+- U990 remove — `5ca28f16da57c75e2c3dab166d13160f6d79fc84` (not prior removeChild)
+- U991 append — `ce61e68317781879932e1dace298449a9587320b` (not U912)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M976-01 through M983-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M984-01 through M991-01 owner-gated.
 
 ## Source pins (unchanged)
 
