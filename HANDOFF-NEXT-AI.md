@@ -1,27 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-27, about 12:34 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-27, about 12:45 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U871, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U879, trust START_HERE.
 
 ## Just finished
 
-U864–U871. Do not redo U244–U871. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U872–U879. Do not redo U244–U879. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U864 history.state — `a9b2adffc56dac7ef9aa13503d524c1305de6327` (not U859)
-- U865 window.opener — `6d35ec95702700277d339da2b0aa1463f8c86357` (not U731)
-- U866 window.parent — `ae626c2bf59cfad34c65880c77e1b8fedae015f5` (not U865)
-- U867 document.createAttributeNS — `91fc9566f93398c69c45fe92169631cb1ead8011` (not U863 or U838)
-- U868 querySelector — `e0a1d6683bccd768216fc5923eb8c6d642f18972`
-- U869 scrollIntoView — `74bcc6134d115230824616e6904b6cb70a19813d`
-- U870 CustomEvent — `17929e14440e6328c0f8eec9f4c0e10ed7e33470`
-- U871 dispatchEvent — `d8aded43febf024b883b9d7e18aff41b4ecb4cac` (not U870)
+- U872 window.top — `06bc3ad3264df0f0174cc71559e6edcd5965a570` (not U866 or U865)
+- U873 querySelectorAll — `1855582b13ade05737c7155bb5a4a975ac007f9a` (not U868)
+- U874 getElementById — `85250df93606de8b66158c7aa0e1e553e33dec3f` (not U868 or U873)
+- U875 classList — `a48859e4284b7819b5deb1992936b028137320d6`
+- U876 dataset — `d4e438aa69d790809fa02440d6abb0f6b5d7c256`
+- U877 closest — `c9bf8d4abac2777805272e292187205b0528fef3` (not U868)
+- U878 removeEventListener — `31b7549216237b1e026cffca51af6ff9db66f672` (not U871)
+- U879 focus — `a6124e63cec60df801bf1cac60e10e944c181d51` (not U757)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M864-01 through M871-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M872-01 through M879-01 owner-gated.
 
 ## Source pins (unchanged)
 
