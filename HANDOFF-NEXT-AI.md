@@ -1,27 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-27, about 13:31 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-27, about 13:43 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U927, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U935, trust START_HERE.
 
 ## Just finished
 
-U920–U927. Do not redo U244–U927. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U928–U935. Do not redo U244–U935. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U920 getAttributeNS — `dc63f4764ad00e12681ca50bc8db12cd16f0f28f` (not U899)
-- U921 setAttributeNS — `bce5ec72d540bc07b72a5995bc017a162cd5e3fe` (not U900/U920)
-- U922 removeAttributeNS — `ce30e6e15f324f5a57c6a7530bab230d6255a0f2` (not U901/U921)
-- U923 hasAttributeNS — `86690425fa5e1805f089db5f21b771fb1d26fde0` (not U902 or U920–U922)
-- U924 nodeValue — `400135dcaefb7c641f43820b58cf57eccbbc37cf` (not U890/U894)
-- U925 namespaceURI — `b1847f8c382a1284a0aa818dfcf221f2be8bbeb7` (not U867/U838)
-- U926 localName — `94f9ee2f2b785749b55952babc773af75de37fec` (not U897/U898)
-- U927 ownerDocument — `69a464ba95d2ea240bb8146468341107764c908a` (not U812/U860)
+- U928 scrollWidth — `2fd5a90c2dca47ba08190b0a048bf3d5e278d299` (not U767/U765/U861)
+- U929 scrollHeight — `0b7cf49a75f8386c0aa7279afa509d448391497d` (not U928/U768/U766)
+- U930 clientWidth — `dd4db232967ddd7a3a0fed387b2374b04b83669c` (not U928)
+- U931 clientHeight — `fa36202bcdd2c3978c6006491eda0b6986dd8351` (not U929/U930)
+- U932 offsetWidth — `d8b0e4220ccb08ba6256da21488f287d6ace5894` (not U928/U930)
+- U933 offsetHeight — `64e018a81262f214dd477ff6b17c211ba9b9c036` (not U929/U931/U932)
+- U934 offsetLeft — `f04295bb74acab329fee120308401f01a608e867` (not U786/U790)
+- U935 offsetTop — `a10e5933c61ccbba0b3e73b4c6edbb1521f4069d` (not U934/U787/U791)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M920-01 through M927-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M928-01 through M935-01 owner-gated.
 
 ## Source pins (unchanged)
 
