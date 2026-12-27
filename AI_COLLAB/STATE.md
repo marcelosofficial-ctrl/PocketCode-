@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U880–U887. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U888–U895. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U880 blur `0a99de962670d4d46df830e5e5c3fdb116934927`; U881 getElementsByTagName `1a0472349565d19864d3e25234e4e75779fc2e8a`; U882 matches `51e34475c67068becb376bab3df241fcd73e3e8e`; U883 contains `e6d7879c616a9b4749d23c380a20808856883381`; U884 window.frameElement `93157268a6839fcf16ea1d9e866b503dc34aeaa5`; U885 addEventListener `20b9b0577b79f5aa012f8db27d9dd0af937d1c3b`; U886 Range `e08585fc4cbb363b7698531ac1a07e467ef1f796`; U887 getElementsByClassName `bd5590b709b0799c208e968113a42cb649640012`. Prior batches U694–U879 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M880-01 through M887-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U888 click `db291421df9d047c37e768c797b7a20ea26a0e92`; U889 document.activeElement `4f9bb47b6892729b6d17932b12b5a906dfcf91b6`; U890 textContent `df169c8500d6406caceab5c6fb796874b58d70b4`; U891 document.createRange `2ae43de03c4baabaff4cf7d42cb798e91a9df819`; U892 window.frames `bd3d7e75f42c4cdce1a6ce78ad5173275ef7b670`; U893 nodeType `764ab561882da2bf4543f7536a9df200994ccb15`; U894 innerText `4245cdd7485897cb209d466f38d6eee09c0165c8`; U895 Selection `57e7efe50c8d4994522efcadcd2470abd8841772`. Prior batches U694–U887 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M888-01 through M895-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
