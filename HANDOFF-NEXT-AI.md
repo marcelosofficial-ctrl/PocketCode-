@@ -1,27 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-27, about 13:06 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-27, about 13:09 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U895, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U903, trust START_HERE.
 
 ## Just finished
 
-U888–U895. Do not redo U244–U895. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U896–U903. Do not redo U244–U903. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U888 click — `db291421df9d047c37e768c797b7a20ea26a0e92` (not U885)
-- U889 document.activeElement — `4f9bb47b6892729b6d17932b12b5a906dfcf91b6` (not U879 or U880)
-- U890 textContent — `df169c8500d6406caceab5c6fb796874b58d70b4` (not the innerHTML ban)
-- U891 document.createRange — `2ae43de03c4baabaff4cf7d42cb798e91a9df819` (not U886)
-- U892 window.frames — `bd3d7e75f42c4cdce1a6ce78ad5173275ef7b670` (not U884)
-- U893 nodeType — `764ab561882da2bf4543f7536a9df200994ccb15`
-- U894 innerText — `4245cdd7485897cb209d466f38d6eee09c0165c8` (not U890)
-- U895 Selection — `57e7efe50c8d4994522efcadcd2470abd8841772` (not U857 or U886)
+- U896 outerText — `cff04e54ea2e955594ea5671da3270607fb37485` (not U890 or U894)
+- U897 nodeName — `7d534308de1259d3942881e12b640d90b36239f6` (not U893)
+- U898 tagName — `16f838706c647809c67eac3d1023c24f2d23124a` (not U897)
+- U899 getAttribute — `2f58cb2cfafc57529f60d1a4f2537f21148d2e0d` (not U876)
+- U900 setAttribute — `397701fed61c965bbeb066f2f7fcf62bb019371a` (not U899)
+- U901 removeAttribute — `7c4c2cf3eb82ee2cfc2c679c66ad147308760256` (not U900)
+- U902 hasAttribute — `1d21489335a2fc8a0d0b589e358c528183c201fe` (not U899-U901)
+- U903 className — `c78b0372dc1bd4bd2c37a1bcc42459db5caf0ef6` (not U875)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M888-01 through M895-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M896-01 through M903-01 owner-gated.
 
 ## Source pins (unchanged)
 
