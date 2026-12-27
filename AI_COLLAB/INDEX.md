@@ -164,5 +164,11 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U840 document.createComment — `092d5d743f0c42fbb007b0fa34362733abf70e54`. Not U839. M840-01 gated.
 - U841 requestIdleCallback — `2a6111373ca5aeec896a13ab425328ecccfd6781`. Not U707. M841-01 gated.
 - U842 performance.timing — `ad9a8f35cea2476c02d3924c7c15fec61175727b`. Not U808. M842-01 gated.
+- U843 cancelIdleCallback — `49a5cdb4a23fc778e7d41c8256999b95592db5a6`. Not U841. M843-01 gated.
+- U844 requestAnimationFrame — `66189e28095eeae9c540e58070e677633f6c8e80`. M844-01 gated.
+- U845 MutationObserver — `ef2286c4d0e7354d4f8a873c9dbec47fed44d48e`. M845-01 gated.
+- U846 IntersectionObserver — `3e9817924f2f282afda1cbd016a038745fe525fe`. Not U845. M846-01 gated.
+- U847 crypto.randomUUID — `a95c8477a0275bfeb9d7339b0f30932b09ef559c`. Not U725 or U727. M847-01 gated.
+- U848 TextEncoder — `81d40543802d5a6c63bc479852b5a2ce9dee56e4`. M848-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
