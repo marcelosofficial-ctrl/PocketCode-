@@ -209,5 +209,13 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U885 addEventListener — `20b9b0577b79f5aa012f8db27d9dd0af937d1c3b`. Not U878 or U871. M885-01 gated.
 - U886 Range — `e08585fc4cbb363b7698531ac1a07e467ef1f796`. Not U857. M886-01 gated.
 - U887 getElementsByClassName — `bd5590b709b0799c208e968113a42cb649640012`. Not U881 or U875. M887-01 gated.
+- U888 click — `db291421df9d047c37e768c797b7a20ea26a0e92`. Not U885. M888-01 gated.
+- U889 document.activeElement — `4f9bb47b6892729b6d17932b12b5a906dfcf91b6`. Not U879 or U880. M889-01 gated.
+- U890 textContent — `df169c8500d6406caceab5c6fb796874b58d70b4`. Not the innerHTML ban. M890-01 gated.
+- U891 document.createRange — `2ae43de03c4baabaff4cf7d42cb798e91a9df819`. Not U886. M891-01 gated.
+- U892 window.frames — `bd3d7e75f42c4cdce1a6ce78ad5173275ef7b670`. Not U884. M892-01 gated.
+- U893 nodeType — `764ab561882da2bf4543f7536a9df200994ccb15`. M893-01 gated.
+- U894 innerText — `4245cdd7485897cb209d466f38d6eee09c0165c8`. Not U890. M894-01 gated.
+- U895 Selection — `57e7efe50c8d4994522efcadcd2470abd8841772`. Not U857 or U886. M895-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
