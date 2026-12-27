@@ -104,5 +104,10 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U780 availWidth — `ab74af94c7793a6df970d27812f2157dbc9e217d`. Not U765. M780-01 gated.
 - U781 availHeight — `0be67ae09ad61d9ff0969ed477ca3010134c5635`. Not U780. M781-01 gated.
 - U782 colorDepth — `f913ff9e7c3879353a03fbb6f88e5807fe49be21`. M782-01 gated.
+- U783 pixelDepth — `1b5a33d6e7e9e518d80fffc517737c691ee3bbbc`. Not U782. M783-01 gated.
+- U784 scrollX — `829acfcaae88fd6b0a1ccd8f1f4c52f035da8f6e`. M784-01 gated.
+- U785 scrollY — `5132c9ec5ceb3c0a70c536228b67baa8e92beb95`. Not U784. M785-01 gated.
+- U786 screenX — `944cfab388bf4ae6f3230f4818ff873b0596096a`. M786-01 gated.
+- U787 screenY — `0cfcab15ce2e5b1ada32f14d876b56fc129fffaa`. Not U786. M787-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
