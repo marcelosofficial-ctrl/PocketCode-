@@ -99,5 +99,10 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U775 appName — `f9ac89028b132bd4b10f6dc042f0b04c489f90e1`. Not U774. M775-01 gated.
 - U776 appVersion — `e7f120b3548e35693b0c6230c84a0f505859a4d7`. Not U775. M776-01 gated.
 - U777 referrer — `c08e0ff8f01d11a6e9b349173d09a4ebf33b8b8c`. M777-01 gated.
+- U778 product — `922be4d7cd5b82d2606ff9d3a03a224e7d86789a`. Not U774. M778-01 gated.
+- U779 appCodeName — `96004cb5b9932dc1e584949994e2e1b59e50e8ac`. Not U778. M779-01 gated.
+- U780 availWidth — `ab74af94c7793a6df970d27812f2157dbc9e217d`. Not U765. M780-01 gated.
+- U781 availHeight — `0be67ae09ad61d9ff0969ed477ca3010134c5635`. Not U780. M781-01 gated.
+- U782 colorDepth — `f913ff9e7c3879353a03fbb6f88e5807fe49be21`. M782-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
