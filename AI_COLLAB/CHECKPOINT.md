@@ -2,25 +2,25 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-27 after U871.
+Updated: 2026-12-27 after U879.
 
-## 2026-12-27 — U864–U871
+## 2026-12-27 — U872–U879
 
-Live head before this batch was `a31648c4ae1944c34f9baf3777272ce0921bec0f` (after U863). This batch did not redo U244–U863. history.state, window.opener, window.parent, document.createAttributeNS, querySelector, scrollIntoView, CustomEvent, and dispatchEvent were confirmed absent and unitized.
+Live head before this batch was `bc5232e6fbb329bb21a4f093e3b820c9a64efc1a` (after U871). This batch did not redo U244–U871. window.top, querySelectorAll, getElementById, classList, dataset, closest, removeEventListener, and focus were confirmed absent and unitized.
 
 Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. The prior re-read of `FORBIDDEN_SCRIPT` still stands.
 
 | Unit | Commit |
 |---|---|
-| U864 history.state | `a9b2adffc56dac7ef9aa13503d524c1305de6327` |
-| U865 window.opener | `6d35ec95702700277d339da2b0aa1463f8c86357` |
-| U866 window.parent | `ae626c2bf59cfad34c65880c77e1b8fedae015f5` |
-| U867 document.createAttributeNS | `91fc9566f93398c69c45fe92169631cb1ead8011` |
-| U868 querySelector | `e0a1d6683bccd768216fc5923eb8c6d642f18972` |
-| U869 scrollIntoView | `74bcc6134d115230824616e6904b6cb70a19813d` |
-| U870 CustomEvent | `17929e14440e6328c0f8eec9f4c0e10ed7e33470` |
-| U871 dispatchEvent | `d8aded43febf024b883b9d7e18aff41b4ecb4cac` |
+| U872 window.top | `06bc3ad3264df0f0174cc71559e6edcd5965a570` |
+| U873 querySelectorAll | `1855582b13ade05737c7155bb5a4a975ac007f9a` |
+| U874 getElementById | `85250df93606de8b66158c7aa0e1e553e33dec3f` |
+| U875 classList | `a48859e4284b7819b5deb1992936b028137320d6` |
+| U876 dataset | `d4e438aa69d790809fa02440d6abb0f6b5d7c256` |
+| U877 closest | `c9bf8d4abac2777805272e292187205b0528fef3` |
+| U878 removeEventListener | `31b7549216237b1e026cffca51af6ff9db66f672` |
+| U879 focus | `a6124e63cec60df801bf1cac60e10e944c181d51` |
 
-Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U864 is not U859. U865 is not U731. U866 is not U865. U867 is not U863 or U838. U871 is not U870. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
+Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U872 is not U866 or U865. U873 is not U868. U874 is not U868 or U873. U877 is not U868. U878 is not U871. U879 is not U757. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
 
-Previous U856–U863 checkpoint remains valid for history.
+Previous U864–U871 checkpoint remains valid for history.
