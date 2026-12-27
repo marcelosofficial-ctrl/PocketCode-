@@ -1,27 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-27, about 14:03 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-27, about 14:10 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U951, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U959, trust START_HERE.
 
 ## Just finished
 
-U944–U951. Do not redo U244–U951. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U952–U959. Do not redo U244–U959. Do not create another getComputedStyle, setPointerCapture, or moveBefore file. matches/closest/contains already unitized (U882/U877/U883).
 
-- U944 getAttributeNode — `ed3daadb52837da6330430655e7aa58a5e953753` (not U899)
-- U945 setAttributeNode — `32ab97f8dae75121e340470ec9daf968cb8bd221` (not U900/U944)
-- U946 removeAttributeNode — `af3a02e0ac71e549c3b86aa613d15dfcf0f8847a` (not U901/U945)
-- U947 getAttributeNodeNS — `9a2e96e14a4d2614d678877d6f3e5cf602fcd2b7` (not U920/U944)
-- U948 setAttributeNodeNS — `bca800890d9be52a3126d04b4a0dbf712696855e` (not U921/U945/U947)
-- U949 lookupNamespaceURI — `51346d30b0ab184e89db39c22813bcb0105574aa` (not U942/U925)
-- U950 isDefaultNamespace — `c77a152c42c3162c52c45cfe85af73fc4a28bd28` (not U949/U925)
-- U951 createEvent — `8bc4d7adb380ee1a827a5fb4c98f6c4e07606a84` (not prior event-listener units)
+- U952 importNode — `480b768032ce3d8cb50ccf1e0eaf8f423cb96e95` (not prior clone/createElement)
+- U953 adoptNode — `e08dc24bfbc2ccaaecc5e3c54a566d31f6d22eb7` (not U952)
+- U954 createDocumentFragment — `aea7b9d95e07e8495709b4ac017cc38e48694752` (not prior createElement)
+- U955 normalize — `c141097e863e55b8ab941580252aa4377d18c170` (not U924)
+- U956 createComment — `ef1d879febc463ed71b85bf973df8d07335cf896` (not U838)
+- U957 createCDATASection — `512bd75132d2696e08bd197f898cdb0ff5db3c06` (not U956)
+- U958 createProcessingInstruction — `51cb7d03ff701ef23df9122f7c1349d0bad60eed` (not U956/U957)
+- U959 getElementsByName — `c9f019f027f331a8c5159ef80a4986989aceb349` (not prior getElementsBy*)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M944-01 through M951-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M952-01 through M959-01 owner-gated.
 
 ## Source pins (unchanged)
 
