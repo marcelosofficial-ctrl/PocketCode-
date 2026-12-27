@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U984–U991. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U992–U999. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U984 host `ab485f2d925884185b7ea30c467e3d6aab1c33d3`; U985 assignedSlot `a260650f2bf00809dc35be368bf11032977df50c`; U986 mode `5fbe15f7d1b6931f705bd486d25b929c5a409b1d`; U987 cloneNode `bec3dcfc058d7d16e2a141fa3f28f06613e3bc0d`; U988 createRange `b70a1886e2f8631e6bbe930ad734732caa7aa5e7`; U989 getSelection `095c7549bec682d337e08b14a7dff7915cd92efd`; U990 remove `5ca28f16da57c75e2c3dab166d13160f6d79fc84`; U991 append `ce61e68317781879932e1dace298449a9587320b`. Prior batches U694–U983 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M984-01 through M991-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U992 prepend `1f80029b55b34bf858a7fffd895808b23274e589`; U993 replaceChildren `d56cac4cda3e445e3fd42baadd0da5652144dd02`; U994 replaceWith `c0f0a062f7f8a63f89d9b78df5b5b0ca6a4055e3`; U995 getBoundingClientRect `0f5462124372bd9e45a1a9be372533ffddb40e1d`; U996 scrollIntoView `cf4dbf89bdc4ddbb6f279cb3ce0520797443877d`; U997 id `10b00f63873d696e6edb356b30da9146e33e6807`; U998 select `55df5e6c7cdc295d4837605e4e2fe9e8c1f557f5`; U999 setSelectionRange `a50e4007e000998ca642a1e91bc4ee730a0674db`. Prior batches U694–U991 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M992-01 through M999-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
