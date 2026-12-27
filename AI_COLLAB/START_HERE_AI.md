@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2026-12-27; T1–T9 complete; U244–U943 G2 audits complete, with U697, U700, and U701 not issued, plus earlier gaps. Next: continue sequential G2 boundary audits.
+Updated 2026-12-27; T1–T9 complete; U244–U951 G2 audits complete, with U697, U700, and U701 not issued, plus earlier gaps. Next: continue sequential G2 boundary audits.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -14,11 +14,11 @@ Updated 2026-12-27; T1–T9 complete; U244–U943 G2 audits complete, with U697,
 
 ## CURRENT PRIORITY
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U936 `scrollLeft`, U937 `scrollTop`, U938 `scrollTo`, U939 `scrollBy`, U940 `offsetParent`, U941 `getClientRects`, U942 `lookupPrefix`, and U943 `prefix` are source-pinned audits. Do not create another getComputedStyle, setPointerCapture, or moveBefore file. Do not restate `FORBIDDEN_SCRIPT` bans. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next: re-scan for further absent APIs. Do not implement M-proposals without approval. Stay on this PocketCode branch.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U944 `getAttributeNode`, U945 `setAttributeNode`, U946 `removeAttributeNode`, U947 `getAttributeNodeNS`, U948 `setAttributeNodeNS`, U949 `lookupNamespaceURI`, U950 `isDefaultNamespace`, and U951 `createEvent` are source-pinned audits. Do not create another getComputedStyle, setPointerCapture, or moveBefore file. Do not restate `FORBIDDEN_SCRIPT` bans. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next: re-scan for further absent APIs. Do not implement M-proposals without approval. Stay on this PocketCode branch.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-G2 units through U943 are source-pinned audits, with the gaps named above. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
+G2 units through U951 are source-pinned audits, with the gaps named above. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
