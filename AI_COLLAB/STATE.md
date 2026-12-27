@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U912–U919. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U920–U927. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U912 appendChild `95a5b32a2296058bc3c79080c156e8e257ad62fa`; U913 removeChild `006f4a1bac85f565717a2d9648b4563a1e5fda82`; U914 replaceChild `beabc62eef2d811ed9b01202aa8fa3c1c4e283a7`; U915 insertBefore `6c3973ab00c3fe2ebc1f46cd3916d95b92f4b51c`; U916 hasChildNodes `a0f1c66c9ac84a0cf2a897c847a1f0c64c1cd392`; U917 isEqualNode `af52e8234ac59eb08d868f7f783a38f1042a6cbd`; U918 isSameNode `f7c875a2c948dfcb157a1d1e71d4dea3bbd0706a`; U919 compareDocumentPosition `b568921f7392c63e79171bd72c8939a29bdb0f35`. Prior batches U694–U911 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M912-01 through M919-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U920 getAttributeNS `dc63f4764ad00e12681ca50bc8db12cd16f0f28f`; U921 setAttributeNS `bce5ec72d540bc07b72a5995bc017a162cd5e3fe`; U922 removeAttributeNS `ce30e6e15f324f5a57c6a7530bab230d6255a0f2`; U923 hasAttributeNS `86690425fa5e1805f089db5f21b771fb1d26fde0`; U924 nodeValue `400135dcaefb7c641f43820b58cf57eccbbc37cf`; U925 namespaceURI `b1847f8c382a1284a0aa818dfcf221f2be8bbeb7`; U926 localName `94f9ee2f2b785749b55952babc773af75de37fec`; U927 ownerDocument `69a464ba95d2ea240bb8146468341107764c908a`. Prior batches U694–U919 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M920-01 through M927-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
