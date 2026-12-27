@@ -2,25 +2,25 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-27 after U991.
+Updated: 2026-12-27 after U999.
 
-## 2026-12-27 — U984–U991
+## 2026-12-27 — U992–U999
 
-Live head before this batch was `6754594a097db22756bd7c72526b9be96d9c8236` (after U983). This batch did not redo U244–U983. host, assignedSlot, mode, cloneNode, createRange, getSelection, remove, and append were confirmed absent and unitized.
+Live head before this batch was `9e19d32324130e08cdc7a197845a829610064ca8` (after U991). This batch did not redo U244–U991. prepend, replaceChildren, replaceWith, getBoundingClientRect, select, setSelectionRange, scrollIntoView, and id were confirmed absent and unitized. Several other candidates already had unit files; not redone.
 
 Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. The prior re-read of `FORBIDDEN_SCRIPT` still stands.
 
 | Unit | Commit |
 |---|---|
-| U984 host | `ab485f2d925884185b7ea30c467e3d6aab1c33d3` |
-| U985 assignedSlot | `a260650f2bf00809dc35be368bf11032977df50c` |
-| U986 mode | `5fbe15f7d1b6931f705bd486d25b929c5a409b1d` |
-| U987 cloneNode | `bec3dcfc058d7d16e2a141fa3f28f06613e3bc0d` |
-| U988 createRange | `b70a1886e2f8631e6bbe930ad734732caa7aa5e7` |
-| U989 getSelection | `095c7549bec682d337e08b14a7dff7915cd92efd` |
-| U990 remove | `5ca28f16da57c75e2c3dab166d13160f6d79fc84` |
-| U991 append | `ce61e68317781879932e1dace298449a9587320b` |
+| U992 prepend | `1f80029b55b34bf858a7fffd895808b23274e589` |
+| U993 replaceChildren | `d56cac4cda3e445e3fd42baadd0da5652144dd02` |
+| U994 replaceWith | `c0f0a062f7f8a63f89d9b78df5b5b0ca6a4055e3` |
+| U995 getBoundingClientRect | `0f5462124372bd9e45a1a9be372533ffddb40e1d` |
+| U996 scrollIntoView | `cf4dbf89bdc4ddbb6f279cb3ce0520797443877d` |
+| U997 id | `10b00f63873d696e6edb356b30da9146e33e6807` |
+| U998 select | `55df5e6c7cdc295d4837605e4e2fe9e8c1f557f5` |
+| U999 setSelectionRange | `a50e4007e000998ca642a1e91bc4ee730a0674db` |
 
-Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U984 is not U977. U985 is not U983. U986 is not U978. U987 is not U952. U988 is not prior selection. U989 is not U988. U990 is not prior removeChild. U991 is not U912. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
+Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U992 is not U991. U993 is not prior replaceChild. U994 is not prior replaceChild. U995 is not U851. U996 is not U970. U997 is not U979. U998 is not U989. U999 is not U998. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
 
-Previous U976–U983 checkpoint remains valid for history.
+Previous U984–U991 checkpoint remains valid for history.
