@@ -144,5 +144,10 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U820 document.anchors — `5716ad7da651a32350ef383d72a47c5f21618789`. Not U819. M820-01 gated.
 - U821 performance.getEntries — `3372720d8f7a49b949f064dcc5978c33d5c2a4e0`. Not U808. M821-01 gated.
 - U822 performance.mark — `edd90e7b3bc3a9da14f14f754dbd50e0b7766ba2`. Not U821. M822-01 gated.
+- U823 performance.measure — `734c16cc8996b616b2385584ca996eecafee9132`. Not U822. M823-01 gated.
+- U824 performance.clearMarks — `1746572fe8d90391fffedc8b714c6416db279a08`. Not U823. M824-01 gated.
+- U825 performance.clearMeasures — `d675f1612648a588eae09bf0b85a37fdd2e52a84`. Not U824. M825-01 gated.
+- U826 navigator.userActivation — `aba3147887efacd24d2624640cd633a8daf1e26f`. M826-01 gated.
+- U827 document.currentScript — `9541eed5ad056c2705e5c5aceef0c68454b00144`. Not U818. M827-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
