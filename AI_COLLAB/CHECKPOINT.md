@@ -2,25 +2,25 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-27 after U919.
+Updated: 2026-12-27 after U927.
 
-## 2026-12-27 — U912–U919
+## 2026-12-27 — U920–U927
 
-Live head before this batch was `641ef886561ee96e16d6fb7de4bd1226a994a036` (after U911). This batch did not redo U244–U911. appendChild, removeChild, replaceChild, insertBefore, hasChildNodes, isEqualNode, isSameNode, and compareDocumentPosition were confirmed absent and unitized.
+Live head before this batch was `8ee4f611201e4ec29f5187383bba47d016f61a30` (after U919). This batch did not redo U244–U919. getAttributeNS, setAttributeNS, removeAttributeNS, hasAttributeNS, nodeValue, namespaceURI, localName, and ownerDocument were confirmed absent and unitized.
 
 Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. The prior re-read of `FORBIDDEN_SCRIPT` still stands.
 
 | Unit | Commit |
 |---|---|
-| U912 appendChild | `95a5b32a2296058bc3c79080c156e8e257ad62fa` |
-| U913 removeChild | `006f4a1bac85f565717a2d9648b4563a1e5fda82` |
-| U914 replaceChild | `beabc62eef2d811ed9b01202aa8fa3c1c4e283a7` |
-| U915 insertBefore | `6c3973ab00c3fe2ebc1f46cd3916d95b92f4b51c` |
-| U916 hasChildNodes | `a0f1c66c9ac84a0cf2a897c847a1f0c64c1cd392` |
-| U917 isEqualNode | `af52e8234ac59eb08d868f7f783a38f1042a6cbd` |
-| U918 isSameNode | `f7c875a2c948dfcb157a1d1e71d4dea3bbd0706a` |
-| U919 compareDocumentPosition | `b568921f7392c63e79171bd72c8939a29bdb0f35` |
+| U920 getAttributeNS | `dc63f4764ad00e12681ca50bc8db12cd16f0f28f` |
+| U921 setAttributeNS | `bce5ec72d540bc07b72a5995bc017a162cd5e3fe` |
+| U922 removeAttributeNS | `ce30e6e15f324f5a57c6a7530bab230d6255a0f2` |
+| U923 hasAttributeNS | `86690425fa5e1805f089db5f21b771fb1d26fde0` |
+| U924 nodeValue | `400135dcaefb7c641f43820b58cf57eccbbc37cf` |
+| U925 namespaceURI | `b1847f8c382a1284a0aa818dfcf221f2be8bbeb7` |
+| U926 localName | `94f9ee2f2b785749b55952babc773af75de37fec` |
+| U927 ownerDocument | `69a464ba95d2ea240bb8146468341107764c908a` |
 
-Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U912 is not U910/U911. U913 is not U912. U914 is not U912/U913. U915 is not U912. U916 is not U910/U911 or U912–U915. U917 is not U918. U918 is not U917. U919 is not U917/U918. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
+Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U920 is not U899. U921 is not U900/U920. U922 is not U901/U921. U923 is not U902 or U920–U922. U924 is not U890/U894. U925 is not U867/U838. U926 is not U897/U898. U927 is not U812/U860. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
 
-Previous U904–U911 checkpoint remains valid for history.
+Previous U912–U919 checkpoint remains valid for history.
