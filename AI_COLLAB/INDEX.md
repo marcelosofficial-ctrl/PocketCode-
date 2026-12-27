@@ -170,5 +170,12 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U846 IntersectionObserver — `3e9817924f2f282afda1cbd016a038745fe525fe`. Not U845. M846-01 gated.
 - U847 crypto.randomUUID — `a95c8477a0275bfeb9d7339b0f30932b09ef559c`. Not U725 or U727. M847-01 gated.
 - U848 TextEncoder — `81d40543802d5a6c63bc479852b5a2ce9dee56e4`. M848-01 gated.
+- U849 cancelAnimationFrame — `a4a9b45d0528307ad4daf5eb4953c011ec20d8b7`. Not U844. M849-01 gated.
+- U850 ResizeObserver — `99396a9cc1bf41b86f2e3e70def37141c5ecf477`. Not U845 or U846. M850-01 gated.
+- U851 PerformanceObserver — `78f3c0fc1b82b61d5ea6ef87bf636013c7280aa6`. M851-01 gated.
+- U852 TextDecoder — `43554f29377e4d9cc7082fec210ca10034b2e151`. Not U848. M852-01 gated.
+- U853 performance.memory — `7325dab053083c9ee223c353b651d0e040717ae0`. Not U808 or U842. M853-01 gated.
+- U854 fetchLater — `04f95610b02dfec2320985cd022f3726a14aaec2`. Not the fetch ban. M854-01 gated.
+- U855 DOMParser — `6ed51430387659f6029f853df1d7972041b9ef88`. M855-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
