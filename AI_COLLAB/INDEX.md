@@ -154,5 +154,10 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U830 navigator.permissions — `0f52acd3f73030242baf8cf23ea0f4250a1fd60f`. Not U738. M830-01 gated.
 - U831 document.adoptNode — `bccd4f10b457eaa9303998880398cd5ccc18db0a`. M831-01 gated.
 - U832 structuredClone — `0cfe48e504e54f243892be9efd3f766f6320e326`. M832-01 gated.
+- U833 document.importNode — `c769f9226540c4a035890cc067a49dc968111217`. Not U831. M833-01 gated.
+- U834 document.createDocumentFragment — `4483611a74804f927b88a0aa853504cc3549598a`. Not U833. M834-01 gated.
+- U835 queueMicrotask — `deb66cc11d244784d97e07138e90a84bc3960a10`. Not U707. M835-01 gated.
+- U836 performance.navigation — `96e23fbf68d3ba2b7e7ce85d8cdf1f3ac0727b76`. Not U821. M836-01 gated.
+- U837 navigator.storage — `bc36068c1dd537c7892d6fcaa04db1c13f14f293`. Not U755. M837-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
