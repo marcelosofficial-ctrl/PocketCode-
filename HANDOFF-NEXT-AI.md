@@ -1,24 +1,24 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 22:40 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 22:50 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U787, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U792, trust START_HERE.
 
 ## Just finished
 
-U783–U787. Do not redo U244–U787. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U788–U792. Do not redo U244–U792. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U783 pixelDepth — `1b5a33d6e7e9e518d80fffc517737c691ee3bbbc` (not U782)
-- U784 scrollX — `829acfcaae88fd6b0a1ccd8f1f4c52f035da8f6e`
-- U785 scrollY — `5132c9ec5ceb3c0a70c536228b67baa8e92beb95` (not U784)
-- U786 screenX — `944cfab388bf4ae6f3230f4818ff873b0596096a`
-- U787 screenY — `0cfcab15ce2e5b1ada32f14d876b56fc129fffaa` (not U786)
+- U788 pageXOffset — `92207c9c470e5ddfac80b3dc6e3fecaa12c7d6a6` (not U784)
+- U789 pageYOffset — `6b3430d6673cd91b1daa2fd60b6d2be03038a22a` (not U788)
+- U790 screenLeft — `5043ec2411ca617607b8a63260e606eaeaf30d75` (not U786)
+- U791 screenTop — `5ae7c30411b23efc6abe6ad9309d7faa8461ef03` (not U790)
+- U792 visualViewport — `e26aebbf5bf7fae39c42b3701e4e457b304f4437`
 
-Tests/CI NOT RUN. Issue #1 OPEN. M783-01 through M787-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M788-01 through M792-01 owner-gated.
 
 ## Source pins (unchanged)
 
