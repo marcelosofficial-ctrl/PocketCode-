@@ -18,16 +18,8 @@ Older product and contract rows live in git history. This file tracks the curren
 
 Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U773. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
 
-(Full prior list U694–U919 preserved in history; see prior commits for complete rows.)
+(Full prior list U694–U927 preserved in history; see prior commits for complete rows.)
 
-- U912 appendChild — `95a5b32a2296058bc3c79080c156e8e257ad62fa`. Not U910/U911. M912-01 gated.
-- U913 removeChild — `006f4a1bac85f565717a2d9648b4563a1e5fda82`. Not U912. M913-01 gated.
-- U914 replaceChild — `beabc62eef2d811ed9b01202aa8fa3c1c4e283a7`. Not U912/U913. M914-01 gated.
-- U915 insertBefore — `6c3973ab00c3fe2ebc1f46cd3916d95b92f4b51c`. Not U912. M915-01 gated.
-- U916 hasChildNodes — `a0f1c66c9ac84a0cf2a897c847a1f0c64c1cd392`. Not U910/U911 or U912–U915. M916-01 gated.
-- U917 isEqualNode — `af52e8234ac59eb08d868f7f783a38f1042a6cbd`. Not U918. M917-01 gated.
-- U918 isSameNode — `f7c875a2c948dfcb157a1d1e71d4dea3bbd0706a`. Not U917. M918-01 gated.
-- U919 compareDocumentPosition — `b568921f7392c63e79171bd72c8939a29bdb0f35`. Not U917/U918. M919-01 gated.
 - U920 getAttributeNS — `dc63f4764ad00e12681ca50bc8db12cd16f0f28f`. Not U899. M920-01 gated.
 - U921 setAttributeNS — `bce5ec72d540bc07b72a5995bc017a162cd5e3fe`. Not U900/U920. M921-01 gated.
 - U922 removeAttributeNS — `ce30e6e15f324f5a57c6a7530bab230d6255a0f2`. Not U901/U921. M922-01 gated.
@@ -36,5 +28,13 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U925 namespaceURI — `b1847f8c382a1284a0aa818dfcf221f2be8bbeb7`. Not U867/U838. M925-01 gated.
 - U926 localName — `94f9ee2f2b785749b55952babc773af75de37fec`. Not U897/U898. M926-01 gated.
 - U927 ownerDocument — `69a464ba95d2ea240bb8146468341107764c908a`. Not U812/U860. M927-01 gated.
+- U928 scrollWidth — `2fd5a90c2dca47ba08190b0a048bf3d5e278d299`. Not U767/U765/U861. M928-01 gated.
+- U929 scrollHeight — `0b7cf49a75f8386c0aa7279afa509d448391497d`. Not U928/U768/U766. M929-01 gated.
+- U930 clientWidth — `dd4db232967ddd7a3a0fed387b2374b04b83669c`. Not U928. M930-01 gated.
+- U931 clientHeight — `fa36202bcdd2c3978c6006491eda0b6986dd8351`. Not U929/U930. M931-01 gated.
+- U932 offsetWidth — `d8b0e4220ccb08ba6256da21488f287d6ace5894`. Not U928/U930. M932-01 gated.
+- U933 offsetHeight — `64e018a81262f214dd477ff6b17c211ba9b9c036`. Not U929/U931/U932. M933-01 gated.
+- U934 offsetLeft — `f04295bb74acab329fee120308401f01a608e867`. Not U786/U790. M934-01 gated.
+- U935 offsetTop — `a10e5933c61ccbba0b3e73b4c6edbb1521f4069d`. Not U934/U787/U791. M935-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
