@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U849–U855. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U856–U863. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U849 cancelAnimationFrame `a4a9b45d0528307ad4daf5eb4953c011ec20d8b7`; U850 ResizeObserver `99396a9cc1bf41b86f2e3e70def37141c5ecf477`; U851 PerformanceObserver `78f3c0fc1b82b61d5ea6ef87bf636013c7280aa6`; U852 TextDecoder `43554f29377e4d9cc7082fec210ca10034b2e151`; U853 performance.memory `7325dab053083c9ee223c353b651d0e040717ae0`; U854 fetchLater `04f95610b02dfec2320985cd022f3726a14aaec2`; U855 DOMParser `6ed51430387659f6029f853df1d7972041b9ef88`. Prior batches U694–U848 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M849-01 through M855-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U856 XMLSerializer `e6d67be0e9c4ec16cea483581d112e9b9ac3a09f`; U857 getSelection `c95fba74bd0ac532e1a1c35a396df96053c7b533`; U858 window.name `80feee25e37b308d4eca44d2b38754a3bd02bd4a`; U859 history.length `136d9afe59b4b19795527c996ee4c4dd24c45075`; U860 document.implementation `a104b18c0b7bd4579fc2bc06b1980a1c91989809`; U861 getBoundingClientRect `e89fce324d5e74c2dadd7c5da2aca7a46cd011ed`; U862 cloneNode `8bbb314d951bc3dd789a9ee90fd7ba7dfc526229`; U863 document.createAttribute `f2e676844bb08774deb70832d4813a0966bf7d82`. Prior batches U694–U855 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M856-01 through M863-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
