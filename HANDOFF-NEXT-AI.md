@@ -1,27 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-27, about 13:22 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-27, about 13:31 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U919, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U927, trust START_HERE.
 
 ## Just finished
 
-U912–U919. Do not redo U244–U919. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U920–U927. Do not redo U244–U927. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U912 appendChild — `95a5b32a2296058bc3c79080c156e8e257ad62fa` (not U910/U911)
-- U913 removeChild — `006f4a1bac85f565717a2d9648b4563a1e5fda82` (not U912)
-- U914 replaceChild — `beabc62eef2d811ed9b01202aa8fa3c1c4e283a7` (not U912/U913)
-- U915 insertBefore — `6c3973ab00c3fe2ebc1f46cd3916d95b92f4b51c` (not U912)
-- U916 hasChildNodes — `a0f1c66c9ac84a0cf2a897c847a1f0c64c1cd392` (not U910/U911 or U912–U915)
-- U917 isEqualNode — `af52e8234ac59eb08d868f7f783a38f1042a6cbd` (not U918)
-- U918 isSameNode — `f7c875a2c948dfcb157a1d1e71d4dea3bbd0706a` (not U917)
-- U919 compareDocumentPosition — `b568921f7392c63e79171bd72c8939a29bdb0f35` (not U917/U918)
+- U920 getAttributeNS — `dc63f4764ad00e12681ca50bc8db12cd16f0f28f` (not U899)
+- U921 setAttributeNS — `bce5ec72d540bc07b72a5995bc017a162cd5e3fe` (not U900/U920)
+- U922 removeAttributeNS — `ce30e6e15f324f5a57c6a7530bab230d6255a0f2` (not U901/U921)
+- U923 hasAttributeNS — `86690425fa5e1805f089db5f21b771fb1d26fde0` (not U902 or U920–U922)
+- U924 nodeValue — `400135dcaefb7c641f43820b58cf57eccbbc37cf` (not U890/U894)
+- U925 namespaceURI — `b1847f8c382a1284a0aa818dfcf221f2be8bbeb7` (not U867/U838)
+- U926 localName — `94f9ee2f2b785749b55952babc773af75de37fec` (not U897/U898)
+- U927 ownerDocument — `69a464ba95d2ea240bb8146468341107764c908a` (not U812/U860)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M912-01 through M919-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M920-01 through M927-01 owner-gated.
 
 ## Source pins (unchanged)
 
