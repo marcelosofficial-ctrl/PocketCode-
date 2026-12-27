@@ -109,5 +109,10 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U785 scrollY — `5132c9ec5ceb3c0a70c536228b67baa8e92beb95`. Not U784. M785-01 gated.
 - U786 screenX — `944cfab388bf4ae6f3230f4818ff873b0596096a`. M786-01 gated.
 - U787 screenY — `0cfcab15ce2e5b1ada32f14d876b56fc129fffaa`. Not U786. M787-01 gated.
+- U788 pageXOffset — `92207c9c470e5ddfac80b3dc6e3fecaa12c7d6a6`. Not U784. M788-01 gated.
+- U789 pageYOffset — `6b3430d6673cd91b1daa2fd60b6d2be03038a22a`. Not U788. M789-01 gated.
+- U790 screenLeft — `5043ec2411ca617607b8a63260e606eaeaf30d75`. Not U786. M790-01 gated.
+- U791 screenTop — `5ae7c30411b23efc6abe6ad9309d7faa8461ef03`. Not U790. M791-01 gated.
+- U792 visualViewport — `e26aebbf5bf7fae39c42b3701e4e457b304f4437`. M792-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
