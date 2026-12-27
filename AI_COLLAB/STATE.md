@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U920–U927. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U928–U935. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U920 getAttributeNS `dc63f4764ad00e12681ca50bc8db12cd16f0f28f`; U921 setAttributeNS `bce5ec72d540bc07b72a5995bc017a162cd5e3fe`; U922 removeAttributeNS `ce30e6e15f324f5a57c6a7530bab230d6255a0f2`; U923 hasAttributeNS `86690425fa5e1805f089db5f21b771fb1d26fde0`; U924 nodeValue `400135dcaefb7c641f43820b58cf57eccbbc37cf`; U925 namespaceURI `b1847f8c382a1284a0aa818dfcf221f2be8bbeb7`; U926 localName `94f9ee2f2b785749b55952babc773af75de37fec`; U927 ownerDocument `69a464ba95d2ea240bb8146468341107764c908a`. Prior batches U694–U919 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M920-01 through M927-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U928 scrollWidth `2fd5a90c2dca47ba08190b0a048bf3d5e278d299`; U929 scrollHeight `0b7cf49a75f8386c0aa7279afa509d448391497d`; U930 clientWidth `dd4db232967ddd7a3a0fed387b2374b04b83669c`; U931 clientHeight `fa36202bcdd2c3978c6006491eda0b6986dd8351`; U932 offsetWidth `d8b0e4220ccb08ba6256da21488f287d6ace5894`; U933 offsetHeight `64e018a81262f214dd477ff6b17c211ba9b9c036`; U934 offsetLeft `f04295bb74acab329fee120308401f01a608e867`; U935 offsetTop `a10e5933c61ccbba0b3e73b4c6edbb1521f4069d`. Prior batches U694–U927 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M928-01 through M935-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
