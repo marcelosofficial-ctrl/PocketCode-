@@ -18,16 +18,8 @@ Older product and contract rows live in git history. This file tracks the curren
 
 Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo U244–U773. getComputedStyle, setPointerCapture, and moveBefore files already exist. U697, U700, and U701 were not issued. releasePointerCapture, elementFromPoint, location.reload, element.getHTML, setHTMLUnsafe, and parseHTMLUnsafe already have older units.
 
-(Full prior list U694–U975 preserved in history; see prior commits for complete rows.)
+(Full prior list U694–U983 preserved in history; see prior commits for complete rows.)
 
-- U968 attributes — `975a033181e6d7a69b6bb2fe4e1bd4a9042f512c`. Not U966/U944. M968-01 gated.
-- U969 createTextNode — `2afb492914a4b924a702a0d50c8209f3808ccf93`. Not U838/U956. M969-01 gated.
-- U970 scrollIntoViewIfNeeded — `10927a57df6f1bb8ea60be24d283c53e0b1aeec9`. Not prior scrollIntoView. M970-01 gated.
-- U971 classList — `8dede73592fd3c685f0447e3b40103a4a8cc4cbc`. Not prior className. M971-01 gated.
-- U972 getAnimations — `0b786f422419298f1c5c37a7cdd808380d0228bd`. Not worklet notes. M972-01 gated.
-- U973 before — `e32d3f222962bafcc3609b78de8c6d411b667e9f`. Not prior insertBefore. M973-01 gated.
-- U974 after — `c702973fc39f6d62d526d19cca1595dc37191f99`. Not U973. M974-01 gated.
-- U975 animate — `ecc19eb171a4656895f8e99274316dbd89868295`. Not U972. M975-01 gated.
 - U976 getRootNode — `6894c962230b9f0a99ea28c86a675fba0c81e096`. Not U904/U927. M976-01 gated.
 - U977 shadowRoot — `e4f24f1b1a706ddb76ebba7d2c3c40e2d9550258`. Not U976. M977-01 gated.
 - U978 attachShadow — `0e29df0dad1cc4dda6ff988991ac84c84a248e29`. Not U977. M978-01 gated.
@@ -36,5 +28,13 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U981 querySelector — `85769823abd588e6a1ec99749475409e8f816bbe`. Not U882/U877. M981-01 gated.
 - U982 querySelectorAll — `99edf4ae8128c63fbddce971fa71e59d505c18e4`. Not U981. M982-01 gated.
 - U983 assignedNodes — `8960048702461ae1228d5459445883fea14ba175`. Not U977/U978. M983-01 gated.
+- U984 host — `ab485f2d925884185b7ea30c467e3d6aab1c33d3`. Not U977. M984-01 gated.
+- U985 assignedSlot — `a260650f2bf00809dc35be368bf11032977df50c`. Not U983. M985-01 gated.
+- U986 mode — `5fbe15f7d1b6931f705bd486d25b929c5a409b1d`. Not U978. M986-01 gated.
+- U987 cloneNode — `bec3dcfc058d7d16e2a141fa3f28f06613e3bc0d`. Not U952. M987-01 gated.
+- U988 createRange — `b70a1886e2f8631e6bbe930ad734732caa7aa5e7`. Not prior selection. M988-01 gated.
+- U989 getSelection — `095c7549bec682d337e08b14a7dff7915cd92efd`. Not U988. M989-01 gated.
+- U990 remove — `5ca28f16da57c75e2c3dab166d13160f6d79fc84`. Not prior removeChild. M990-01 gated.
+- U991 append — `ce61e68317781879932e1dace298449a9587320b`. Not U912. M991-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
