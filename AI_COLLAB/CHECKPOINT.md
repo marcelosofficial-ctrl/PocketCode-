@@ -2,25 +2,25 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-27 after U967.
+Updated: 2026-12-27 after U975.
 
-## 2026-12-27 — U960–U967
+## 2026-12-27 — U968–U975
 
-Live head before this batch was `dbd7ecbe47872eb4f5371c441f12c3f58370a7ca` (after U959). This batch did not redo U244–U959. isConnected, specified, getElementsByTagNameNS, createAttribute, createAttributeNS, toggleAttribute, getAttributeNames, and hasAttributes were confirmed absent and unitized.
+Live head before this batch was `343632decaf17217422696afee59588aab57e58a` (after U967). This batch did not redo U244–U967. attributes, createTextNode, scrollIntoViewIfNeeded, classList, getAnimations, before, after, and animate were confirmed absent and unitized. appendChild/removeChild/replaceChild/insertBefore/dataset/className already unitized; not redone.
 
 Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. The prior re-read of `FORBIDDEN_SCRIPT` still stands.
 
 | Unit | Commit |
 |---|---|
-| U960 isConnected | `4b73dcb091af4e2fc3afd2186e80f32876db0617` |
-| U961 specified | `acf6bfea1dbb3b418e159d55bbc6cd1901d40e30` |
-| U962 getElementsByTagNameNS | `6d3664978e1fe9964820c75a0555842bd38c5750` |
-| U963 createAttribute | `2d56712853269fbf3cf1f74450c5350bb851dbff` |
-| U964 createAttributeNS | `fa4ef226b3b02767bcfd7275d129541040ab6550` |
-| U965 toggleAttribute | `0ea2815a74a5750e3df7a4c61602bb18b2cf971e` |
-| U966 getAttributeNames | `0dc34390dd631dd4d00e5b7e06f996b7aa96c1dd` |
-| U967 hasAttributes | `3a6b4e9b693135d559adcf6153b689aea3976e8e` |
+| U968 attributes | `975a033181e6d7a69b6bb2fe4e1bd4a9042f512c` |
+| U969 createTextNode | `2afb492914a4b924a702a0d50c8209f3808ccf93` |
+| U970 scrollIntoViewIfNeeded | `10927a57df6f1bb8ea60be24d283c53e0b1aeec9` |
+| U971 classList | `8dede73592fd3c685f0447e3b40103a4a8cc4cbc` |
+| U972 getAnimations | `0b786f422419298f1c5c37a7cdd808380d0228bd` |
+| U973 before | `e32d3f222962bafcc3609b78de8c6d411b667e9f` |
+| U974 after | `c702973fc39f6d62d526d19cca1595dc37191f99` |
+| U975 animate | `ecc19eb171a4656895f8e99274316dbd89868295` |
 
-Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U960 is not U927. U961 is not U944. U962 is not prior getElementsByTagName. U963 is not U945. U964 is not U963/U948. U965 is not U900/U901. U966 is not U899. U967 is not U902. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
+Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U968 is not U966/U944. U969 is not U838/U956. U970 is not prior scrollIntoView. U971 is not prior className. U972 is not worklet notes. U973 is not prior insertBefore. U974 is not U973. U975 is not U972. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
 
-Previous U952–U959 checkpoint remains valid for history.
+Previous U960–U967 checkpoint remains valid for history.
