@@ -1,24 +1,24 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-26, about 23:40 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-26, about 23:45 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U822, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U827, trust START_HERE.
 
 ## Just finished
 
-U818–U822. Do not redo U244–U822. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U823–U827. Do not redo U244–U827. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U818 document.scripts — `54e3626b3ef309d47e03db4a3b26063ee0044ff3` (not U817)
-- U819 document.styleSheets — `64b069dab4c744a955ce63d652b2747110bc62da` (not U818)
-- U820 document.anchors — `5716ad7da651a32350ef383d72a47c5f21618789` (not U819)
-- U821 performance.getEntries — `3372720d8f7a49b949f064dcc5978c33d5c2a4e0` (not U808)
-- U822 performance.mark — `edd90e7b3bc3a9da14f14f754dbd50e0b7766ba2` (not U821)
+- U823 performance.measure — `734c16cc8996b616b2385584ca996eecafee9132` (not U822)
+- U824 performance.clearMarks — `1746572fe8d90391fffedc8b714c6416db279a08` (not U823)
+- U825 performance.clearMeasures — `d675f1612648a588eae09bf0b85a37fdd2e52a84` (not U824)
+- U826 navigator.userActivation — `aba3147887efacd24d2624640cd633a8daf1e26f`
+- U827 document.currentScript — `9541eed5ad056c2705e5c5aceef0c68454b00144` (not U818)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M818-01 through M822-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M823-01 through M827-01 owner-gated.
 
 ## Source pins (unchanged)
 
