@@ -1,27 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-27, about 14:17 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-27, about 14:28 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U967, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U975, trust START_HERE.
 
 ## Just finished
 
-U960–U967. Do not redo U244–U967. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U968–U975. Do not redo U244–U975. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U960 isConnected — `4b73dcb091af4e2fc3afd2186e80f32876db0617` (not U927)
-- U961 specified — `acf6bfea1dbb3b418e159d55bbc6cd1901d40e30` (not U944)
-- U962 getElementsByTagNameNS — `6d3664978e1fe9964820c75a0555842bd38c5750` (not prior getElementsByTagName)
-- U963 createAttribute — `2d56712853269fbf3cf1f74450c5350bb851dbff` (not U945)
-- U964 createAttributeNS — `fa4ef226b3b02767bcfd7275d129541040ab6550` (not U963/U948)
-- U965 toggleAttribute — `0ea2815a74a5750e3df7a4c61602bb18b2cf971e` (not U900/U901)
-- U966 getAttributeNames — `0dc34390dd631dd4d00e5b7e06f996b7aa96c1dd` (not U899)
-- U967 hasAttributes — `3a6b4e9b693135d559adcf6153b689aea3976e8e` (not U902)
+- U968 attributes — `975a033181e6d7a69b6bb2fe4e1bd4a9042f512c` (not U966/U944)
+- U969 createTextNode — `2afb492914a4b924a702a0d50c8209f3808ccf93` (not U838/U956)
+- U970 scrollIntoViewIfNeeded — `10927a57df6f1bb8ea60be24d283c53e0b1aeec9` (not prior scrollIntoView)
+- U971 classList — `8dede73592fd3c685f0447e3b40103a4a8cc4cbc` (not prior className)
+- U972 getAnimations — `0b786f422419298f1c5c37a7cdd808380d0228bd` (not worklet notes)
+- U973 before — `e32d3f222962bafcc3609b78de8c6d411b667e9f` (not prior insertBefore)
+- U974 after — `c702973fc39f6d62d526d19cca1595dc37191f99` (not U973)
+- U975 animate — `ecc19eb171a4656895f8e99274316dbd89868295` (not U972)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M960-01 through M967-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M968-01 through M975-01 owner-gated.
 
 ## Source pins (unchanged)
 
