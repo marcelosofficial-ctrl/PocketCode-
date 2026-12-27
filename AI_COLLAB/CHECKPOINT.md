@@ -2,23 +2,24 @@
 
 Repo: marcelosofficial-ctrl/PocketCode-
 Branch: pocketcode-ai-workflow-director-research-2026-10-28
-Updated: 2026-12-27 after U848.
+Updated: 2026-12-27 after U855.
 
-## 2026-12-27 — U843–U848
+## 2026-12-27 — U849–U855
 
-Live head before this batch was `2a8f0d6c06abf26dd6107bc6f932a23488a8cbf9` (after U842). This batch did not redo U244–U842. cancelIdleCallback, requestAnimationFrame, MutationObserver, IntersectionObserver, crypto.randomUUID, and TextEncoder were confirmed absent and unitized.
+Live head before this batch was `dff38046bdedab82e7b976c4c6dad61abe3ffa1b` (after U848). This batch did not redo U244–U848. cancelAnimationFrame, ResizeObserver, PerformanceObserver, TextDecoder, performance.memory, fetchLater, and DOMParser were confirmed absent and unitized.
 
 Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tests `cb7d004b87f7b63bae02d79a7bf7218c997edf16` (252 static `test_*` methods); preview `ea4715d92c53825e835a54dda21828206e8f2946`; SECURITY `e4009c48bd474b1106e253ea25f1f2fb769f3d7a`. The prior re-read of `FORBIDDEN_SCRIPT` still stands.
 
 | Unit | Commit |
 |---|---|
-| U843 cancelIdleCallback | `49a5cdb4a23fc778e7d41c8256999b95592db5a6` |
-| U844 requestAnimationFrame | `66189e28095eeae9c540e58070e677633f6c8e80` |
-| U845 MutationObserver | `ef2286c4d0e7354d4f8a873c9dbec47fed44d48e` |
-| U846 IntersectionObserver | `3e9817924f2f282afda1cbd016a038745fe525fe` |
-| U847 crypto.randomUUID | `a95c8477a0275bfeb9d7339b0f30932b09ef559c` |
-| U848 TextEncoder | `81d40543802d5a6c63bc479852b5a2ce9dee56e4` |
+| U849 cancelAnimationFrame | `a4a9b45d0528307ad4daf5eb4953c011ec20d8b7` |
+| U850 ResizeObserver | `99396a9cc1bf41b86f2e3e70def37141c5ecf477` |
+| U851 PerformanceObserver | `78f3c0fc1b82b61d5ea6ef87bf636013c7280aa6` |
+| U852 TextDecoder | `43554f29377e4d9cc7082fec210ca10034b2e151` |
+| U853 performance.memory | `7325dab053083c9ee223c353b651d0e040717ae0` |
+| U854 fetchLater | `04f95610b02dfec2320985cd022f3726a14aaec2` |
+| U855 DOMParser | `6ed51430387659f6029f853df1d7972041b9ef88` |
 
-Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U843 is not U841. U844 is distinct. U845 is distinct. U846 is not U845. U847 is not U725 or U727. U848 is distinct. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
+Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U849 is not U844. U850 is not U845 or U846. U851 is distinct. U852 is not U848. U853 is not U808 or U842. U854 is not the fetch ban. U855 is distinct. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
 
-Previous U838–U842 checkpoint remains valid for history.
+Previous U843–U848 checkpoint remains valid for history.
