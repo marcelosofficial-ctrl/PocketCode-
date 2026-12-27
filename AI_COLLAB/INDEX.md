@@ -119,5 +119,10 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U795 location.hostname — `784c62a10340b3cf72b23752da555038087e41ff`. Not U794. M795-01 gated.
 - U796 location.port — `79eba1cd304a89bbb48dbf268dff3b03b0f968d2`. Not U795. M796-01 gated.
 - U797 location.pathname — `c7936eaa6d5af1b814d6b58b4243e0225f93710b`. Not U796. M797-01 gated.
+- U798 location.search — `072f7d331c5b18fa84ce81038424a8a91fbcddbe`. Not U797. M798-01 gated.
+- U799 location.hash — `97f3acf9dd034c080300ce18b3e535682f0bf41d`. Not U798. M799-01 gated.
+- U800 location.origin — `831d5fd95ff8922f386c84823209c46eb76428d1`. Not U799. M800-01 gated.
+- U801 document.compatMode — `4ef2a65d540e7d5395684920839115655e59efb5`. M801-01 gated.
+- U802 document.characterSet — `4204f02de17b3c13490bc386831c6998fe0ee806`. Not U801. M802-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
