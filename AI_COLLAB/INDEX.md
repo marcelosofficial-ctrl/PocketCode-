@@ -201,5 +201,13 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U877 closest — `c9bf8d4abac2777805272e292187205b0528fef3`. Not U868. M877-01 gated.
 - U878 removeEventListener — `31b7549216237b1e026cffca51af6ff9db66f672`. Not U871. M878-01 gated.
 - U879 focus — `a6124e63cec60df801bf1cac60e10e944c181d51`. Not U757. M879-01 gated.
+- U880 blur — `0a99de962670d4d46df830e5e5c3fdb116934927`. Not U879. M880-01 gated.
+- U881 getElementsByTagName — `1a0472349565d19864d3e25234e4e75779fc2e8a`. Not U874 or U873. M881-01 gated.
+- U882 matches — `51e34475c67068becb376bab3df241fcd73e3e8e`. Not U868. M882-01 gated.
+- U883 contains — `e6d7879c616a9b4749d23c380a20808856883381`. M883-01 gated.
+- U884 window.frameElement — `93157268a6839fcf16ea1d9e866b503dc34aeaa5`. Not U872 or U866. M884-01 gated.
+- U885 addEventListener — `20b9b0577b79f5aa012f8db27d9dd0af937d1c3b`. Not U878 or U871. M885-01 gated.
+- U886 Range — `e08585fc4cbb363b7698531ac1a07e467ef1f796`. Not U857. M886-01 gated.
+- U887 getElementsByClassName — `bd5590b709b0799c208e968113a42cb649640012`. Not U881 or U875. M887-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
