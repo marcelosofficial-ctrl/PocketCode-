@@ -134,5 +134,10 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U810 navigator.doNotTrack — `9c3dbb9aa0c8b27d3e268966b128f86da34c52eb`. Not U762. M810-01 gated.
 - U811 document.baseURI — `5de0c9f64dc3a293f1ac834a0f2ab5ff8136c2c3`. Not U804. M811-01 gated.
 - U812 document.documentElement — `483b2e23f95b544ee84a2a9a515ee0ab747d1d2a`. Not U811. M812-01 gated.
+- U813 document.body — `bca275b95215c75d1430633cd95c2b45f979a25e`. Not U812. M813-01 gated.
+- U814 document.head — `c0fcf267084356ec91bcab8e907a41ae7aee1850`. Not U813. M814-01 gated.
+- U815 document.forms — `1c3a3790b9b26be234b65a32a93141acd0d9e6c2`. Not U814. M815-01 gated.
+- U816 document.images — `8216ca003128d941f6d5ae7566e18c2497786193`. Not U815. M816-01 gated.
+- U817 document.links — `8559970125d7da87b147ca592ed2223f7a846080`. Not U816. M817-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
