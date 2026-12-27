@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-26 after U788–U792. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-26 after U793–U797. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U788 pageXOffset `92207c9c470e5ddfac80b3dc6e3fecaa12c7d6a6`; U789 pageYOffset `6b3430d6673cd91b1daa2fd60b6d2be03038a22a`; U790 screenLeft `5043ec2411ca617607b8a63260e606eaeaf30d75`; U791 screenTop `5ae7c30411b23efc6abe6ad9309d7faa8461ef03`; U792 visualViewport `e26aebbf5bf7fae39c42b3701e4e457b304f4437`. Prior batches U694–U787 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M788-01 through M792-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U793 location.protocol `0c0b4c8ba80434b110f2b30bdf2e099f1d27aa47`; U794 location.host `a4493fa6c2502084b2d73f5c659e9d1c1961a284`; U795 location.hostname `784c62a10340b3cf72b23752da555038087e41ff`; U796 location.port `79eba1cd304a89bbb48dbf268dff3b03b0f968d2`; U797 location.pathname `c7936eaa6d5af1b814d6b58b4243e0225f93710b`. Prior batches U694–U792 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M793-01 through M797-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
