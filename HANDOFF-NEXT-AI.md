@@ -1,27 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-27, about 13:53 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-27, about 14:03 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U943, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U951, trust START_HERE.
 
 ## Just finished
 
-U936–U943. Do not redo U244–U943. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U944–U951. Do not redo U244–U951. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U936 scrollLeft — `91589d92e9a7d1c3ca7fbd4de58ebc66080f3348` (not U934/U928)
-- U937 scrollTop — `da52094ee519a5ff937ed1ae929d6e93ce3f9cbd` (not U936/U935/U929)
-- U938 scrollTo — `bfb0072d701913407ebde857f27a6bc454eb5322` (not U936/U937)
-- U939 scrollBy — `1a78d2eb87b1b3730abe107dc1faf82cb906387c` (not U938)
-- U940 offsetParent — `1cea72b1b38b6ff7e81fd4d3e3aa0b3ef533d2fb` (not U934/U935)
-- U941 getClientRects — `b494ca9c4511f641d8e9c05a62a73012f5c13261` (not U861)
-- U942 lookupPrefix — `5edde936d410e878150ff4eb6a51ee7efc7a7888` (not U925)
-- U943 prefix — `cfe7d801745ee687a812c3ea840769ae297f10c1` (not U926/U942)
+- U944 getAttributeNode — `ed3daadb52837da6330430655e7aa58a5e953753` (not U899)
+- U945 setAttributeNode — `32ab97f8dae75121e340470ec9daf968cb8bd221` (not U900/U944)
+- U946 removeAttributeNode — `af3a02e0ac71e549c3b86aa613d15dfcf0f8847a` (not U901/U945)
+- U947 getAttributeNodeNS — `9a2e96e14a4d2614d678877d6f3e5cf602fcd2b7` (not U920/U944)
+- U948 setAttributeNodeNS — `bca800890d9be52a3126d04b4a0dbf712696855e` (not U921/U945/U947)
+- U949 lookupNamespaceURI — `51346d30b0ab184e89db39c22813bcb0105574aa` (not U942/U925)
+- U950 isDefaultNamespace — `c77a152c42c3162c52c45cfe85af73fc4a28bd28` (not U949/U925)
+- U951 createEvent — `8bc4d7adb380ee1a827a5fb4c98f6c4e07606a84` (not prior event-listener units)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M936-01 through M943-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M944-01 through M951-01 owner-gated.
 
 ## Source pins (unchanged)
 
