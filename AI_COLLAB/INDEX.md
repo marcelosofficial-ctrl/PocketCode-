@@ -193,5 +193,13 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U869 scrollIntoView — `74bcc6134d115230824616e6904b6cb70a19813d`. M869-01 gated.
 - U870 CustomEvent — `17929e14440e6328c0f8eec9f4c0e10ed7e33470`. M870-01 gated.
 - U871 dispatchEvent — `d8aded43febf024b883b9d7e18aff41b4ecb4cac`. Not U870. M871-01 gated.
+- U872 window.top — `06bc3ad3264df0f0174cc71559e6edcd5965a570`. Not U866 or U865. M872-01 gated.
+- U873 querySelectorAll — `1855582b13ade05737c7155bb5a4a975ac007f9a`. Not U868. M873-01 gated.
+- U874 getElementById — `85250df93606de8b66158c7aa0e1e553e33dec3f`. Not U868 or U873. M874-01 gated.
+- U875 classList — `a48859e4284b7819b5deb1992936b028137320d6`. M875-01 gated.
+- U876 dataset — `d4e438aa69d790809fa02440d6abb0f6b5d7c256`. M876-01 gated.
+- U877 closest — `c9bf8d4abac2777805272e292187205b0528fef3`. Not U868. M877-01 gated.
+- U878 removeEventListener — `31b7549216237b1e026cffca51af6ff9db66f672`. Not U871. M878-01 gated.
+- U879 focus — `a6124e63cec60df801bf1cac60e10e944c181d51`. Not U757. M879-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
