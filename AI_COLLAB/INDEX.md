@@ -177,5 +177,13 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U853 performance.memory — `7325dab053083c9ee223c353b651d0e040717ae0`. Not U808 or U842. M853-01 gated.
 - U854 fetchLater — `04f95610b02dfec2320985cd022f3726a14aaec2`. Not the fetch ban. M854-01 gated.
 - U855 DOMParser — `6ed51430387659f6029f853df1d7972041b9ef88`. M855-01 gated.
+- U856 XMLSerializer — `e6d67be0e9c4ec16cea483581d112e9b9ac3a09f`. Not U855. M856-01 gated.
+- U857 getSelection — `c95fba74bd0ac532e1a1c35a396df96053c7b533`. M857-01 gated.
+- U858 window.name — `80feee25e37b308d4eca44d2b38754a3bd02bd4a`. M858-01 gated.
+- U859 history.length — `136d9afe59b4b19795527c996ee4c4dd24c45075`. Not U698, U704, or U705. M859-01 gated.
+- U860 document.implementation — `a104b18c0b7bd4579fc2bc06b1980a1c91989809`. M860-01 gated.
+- U861 getBoundingClientRect — `e89fce324d5e74c2dadd7c5da2aca7a46cd011ed`. M861-01 gated.
+- U862 cloneNode — `8bbb314d951bc3dd789a9ee90fd7ba7dfc526229`. Not U831 or U833. M862-01 gated.
+- U863 document.createAttribute — `f2e676844bb08774deb70832d4813a0966bf7d82`. Not U838. M863-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
