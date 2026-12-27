@@ -1,26 +1,27 @@
 # HANDOFF FOR THE NEXT AI — PocketCode
 
-Updated 2026-12-27, about 12:12 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
+Updated 2026-12-27, about 12:25 America/Recife (UTC-3). This file lives only on the working branch. Do not copy it onto `main`.
 
 ## Where you are
 
 - Repo: `marcelosofficial-ctrl/PocketCode-`
 - Branch ONLY: `pocketcode-ai-workflow-director-research-2026-10-28`
-- Fetch live HEAD before writing. If START_HERE names a unit past U855, trust START_HERE.
+- Fetch live HEAD before writing. If START_HERE names a unit past U863, trust START_HERE.
 
 ## Just finished
 
-U849–U855. Do not redo U244–U855. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
+U856–U863. Do not redo U244–U863. Do not create another getComputedStyle, setPointerCapture, or moveBefore file.
 
-- U849 cancelAnimationFrame — `a4a9b45d0528307ad4daf5eb4953c011ec20d8b7` (not U844)
-- U850 ResizeObserver — `99396a9cc1bf41b86f2e3e70def37141c5ecf477` (not U845 or U846)
-- U851 PerformanceObserver — `78f3c0fc1b82b61d5ea6ef87bf636013c7280aa6`
-- U852 TextDecoder — `43554f29377e4d9cc7082fec210ca10034b2e151` (not U848)
-- U853 performance.memory — `7325dab053083c9ee223c353b651d0e040717ae0` (not U808 or U842)
-- U854 fetchLater — `04f95610b02dfec2320985cd022f3726a14aaec2` (not the fetch ban)
-- U855 DOMParser — `6ed51430387659f6029f853df1d7972041b9ef88`
+- U856 XMLSerializer — `e6d67be0e9c4ec16cea483581d112e9b9ac3a09f` (not U855)
+- U857 getSelection — `c95fba74bd0ac532e1a1c35a396df96053c7b533`
+- U858 window.name — `80feee25e37b308d4eca44d2b38754a3bd02bd4a`
+- U859 history.length — `136d9afe59b4b19795527c996ee4c4dd24c45075` (not U698, U704, or U705)
+- U860 document.implementation — `a104b18c0b7bd4579fc2bc06b1980a1c91989809`
+- U861 getBoundingClientRect — `e89fce324d5e74c2dadd7c5da2aca7a46cd011ed`
+- U862 cloneNode — `8bbb314d951bc3dd789a9ee90fd7ba7dfc526229` (not U831 or U833)
+- U863 document.createAttribute — `f2e676844bb08774deb70832d4813a0966bf7d82` (not U838)
 
-Tests/CI NOT RUN. Issue #1 OPEN. M849-01 through M855-01 owner-gated.
+Tests/CI NOT RUN. Issue #1 OPEN. M856-01 through M863-01 owner-gated.
 
 ## Source pins (unchanged)
 
