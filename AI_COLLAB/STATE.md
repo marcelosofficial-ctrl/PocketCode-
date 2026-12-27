@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U960–U967. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U968–U975. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U960 isConnected `4b73dcb091af4e2fc3afd2186e80f32876db0617`; U961 specified `acf6bfea1dbb3b418e159d55bbc6cd1901d40e30`; U962 getElementsByTagNameNS `6d3664978e1fe9964820c75a0555842bd38c5750`; U963 createAttribute `2d56712853269fbf3cf1f74450c5350bb851dbff`; U964 createAttributeNS `fa4ef226b3b02767bcfd7275d129541040ab6550`; U965 toggleAttribute `0ea2815a74a5750e3df7a4c61602bb18b2cf971e`; U966 getAttributeNames `0dc34390dd631dd4d00e5b7e06f996b7aa96c1dd`; U967 hasAttributes `3a6b4e9b693135d559adcf6153b689aea3976e8e`. Prior batches U694–U959 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M960-01 through M967-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U968 attributes `975a033181e6d7a69b6bb2fe4e1bd4a9042f512c`; U969 createTextNode `2afb492914a4b924a702a0d50c8209f3808ccf93`; U970 scrollIntoViewIfNeeded `10927a57df6f1bb8ea60be24d283c53e0b1aeec9`; U971 classList `8dede73592fd3c685f0447e3b40103a4a8cc4cbc`; U972 getAnimations `0b786f422419298f1c5c37a7cdd808380d0228bd`; U973 before `e32d3f222962bafcc3609b78de8c6d411b667e9f`; U974 after `c702973fc39f6d62d526d19cca1595dc37191f99`; U975 animate `ecc19eb171a4656895f8e99274316dbd89868295`. Prior batches U694–U967 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M968-01 through M975-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
