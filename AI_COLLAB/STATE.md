@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U888–U895. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U896–U903. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U888 click `db291421df9d047c37e768c797b7a20ea26a0e92`; U889 document.activeElement `4f9bb47b6892729b6d17932b12b5a906dfcf91b6`; U890 textContent `df169c8500d6406caceab5c6fb796874b58d70b4`; U891 document.createRange `2ae43de03c4baabaff4cf7d42cb798e91a9df819`; U892 window.frames `bd3d7e75f42c4cdce1a6ce78ad5173275ef7b670`; U893 nodeType `764ab561882da2bf4543f7536a9df200994ccb15`; U894 innerText `4245cdd7485897cb209d466f38d6eee09c0165c8`; U895 Selection `57e7efe50c8d4994522efcadcd2470abd8841772`. Prior batches U694–U887 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M888-01 through M895-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U896 outerText `cff04e54ea2e955594ea5671da3270607fb37485`; U897 nodeName `7d534308de1259d3942881e12b640d90b36239f6`; U898 tagName `16f838706c647809c67eac3d1023c24f2d23124a`; U899 getAttribute `2f58cb2cfafc57529f60d1a4f2537f21148d2e0d`; U900 setAttribute `397701fed61c965bbeb066f2f7fcf62bb019371a`; U901 removeAttribute `7c4c2cf3eb82ee2cfc2c679c66ad147308760256`; U902 hasAttribute `1d21489335a2fc8a0d0b589e358c528183c201fe`; U903 className `c78b0372dc1bd4bd2c37a1bcc42459db5caf0ef6`. Prior batches U694–U895 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M896-01 through M903-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
