@@ -114,5 +114,10 @@ Through U693: INDEX blob `58eb65ec3ed0dbf1e7053ed811a24519d3ea5950`. Do not redo
 - U790 screenLeft — `5043ec2411ca617607b8a63260e606eaeaf30d75`. Not U786. M790-01 gated.
 - U791 screenTop — `5ae7c30411b23efc6abe6ad9309d7faa8461ef03`. Not U790. M791-01 gated.
 - U792 visualViewport — `e26aebbf5bf7fae39c42b3701e4e457b304f4437`. M792-01 gated.
+- U793 location.protocol — `0c0b4c8ba80434b110f2b30bdf2e099f1d27aa47`. Not U709. M793-01 gated.
+- U794 location.host — `a4493fa6c2502084b2d73f5c659e9d1c1961a284`. Not U793. M794-01 gated.
+- U795 location.hostname — `784c62a10340b3cf72b23752da555038087e41ff`. Not U794. M795-01 gated.
+- U796 location.port — `79eba1cd304a89bbb48dbf268dff3b03b0f968d2`. Not U795. M796-01 gated.
+- U797 location.pathname — `c7936eaa6d5af1b814d6b58b4243e0225f93710b`. Not U796. M797-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
