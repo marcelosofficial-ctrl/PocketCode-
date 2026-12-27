@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2026-12-27 after U952–U959. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2026-12-27 after U960–U967. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U952 importNode `480b768032ce3d8cb50ccf1e0eaf8f423cb96e95`; U953 adoptNode `e08dc24bfbc2ccaaecc5e3c54a566d31f6d22eb7`; U954 createDocumentFragment `aea7b9d95e07e8495709b4ac017cc38e48694752`; U955 normalize `c141097e863e55b8ab941580252aa4377d18c170`; U956 createComment `ef1d879febc463ed71b85bf973df8d07335cf896`; U957 createCDATASection `512bd75132d2696e08bd197f898cdb0ff5db3c06`; U958 createProcessingInstruction `51cb7d03ff701ef23df9122f7c1349d0bad60eed`; U959 getElementsByName `c9f019f027f331a8c5159ef80a4986989aceb349`. Prior batches U694–U951 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M952-01 through M959-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U960 isConnected `4b73dcb091af4e2fc3afd2186e80f32876db0617`; U961 specified `acf6bfea1dbb3b418e159d55bbc6cd1901d40e30`; U962 getElementsByTagNameNS `6d3664978e1fe9964820c75a0555842bd38c5750`; U963 createAttribute `2d56712853269fbf3cf1f74450c5350bb851dbff`; U964 createAttributeNS `fa4ef226b3b02767bcfd7275d129541040ab6550`; U965 toggleAttribute `0ea2815a74a5750e3df7a4c61602bb18b2cf971e`; U966 getAttributeNames `0dc34390dd631dd4d00e5b7e06f996b7aa96c1dd`; U967 hasAttributes `3a6b4e9b693135d559adcf6153b689aea3976e8e`. Prior batches U694–U959 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M960-01 through M967-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
