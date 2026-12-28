@@ -72,12 +72,12 @@ globalThis.PC = globalThis.PC || {};
     // Loop guard target (calls are inserted by guard.js). The timer can only fire when the
     // code pauses, so this measures how long the page has been busy without a break.
     let busySince = 0;
-    window.__pcg = (line, box) => {
+    window.__pcg = (line, box, call) => {
       if (!busySince) {
         busySince = now();
         later(() => { busySince = 0; });
       } else if (now() - busySince > 2000) {
-        send('loop', 'loop stopped, line ' + line + ' (' + (box || 'JS') + ' box)');
+        send('loop', (call ? 'runaway calls stopped' : 'loop stopped') + ', line ' + line + ' (' + (box || 'JS') + ' box)');
         throw Object.assign(new Error('loop stopped'), { pcLoop: true });
       }
     };

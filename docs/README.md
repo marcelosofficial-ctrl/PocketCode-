@@ -1,11 +1,11 @@
 # PocketCode v1
 
 Static phone web app: paste HTML/CSS/JS, run it in a sandbox, see console and errors, copy a report for any AI.
-No server, accounts, AI calls or build step. Works offline after one visit. Not published: enabling GitHub Pages is an owner action.
+No server, accounts, AI calls or build step. Works offline after one visit. Published by GitHub Pages straight from the working branch's `docs/`: a push goes live.
 
 ## Files
 `index.html`, `style.css`, `app.js` (UI) - `runner.js` (sandbox, console bridge) - `guard.js` (loop guard) -
-`report.js` - `sw.js`, `manifest.webmanifest`, icons - `tests.html`, `tests.js` (self-test) - `test_v1.py` (browser test).
+`editor.js` (colouring, line numbers, symbol keys, keyboard height) - `report.js` - `sw.js`, `manifest.webmanifest`, icons - `tests.html`, `tests.js` (self-test) - `test_v1.py` (browser test).
 
 ## Rules for changes
 - Never add `allow-same-origin`, popups, top-navigation or modals to the sandbox. Never loosen the CSP without a recorded decision.
@@ -20,7 +20,7 @@ On a phone: open `tests.html` from the served app; every row must say BLOCKED, C
 ## Limits
 - CDN scripts, fetch, remote images and eval are blocked.
 - Leaving the page (link, or form sent without preventDefault) is blocked and empties the preview.
-- The loop guard misses inline `onclick=` code, recursion, eval and huge single operations. These can freeze a phone.
+- The loop guard covers loops and function calls (runaway recursion). It misses inline `onclick=` code, eval and huge single operations. These can freeze a phone.
 - `localStorage`/`sessionStorage` are in-memory stand-ins. `#` links change `location.hash` instead of navigating.
 - Memory bombs can crash the tab. WebRTC is not covered by CSP: do not claim "no network possible".
 - Pasted code can fake console lines; the report is not proof.

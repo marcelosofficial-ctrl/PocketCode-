@@ -4,43 +4,80 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#1a2438">
 <title>PocketCode</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main>
+<body class="app">
+<svg hidden>
+<symbol id="i-pocket" viewBox="0 0 24 24"><path d="M4 4h16v9.5L12 21l-8-7.500z"/><path class="stitch" d="M6.8 7h10.4v5.3L12 17.2l-5.2-4.900z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path stroke-width="2.800" d="M5 12h0M12 12h0M19 12h0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></symbol>
+<symbol id="i-output" viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12.500 17H19"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6l-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></symbol>
+<symbol id="i-tab" viewBox="0 0 24 24"><path d="M3 12h13m-5-5l5 5-5 5M20 6v12"/></symbol>
+</svg>
+<header class="top">
+<svg class="mark" aria-hidden="true"><use href="#i-pocket"/></svg>
 <h1>PocketCode</h1>
-<p class="muted">Paste web code, run it in a sandbox, copy a report for any AI.</p>
-<label for="html">HTML</label><textarea id="html" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
-<label for="css">CSS</label><textarea id="css" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
-<label for="js">JavaScript</label><textarea id="js" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
-<div class="row"><button id="run" class="primary" type="button">Run</button><button id="stop" type="button" disabled>Stop</button></div>
+<button id="more" class="icon" type="button" aria-label="Menu" aria-haspopup="dialog"><svg><use href="#i-more"/></svg></button>
+</header>
+<nav class="files" role="tablist" aria-label="Files">
+<button id="tab-html" type="button" role="tab" aria-controls="pane-html" data-box="html">index.html</button>
+<button id="tab-css" type="button" role="tab" aria-controls="pane-css" data-box="css">style.css</button>
+<button id="tab-js" type="button" role="tab" aria-controls="pane-js" data-box="js">script.js</button>
+</nav>
+<main class="stage">
+<div id="editor">
+<div class="code" id="pane-html" role="tabpanel"><div class="lines"><pre class="gutter" aria-hidden="true"></pre><div class="layers"><pre class="hl" aria-hidden="true"></pre><textarea id="html" aria-label="HTML" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div></div></div>
+<div class="code" id="pane-css" role="tabpanel" hidden><div class="lines"><pre class="gutter" aria-hidden="true"></pre><div class="layers"><pre class="hl" aria-hidden="true"></pre><textarea id="css" aria-label="CSS" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div></div></div>
+<div class="code" id="pane-js" role="tabpanel" hidden><div class="lines"><pre class="gutter" aria-hidden="true"></pre><div class="layers"><pre class="hl" aria-hidden="true"></pre><textarea id="js" aria-label="JavaScript" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div></div></div>
+<div id="empty" hidden><svg aria-hidden="true"><use href="#i-pocket"/></svg><p>Nothing in your pocket yet.<br>Type or paste code, then Run.</p><button id="example" type="button">Load an example</button></div>
+</div>
+<section id="sheet" aria-label="Output">
+<div class="verdict"><p id="status" role="status">Not run yet.</p><button id="stop" type="button" disabled>Stop</button><button id="close" class="icon" type="button" aria-label="Back to code"><svg><use href="#i-down"/></svg></button></div>
+<div class="scroll">
 <div id="preview"></div>
-<h2>Output</h2>
-<p id="status" role="status">Not run yet.</p>
 <ul id="output"></ul>
-<div class="row"><button id="copy" type="button" disabled>Copy report</button><label class="check"><input id="include" type="checkbox"> include my code</label></div>
+<div class="share"><button id="copy" type="button" disabled>Copy report</button><label><input id="include" type="checkbox"> include my code</label></div>
 <p id="copied" role="status"></p>
 <textarea id="report" aria-label="Report text" readonly hidden></textarea>
+</div>
+</section>
+</main>
+<p id="notice" role="alert" hidden></p>
+<div id="keys" role="toolbar" aria-label="Symbols" hidden></div>
+<footer class="dock">
+<button id="show" type="button" aria-expanded="false" aria-controls="sheet"><svg><use href="#i-output"/></svg><span>Output</span><b id="badge" hidden></b></button>
+<button id="run" class="primary" type="button"><svg><use href="#i-play"/></svg>Run</button>
+</footer>
+<dialog id="menu" aria-label="Menu">
+<button id="m-example" type="button">Load the example</button>
+<button id="m-clear" type="button">Clear this file</button>
+<button id="m-wipe" type="button" class="danger">Clear all files</button>
+<a href="tests.html">Run the self-test</a>
 <details>
 <summary>Limits</summary>
 <ul>
 <li>CDN scripts, fetch and remote images are blocked. eval is blocked.</li>
-<li>Loops are stopped after about 2 seconds without a pause. The guard misses inline onclick code, recursion, eval and huge single operations: these can freeze the page. Your draft is saved before every run.</li>
+<li>Loops and runaway recursion are stopped after about 2 seconds without a pause. The guard misses inline onclick code, eval and huge single operations: these can freeze the page. Your draft is saved before every run.</li>
 <li>Memory-hungry code can still crash the tab. WebRTC is not covered by the sandbox rules, so do not assume no network is possible.</li>
 <li>Leaving the page (a link, or a form sent without preventDefault) is blocked and empties the preview.</li>
 <li>Do not paste passwords or secret keys. Report output is produced by the pasted code and can be faked by it.</li>
 </ul>
 </details>
-</main>
+<form method="dialog"><button>Close</button></form>
+</dialog>
 <script src="vendor/acorn.js"></script>
 <script src="guard.js"></script>
 <script src="runner.js"></script>
 <script src="report.js"></script>
+<script src="editor.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

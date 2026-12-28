@@ -1,10 +1,11 @@
 'use strict';
-// Adds a time check at the top of every loop body without adding lines, so error line
+// Adds a time check at the top of every loop and function body without adding lines, so error line
 // numbers stay right. The check itself (__pcg) is defined in runner.js.
 // Idea from jsbin/loop-protect (MIT); parser is vendor/acorn.js (MIT).
 globalThis.PC = globalThis.PC || {};
 (() => {
   const LOOPS = new Set(['ForStatement', 'ForInStatement', 'ForOfStatement', 'WhileStatement', 'DoWhileStatement']);
+  const FUNCTIONS = new Set(['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression']);
 
   // Returns the guarded code, or null if it cannot be parsed.
   function guard(code, box, firstLine = 1, sourceType = 'script') {
@@ -17,6 +18,15 @@ globalThis.PC = globalThis.PC || {};
         const check = `__pcg(${firstLine + node.loc.start.line - 1},'${box}');`;
         if (type === 'BlockStatement') inserts.push([start + 1, check]);
         else inserts.push([start, '{' + check], [end, '}']);
+      }
+      if (FUNCTIONS.has(node.type)) { // recursion has no loop, so check on every call too
+        const { start, end, type, body } = node.body;
+        const check = `__pcg(${firstLine + node.loc.start.line - 1},'${box}',1)`;
+        if (type !== 'BlockStatement') inserts.push([start, `(${check},`], [end, ')']);
+        else { // stay behind "use strict"; the leading ; covers a directive without one
+          const directive = body.filter((s) => s.directive).pop();
+          inserts.push([directive ? directive.end : start + 1, `;${check};`]);
+        }
       }
       Object.values(node).forEach(walk);
     };

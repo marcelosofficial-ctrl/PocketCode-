@@ -1,4 +1,4 @@
-"""End-to-end check of PocketCode v1 at 360px. Run: python3 docs/test_v1.py
+"""End-to-end check of PocketCode at 360px. Run: python3 docs/test_v1.py
 Needs: pip install playwright && playwright install chromium. No network needed."""
 import functools, http.server, shutil, sys, tempfile, threading, time
 from pathlib import Path
@@ -48,10 +48,14 @@ with sync_playwright() as p:
     page.goto(base)
     status, output = page.locator('#status'), page.locator('#output')
 
+    def put(box, value):
+        page.click('#tab-' + box)
+        page.fill('#' + box, value)
+
     def run(js='', html='', css='', want=None):
-        page.fill('#html', html)
-        page.fill('#css', css)
-        page.fill('#js', js)
+        put('html', html)
+        put('css', css)
+        put('js', js)
         page.click('#run')
         if want:
             expect(status).to_have_text(want, timeout=8000)
@@ -65,6 +69,60 @@ with sync_playwright() as p:
         return page.evaluate('document.documentElement.scrollWidth <= 360')
 
     ok(no_sideways(), '360px: no sideways scroll (empty)')
+    expect(page.locator('#empty')).to_be_visible()
+    page.click('#example')
+    expect(page.locator('#empty')).to_be_hidden()
+    page.click('#run')
+    expect(status).to_have_text('NO ERRORS OBSERVED', timeout=8000)
+    page.frame_locator('#preview iframe').locator('#tap').click()
+    expect(output).to_contain_text('tapped 1')
+    ok(True, 'example loads and runs clean')
+    page.click('#close')
+    expect(page.locator('#sheet')).to_be_hidden()
+    ok(page.locator('#preview iframe').count() == 1, 'closing the output keeps the run alive')
+
+    def painted(box):
+        return page.evaluate(f"document.querySelector('#pane-{box} .hl').textContent === document.getElementById('{box}').value + '\\n '")
+
+    for box, code, want in [('js', 'const a = `x ${f(1)}` // c\nlet s = "open', {'key', 'str', 'fn', 'num', 'com'}),
+                            ('css', '/* c */\na:hover { color: #fff; margin: 2px }', {'com', 'tag', 'prop', 'num'}),
+                            ('html', "<!-- c -->\n<p class=\"a\">it's < 2</p>", {'com', 'tag', 'prop', 'str'})]:
+        put(box, code)
+        got = set(page.eval_on_selector_all(f'#pane-{box} .hl span', 'e => e.map(x => x.className)'))
+        ok(want <= got and painted(box), f'highlight {box}: text matches, colours {sorted(got)}')
+    put('js', '1\n2\n3')
+    ok(page.inner_text('#pane-js .gutter').split() == ['1', '2', '3'], 'line numbers')
+
+    put('js', 'ab')
+    page.locator('#keys button[aria-label="("]').click()
+    page.locator('#keys button[aria-label="Move left"]').click()
+    page.locator('#keys button[aria-label="Tab"]').click()
+    ok(page.input_value('#js') == 'ab  (' and page.evaluate('document.activeElement.id') == 'js' and painted('js'),
+       'symbol keys insert at the cursor and keep focus')
+    page.keyboard.press('Control+z')
+    ok(page.input_value('#js') == 'ab(', 'undo covers a key insert')
+
+    put('js', 'x' * 200)
+    page.locator('#js').press('End')
+    page.keyboard.type('yz')
+    ok(page.eval_on_selector('#pane-js', 'e => e.scrollLeft') > 0 and no_sideways(), 'long line scrolls inside the editor')
+
+    page.set_viewport_size({'width': 360, 'height': 400})  # roughly what is left above a phone keyboard
+    page.wait_for_timeout(300)  # the app resizes on a visualViewport event
+    page.focus('#js')
+    keys, run_box = page.locator('#keys').bounding_box(), page.locator('#run').bounding_box()
+    ok(keys['y'] + keys['height'] <= run_box['y'] and run_box['y'] + run_box['height'] <= 400, 'short screen: keys and Run stay in view')
+    page.set_viewport_size({'width': 360, 'height': 740})
+    first_key = lambda: page.locator('#keys button').nth(3).inner_text()
+    put('css', '')
+    css_first = first_key()
+    put('js', '')
+    ok((css_first, first_key()) == ('{', '('), 'symbol row is ordered for the open file')
+
+    page.on('dialog', lambda d: d.accept())
+    page.click('#more')
+    page.click('#m-wipe')
+    ok(all(page.input_value('#' + b) == '' for b in ('html', 'css', 'js')), 'menu: clear all files')
     run("b.onclick = () => h.textContent = 'changed'", '<h1 id="h">before</h1><button id="b">go</button>',
         'h1 { color: rgb(255, 0, 0) }', 'NO ERRORS OBSERVED')
     frame = page.frame_locator('#preview iframe')
@@ -104,7 +162,7 @@ with sync_playwright() as p:
     ok('Verdict: NO ERRORS OBSERVED' in text and 'Truncated: yes' in text, 'clean + truncated report')
     ok(no_sideways(), '360px: no sideways scroll (full output and report)')
 
-    page.fill('#js', 'console.log("draft kept")')
+    put('js', 'console.log("draft kept")')
     page.reload()
     ok(page.input_value('#js') == 'console.log("draft kept")' and page.locator('#preview iframe').count() == 0,
        'reload restores draft, does not run')
@@ -129,13 +187,13 @@ with sync_playwright() as p:
 
     ctx.set_offline(False)
     server = serve(port)
-    for name, old, new in [('sw.js', 'pocketcode:v1', 'pocketcode:v1-test'), ('index.html', '<h1>PocketCode</h1>', '<h1>PocketCode bumped</h1>')]:
+    for name, old, new in [('sw.js', 'pocketcode:v2', 'pocketcode:v2-test'), ('index.html', '<h1>PocketCode</h1>', '<h1>PocketCode bumped</h1>')]:
         f = site / name
         ok(old in f.read_text(), f'{name} has {old} (update this test when VERSION changes)')
         f.write_text(f.read_text().replace(old, new))
     page.reload()
     for _ in range(100):  # the new worker installs in the background, then drops the old cache
-        if page.evaluate('caches.keys()') == ['pocketcode:v1-test']:
+        if page.evaluate('caches.keys()') == ['pocketcode:v2-test']:
             break
         page.wait_for_timeout(100)
     page.reload()

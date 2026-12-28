@@ -3,21 +3,87 @@
 const $ = (id) => document.getElementById(id);
 const KEY = 'pocketcode:draft'; // prefix matters: every <user>.github.io project shares one storage
 const BOXES = ['html', 'css', 'js'];
+const EXAMPLE = {
+  html: '<h1>Pocket counter</h1>\n<p>Taps: <b id="count">0</b></p>\n<button id="tap">Tap me</button>\n',
+  css: 'body {\n  font-family: system-ui, sans-serif;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 17px;\n  padding: 10px 18px;\n}\n',
+  js: "// Runs after the HTML above\nlet taps = 0;\n\ndocument.querySelector('#tap').onclick = () => {\n  taps += 1;\n  document.querySelector('#count').textContent = taps;\n  console.log(`tapped ${taps}`);\n};\n\nconsole.log('ready');\n",
+};
 let current = null;
+let box = 'html';
 
 const parts = () => Object.fromEntries(BOXES.map((b) => [b, $(b).value]));
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(parts())); } catch { $('status').textContent = 'Draft could not be saved on this device.'; }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(parts()));
+    $('notice').hidden = true;
+  } catch {
+    $('notice').textContent = 'Draft could not be saved on this device.';
+    $('notice').hidden = false;
+  }
 }
+
+const isEmpty = () => BOXES.every((b) => !$(b).value);
+const showEmpty = () => { $('empty').hidden = !isEmpty() || document.activeElement === $(box); };
+
+function openSheet(open) {
+  document.body.classList.toggle('output-open', open);
+  $('show').setAttribute('aria-expanded', String(open));
+  $('show').querySelector('span').textContent = open ? 'Code' : 'Output';
+  $('editor').inert = open;
+  if (open) {
+    if (document.activeElement) document.activeElement.blur();
+    $('keys').hidden = true;
+  }
+}
+
+function select(name) {
+  box = name;
+  for (const b of BOXES) {
+    $('tab-' + b).setAttribute('aria-selected', String(b === name));
+    $('tab-' + b).tabIndex = b === name ? 0 : -1;
+    $('pane-' + b).hidden = b !== name;
+  }
+  openSheet(false);
+  PC.keys($('keys'), box, () => $(box));
+  showEmpty();
+}
+
+function fill(values) {
+  for (const b of BOXES) {
+    $(b).value = values[b];
+    PC.paint($(b));
+  }
+  showEmpty();
+}
+
 try {
   const draft = JSON.parse(localStorage.getItem(KEY)) || {};
-  for (const b of BOXES) $(b).value = typeof draft[b] === 'string' ? draft[b] : '';
-} catch { /* unreadable draft: start empty, never auto-run */ }
-for (const b of BOXES) $(b).addEventListener('input', save);
+  fill(Object.fromEntries(BOXES.map((b) => [b, typeof draft[b] === 'string' ? draft[b] : ''])));
+} catch { fill({ html: '', css: '', js: '' }); /* unreadable draft: start empty, never auto-run */ }
+select(BOXES.find((b) => $(b).value) || 'html');
+
+for (const b of BOXES) {
+  $(b).addEventListener('input', () => { PC.paint($(b)); save(); });
+  $(b).addEventListener('focus', () => { $('keys').hidden = false; showEmpty(); });
+  $(b).addEventListener('blur', () => { $('keys').hidden = true; showEmpty(); });
+  $('tab-' + b).addEventListener('click', () => select(b));
+}
+document.querySelector('.files').addEventListener('keydown', (e) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!step) return;
+  select(BOXES[(BOXES.indexOf(box) + step + 3) % 3]);
+  $('tab-' + box).focus();
+});
 
 function render(run) {
   const waiting = !run.loaded && !run.stopped && !run.timedOut && !run.errors.length;
-  $('status').textContent = waiting ? 'Running...' : PC.verdict(run) + (run.truncated ? ' (output truncated)' : '');
+  const verdict = waiting ? 'Running...' : PC.verdict(run);
+  $('status').textContent = verdict + (!waiting && run.truncated ? ' (output truncated)' : '');
+  const state = waiting ? 'running' : { FAIL: 'fail', INCOMPLETE: 'partial' }[verdict] || 'clean';
+  $('status').dataset.state = state;
+  $('badge').dataset.state = state;
+  $('badge').textContent = run.errors.length || '';
+  $('badge').hidden = false;
   const rows = [['error', run.errors], ['loop', run.loops], ['blocked', run.blocked], ['log', run.logs], ['note', run.notes]]
     .flatMap(([kind, list]) => list.map((text) => {
       const li = document.createElement('li');
@@ -33,6 +99,7 @@ $('run').addEventListener('click', () => {
   if (current) current.stop();
   $('report').hidden = true;
   $('copied').textContent = '';
+  openSheet(true); // before the frame exists, so pasted code measures a real size
   current = PC.run(parts(), $('preview'), render);
   $('stop').disabled = false;
   $('copy').disabled = false;
@@ -45,18 +112,48 @@ $('stop').addEventListener('click', () => {
   render(current);
 });
 
+$('show').addEventListener('click', () => openSheet(!document.body.classList.contains('output-open')));
+$('close').addEventListener('click', () => openSheet(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('menu').open) openSheet(false); });
+
 $('copy').addEventListener('click', async () => {
-  const box = $('report');
-  box.value = PC.report(current, navigator.userAgent, $('include').checked);
-  box.hidden = false;
+  const out = $('report');
+  out.value = PC.report(current, navigator.userAgent, $('include').checked);
+  out.hidden = false;
   try {
-    await navigator.clipboard.writeText(box.value);
+    await navigator.clipboard.writeText(out.value);
     $('copied').textContent = 'Report copied.';
   } catch {
-    box.focus();
-    box.select();
+    out.focus();
+    out.select();
     $('copied').textContent = 'Could not copy automatically. The text is selected: copy it by hand.';
   }
+  $('copied').scrollIntoView({ block: 'nearest' });
 });
+
+function loadExample() {
+  if (!isEmpty() && !confirm('Replace all three files with the example?')) return;
+  fill(EXAMPLE);
+  save();
+  select('js');
+}
+$('example').addEventListener('click', loadExample);
+
+$('more').addEventListener('click', () => {
+  $('m-clear').textContent = 'Clear ' + $('tab-' + box).textContent;
+  $('menu').showModal();
+});
+$('menu').addEventListener('click', (e) => { if (e.target === $('menu')) $('menu').close(); }); // backdrop
+$('m-example').addEventListener('click', () => { $('menu').close(); loadExample(); });
+for (const [id, names] of [['m-clear', () => [box]], ['m-wipe', () => BOXES]]) {
+  $(id).addEventListener('click', () => {
+    $('menu').close();
+    const gone = names();
+    if (!gone.some((b) => $(b).value) || !confirm('Delete the code in ' + gone.map((b) => $('tab-' + b).textContent).join(', ') + '?')) return;
+    fill({ ...parts(), ...Object.fromEntries(gone.map((b) => [b, ''])) });
+    save();
+    openSheet(false);
+  });
+}
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -62,6 +62,11 @@
   await probe('nested loops', 'for(;;)\n  for(let i = 0; i < 9; i++) {}', stops(''), 'PASS');
   await probe('loops that end are untouched', 'let n = 0; a: for (let i = 0; i < 1000; i++) do { n++; continue a } while (true); console.log(n)',
     (r) => has(r.logs, '1000') && !r.loops.length && PC.verdict(r) === 'NO ERRORS OBSERVED', 'PASS');
+  const recursion = (line) => (r) => has(r.loops, 'runaway calls stopped, line ' + line) && r.loaded && !r.errors.length;
+  await probe('exponential recursion', 'function fib(n) { return n < 2 ? n : fib(n - 1) + fib(n - 2) }\nfib(60)', recursion(1), 'PASS');
+  await probe('exponential arrow recursion', '\nconst f = (n) => n < 2 ? n : f(n - 1) + f(n - 2); f(60)', recursion(2), 'PASS');
+  await probe('guarded functions behave the same', 'function s() { "use strict"\n return this === undefined }\nconst o = (x) => ({ x }), q = (a) => (a, a + 1); class A { constructor() { this.v = 1 } } class B extends A { constructor() { super() } }\nconsole.log([s(), o(2).x, q(1), new B().v].join())',
+    (r) => has(r.logs, 'true,2,2,1') && !r.errors.length && !r.loops.length, 'PASS');
   const inline = await run({ html: '<p></p>\n<script>\nwhile (true) {}\n</script>' });
   row('loop in an HTML box script', has(inline.loops, 'line 3 (HTML box)'));
   const full = await run({ html: '<!doctype html><html><head><title>t</title></head><body><h1 id="h">x</h1></body></html>', js: 'console.log(h.textContent)' });
