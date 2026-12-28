@@ -1,8 +1,8 @@
-# v3 handoff (2026-12-28): portfolio look
+# v3.1 handoff (2026-12-28): portfolio look
 
 Local branch `design/v3-2026-12-28`, NOT pushed (a push to the Pages branch goes live).
 
-- Look: the portfolio's ink, warm off-white, blush `#ff86bd` and a little lavender; `POCKET/CODE` wordmark; segmented file tabs; glass pill dock; new icons; cache `pocketcode:v3`.
+- Look: the portfolio's ink, warm off-white, lime `#d6ff57` and a trace of aqua (owner rejected the pink of v3); `art.svg` (pocket contour lines) on the empty state and empty preview, never behind code; `POCKET/CODE` wordmark; segmented file tabs; glass pill dock; new icons; cache `pocketcode:v3.1`.
 - At 900px+ wide (500px+ tall), code and output sit side by side.
 - Highlighting already existed; only its colours changed. Draft format, sandbox flags and CSP unchanged.
 
