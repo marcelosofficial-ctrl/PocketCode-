@@ -63,6 +63,7 @@ try {
 select(BOXES.find((b) => $(b).value) || 'html');
 
 for (const b of BOXES) {
+  PC.typing($(b));
   $(b).addEventListener('input', () => { PC.paint($(b)); save(); });
   $(b).addEventListener('focus', () => { $('keys').hidden = false; showEmpty(); });
   $(b).addEventListener('blur', () => { $('keys').hidden = true; showEmpty(); });
@@ -74,6 +75,27 @@ document.querySelector('.files').addEventListener('keydown', (e) => {
   select(BOXES[(BOXES.indexOf(box) + step + 3) % 3]);
   $('tab-' + box).focus();
 });
+
+// Error and loop rows end with a line number added by runner.js; pasted text can fake one, which only moves the cursor.
+function place(text) {
+  const m = / \((JS|HTML) line (\d+)\)$/.exec(text);
+  if (m) return [m[1].toLowerCase(), +m[2]];
+  const loop = /, line (\d+) \((JS|HTML) box\)$/.exec(text);
+  return loop && [loop[2].toLowerCase(), +loop[1]];
+}
+
+function jump(name, line) {
+  select(name);
+  const area = $(name);
+  const above = area.value.split('\n').slice(0, line - 1);
+  const at = Math.min(area.value.length, above.join('\n').length + (above.length ? 1 : 0));
+  const start = at + /^[ \t]*/.exec(area.value.slice(at))[0].length;
+  area.focus({ preventScroll: true });
+  area.setSelectionRange(start, start);
+  const pane = $('pane-' + name);
+  pane.scrollLeft = 0;
+  pane.scrollTop = (above.length - 2) * 25; // 25 = line height; near the top stays clear of the keyboard
+}
 
 function render(run) {
   const waiting = !run.loaded && !run.stopped && !run.timedOut && !run.errors.length;
@@ -88,7 +110,13 @@ function render(run) {
     .flatMap(([kind, list]) => list.map((text) => {
       const li = document.createElement('li');
       li.className = kind;
-      li.textContent = (kind === 'blocked' ? 'blocked: ' : '') + text;
+      const to = (kind === 'error' || kind === 'loop') && place(text);
+      const el = to ? li.appendChild(document.createElement('button')) : li;
+      el.textContent = (kind === 'blocked' ? 'blocked: ' : '') + text;
+      if (to) {
+        el.type = 'button';
+        el.addEventListener('click', () => jump(...to));
+      }
       return li;
     }));
   $('output').replaceChildren(...rows);

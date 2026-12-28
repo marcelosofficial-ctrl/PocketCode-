@@ -95,12 +95,38 @@ with sync_playwright() as p:
 
     put('js', 'ab')
     page.locator('#keys button[aria-label="("]').click()
+    ok(page.input_value('#js') == 'ab()', 'a symbol key pairs brackets')
     page.locator('#keys button[aria-label="Move left"]').click()
     page.locator('#keys button[aria-label="Tab"]').click()
-    ok(page.input_value('#js') == 'ab  (' and page.evaluate('document.activeElement.id') == 'js' and painted('js'),
+    ok(page.input_value('#js') == 'ab  ()' and page.evaluate('document.activeElement.id') == 'js' and painted('js'),
        'symbol keys insert at the cursor and keep focus')
     page.keyboard.press('Control+z')
-    ok(page.input_value('#js') == 'ab(', 'undo covers a key insert')
+    ok(page.input_value('#js') == 'ab()', 'undo covers a key insert')
+
+    def typed(box, keys, start=''):
+        put(box, start)
+        page.press('#' + box, 'Control+End')
+        for key in keys:
+            if key == '\n':
+                page.keyboard.press('Enter')
+            else:
+                page.keyboard.type(key)
+        return page.input_value('#' + box)
+
+    ok(typed('js', 'f(a["b"])') == 'f(a["b"])', 'typed closers step over the paired ones')
+    ok(typed('js', "it's") == "it's" and typed('js', "'") == "''" and typed('css', '`') == '`', 'no pair after a word, or backtick outside JS')
+    ok(typed('js', '(', 'x') == 'x()', 'bracket pairs at the end of a line')
+    put('js', '((x)')
+    page.locator('#js').evaluate('a => a.setSelectionRange(3, 3)')
+    page.keyboard.type(')')
+    ok(page.input_value('#js') == '((x))', 'a missing closer can still be typed')
+    ok(typed('js', ['if (a) {', '\n', 'b()']) == 'if (a) {\n  b()\n}' and painted('js'), 'Enter inside {} opens an indented line')
+    ok(typed('js', ['\n', 'y'], '    x') == '    x\n    y', 'Enter keeps the indent')
+    page.keyboard.press('Control+z')  # Chromium groups the new line with the letter typed after it
+    ok(page.input_value('#js') == '    x', 'undo covers auto-indent')
+    typed('js', '(')
+    page.keyboard.press('Control+z')
+    ok(page.input_value('#js') == '', 'undo removes a typed pair in one step')
 
     put('js', 'x' * 200)
     page.locator('#js').press('End')
@@ -150,6 +176,21 @@ with sync_playwright() as p:
     ok('nope()' in report(), 'include my code')
     page.uncheck('#include')
 
+    def line_at():
+        return page.evaluate("(() => { const a = document.activeElement; return [a.id, a.value.slice(0, a.selectionStart).split('\\n').length] })()")
+
+    run('\n' * 40 + '  nope()' + '\n' * 40, want='FAIL')
+    page.locator('#output button').click()
+    expect(page.locator('#sheet')).to_be_hidden()
+    ok(line_at() == ['js', 41] and page.eval_on_selector('#js', 'a => a.value.slice(a.selectionStart, a.selectionStart + 6)') == 'nope()', 'tap an error: jumps to its line')
+    top = page.eval_on_selector('#pane-js', 'e => e.scrollTop')
+    ok(900 < top < 1000, f'tap an error: line scrolled into view ({top})')
+    run(html='<p>a</p>\n<button onclick="for(;;){}">freeze</button>', want='NO ERRORS OBSERVED')
+    page.frame_locator('#preview iframe').locator('button').click()
+    expect(status).to_have_text('INCOMPLETE', timeout=8000)
+    page.locator('#output button').click()
+    ok(line_at() == ['html', 2], 'tapped inline loop is stopped; tap jumps to the HTML line')
+
     for name, js in [('while(true){}', 'while(true){}'), ('braceless for(;;);', 'for(;;);'), ('nested', 'for(;;){ for(;;){} }')]:
         started = time.time()
         run(js, want='INCOMPLETE')
@@ -187,13 +228,13 @@ with sync_playwright() as p:
 
     ctx.set_offline(False)
     server = serve(port)
-    for name, old, new in [('sw.js', 'pocketcode:v2', 'pocketcode:v2-test'), ('index.html', '<h1>PocketCode</h1>', '<h1>PocketCode bumped</h1>')]:
+    for name, old, new in [('sw.js', 'pocketcode:v2.1', 'pocketcode:v2.1-test'), ('index.html', '<h1>PocketCode</h1>', '<h1>PocketCode bumped</h1>')]:
         f = site / name
         ok(old in f.read_text(), f'{name} has {old} (update this test when VERSION changes)')
         f.write_text(f.read_text().replace(old, new))
     page.reload()
     for _ in range(100):  # the new worker installs in the background, then drops the old cache
-        if page.evaluate('caches.keys()') == ['pocketcode:v2-test']:
+        if page.evaluate('caches.keys()') == ['pocketcode:v2.1-test']:
             break
         page.wait_for_timeout(100)
     page.reload()

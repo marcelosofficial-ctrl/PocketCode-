@@ -1,3 +1,24 @@
+# v2.1 handoff (2026-12-28)
+
+Local branch `design/v2.1-2026-12-28`, NOT pushed (a push to the Pages branch goes live). v2 below is now live.
+
+## Done
+- Loop guard covers `on*=` handlers written in the HTML box.
+- Enter keeps indent (one step deeper after `([{`); brackets and quotes pair, from the keyboard and the symbol keys. Uses `beforeinput`, so undo works; composing input is left alone.
+- Tap an error or loop row with a line number to jump there.
+- Cache `pocketcode:v2.1`. Draft format unchanged.
+
+## Not closed, on purpose
+Handlers and scripts added while the code runs (`innerHTML`, `setAttribute`, new `<script>`) and `javascript:` links are unguarded. The guard rewrites source before the run; catching these needs the parser inside the sandbox and a hook on every way of adding code, and any missed way still freezes. `eval`/`Function` need nothing: the CSP blocks them (self-test rows).
+
+## Tested / not run
+`test_v1.py` ALL OK and a 390x844 check, headless Chromium only. NOT RUN: real phone keyboard (Android, iOS), Safari, Firefox, published URL.
+
+## Next action
+Owner or lead: review, publish, then on the phone type brackets and Enter, and tap an error.
+
+---
+
 # v2 handoff (2026-12-28): redesign
 
 Owner reviewed the published v1 on a phone and asked for a much better design. v2 is on local branch `design/v2-2026-12-28`, NOT pushed (a push to the Pages branch goes live).

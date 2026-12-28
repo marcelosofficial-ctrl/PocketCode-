@@ -66,6 +66,48 @@ globalThis.PC = globalThis.PC || {};
     }
   }
 
+  const PAIRS = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'", '`': '`' };
+  const count = (s, c) => s.split(c).length - 1;
+
+  // Pairing for one typed character. Returns false to leave it to the browser.
+  function pair(area, ch) {
+    const { value, selectionStart: at, selectionEnd } = area;
+    if (at !== selectionEnd) return false;
+    const next = value[at] || '';
+    const open = Object.keys(PAIRS).find((k) => PAIRS[k] === ch);
+    // Step over a closer that is already there, unless a bracket is still waiting for one.
+    if (next === ch && open && (open === ch || count(value, open) <= count(value, ch))) {
+      area.setSelectionRange(at + 1, at + 1);
+      return true;
+    }
+    const close = PAIRS[ch];
+    if (!close || !/^[\s)\]}>;,]?$/.test(next)) return false;
+    // No pair after a word (it's), an escape, the same quote, or for a backtick outside JS.
+    if (close === ch && (/[\w\\]$/.test(value.slice(0, at)) || value[at - 1] === ch || (ch === '`' && area.id !== 'js'))) return false;
+    insert(area, ch + close);
+    area.setSelectionRange(at + 1, at + 1);
+    return true;
+  }
+
+  // Enter keeps the line's indent, one step deeper after an opening bracket.
+  function newline(area) {
+    const { value, selectionStart: at, selectionEnd: end } = area;
+    const before = value.slice(value.lastIndexOf('\n', at - 1) + 1, at);
+    const indent = /^[ \t]*/.exec(before)[0];
+    const open = /[([{]$/.exec(before);
+    if (!indent && !open) return false;
+    const split = open && value[end] === PAIRS[open[0]];
+    insert(area, '\n' + indent + (open ? '  ' : '') + (split ? '\n' + indent : ''));
+    if (split) area.setSelectionRange(area.selectionStart - indent.length - 1, area.selectionStart - indent.length - 1);
+    return true;
+  }
+
+  // beforeinput, not keydown: phone keyboards do not report which key was pressed.
+  PC.typing = (area) => area.addEventListener('beforeinput', (e) => {
+    if (e.isComposing || !e.cancelable) return;
+    if (e.inputType === 'insertLineBreak' ? newline(area) : e.inputType === 'insertText' && e.data?.length === 1 && pair(area, e.data)) e.preventDefault();
+  });
+
   const ARROWS = [['Tab', '  ', 'i-tab'], ['Move left', -1, 'i-left'], ['Move right', 1, 'i-right']];
   const SYMBOLS = [...'(){}[]<>/="\';:.,!+-*&|`$#'];
   const FIRST = { html: '<>/="', css: '{}:;-#.', js: '(){}=;\'.' }; // what each file needs most
@@ -88,7 +130,7 @@ globalThis.PC = globalThis.PC || {};
       b.addEventListener('mousedown', (e) => e.preventDefault());
       b.addEventListener('click', () => {
         const area = target();
-        if (typeof action === 'string') return insert(area, action);
+        if (typeof action === 'string') return void (pair(area, action) || insert(area, action));
         area.focus();
         const at = Math.max(0, (action < 0 ? area.selectionStart : area.selectionEnd) + action);
         area.setSelectionRange(at, at);

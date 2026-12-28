@@ -20,7 +20,7 @@ On a phone: open `tests.html` from the served app; every row must say BLOCKED, C
 ## Limits
 - CDN scripts, fetch, remote images and eval are blocked.
 - Leaving the page (link, or form sent without preventDefault) is blocked and empties the preview.
-- The loop guard covers loops and function calls (runaway recursion). It misses inline `onclick=` code, eval and huge single operations. These can freeze a phone.
+- The loop guard covers loops and function calls (runaway recursion). It also covers inline `on*=` handlers written in the HTML box. It misses handlers and scripts added while the code runs (`innerHTML`, `setAttribute`, a new `<script>`: the guard rewrites source before the run), `javascript:` links and huge single operations. These can freeze a phone. `eval` and `Function` are blocked by the CSP, so they cannot.
 - `localStorage`/`sessionStorage` are in-memory stand-ins. `#` links change `location.hash` instead of navigating.
 - Memory bombs can crash the tab. WebRTC is not covered by CSP: do not claim "no network possible".
 - Pasted code can fake console lines; the report is not proof.

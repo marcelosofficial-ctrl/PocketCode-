@@ -65,7 +65,8 @@
 <summary>Limits</summary>
 <ul>
 <li>CDN scripts, fetch and remote images are blocked. eval is blocked.</li>
-<li>Loops and runaway recursion are stopped after about 2 seconds without a pause. The guard misses inline onclick code, eval and huge single operations: these can freeze the page. Your draft is saved before every run.</li>
+<li>Tap an underlined error to jump to its line.</li>
+<li>Loops and runaway recursion are stopped after about 2 seconds without a pause. The guard covers inline handlers written in index.html, but not handlers or scripts that your code adds while running, javascript: links or huge single operations: these can freeze the page. Your draft is saved before every run.</li>
 <li>Memory-hungry code can still crash the tab. WebRTC is not covered by the sandbox rules, so do not assume no network is possible.</li>
 <li>Leaving the page (a link, or a form sent without preventDefault) is blocked and empties the preview.</li>
 <li>Do not paste passwords or secret keys. Report output is produced by the pasted code and can be faked by it.</li>

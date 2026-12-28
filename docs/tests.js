@@ -69,6 +69,17 @@
     (r) => has(r.logs, 'true,2,2,1') && !r.errors.length && !r.loops.length, 'PASS');
   const inline = await run({ html: '<p></p>\n<script>\nwhile (true) {}\n</script>' });
   row('loop in an HTML box script', has(inline.loops, 'line 3 (HTML box)'));
+  const handler = await run({ html: '<p></p>\n<button onclick="if (1 &lt; 2) while (true) {}">x</button>', js: "document.querySelector('button').click()" });
+  row('loop in an inline handler', has(handler.loops, 'loop stopped, line 2 (HTML box)') && !handler.errors.length);
+  const recurse = await run({ html: "<body onload='(function f(n) { return n < 2 ? n : f(n - 1) + f(n - 2) })(60)'>" });
+  row('runaway calls in an inline handler', has(recurse.loops, 'runaway calls stopped, line 1 (HTML box)'));
+  const kept = await run({
+    html: '<!-- <p onclick="for(;;){}"> --><textarea><p onclick="for(;;){}"></textarea>\n<p title=\'<b onclick="for(;;){}">\' onclick=\'for (const c of "a&amp;b") console.log(c); return false\'>x</p>',
+    js: "const p = document.querySelector('p'); p.click(); console.log(document.querySelector('textarea').value + p.title)",
+  });
+  row('inline handler rewrite changes nothing else', has(kept.logs, '<p onclick="for(;;){}"><b onclick="for(;;){}">') && has(kept.logs, '&') && !kept.errors.length && !kept.loops.length);
+  await probe('eval', tried("eval('1')"), onlyBlocked);
+  await probe('Function()', tried("Function('return 1')()"), onlyBlocked);
   const full = await run({ html: '<!doctype html><html><head><title>t</title></head><body><h1 id="h">x</h1></body></html>', js: 'console.log(h.textContent)' });
   row('full HTML document', has(full.logs, 'x') && !full.errors.length);
   const open = await run({ html: '<!-- never closed', js: 'console.log(1)' });
