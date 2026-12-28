@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>PocketCode</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>PocketCode</h1>
+<p class="muted">Paste web code, run it in a sandbox, copy a report for any AI.</p>
+<label for="html">HTML</label><textarea id="html" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
+<label for="css">CSS</label><textarea id="css" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
+<label for="js">JavaScript</label><textarea id="js" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
+<div class="row"><button id="run" class="primary" type="button">Run</button><button id="stop" type="button" disabled>Stop</button></div>
+<div id="preview"></div>
+<h2>Output</h2>
+<p id="status" role="status">Not run yet.</p>
+<ul id="output"></ul>
+<div class="row"><button id="copy" type="button" disabled>Copy report</button><label class="check"><input id="include" type="checkbox"> include my code</label></div>
+<p id="copied" role="status"></p>
+<textarea id="report" aria-label="Report text" readonly hidden></textarea>
+<details>
+<summary>Limits</summary>
+<ul>
+<li>CDN scripts, fetch and remote images are blocked. eval is blocked.</li>
+<li>Loops are stopped after about 2 seconds without a pause. The guard misses inline onclick code, recursion, eval and huge single operations: these can freeze the page. Your draft is saved before every run.</li>
+<li>Memory-hungry code can still crash the tab. WebRTC is not covered by the sandbox rules, so do not assume no network is possible.</li>
+<li>Do not paste passwords or secret keys. Report output is produced by the pasted code and can be faked by it.</li>
+</ul>
+</details>
+</main>
+<script src="vendor/acorn.js"></script>
+<script src="guard.js"></script>
+<script src="runner.js"></script>
+<script src="report.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
