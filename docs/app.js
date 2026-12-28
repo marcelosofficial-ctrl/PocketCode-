@@ -25,12 +25,13 @@ function save() {
 const isEmpty = () => BOXES.every((b) => !$(b).value);
 const showEmpty = () => { $('empty').hidden = !isEmpty() || document.activeElement === $(box); };
 
+const wide = matchMedia('(min-width: 900px) and (min-height: 500px)'); // output sits beside the code (style.css)
 function openSheet(open) {
   document.body.classList.toggle('output-open', open);
   $('show').setAttribute('aria-expanded', String(open));
   $('show').querySelector('span').textContent = open ? 'Code' : 'Output';
-  $('editor').inert = open;
-  if (open) {
+  $('editor').inert = open && !wide.matches;
+  if (open && !wide.matches) {
     if (document.activeElement) document.activeElement.blur();
     $('keys').hidden = true;
   }
@@ -141,6 +142,7 @@ $('stop').addEventListener('click', () => {
 });
 
 $('show').addEventListener('click', () => openSheet(!document.body.classList.contains('output-open')));
+wide.addEventListener('change', () => openSheet(false));
 $('close').addEventListener('click', () => openSheet(false));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('menu').open) openSheet(false); });
 

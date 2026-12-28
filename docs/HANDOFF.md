@@ -1,3 +1,15 @@
+# v3 handoff (2026-12-28): portfolio look
+
+Local branch `design/v3-2026-12-28`, NOT pushed (a push to the Pages branch goes live).
+
+- Look: the portfolio's ink, warm off-white, blush `#ff86bd` and a little lavender; `POCKET/CODE` wordmark; segmented file tabs; glass pill dock; new icons; cache `pocketcode:v3`.
+- At 900px+ wide (500px+ tall), code and output sit side by side.
+- Highlighting already existed; only its colours changed. Draft format, sandbox flags and CSP unchanged.
+
+Tested: `test_v1.py` ALL OK and screenshots at 390x844 and 1280x800, headless Chromium. NOT RUN: real phone and keyboard, iOS Safari (glass, safe areas), Firefox, installed-app icon, published URL.
+
+---
+
 # v2.1 handoff (2026-12-28)
 
 Local branch `design/v2.1-2026-12-28`, NOT pushed (a push to the Pages branch goes live). v2 below is now live.

@@ -208,6 +208,16 @@ with sync_playwright() as p:
     ok(page.input_value('#js') == 'console.log("draft kept")' and page.locator('#preview iframe').count() == 0,
        'reload restores draft, does not run')
 
+    page.set_viewport_size({'width': 1280, 'height': 800})  # wide: side by side, editor stays usable after Run
+    run('console.log("wide")', want='NO ERRORS OBSERVED')
+    ok(page.locator('#editor').evaluate('e => !e.inert') and page.locator('#sheet').bounding_box()['x'] > 600, 'wide: output beside an editable editor')
+    copy_y = lambda: page.locator('#copy').bounding_box()['y']
+    before = copy_y()
+    page.focus('#js')
+    ok(page.locator('#keys').is_visible() and copy_y() == before, 'wide: symbol row does not move Copy report')
+    page.set_viewport_size({'width': 360, 'height': 740})
+    expect(page.locator('#sheet')).to_be_hidden()  # narrow again: output closes
+
     page.goto(base + 'tests.html')
     expect(page.locator('#summary')).not_to_have_text('Running...', timeout=90000)
     print(page.locator('#output').inner_text())
@@ -228,17 +238,17 @@ with sync_playwright() as p:
 
     ctx.set_offline(False)
     server = serve(port)
-    for name, old, new in [('sw.js', 'pocketcode:v2.1', 'pocketcode:v2.1-test'), ('index.html', '<h1>PocketCode</h1>', '<h1>PocketCode bumped</h1>')]:
+    for name, old, new in [('sw.js', 'pocketcode:v3', 'pocketcode:v3-test'), ('index.html', 'Code</h1>', 'Code bumped</h1>')]:
         f = site / name
         ok(old in f.read_text(), f'{name} has {old} (update this test when VERSION changes)')
         f.write_text(f.read_text().replace(old, new))
     page.reload()
     for _ in range(100):  # the new worker installs in the background, then drops the old cache
-        if page.evaluate('caches.keys()') == ['pocketcode:v2.1-test']:
+        if page.evaluate('caches.keys()') == ['pocketcode:v3-test']:
             break
         page.wait_for_timeout(100)
     page.reload()
-    expect(page.locator('h1')).to_have_text('PocketCode bumped')
+    expect(page.locator('h1')).to_have_text('Pocket/Code bumped')
     ok(True, 'version bump updates the cached app')
     browser.close()
 server.shutdown()

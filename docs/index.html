@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1a2438">
+<meta name="theme-color" content="#0b0d0e">
 <title>PocketCode</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
@@ -13,7 +13,6 @@
 </head>
 <body class="app">
 <svg hidden>
-<symbol id="i-pocket" viewBox="0 0 24 24"><path d="M4 4h16v9.5L12 21l-8-7.500z"/><path class="stitch" d="M6.8 7h10.4v5.3L12 17.2l-5.2-4.900z"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24"><path stroke-width="2.800" d="M5 12h0M12 12h0M19 12h0"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></symbol>
 <symbol id="i-output" viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12.500 17H19"/></symbol>
@@ -23,8 +22,7 @@
 <symbol id="i-tab" viewBox="0 0 24 24"><path d="M3 12h13m-5-5l5 5-5 5M20 6v12"/></symbol>
 </svg>
 <header class="top">
-<svg class="mark" aria-hidden="true"><use href="#i-pocket"/></svg>
-<h1>PocketCode</h1>
+<h1>Pocket<span>/</span>Code</h1>
 <button id="more" class="icon" type="button" aria-label="Menu" aria-haspopup="dialog"><svg><use href="#i-more"/></svg></button>
 </header>
 <nav class="files" role="tablist" aria-label="Files">
@@ -37,7 +35,7 @@
 <div class="code" id="pane-html" role="tabpanel"><div class="lines"><pre class="gutter" aria-hidden="true"></pre><div class="layers"><pre class="hl" aria-hidden="true"></pre><textarea id="html" aria-label="HTML" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div></div></div>
 <div class="code" id="pane-css" role="tabpanel" hidden><div class="lines"><pre class="gutter" aria-hidden="true"></pre><div class="layers"><pre class="hl" aria-hidden="true"></pre><textarea id="css" aria-label="CSS" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div></div></div>
 <div class="code" id="pane-js" role="tabpanel" hidden><div class="lines"><pre class="gutter" aria-hidden="true"></pre><div class="layers"><pre class="hl" aria-hidden="true"></pre><textarea id="js" aria-label="JavaScript" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div></div></div>
-<div id="empty" hidden><svg aria-hidden="true"><use href="#i-pocket"/></svg><p>Nothing in your pocket yet.<br>Type or paste code, then Run.</p><button id="example" type="button">Load an example</button></div>
+<div id="empty" hidden><h2>Code from<br>your pocket<i>.</i></h2><p>HTML, CSS and JavaScript in a sandbox. Type or paste, then Run.</p><button id="example" type="button">Load an example</button></div>
 </div>
 <section id="sheet" aria-label="Output">
 <div class="verdict"><p id="status" role="status">Not run yet.</p><button id="stop" type="button" disabled>Stop</button><button id="close" class="icon" type="button" aria-label="Back to code"><svg><use href="#i-down"/></svg></button></div>
