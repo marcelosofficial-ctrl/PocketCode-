@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketCode self-test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Self-test</h1>
+<p id="summary" role="status">Running...</p>
+<ul id="output"></ul>
+<div id="preview"></div>
+</main>
+<script src="vendor/acorn.js"></script>
+<script src="guard.js"></script>
+<script src="runner.js"></script>
+<script src="report.js"></script>
+<script src="tests.js"></script>
+</body>
+</html>

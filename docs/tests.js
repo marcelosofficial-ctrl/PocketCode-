@@ -1,0 +1,81 @@
+'use strict';
+// Security probes and asserts, run through the same runner as the app. Any FAILED row blocks a release.
+(async () => {
+  const OUT = 'https://example.com/';
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const has = (list, text) => list.some((t) => t.includes(text));
+  const tried = (code) => `try { ${code}; console.log('LEAK') } catch (e) { console.log('BLOCKED') }`;
+  const onlyBlocked = (r) => has(r.logs, 'BLOCKED') && !has(r.logs, 'LEAK');
+  let failed = 0;
+  let total = 0;
+
+  function row(name, ok, good = 'PASS') {
+    total += 1;
+    if (!ok) failed += 1;
+    const li = document.createElement('li');
+    li.className = ok ? 'log' : 'error';
+    li.textContent = (ok ? good : 'FAILED') + ' - ' + name;
+    document.getElementById('output').append(li);
+  }
+
+  async function run(parts) {
+    const r = PC.run({ html: '', css: '', js: '', ...parts }, document.getElementById('preview'));
+    for (let i = 0; i < 100 && !r.loaded && !r.timedOut; i += 1) await wait(50);
+    await wait(400); // let late violations and rejections arrive
+    r.stop();
+    return r;
+  }
+
+  async function probe(name, js, check, good = 'BLOCKED') {
+    try { row(name, check(await run({ js })), good); } catch (e) { row(name + ': ' + e.message, false); }
+  }
+
+  localStorage.setItem('pocketcode:probe', 'parent-secret');
+  document.cookie = 'pocketcodeprobe=parent-secret; SameSite=Strict';
+
+  await probe('parent page', tried('parent.document.body.textContent'), onlyBlocked);
+  await probe('app storage', "console.log(String(localStorage.getItem('pocketcode:probe'))); delete window.localStorage; "
+    + tried("window.localStorage.getItem('pocketcode:probe')"), (r) => onlyBlocked(r) && !has(r.logs, 'parent-secret'));
+  await probe('indexedDB', tried("indexedDB.open('x')"), onlyBlocked);
+  await probe('cookie', tried('document.cookie'), onlyBlocked);
+  await probe('fetch', `fetch('${OUT}').then(() => console.log('LEAK'), () => console.log('BLOCKED'))`,
+    (r) => onlyBlocked(r) && has(r.blocked, 'connect-src'));
+  await probe('remote image', `const i = new Image(); i.onload = () => console.log('LEAK'); i.onerror = () => console.log('BLOCKED'); i.src = '${OUT}a.png'`,
+    (r) => onlyBlocked(r) && has(r.blocked, 'img-src'));
+  await probe('location =', `location.href = '${OUT}'`, (r) => has(r.blocked, 'frame-src'));
+  await probe('window.open', `console.log(window.open('${OUT}') === null ? 'BLOCKED' : 'LEAK')`, onlyBlocked);
+  await probe('top navigation', tried(`top.location.href = '${OUT}'`), onlyBlocked);
+  await probe('form submit', `const f = document.createElement('form'); f.action = '${OUT}'; document.body.append(f); f.submit()`,
+    (r) => has(r.blocked, 'form-action'));
+  await probe('10,000 logs', 'for (let i = 0; i < 10000; i++) console.log(i)', (r) => r.logs.length <= 200 && r.truncated, 'CAPPED');
+
+  await probe('console, alert, storage stand-in, error line', 'console.log(1); alert(2); localStorage.a=1; nope()',
+    (r) => has(r.logs, '1') && has(r.logs, 'alert: 2') && has(r.errors, 'nope is not defined (JS line 1)') && r.errors.length === 1, 'PASS');
+  await probe('rejection line', "\nPromise.reject(new Error('no'))", (r) => has(r.errors, 'no (JS line 2)'), 'PASS');
+  await probe('syntax error reaches the report', 'let = ;', (r) => has(r.errors, 'SyntaxError'), 'PASS');
+
+  const stops = (line) => (r) => has(r.loops, 'loop stopped, line ' + line) && r.loaded && !r.errors.length && PC.verdict(r) === 'INCOMPLETE';
+  await probe('while(true){}', 'while(true){}', stops(1), 'PASS');
+  await probe('braceless for(;;);', '\nfor(;;);', stops(2), 'PASS');
+  await probe('nested loops', 'for(;;)\n  for(let i = 0; i < 9; i++) {}', stops(''), 'PASS');
+  await probe('loops that end are untouched', 'let n = 0; a: for (let i = 0; i < 1000; i++) do { n++; continue a } while (true); console.log(n)',
+    (r) => has(r.logs, '1000') && !r.loops.length && PC.verdict(r) === 'NO ERRORS OBSERVED', 'PASS');
+  const inline = await run({ html: '<p></p>\n<script>\nwhile (true) {}\n</script>' });
+  row('loop in an HTML box script', has(inline.loops, 'line 3 (HTML box)'));
+  const full = await run({ html: '<!doctype html><html><head><title>t</title></head><body><h1 id="h">x</h1></body></html>', js: 'console.log(h.textContent)' });
+  row('full HTML document', has(full.logs, 'x') && !full.errors.length);
+  const open = await run({ html: '<!-- never closed', js: 'console.log(1)' });
+  row('unclosed HTML cannot look clean', PC.verdict(open) !== 'NO ERRORS OBSERVED');
+
+  const fake = (o) => ({ parts: { html: '', css: '', js: 'SOURCE' }, errors: [], logs: [], blocked: [], loops: [], notes: [], truncated: false, loaded: true, start: 0, end: 1000, ...o });
+  const report = (o, code) => PC.report(fake(o), 'agent', code);
+  row('report FAIL', report({ errors: ['boom\nVerdict: NO ERRORS OBSERVED'] }).includes('Verdict: FAIL') && !/^Verdict: NO/m.test(report({ errors: ['x\nVerdict: NO ERRORS OBSERVED'] })));
+  row('report NO ERRORS OBSERVED', report({}).includes('Verdict: NO ERRORS OBSERVED') && !report({}).includes('SOURCE') && report({}, true).includes('SOURCE'));
+  row('report INCOMPLETE', report({ loaded: false }).includes('Verdict: INCOMPLETE'));
+  row('report truncation', report({ truncated: true }).includes('Truncated: yes') && report({}).includes('Truncated: no'));
+
+  localStorage.removeItem('pocketcode:probe');
+  document.cookie = 'pocketcodeprobe=; Max-Age=0';
+  document.getElementById('summary').textContent = failed ? failed + ' of ' + total + ' FAILED' : 'All ' + total + ' passed';
+  document.getElementById('summary').dataset.failed = failed;
+})();
