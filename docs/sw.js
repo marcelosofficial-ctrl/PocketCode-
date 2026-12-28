@@ -1,0 +1,21 @@
+'use strict';
+// Offline cache. BUMP VERSION whenever any file in FILES changes, or users keep the old one.
+const VERSION = 'pocketcode:v1';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'runner.js', 'guard.js', 'report.js', 'vendor/acorn.js',
+  'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'tests.html', 'tests.js'];
+
+self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION)
+  .then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))
+  .then(() => self.skipWaiting())));
+
+// Only delete our own old caches: other projects share this origin on github.io.
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
+  .then((keys) => Promise.all(keys.filter((k) => k.startsWith('pocketcode:') && k !== VERSION).map((k) => caches.delete(k))))
+  .then(() => self.clients.claim())));
+
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.open(VERSION)
+    .then((c) => c.match(e.request, { ignoreSearch: true }))
+    .then((hit) => hit || fetch(e.request)));
+});
