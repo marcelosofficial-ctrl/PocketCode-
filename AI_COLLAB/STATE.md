@@ -28,3 +28,6 @@ Public web research is pre-authorized when useful. It does not authorize spend o
 ## Owner-selected D-INT decisions
 D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B.
 T1–T9 complete. Next G2 boundary audit.
+
+## 2026-12-28 v1 web app
+Built in `docs/` (D-V1 in DECISIONS.md). Desktop Chromium only; phones NOT RUN; not published. Handoff: `docs/HANDOFF.md`.

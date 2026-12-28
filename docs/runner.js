@@ -94,6 +94,13 @@ globalThis.PC = globalThis.PC || {};
       send('error', 'Unhandled rejection: ' + fmt(r), at && at[1]);
     });
     document.addEventListener('securitypolicyviolation', (e) => send('blocked', e.effectiveDirective + ' ' + (e.blockedURI || 'inline')));
+    // In srcdoc a "#..." link resolves to the app's own address and would blank the preview.
+    addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented) return;
+      e.preventDefault();
+      location.hash = a.getAttribute('href').slice(1);
+    });
     addEventListener('load', () => {
       if (!window.__pcEnd) send('error', 'JS box did not run: the HTML box may have an unclosed tag, comment or script.');
       send('loaded', '');
@@ -103,6 +110,7 @@ globalThis.PC = globalThis.PC || {};
   const lineCount = (s) => s.split('\n').length;
 
   // HTML goes in as is (a full document also works: the parser merges it), then CSS, then JS.
+  // The <body> before the CSS makes document.body exist even when the HTML box is empty.
   function build(parts) {
     const notes = [];
     let { html, css, js } = parts;
@@ -115,7 +123,7 @@ globalThis.PC = globalThis.PC || {};
     let doc = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       + '<script>(' + bootstrap + ')()</script>\n';
     const htmlStart = lineCount(doc);
-    doc += html + '\n<style>' + css.replace(/<\/style/gi, '<\\/style') + '</style>\n<script>';
+    doc += html + '\n<body><style>' + css.replace(/<\/style/gi, '<\\/style') + '</style>\n<script>';
     const jsStart = lineCount(doc);
     doc += js.replace(/<\/script/gi, '<\\/script') + '\n</script>\n<script>window.__pcEnd=1</script>';
     const where = (line) => {

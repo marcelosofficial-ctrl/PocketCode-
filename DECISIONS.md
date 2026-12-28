@@ -43,3 +43,8 @@ Only record decisions that have actually been made. Proposals belong in the open
 - Use copy/paste AI handoff before building direct integrations.
 - Offer a free tier or paid plans.
 - Choose a specific cloud provider, sandbox vendor, or framework.
+
+## D-V1: PocketCode v1 is a static HTML/CSS/JS runner (2026-12-28)
+- **Status:** Accepted. Decided by Claude under owner delegation: "for pocketcode, do whatever fits our project best. be self autonomous. make the choices that are best for us."
+- **Decision:** HTML/CSS/JS first (no Python in v1); CDN libraries blocked; verdict "NO ERRORS OBSERVED" instead of PASS; build in `docs/`. See `docs/HANDOFF.md`.
+- **Boundary:** $0, no accounts or publishing. Does not change the P39/P40 orchestration gates. GitHub Pages stays an owner action.

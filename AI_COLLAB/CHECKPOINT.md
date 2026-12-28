@@ -24,3 +24,6 @@ Git blob SHAs unchanged: checker `83b20938a64f38693718e3d394eca012d9a3f59b`; tes
 Reports live under `AI_COLLAB/CHATGPT_G2_MOBILE_PREVIEW_*_AUDIT_20261227.md`. U992 is not U991. U993 is not prior replaceChild. U994 is not prior replaceChild. U995 is not U851. U996 is not U970. U997 is not U979. U998 is not U989. U999 is not U998. No source/test edits. Tests/CI NOT RUN. Issue #1 OPEN. **Next:** re-scan for further absent APIs not previously unitized.
 
 Previous U984–U991 checkpoint remains valid for history.
+
+## 2026-12-28 — PocketCode v1 (separate from the G2 units)
+Plan tasks 1-7 committed in `docs/`. Checker, tests, preview and SECURITY untouched. State, not-run list and next action: `docs/HANDOFF.md`.

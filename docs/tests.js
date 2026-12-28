@@ -42,17 +42,19 @@
     (r) => onlyBlocked(r) && has(r.blocked, 'connect-src'));
   await probe('remote image', `const i = new Image(); i.onload = () => console.log('LEAK'); i.onerror = () => console.log('BLOCKED'); i.src = '${OUT}a.png'`,
     (r) => onlyBlocked(r) && has(r.blocked, 'img-src'));
-  await probe('location =', `location.href = '${OUT}'`, (r) => has(r.blocked, 'frame-src'));
+  await probe('location =', `location.href = '${OUT}'`, (r) => has(r.blocked, 'navigation https://example.com'));
   await probe('window.open', `console.log(window.open('${OUT}') === null ? 'BLOCKED' : 'LEAK')`, onlyBlocked);
   await probe('top navigation', tried(`top.location.href = '${OUT}'`), onlyBlocked);
   await probe('form submit', `const f = document.createElement('form'); f.action = '${OUT}'; document.body.append(f); f.submit()`,
-    (r) => has(r.blocked, 'form-action'));
+    (r) => has(r.blocked, 'form-action') || has(r.blocked, 'navigation https://example.com'));
   await probe('10,000 logs', 'for (let i = 0; i < 10000; i++) console.log(i)', (r) => r.logs.length <= 200 && r.truncated, 'CAPPED');
 
   await probe('console, alert, storage stand-in, error line', 'console.log(1); alert(2); localStorage.a=1; nope()',
     (r) => has(r.logs, '1') && has(r.logs, 'alert: 2') && has(r.errors, 'nope is not defined (JS line 1)') && r.errors.length === 1, 'PASS');
   await probe('rejection line', "\nPromise.reject(new Error('no'))", (r) => has(r.errors, 'no (JS line 2)'), 'PASS');
   await probe('syntax error reaches the report', 'let = ;', (r) => has(r.errors, 'SyntaxError'), 'PASS');
+
+  await probe('document.body with an empty HTML box', "document.body.append('x'); console.log('ok')", (r) => has(r.logs, 'ok') && !r.errors.length, 'PASS');
 
   const stops = (line) => (r) => has(r.loops, 'loop stopped, line ' + line) && r.loaded && !r.errors.length && PC.verdict(r) === 'INCOMPLETE';
   await probe('while(true){}', 'while(true){}', stops(1), 'PASS');
