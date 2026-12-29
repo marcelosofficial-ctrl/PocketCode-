@@ -1,3 +1,15 @@
+# v3.4 handoff (2026-12-28): pull the output down to close it
+
+Branch `design/v3.4-2026-12-28`, built on v3.3. The Pages branch is untouched, so nothing is live.
+
+- Phones: the output sheet follows the finger on its top bar. A flick or a third of the way closes it; less springs back; pulling up resists. The Code button and arrow still work.
+- Empty screen: the pocket artwork leans a little toward the pointer; the opening arrives line by line, once.
+- Cache is `pocketcode:v3.4`, and `test_v1.py` now pins the same text and has drag checks.
+
+Tested: headless Edge at 390x844 and 1280x800 with a separate script (drag, close button, report, wide layout, reduced motion, self-test 34/34, no app errors). NOT RUN: `test_v1.py` itself (Python playwright is not on this laptop), real phone, iOS Safari, Firefox.
+
+---
+
 # v3.3 handoff (2026-12-28): less round, more editor
 
 Branch `design/v3.3-2026-12-28` (the Pages branch is untouched, so nothing is live).

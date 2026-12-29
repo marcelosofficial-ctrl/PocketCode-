@@ -74,18 +74,24 @@ pre{margin:0}
 
 #empty{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:24px 22px;pointer-events:none;color:var(--muted);overflow:hidden}
 #empty>*{position:relative}
-#empty::before{content:"";position:absolute;inset:0 0 22% 0;background:url(art.svg) right top/cover no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
-#empty.seen::before{background-image:url(art.svg#still)} /* the ripple draws once */
+#empty>#art{position:absolute;inset:0 0 22% 0;transform:scale(1.05);transition:transform .6s cubic-bezier(.23,1,.32,1);background:url(art.svg) right top/cover no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+#empty.seen>#art{background-image:url(art.svg#still)} /* the ripple draws once */
 #empty h2{margin:0;color:var(--text);font-size:clamp(2.5rem,12vw,3.6rem);font-weight:600;line-height:.98;letter-spacing:-.05em}
 #empty p{margin:16px 0 22px;max-width:30ch;line-height:1.6}
+/* the opening arrives line by line, once */
+#empty:not(.seen)>:not(#art){animation:arrive .5s cubic-bezier(.23,1,.32,1) backwards}
+#empty:not(.seen)>p{animation-delay:60ms}#empty:not(.seen)>button{animation-delay:120ms}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}}
 #empty button{pointer-events:auto;display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel-2);color:var(--text)}
 .keyboard #empty{display:none}
 
 /* output sheet: rises from the bottom while the editor steps back */
 #sheet{z-index:2;top:8px;display:flex;flex-direction:column;border:solid var(--line);border-width:1px 1px 0;border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.45);visibility:hidden;transform:translateY(calc(100% + 40px));transition:transform .24s cubic-bezier(.32,.72,0,1),visibility 0s .24s}
 .output-open #sheet{visibility:visible;transform:none;transition:transform .36s cubic-bezier(.32,.72,0,1)}
-.verdict{position:relative;overflow:hidden;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;border-bottom:1px solid var(--hair)}
+.verdict{position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;border-bottom:1px solid var(--hair)}
 .verdict:has([data-state=running])::after{content:"";position:absolute;left:0;bottom:0;width:30%;height:2px;background:var(--accent);animation:scan 1s cubic-bezier(.45,0,.55,1) infinite}
+.verdict::before{content:"";position:absolute;top:4px;left:50%;width:34px;height:4px;margin-left:-17px;border-radius:4px;background:#3a4145} /* grip: drag down to close */
+.dragging iframe{pointer-events:none}
 @keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
 #status[data-state=clean]{color:var(--mint)}
 #status[data-state=fail]{color:var(--red)}
@@ -176,7 +182,7 @@ dialog form button{justify-content:center;min-height:42px;color:var(--muted)}
 #keys{grid-area:keys;margin:-8px 10px 14px}
 #editor{right:calc(50% + 6px)}
 #sheet,.output-open #sheet{top:0;left:calc(50% + 6px);box-shadow:none;visibility:visible;transform:none;transition:none}
-#show,#close{display:none}
+#show,#close,.verdict::before{display:none}
 #run{width:200px;height:46px}
 #empty{padding:40px}
 .verdict{min-height:52px}
@@ -187,4 +193,4 @@ dialog form button{justify-content:center;min-height:42px;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media (prefers-reduced-transparency:reduce){.dock,dialog{background:var(--panel-2);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{transition:none!important;animation:none!important}
-#empty::before{background-image:url(art.svg#still)}}
+#empty>#art{background-image:url(art.svg#still);transform:none}}

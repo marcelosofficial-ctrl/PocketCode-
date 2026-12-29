@@ -228,6 +228,25 @@ with sync_playwright() as p:
     page.emulate_media(reduced_motion='no-preference')
     page.click('#close')
 
+    def drag(dy, hold):
+        page.click('#show') if page.locator('#sheet').is_hidden() else None
+        page.wait_for_timeout(450)
+        b = page.locator('#status').bounding_box()
+        x, y = b['x'] + 20, b['y'] + b['height'] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x, y + dy, steps=6)
+        page.wait_for_timeout(hold)
+        page.mouse.up()
+        page.wait_for_timeout(450)
+        return page.locator('#sheet').is_visible()
+
+    ok(drag(60, 200), 'drag: a short slow pull springs back')
+    ok(page.eval_on_selector('#sheet', 'e => e.style.transform') == '', 'drag: nothing is left behind')
+    ok(drag(-80, 200), 'drag: pulling up only resists')
+    ok(not drag(400, 200), 'drag: a long pull closes the output')
+    ok(not drag(60, 0), 'drag: a quick flick closes the output')
+
     page.set_viewport_size({'width': 1280, 'height': 800})  # wide: side by side, editor stays usable after Run
     run('console.log("wide")', want='NO ERRORS OBSERVED')
     ok(page.locator('#editor').evaluate('e => !e.inert') and page.locator('#sheet').bounding_box()['x'] > 600, 'wide: output beside an editable editor')
@@ -258,13 +277,13 @@ with sync_playwright() as p:
 
     ctx.set_offline(False)
     server = serve(port)
-    for name, old, new in [('sw.js', 'pocketcode:v3.2', 'pocketcode:v3.2-test'), ('index.html', 'Code</h1>', 'Code bumped</h1>')]:
+    for name, old, new in [('sw.js', 'pocketcode:v3.4', 'pocketcode:v3.4-test'), ('index.html', 'Code</h1>', 'Code bumped</h1>')]:
         f = site / name
         ok(old in f.read_text(), f'{name} has {old} (update this test when VERSION changes)')
         f.write_text(f.read_text().replace(old, new))
     page.reload()
     for _ in range(100):  # the new worker installs in the background, then drops the old cache
-        if page.evaluate('caches.keys()') == ['pocketcode:v3.2-test']:
+        if page.evaluate('caches.keys()') == ['pocketcode:v3.4-test']:
             break
         page.wait_for_timeout(100)
     page.reload()
