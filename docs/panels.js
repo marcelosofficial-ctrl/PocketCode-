@@ -158,19 +158,22 @@ on('p-delete', () => {
   start(PC.store.list()[0] || PC.store.fresh('My project'));
 });
 
-// Save as zip: the share sheet on a phone (Save to Files, AirDrop), otherwise a download.
+// Hand a file to the user: the share sheet on a phone (Save to Files, AirDrop), otherwise a download.
+const fileTitle = () => project.name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'project';
+async function handOut(out, done) {
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [out] })) {
+    try { await navigator.share({ files: [out] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = make('a', { href: URL.createObjectURL(out), download: out.name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  say(done);
+}
 on('p-save', async () => {
   $('projects').close();
   await loadPictures();
-  const name = (project.name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'project') + '.zip';
-  const zip = new File([PC.pack(project)], name, { type: 'application/zip' });
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [zip] })) {
-    try { return void await navigator.share({ files: [zip] }); } catch (e) { if (e.name === 'AbortError') return; }
-  }
-  const a = make('a', { href: URL.createObjectURL(zip), download: name });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-  say('Saved ' + name + '.');
+  const name = fileTitle() + '.zip';
+  await handOut(new File([PC.pack(project)], name, { type: 'application/zip' }), 'Saved ' + name + '.');
 });
 
 // A zip becomes a new project. Loose files and photos join the open one.

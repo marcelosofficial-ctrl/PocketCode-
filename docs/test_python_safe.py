@@ -97,7 +97,7 @@ tried('socket', socket)
 
     # offline, after a restart
     ok(page.evaluate("caches.keys()").count('pocketcode:python-314.0.8') == 1, 'Python is kept')
-    n = len([u for u in asked if 'pyodide' in u])
+    n = len([h for h in hits if 'pyodide' in h])
     ok(n == 4, 'and was downloaded once')
     project(main_dot_py='print("offline " + str(6 * 7))')
     page.evaluate('save()')

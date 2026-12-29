@@ -94,7 +94,7 @@ globalThis.PC = globalThis.PC || {};
     const shown = Object.fromEntries(pictures.map((f) => [f.name, PC.address(f)]).filter(([name, to]) => to || void notes.push(name + ' is gone from this browser. Add it again.')));
     const data = Object.fromEntries(files.filter((f) => !/\.(html?|css|m?js)$/i.test(f.name) && !pictures.includes(f)).map((f) => [f.name, f.text]));
     emit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
-      + `<script>${boot ? `(${boot})(${json(page ? page.name : '')});` : ''}(${PC.inPage})(${[page ? page.name : '', data, shown].map(json).join()})</script>\n`);
+      + (!boot && !pictures.length && !Object.keys(data).length ? '' : `<script>${boot ? `(${boot})(${json(page ? page.name : '')});` : ''}(${PC.inPage})(${[page ? page.name : '', data, shown].map(json).join()})</script>\n`));
 
     if (page) {
       const html = (boot ? PC.guardHtml(page.text, page.name) : page.text)
