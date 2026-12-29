@@ -5,9 +5,9 @@ No server, accounts, AI calls or build step. Works offline after one visit. Publ
 
 ## Files
 `index.html`, `style.css`, `app.js` (files, editor, run), `output.js` (the output list) - `motion.js` - `panels.js` (menu, projects, names) - `changes.js` (paste a reply, history) - `store.js` (projects and their history in localStorage) - `zip.js` (open and save) -
-`link.js` (one document out of many files), `scripts.js` (its scripts, in order), `libs.js` (which library is meant, JSX and TypeScript), `vendor/libs/` - `runner.js` (sandbox), `inside.js` (what runs in it before the code: console bridge, stand-ins) - `guard.js` (loop guard) - `editor.js` (colouring, line numbers, symbol keys, keyboard height) - `modules.js` (`import` and `export` between files) - `report.js` (report, request for an AI, secret-key check) - `reply.js` (files in an AI's reply, line diff) - `ask.js` (Ask an AI, share) - `extras.js` (find in files, save as one web page) -
+`link.js` (one document out of many files), `scripts.js` (its scripts, in order), `libs.js` (which library is meant, JSX and TypeScript), `versions.js` (code written for older versions), `vendor/libs/` - `runner.js` (sandbox), `inside.js` (what runs in it before the code: console bridge, stand-ins) - `guard.js` (loop guard) - `editor.js` (colouring, line numbers, symbol keys, keyboard height) - `modules.js` (`import` and `export` between files) - `report.js` (report, request for an AI, secret-key check) - `reply.js` (files in an AI's reply, line diff) - `ask.js` (Ask an AI, share) - `extras.js` (find in files, save as one web page) -
 `python.js` (Python in the sandbox), `python-driver.js` (its Python side), `load.js` (gets big files once, for Python and libraries), `vendor/pyodide/` - `pictures.js` (picture storage), `assets.js` (project files a page asks for by name) -
-`sw.js`, `manifest.webmanifest`, icons - `tests.html`, `tests.js` (self-test) - `test_v1.py` (editor, runner, offline), `test_projects.py` (projects, zips), `test_reply.py` (AI request and reply), `test_history.py` (versions), `test_python.py`, `test_python_safe.py` (what Python must not reach), `test_pictures.py`, `test_extras.py`, `test_libs.py` (libraries, JSX), `test_review.py` (what the v5.0 review found).
+`sw.js`, `manifest.webmanifest`, icons - `tests.html`, `tests.js` (self-test) - `test_v1.py` (editor, runner, offline), `test_projects.py` (projects, zips), `test_reply.py` (AI request and reply), `test_history.py` (versions), `test_python.py`, `test_python_safe.py` (what Python must not reach), `test_pictures.py`, `test_extras.py`, `test_libs.py` (libraries, JSX), `test_libs_more.py` (what the v5.2 review found), `test_review.py` (what the v5.0 review found).
 
 ## How files run together
 - The open page runs, or else `index.html`. Its `<link rel=stylesheet>`, `<script src>` and `<img src=*.svg>` are filled in from the project; `fetch('data.json')` reads project files.
@@ -22,7 +22,8 @@ No server, accounts, AI calls or build step. Works offline after one visit. Publ
 - They are downloaded when a project first uses them (React 47 kB, three.js 200 kB compressed) into their own cache `pocketcode:libs-1`. `PC.link` is run again until nothing is missing (`PC.linkAll`).
 - `.jsx`, `.tsx`, `.ts`, `type="text/babel"` and JSX in a `.js` file go through Sucrase, which keeps every line where it was. Types are removed, not checked.
 - One component with a default export and nothing that shows it: PocketCode shows it, with Tailwind when its classes look like it. Imports may leave out endings and use `@/` for `src/`, as build tools allow.
-- Tailwind is version 4; `PC.tailwindFirst` reads a version 3 `tailwind.config`. Plugins and functions in it are ignored.
+- Tailwind is version 4; `PC.tailwindFirst` reads a version 3 `tailwind.config`, in the page or as `tailwind.config.js`. Plugins and functions in it are ignored.
+- three.js pages that name a version before 155 get the light strength of then (`PC.oldThree`).
 - React is 18 because 19 has no file for the browser. Its numbered errors get a short explanation.
 - To update: change versions in `vendor/libs/build.mjs`, run it as it says, then the sizes and `CACHE` in `libs.js`.
 
@@ -41,7 +42,7 @@ No server, accounts, AI calls or build step. Works offline after one visit. Publ
 - Run all tests. Any FAILED self-test row blocks a release.
 
 ## Test
-`python3 docs/test_v1.py`, `test_projects.py`, `test_reply.py`, `test_history.py`, `test_python.py`, `test_python_safe.py`, `test_pictures.py`, `test_extras.py`, `test_libs.py` and `test_review.py` (need `pip install playwright && playwright install chromium`, `test_pictures.py` also `pillow`). The flick check in `test_v1.py` can fail when the computer is busy; run it alone.
+`python3 docs/test_v1.py`, `test_projects.py`, `test_reply.py`, `test_history.py`, `test_python.py`, `test_python_safe.py`, `test_pictures.py`, `test_extras.py`, `test_libs.py`, `test_libs_more.py` and `test_review.py` (need `pip install playwright && playwright install chromium`, `test_pictures.py` also `pillow`). The flick check in `test_v1.py` can fail when the computer is busy; run it alone.
 On a phone: open `tests.html` from the served app; every row must say BLOCKED, CAPPED or PASS.
 
 ## Limits
@@ -61,5 +62,5 @@ On a phone: open `tests.html` from the served app; every row must say BLOCKED, C
 - `vendor/acorn.js`: acorn 8.19.2 from npm, unmodified, MIT, see `vendor/acorn-LICENSE`. Third-party, so exempt from the 1,500-word file limit.
 - `vendor/fflate.js`: fflate 0.8.4 `umd/index.js` from npm, unmodified, MIT, see `vendor/fflate-LICENSE`.
 - `vendor/pyodide/`: Pyodide 314.0.8 from npm, unmodified, MPL-2.0, see `vendor/pyodide/LICENSE`. Source: https://github.com/pyodide/pyodide/tree/314.0.8
-- `vendor/libs/`: unmodified files from npm, except d3 (one function that needed `eval`) and those bundled into one file (three, lucide-react, framer-motion, sucrase). MIT or ISC. Versions and recipe: `build.mjs`; texts: `LICENSES.txt`.
+- `vendor/libs/`: unmodified files from npm, except d3 (one function that needed `eval`) and those bundled into one file (three, lucide-react, framer-motion, sucrase). MIT or ISC, with small parts in Apache-2.0, BSD and Unlicense. Versions and recipe: `build.mjs`; texts: `LICENSES.txt`.
 - Loop-guard idea from jsbin/loop-protect (MIT). No code copied.

@@ -28,10 +28,11 @@ globalThis.PC = globalThis.PC || {};
   // Names on npm and cdnjs that mean one of them. '' stands for something that is not needed here.
   const NAMES = {
     react: 'react', 'react-dom': 'react-dom', 'prop-types': 'prop-types', recharts: 'recharts', 'lucide-react': 'lucide-react', 'framer-motion': 'motion', motion: 'motion',
-    tailwindcss: 'tailwind', '@tailwindcss/browser': 'tailwind', bootstrap: 'bootstrap', 'twitter-bootstrap': 'bootstrap', 'chart.js': 'chart', three: 'three', 'three.js': 'three',
+    tailwindcss: 'tailwind', '@tailwindcss/browser': 'tailwind', bootstrap: 'bootstrap', 'twitter-bootstrap': 'bootstrap', 'chart.js': 'chart', three: 'three', 'three.js': 'three', threejs: 'three', d3js: 'd3',
     d3: 'd3', jquery: 'jquery', lodash: 'lodash', 'lodash.js': 'lodash', 'lodash-es': 'lodash', 'canvas-confetti': 'confetti', lucide: 'lucide',
     '@babel/standalone': '', 'babel-standalone': '',
   };
+  // Also from: ajax.googleapis.com, bootstrapcdn.com.
   const SITES = [[/^cdn\.tailwindcss\.com/, 'tailwind'], [/^code\.jquery\.com\/jquery-[\d.]+(?:\.slim)?(?:\.min)?\.js/, 'jquery'], [/^d3js\.org\/d3\./, 'd3']];
 
   // The library that an address or an import means: its key, '' for one to leave out, or undefined.
@@ -41,7 +42,7 @@ globalThis.PC = globalThis.PC || {};
     if (url) {
       const site = SITES.find(([test]) => test.test(url));
       if (site) return site[1];
-      path = /^(?:unpkg\.com|cdn\.jsdelivr\.net\/npm|esm\.sh|esm\.run|cdn\.skypack\.dev|cdnjs\.cloudflare\.com\/ajax\/libs|cdn\.bootcdn\.net\/ajax\/libs)\/(.+)/i.exec(url)?.[1];
+      path = /^(?:unpkg\.com|cdn\.jsdelivr\.net\/npm|esm\.sh|esm\.run|cdn\.skypack\.dev|cdnjs\.cloudflare\.com\/ajax\/libs|cdn\.bootcdn\.net\/ajax\/libs|ajax\.googleapis\.com\/ajax\/libs|\w+\.bootstrapcdn\.com)\/(.+)/i.exec(url)?.[1];
     } else if (/^(?:[./#]|[a-z][\w+.-]*:)/i.test(ref)) return undefined;
     const [, name, rest = ''] = /^((?:@[^/]+\/)?[^/@]+)(?:@[^/]+)?(?:\/(.*))?$/.exec(path || '') || [];
     const key = Object.hasOwn(NAMES, name?.toLowerCase() || '') ? NAMES[name.toLowerCase()] : undefined;
@@ -106,46 +107,10 @@ globalThis.PC = globalThis.PC || {};
   };
 
   // The component to show when no code does it: App, or the only one that no other file uses. react: files with JSX.
-  PC.lonely = (react, modules, files) => {
-    if (files.some((f) => (PC.isScript(f.name) || PC.isPage(f.name)) && /\b(?:createRoot|hydrateRoot|ReactDOM\.render)\b/.test(f.text))) return '';
+  PC.shows = (files) => files.some((f) => (PC.isScript(f.name) || PC.isPage(f.name)) && /^(?!\s*(?:\/\/|\*)).*\b(?:createRoot|hydrateRoot|ReactDOM\.render)\s*\(/m.test(f.text));
+  PC.lonely = (react, modules) => {
     const inUse = new Set([...modules.values()].flatMap((m) => (m ? m.needs.map((f) => f.name) : [])));
     const all = react.map((f) => f.name).filter((n) => modules.get(n)?.exports?.has('default') && !inUse.has(n));
     return all.find((n) => /(?:^|\/)App\./i.test(n)) || all[0] || '';
-  };
-  // AIs leave out the Tailwind tag when they answer with one component. Only without styles of its own.
-  PC.looksTailwind = (files) => !files.some((f) => /\.css$/i.test(f.name) && f.text.trim())
-    && files.some((f) => /className=[^>]*?["'`\s](?:flex|grid|p[xy]?-\d|m[xytb]?-\d|text-(?:sm|lg|\dxl|center|\w+-\d00)|bg-\w+-\d00|min-h-screen|rounded-\w+)["'`\s]/.test(f.text));
-
-  // bg-black bg-opacity-50 (Tailwind 3) as bg-black/50.
-  PC.oldTailwind = (files) => (!files.some((f) => /-opacity-\d/.test(f.text)) ? files
-    : files.map((f) => ({ ...f, text: f.text.replace(/\b(bg|text|border)-([a-z]+(?:-\d+)?)(\s+)\1-opacity-(\d+)/g, '$1-$2/$4$3') })));
-
-  // Runs in the page in front of Tailwind 4. Most AIs write for version 3: it had a config object and a grey default border.
-  // It is sent as text: keep it self-contained.
-  PC.tailwindFirst = function () {
-    const css = (text) => {
-      const s = document.createElement('style');
-      s.type = 'text/tailwindcss';
-      s.textContent = text;
-      document.head.append(s);
-    };
-    css('@layer base { *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-gray-200, currentColor); } button, [role="button"] { cursor: pointer; } }');
-    const SPACES = { colors: 'color', fontFamily: 'font', borderRadius: 'radius', spacing: 'spacing', boxShadow: 'shadow', animation: 'animate', screens: 'breakpoint', maxWidth: 'container', letterSpacing: 'tracking', lineHeight: 'leading', fontWeight: 'font-weight', fontSize: 'text' };
-    const flat = (value, name, out) => {
-      if (Array.isArray(value)) out.push(name + ': ' + (/^--text-/.test(name) ? value[0] : value.join(', ')) + ';');
-      else if (value && typeof value === 'object') for (const k in value) flat(value[k], k === 'DEFAULT' ? name : name + '-' + k.replace('.', '\\.'), out);
-      else if (value !== undefined && typeof value !== 'function') out.push(name + ': ' + value + ';');
-      return out;
-    };
-    window.tailwind = {
-      set config(c) {
-        const theme = { ...c?.theme, ...c?.theme?.extend };
-        const lines = Object.keys(SPACES).flatMap((k) => flat({ ...c?.theme?.[k], ...c?.theme?.extend?.[k] }, '--' + SPACES[k], []));
-        const frames = Object.entries({ ...theme.keyframes }).map(([name, steps]) => `@keyframes ${name} { ${Object.entries(steps).map(([at, rules]) =>
-          `${at} { ${Object.entries(rules).map(([p, v]) => p.replace(/[A-Z]/g, (x) => '-' + x.toLowerCase()) + ': ' + v + ';').join(' ')} }`).join(' ')} }`);
-        css(`@theme { ${lines.join(' ')} ${frames.join(' ')} }` + (/class|selector/.test(c?.darkMode) ? ' @custom-variant dark (&:where(.dark, .dark *));' : ''));
-      },
-      get config() { return {}; },
-    };
   };
 })();

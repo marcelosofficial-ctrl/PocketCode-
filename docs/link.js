@@ -39,7 +39,7 @@ globalThis.PC = globalThis.PC || {};
       const tailwind = /@(?:tailwind|apply)\b|@import\s+["']tailwindcss["']/.test(file.text);
       if (tailwind) library('tailwind');
       emit(tailwind ? '<style type="text/tailwindcss">\n' : media ? `<style media="${media.replace(/"/g, '&quot;')}">\n` : '<style>\n');
-      emit(urls(tailwind ? file.text.replace(/@(?:tailwind|import)[^;\n]*;?/g, '') : file.text, file.name).replace(/<\/style/gi, '<\\/style'), file.name);
+      emit(urls(tailwind ? file.text.replace(/@(?:tailwind|import)\b(?:"[^"]*"|'[^']*'|\([^)]*\)|[^;\n"'(])*;?/g, '') : file.text, file.name).replace(/<\/style/gi, '<\\/style'), file.name);
       emit('\n</style>');
     };
     // Safari hides what went wrong in a script written inside a sandboxed page ("Script error."), but not in one with an
@@ -116,7 +116,7 @@ globalThis.PC = globalThis.PC || {};
           const open = '<script'.length + scriptAttrs.length + 1;
           const from = lineCount(html.slice(0, m.index + open));
           copy(m.index);
-          late.push(() => babel(toJs(all.slice(open).replace(/<\/script\s*>$/i, ''), page.name, true, from), page.name, from));
+          late.push(() => babel(toJs(all.slice(open).replace(/<\/script\s*>$/i, ''), page.name, true, from, /typescript|tsx/i.test(scriptAttrs) ? 'x.tsx' : 'x.jsx'), page.name, from));
           at = m.index + all.length;
           continue;
         }
@@ -159,9 +159,9 @@ globalThis.PC = globalThis.PC || {};
     const react = files.filter((f) => /\.[jt]sx$/i.test(f.name) || (PC.isScript(f.name) && js(f) !== f.text));
     if (react.length && !page?.text.trim()) emit('<div id="root"></div>');
     const rest = (test) => {
-      const all = files.filter((f) => test.test(f.name) && !/\.config\.\w+$/i.test(f.name)); // settings of build tools
+      const all = files.filter((f) => test.test(f.name) && !/\.(?:config|test|spec|d)\.\w+$|(?:^|\/)(?:__tests__\/|setupTests\.|reportWebVitals\.)/i.test(f.name)); // for build tools
       const linked = all.some((f) => used.has(f));
-      if (linked) for (const f of all) if (!used.has(f) && f.text) notes.push(f.name + ' is not linked from ' + page.name + ', so it was not used.');
+      if (linked) for (const f of all) if (!used.has(f) && f.text && (!PC.isScript(f.name) || js(f).trim())) notes.push(f.name + ' is not linked from ' + page.name + ', so it was not used.');
       return linked ? [] : all;
     };
     rest(/\.css$/i).forEach((f) => style(f));

@@ -21,7 +21,7 @@ globalThis.PC = globalThis.PC || {};
     };
     let pending = 0;
     let begun = false; // pasted code can send any message, so only start once
-    const changed = () => { pending = pending || setTimeout(() => { pending = 0; onChange(run); }, 50); };
+    const changed = () => { if (run.stopped) return; pending = pending || setTimeout(() => { pending = 0; onChange(run); }, 50); };
     const add = (list, text) => {
       if (list.length >= MAX_ITEMS || text.length > MAX_TEXT) run.truncated = true;
       if (list.length < MAX_ITEMS) list.push(text.slice(0, MAX_TEXT));
@@ -79,10 +79,10 @@ globalThis.PC = globalThis.PC || {};
       holder.replaceChildren(frame);
     };
     if (!built.wants.length) begin();
-    else PC.linkAll(files, page, PC.inside, (percent) => { run.step = 'Downloading libraries, only this once: ' + percent + '%'; changed(); }).then((all) => {
+    else PC.linkAll(run.files, page, PC.inside, (percent) => { run.step = 'Downloading libraries, only this once: ' + percent + '%'; changed(); }).then((all) => {
       if (run.stopped) return;
       built = all;
-      Object.assign(run, { step: '', start: Date.now(), notes: all.notes, errors: all.errors });
+      Object.assign(run, { step: '', took: undefined, start: Date.now(), notes: all.notes, errors: all.errors });
       Object.assign(lists, { note: run.notes, error: run.errors });
       begin();
       changed();

@@ -6,7 +6,10 @@ Branch `design/v5.2-libraries-2026-12-29`, built on v5.1 (d500fbe, live). NOT li
 - `.jsx`, `.tsx`, `.ts` and Babel pages run; a lone component shows itself. Errors keep file and line. How: README.
 - `runner.js` was split (`inside.js`), `python-load.js` became `load.js`.
 
-Tested 2026-12-29 in headless Chromium: ten `test_*.py`, self-test 44/44. In WebKitGTK (Safari's engine on Linux): React, Tailwind, Recharts, Chart.js and three.js pages. NOT RUN: real iPhone, Safari app, Firefox, repo CI.
+- Independent review: sandbox and CSP as before; 14 bugs and some small ones, fixed except those below. The fixes had no second review.
+- Left: plugins and functions in a Tailwind config; three.js extras other than OrbitControls; a hostile TypeScript line can keep the app busy for seconds (Sucrase runs in the app, a worker would solve it); old D3 5 pages get a note only.
+
+Tested 2026-12-29 in headless Chromium: eleven `test_*.py`, self-test 44/44. In WebKitGTK (Safari's engine on Linux): React, Tailwind, Recharts, Chart.js and three.js pages. NOT RUN: real iPhone, Safari app, Firefox, repo CI.
 
 ---
 

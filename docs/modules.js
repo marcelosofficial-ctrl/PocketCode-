@@ -40,23 +40,34 @@ globalThis.PC = globalThis.PC || {};
     const libs = []; // [library, imported name or '']
     let open = false; // has "export *", so its list of names is not complete
     const cut = (from, to, by = '') => edits.push([from, to, by + '\n'.repeat(code.slice(from, to).split('\n').length - 1)]);
+    // Build tools let you leave out the ending (or write .js for .ts) and use @/ for src/. So does this.
+    const locate = (ref) => {
+      if (!/^(?:[./]|@\/)/.test(ref)) return undefined; // a bare 'three' is a library
+      const bases = ref.startsWith('@/') ? ['/src/' + ref.slice(2), ref.slice(1)] : [ref];
+      const ends = ['.jsx', '.tsx', '.js', '.ts', '/index.jsx', '/index.tsx', '/index.js', '/index.ts'];
+      for (const path of [...bases, ...bases.flatMap((b) => [b, b.replace(/\.jsx?$/, '')].flatMap((x) => ends.map((e) => x + e)))]) {
+        const hit = find(path);
+        if (hit) return hit;
+      }
+      return null;
+    };
     const from = (source) => {
-      const path = source.value.replace(/^@\//, '/src/');
-      // Build tools let you leave out the ending, and import styles, pictures and data. So does this.
-      const file = /^[./]/.test(path) ? ['', '.jsx', '.tsx', '.js', '.ts', '/index.jsx', '/index.tsx', '/index.js', '/index.ts'].reduce((hit, end) => hit || find(path + end), null) || (path !== source.value && find(path.slice(4))) || null : undefined; // a bare 'three' is a library
+      const file = locate(source.value);
       const library = file === undefined && PC.library(source.value);
       if (library) {
         libs.push([library, '']);
+        const one = library === 'lodash' && /^lodash(?:-es)?\/(\w+)/.exec(source.value)?.[1]; // import debounce from 'lodash/debounce'
+        if (one) return [null, `{ default: window.__pcx["library lodash"].${one} }`];
         return [null, PC.libraryGlobal(library) ? `window.__pcx[${JSON.stringify('library ' + library)}]` : '{}', library];
       }
       if (file && (PC.isScript(file.name) || /\.css$/i.test(file.name))) {
         if (!needs.includes(file)) needs.push(file);
-        return /\.css$/i.test(file.name) ? [null, '{}'] : [file, `window.__pcx[${JSON.stringify(file.name)}]`];
+        return /\.css$/i.test(file.name) ? [null, '{ default: new Proxy({}, { get: (_, k) => k }) }'] : [file, `window.__pcx[${JSON.stringify(file.name)}]`];
       }
       if (file && PC.address(file)) return [null, `{ default: ${JSON.stringify(PC.address(file))} }`];
       if (file && /\.json$/i.test(file.name)) return [null, `{ default: JSON.parse(${JSON.stringify(file.text).replace(/[\u2028\u2029]/g, ' ')}) }`];
       if (library !== '') notes.push(name + ' imports ' + source.value + (file ? ', which is not a script. Read it with fetch() instead.'
-        : file === null ? ', which is not in this project.' : ', which PocketCode does not have. Its libraries: ' + PC.LIBRARIES + '.'));
+        : file === null ? ', which is not in this project.' : find('./' + source.value) ? ', which is not a file path. Write ' + './' + source.value + '.' : ', which PocketCode does not have. Its libraries: ' + PC.LIBRARIES + '.'));
       return [null, '{}'];
     };
 
@@ -106,9 +117,13 @@ globalThis.PC = globalThis.PC || {};
     for (const [local, as] of locals) if (!getters.some(([out]) => out === as)) getters.push([as, local]);
 
     const changing = new Set(); // exported and set again later: importers here keep the first value
+    const made = new Set(); // Color || (Color = {}), as an enum of TypeScript is written
     each(tree, (n) => {
-      if (n.type === 'ImportExpression' && n.source.type === 'Literal' && (find(n.source.value) || PC.library(n.source.value))) cut(n.start, n.end, `Promise.resolve(${from(n.source)[1]})`);
-      const target = n.type === 'AssignmentExpression' ? n.left : n.type === 'UpdateExpression' ? n.argument : null;
+      if (n.type === 'LogicalExpression' && n.operator === '||' && n.left.type === 'Identifier' && n.right.left?.name === n.left.name) made.add(n.right);
+      // Settings that a build tool would fill in.
+      if (n.type === 'MemberExpression' && n.property.name === 'env' && (n.object.type === 'MetaProperty' || n.object.name === 'process')) cut(n.start, n.end, '({ NODE_ENV: "development", MODE: "development", DEV: true })');
+      if (n.type === 'ImportExpression' && n.source.type === 'Literal' && (locate(n.source.value) || PC.library(n.source.value))) cut(n.start, n.end, `Promise.resolve(${from(n.source)[1]})`);
+      const target = made.has(n) ? null : n.type === 'AssignmentExpression' ? n.left : n.type === 'UpdateExpression' ? n.argument : null;
       if (target?.type === 'Identifier' && locals.has(target.name)) changing.add(locals.get(target.name));
     });
 

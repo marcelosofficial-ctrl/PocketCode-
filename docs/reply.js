@@ -56,7 +56,7 @@ globalThis.PC = globalThis.PC || {};
   PC.doubt = (name, text, files, open) => {
     if (open) return 'The reply ends in the middle of this file.';
     if (GAP.test(text)) return 'The AI left parts out here. Ask it for the complete file.';
-    if (/\.m?js$/i.test(name) && PC.guard(text, name) === null && PC.guard(text, name, 1, 'module') === null) return 'This does not read as JavaScript. It may be cut off.';
+    if (/\.m?js$/i.test(name) && PC.guard(text, name) === null && PC.guard(text, name, 1, 'module') === null && !(/<\/|\/>/.test(text) && !PC.toJs(text, name)?.error)) return 'This does not read as JavaScript. It may be cut off.';
     if (/\.(?:[jt]sx|ts)$/i.test(name) && PC.toJs(text, name)?.error) return 'This does not read as ' + PC.ext(name).toUpperCase() + '. It may be cut off.';
     const old = files.find((f) => f.name === name)?.text.trim().split('\n').length || 0;
     return old > 10 && text.trim().split('\n').length < old / 2 ? 'Much shorter than your file. It may be only a part.' : '';

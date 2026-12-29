@@ -23,8 +23,17 @@ globalThis.PC = globalThis.PC || {};
       const text = PC.libraryText(key);
       if (text === undefined) return void wants.add(key);
       if (/\.css$/.test(key)) return emit('<style>\n' + text + '\n</style>');
-      if (key === 'tailwind') emit(`<script>(${PC.tailwindFirst})()</script>`);
+      if (key === 'tailwind') {
+        emit(`<script>(${PC.tailwindFirst})()</script>`);
+        const config = files.find((f) => /(?:^|\/)tailwind\.config\.\w+$/i.test(f.name));
+        if (config) put(PC.tailwindConfig(js(config)), config.name);
+      }
       put(text, 'library ' + key);
+      if (key === 'three') {
+        const age = Math.min(...files.flatMap((f) => [...f.text.matchAll(/\bthree(?:\.js|js)?(?:@0\.|\/r|\/0\.)(\d+)/g)].map((m) => +m[1])));
+        if (age < 155) emit(`<script>(${PC.oldThree})(${age})</script>`);
+      }
+      if (key === 'd3' && files.some((f) => /\bd3\.event\b/.test(f.text))) notes.push('d3.event is gone since D3 6, and this is D3 7. Use the event that the handler gets: .on("click", (event, d) => ...).');
       const it = PC.libraryGlobal(key);
       emit(`<script>(window.__pcx ||= {})[${json('library ' + key)}] = Object.create(${it}, { default: { value: ${it} }${key === 'chart' ? ', registerables: { value: [] }' : ''} })</script>`); // this Chart.js has everything registered already
     };
@@ -35,9 +44,9 @@ globalThis.PC = globalThis.PC || {};
       if (!ready.has(file)) ready.set(file, toJs(file.text, file.name));
       return ready.get(file);
     };
-    const toJs = (text, name, sure = /\.(?:[jt]sx|ts)$/i.test(name), from = 1) => {
+    const toJs = (text, name, sure = /\.(?:[jt]sx|ts)$/i.test(name), from = 1, kind = name) => {
       if (!sure && !(/<\/|\/>/.test(text) && PC.guard(text, name) === null && PC.guard(text, name, 1, 'module') === null)) return text;
-      const made = PC.toJs(text, name);
+      const made = PC.toJs(text, kind);
       if (!made) wants.add('jsx');
       else if (made.error && !sure) return text; // the browser says what is wrong
       else if (made.error) errors.push('SyntaxError: ' + made.error + ` (${name} line ${made.line + from - 1})`);
@@ -50,6 +59,8 @@ globalThis.PC = globalThis.PC || {};
     const loadModule = (name, text, inline) => { // inline: { name, line } of a script inside the page
       name ||= inline.name + ' script ' + (modules.size + 1);
       if (modules.has(name)) return;
+      // An App without an export is still meant to be shown.
+      if (/\.[jt]sx?$/i.test(name) && /^(?:export\s+)?(?:async\s+)?(?:function|const|let|var|class)\s+App\b/m.test(text) && !/\bexport\s+default\b|\bas\s+default\b/.test(text)) text += '\nexport { App as default };';
       const m = PC.module(name, text, (ref) => find(ref, name));
       modules.set(name, m);
       if (m) {
@@ -89,11 +100,13 @@ globalThis.PC = globalThis.PC || {};
 
     // Shows a component that no code shows.
     const mount = (react) => {
-      const app = PC.lonely(react, modules, files);
-      if (!app) return;
+      if (!react.length || PC.shows(files)) return;
+      const app = PC.lonely(react, modules);
+      if (!app) return void notes.push('Nothing puts a component on the page. Give the main one an "export default".');
       if (PC.looksTailwind(files)) library('tailwind');
       library('react-dom');
-      put(`ReactDOM.createRoot(document.getElementById('root') || document.body.appendChild(document.createElement('div'))).render(React.createElement(window.__pcx[${JSON.stringify(app)}].default));`, app, 'module');
+      put(`let App; try { App = window.__pcx[${JSON.stringify(app)}].default; } catch { /* it stopped before that, and said why */ }
+if (App) ReactDOM.createRoot(document.getElementById('root') || document.body.appendChild(document.createElement('div'))).render(React.createElement(App));`, app, 'module');
     };
 
     return { library, js, toJs, babel, script, loadModule, mount };

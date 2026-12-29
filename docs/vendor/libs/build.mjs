@@ -39,6 +39,10 @@ for (const [to, [name, code]] of Object.entries(BUNDLE)) {
     '--define:process.env.NODE_ENV="production"', '--alias:react=./react-shim.cjs', '--alias:react/jsx-runtime=./jsx-shim.cjs', '--outfile=' + out + '/' + to], { stdio: 'inherit' });
 }
 
+// What those contain themselves.
+for (const n of readdirSync(at).flatMap((d) => (d[0] === '@' ? readdirSync(at + d).map((x) => d + '/' + x) : [d]))) {
+  if (/^(?:d3-.*|delaunator|robust-predicates|internmap|motion-.*|scheduler|tslib|ts-interface-checker|lines-and-columns|@kurkle\/color|@popperjs\/core|@jridgewell\/.*)$/.test(n)) PACKAGES[n] = JSON.parse(readFileSync(at + n + '/package.json', 'utf8')).version;
+}
 const texts = Object.entries(PACKAGES).filter(([n]) => n !== 'esbuild').map(([n, v]) => {
   const file = readdirSync(at + n).find((f) => /^licen[cs]e/i.test(f));
   if (!file) throw new Error('no licence text in ' + n);
