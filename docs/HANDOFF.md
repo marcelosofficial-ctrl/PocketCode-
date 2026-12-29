@@ -1,3 +1,16 @@
+# v3.3 handoff (2026-12-28): less round, more editor
+
+Branch `design/v3.3-2026-12-28` (the Pages branch is untouched, so nothing is live).
+
+- Radii 6/8/12 instead of pills; underline file tabs; full-bleed editor on phones; lime Run.
+- Console rows have thin-line icons (arrow = tap to jump) instead of dotted links; menu icons; own checkbox; art and app icon are flat lime lines, no gradient.
+- Motion (transform/opacity, off under reduced motion): tapped tab slides in, output sheet rises while the editor steps back, preview fades up, progress line while running, cross-fade to the self-test where supported.
+- Cache is `pocketcode:v3.2.1`, not v3.3: `test_v1.py` pins the text `pocketcode:v3.2`. Update both together when the test may be edited.
+
+Tested: `test_v1.py` ALL OK; screenshots at 390x844 and 1280x800, headless Chromium. NOT RUN: real phone and keyboard, iOS Safari, Firefox, frame rate, published URL.
+
+---
+
 # v3.2 handoff (2026-12-28): portfolio look and motion
 
 v3.2 adds short transform/opacity motion (tabs, sheet, menu from its button, press, run state, new output rows, one-time art ripple); off under reduced motion, none while typing. Frame rate not measured.

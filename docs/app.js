@@ -72,7 +72,13 @@ for (const b of BOXES) {
   $(b).addEventListener('input', () => { PC.paint($(b)); save(); });
   $(b).addEventListener('focus', () => { $('keys').hidden = false; showEmpty(); });
   $(b).addEventListener('blur', () => { $('keys').hidden = true; showEmpty(); });
-  $('tab-' + b).addEventListener('click', () => select(b));
+  // A tapped file slides in from its side; arrow keys and error jumps stay instant.
+  $('tab-' + b).addEventListener('click', () => {
+    const step = Math.sign(BOXES.indexOf(b) - BOXES.indexOf(box));
+    select(b);
+    if (step && !still.matches) $('pane-' + b).animate([{ opacity: 0, transform: `translateX(${step * 12}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' });
+  });
 }
 document.querySelector('.files').addEventListener('keydown', (e) => {
   const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
@@ -189,7 +195,7 @@ function loadExample() {
 $('example').addEventListener('click', loadExample);
 
 $('more').addEventListener('click', () => {
-  $('m-clear').textContent = 'Clear ' + $('tab-' + box).textContent;
+  $('m-clear').querySelector('span').textContent = 'Clear ' + $('tab-' + box).textContent;
   $('menu').showModal();
 });
 $('menu').addEventListener('click', (e) => { if (e.target === $('menu')) $('menu').close(); }); // backdrop

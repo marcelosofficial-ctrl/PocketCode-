@@ -20,6 +20,11 @@
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6l-6 6 6 6"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></symbol>
 <symbol id="i-tab" viewBox="0 0 24 24"><path d="M3 12h13m-5-5l5 5-5 5M20 6v12"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-erase" viewBox="0 0 24 24"><path d="M8 20h12M4 15l9-10 6 5-9 10H8z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M12 11v5M12 8h0M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></symbol>
 </svg>
 <header class="top">
 <h1>Pocket<span>/</span>Code</h1>
@@ -35,7 +40,7 @@
 <div class="code" id="pane-html" role="tabpanel"><div class="lines"><pre class="gutter" aria-hidden="true"></pre><div class="layers"><pre class="hl" aria-hidden="true"></pre><textarea id="html" aria-label="HTML" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div></div></div>
 <div class="code" id="pane-css" role="tabpanel" hidden><div class="lines"><pre class="gutter" aria-hidden="true"></pre><div class="layers"><pre class="hl" aria-hidden="true"></pre><textarea id="css" aria-label="CSS" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div></div></div>
 <div class="code" id="pane-js" role="tabpanel" hidden><div class="lines"><pre class="gutter" aria-hidden="true"></pre><div class="layers"><pre class="hl" aria-hidden="true"></pre><textarea id="js" aria-label="JavaScript" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div></div></div>
-<div id="empty" hidden><h2>Code from<br>your pocket<i>.</i></h2><p>HTML, CSS and JavaScript in a sandbox. Type or paste, then Run.</p><button id="example" type="button">Load an example</button></div>
+<div id="empty" hidden><h2>Code from<br>your pocket<i>.</i></h2><p>HTML, CSS and JavaScript in a sandbox. Type or paste, then Run.</p><button id="example" type="button">Load an example<svg><use href="#i-right"/></svg></button></div>
 </div>
 <section id="sheet" aria-label="Output">
 <div class="verdict"><p id="status" role="status">Not run yet.</p><button id="stop" type="button" disabled>Stop</button><button id="close" class="icon" type="button" aria-label="Back to code"><svg><use href="#i-down"/></svg></button></div>
@@ -55,15 +60,15 @@
 <button id="run" class="primary" type="button"><svg><use href="#i-play"/></svg>Run</button>
 </footer>
 <dialog id="menu" aria-label="Menu">
-<button id="m-example" type="button">Load the example</button>
-<button id="m-clear" type="button">Clear this file</button>
-<button id="m-wipe" type="button" class="danger">Clear all files</button>
-<a href="tests.html">Run the self-test</a>
+<button id="m-example" type="button"><svg><use href="#i-file"/></svg>Load the example</button>
+<button id="m-clear" type="button"><svg><use href="#i-erase"/></svg><span>Clear this file</span></button>
+<button id="m-wipe" type="button" class="danger"><svg><use href="#i-trash"/></svg>Clear all files</button>
+<a href="tests.html"><svg><use href="#i-check"/></svg>Run the self-test</a>
 <details>
-<summary>Limits</summary>
+<summary><svg><use href="#i-info"/></svg>Limits<svg class="chev"><use href="#i-down"/></svg></summary>
 <ul>
 <li>CDN scripts, fetch and remote images are blocked. eval is blocked.</li>
-<li>Tap an underlined error to jump to its line.</li>
+<li>Tap an error that shows an arrow to jump to its line.</li>
 <li>Loops and runaway recursion are stopped after about 2 seconds without a pause. The guard covers inline handlers written in index.html, but not handlers or scripts that your code adds while running, javascript: links or huge single operations: these can freeze the page. Your draft is saved before every run.</li>
 <li>Memory-hungry code can still crash the tab. WebRTC is not covered by the sandbox rules, so do not assume no network is possible.</li>
 <li>Leaving the page (a link, or a form sent without preventDefault) is blocked and empties the preview.</li>
