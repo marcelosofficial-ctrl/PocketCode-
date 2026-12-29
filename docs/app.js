@@ -23,7 +23,11 @@ function save() {
 }
 
 const isEmpty = () => BOXES.every((b) => !$(b).value);
-const showEmpty = () => { $('empty').hidden = !isEmpty() || document.activeElement === $(box); };
+const showEmpty = () => {
+  const hide = !isEmpty() || document.activeElement === $(box);
+  if (hide && !$('empty').hidden) $('empty').classList.add('seen'); // its artwork has drawn once
+  $('empty').hidden = hide;
+};
 
 const wide = matchMedia('(min-width: 900px) and (min-height: 500px)'); // output sits beside the code (style.css)
 function openSheet(open) {
@@ -98,6 +102,14 @@ function jump(name, line) {
   pane.scrollTop = (above.length - 2) * 25; // 25 = line height; near the top stays clear of the keyboard
 }
 
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+// Only rows that are new slide in, never while typing. Unchanged rows are reused so a re-render does not cut them off.
+function enter(li, order) {
+  if (still.matches || order > 7 || document.activeElement?.tagName === 'TEXTAREA') return;
+  li.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+    { duration: 180, delay: order * 30, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' });
+}
+
 function render(run) {
   const waiting = !run.loaded && !run.stopped && !run.timedOut && !run.errors.length;
   const verdict = waiting ? 'Running...' : PC.verdict(run);
@@ -107,13 +119,20 @@ function render(run) {
   $('badge').dataset.state = state;
   $('badge').textContent = run.errors.length || '';
   $('badge').hidden = false;
+  const made = (run.rowEls ||= new Map());
+  let fresh = 0;
   const rows = [['error', run.errors], ['loop', run.loops], ['blocked', run.blocked], ['log', run.logs], ['note', run.notes]]
-    .flatMap(([kind, list]) => list.map((text) => {
+    .flatMap(([kind, list]) => list.map((text, i) => {
+      const shown = (kind === 'blocked' ? 'blocked: ' : '') + text;
+      const old = made.get(kind + i);
+      if (old?.textContent === shown) return old;
       const li = document.createElement('li');
+      made.set(kind + i, li);
+      enter(li, fresh++);
       li.className = kind;
       const to = (kind === 'error' || kind === 'loop') && place(text);
       const el = to ? li.appendChild(document.createElement('button')) : li;
-      el.textContent = (kind === 'blocked' ? 'blocked: ' : '') + text;
+      el.textContent = shown;
       if (to) {
         el.type = 'button';
         el.addEventListener('click', () => jump(...to));

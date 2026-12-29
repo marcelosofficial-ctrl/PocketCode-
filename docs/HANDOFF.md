@@ -1,8 +1,10 @@
-# v3.1 handoff (2026-12-28): portfolio look
+# v3.2 handoff (2026-12-28): portfolio look and motion
+
+v3.2 adds short transform/opacity motion (tabs, sheet, menu from its button, press, run state, new output rows, one-time art ripple); off under reduced motion, none while typing. Frame rate not measured.
 
 Local branch `design/v3-2026-12-28`, NOT pushed (a push to the Pages branch goes live).
 
-- Look: the portfolio's ink, warm off-white, lime `#d6ff57` and a trace of aqua (owner rejected the pink of v3); `art.svg` (pocket contour lines) on the empty state and empty preview, never behind code; `POCKET/CODE` wordmark; segmented file tabs; glass pill dock; new icons; cache `pocketcode:v3.1`.
+- Look: the portfolio's ink, warm off-white, lime `#d6ff57` and a trace of aqua (owner rejected the pink of v3); `art.svg` (pocket contour lines) on the empty state and empty preview, never behind code; `POCKET/CODE` wordmark; segmented file tabs; glass pill dock; new icons; cache `pocketcode:v3.2`.
 - At 900px+ wide (500px+ tall), code and output sit side by side.
 - Highlighting already existed; only its colours changed. Draft format, sandbox flags and CSP unchanged.
 

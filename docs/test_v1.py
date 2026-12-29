@@ -208,6 +208,26 @@ with sync_playwright() as p:
     ok(page.input_value('#js') == 'console.log("draft kept")' and page.locator('#preview iframe').count() == 0,
        'reload restores draft, does not run')
 
+    moving = "document.getAnimations().filter(a => a.playState === 'running').length"
+    page.click('#more')
+    page.keyboard.press('Escape')
+    ok(page.evaluate('document.activeElement.id') == 'more', 'menu closes and focus returns to its button')
+    page.click('#tab-css')
+    page.click('#css')
+    page.keyboard.type('a{}')
+    page.wait_for_timeout(400)
+    ok(page.evaluate(moving) == 0 and page.input_value('#css').endswith('a{}'), 'nothing moves while typing')
+    page.click('#show')
+    page.click('#show')
+    page.click('#show')
+    expect(page.locator('#sheet')).to_be_visible()  # quick toggles land in the last state
+    page.click('#show')
+    page.emulate_media(reduced_motion='reduce')
+    page.click('#run')
+    ok(page.evaluate(moving) == 0, 'reduced motion: nothing animates')
+    page.emulate_media(reduced_motion='no-preference')
+    page.click('#close')
+
     page.set_viewport_size({'width': 1280, 'height': 800})  # wide: side by side, editor stays usable after Run
     run('console.log("wide")', want='NO ERRORS OBSERVED')
     ok(page.locator('#editor').evaluate('e => !e.inert') and page.locator('#sheet').bounding_box()['x'] > 600, 'wide: output beside an editable editor')
@@ -238,13 +258,13 @@ with sync_playwright() as p:
 
     ctx.set_offline(False)
     server = serve(port)
-    for name, old, new in [('sw.js', 'pocketcode:v3.1', 'pocketcode:v3.1-test'), ('index.html', 'Code</h1>', 'Code bumped</h1>')]:
+    for name, old, new in [('sw.js', 'pocketcode:v3.2', 'pocketcode:v3.2-test'), ('index.html', 'Code</h1>', 'Code bumped</h1>')]:
         f = site / name
         ok(old in f.read_text(), f'{name} has {old} (update this test when VERSION changes)')
         f.write_text(f.read_text().replace(old, new))
     page.reload()
     for _ in range(100):  # the new worker installs in the background, then drops the old cache
-        if page.evaluate('caches.keys()') == ['pocketcode:v3.1-test']:
+        if page.evaluate('caches.keys()') == ['pocketcode:v3.2-test']:
             break
         page.wait_for_timeout(100)
     page.reload()
