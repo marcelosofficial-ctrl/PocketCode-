@@ -229,6 +229,7 @@ with sync_playwright() as p:
     page.click('#close')
 
     def drag(dy, hold):
+        page.wait_for_timeout(450)  # let a close that is still animating finish
         page.click('#show') if page.locator('#sheet').is_hidden() else None
         page.wait_for_timeout(450)
         b = page.locator('#status').bounding_box()
