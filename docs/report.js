@@ -27,4 +27,27 @@ globalThis.PC = globalThis.PC || {};
     }
     return lines.join('\n');
   };
+
+  // A request any AI can answer, in the form reply.js reads back.
+  PC.packet = (r, agent) => {
+    const failed = PC.verdict(r) !== 'NO ERRORS OBSERVED';
+    const files = r.files.filter((f) => f.text).map((f) => {
+      const fence = '`'.repeat(Math.max(3, ...(f.text.match(/`+/g) || []).map((t) => t.length + 1)));
+      return f.name + '\n' + fence + PC.ext(f.name) + '\n' + f.text + '\n' + fence;
+    });
+    return [
+      failed ? 'My small web app does not work yet. Please find the cause and fix it.' : 'This is my small web app. It runs without errors. What I want you to change: ',
+      '',
+      'How to answer:',
+      '- Give the complete content of every file you change, not just the changed part.',
+      '- Put each file in its own code block, with the file name alone on the line above it.',
+      '- Plain HTML, CSS and JavaScript. It runs in PocketCode, a sandbox on my phone: no CDN or other internet addresses, no npm, no import between files, no eval. localStorage is emptied on every run.',
+      '',
+      PC.report(r, agent),
+      '',
+      'FILES',
+      '',
+      files.join('\n\n'),
+    ].join('\n');
+  };
 })();

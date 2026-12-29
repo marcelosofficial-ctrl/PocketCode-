@@ -22,6 +22,7 @@
 <symbol id="i-tab" viewBox="0 0 24 24"><path d="M3 12h13m-5-5l5 5-5 5M20 6v12"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM13.500 7.500l3 3"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5H6v16h12V5h-3M9 3h6v4H9zM12 10.500v6m-2.500-2.500l2.500 2.500 2.500-2.500"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 15V4m-4 4l4-4 4 4M5 14v6h14v-6"/></symbol>
 <symbol id="i-open" viewBox="0 0 24 24"><path d="M12 4v11m-4-4l4 4 4-4M5 14v6h14v-6"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></symbol>
@@ -49,7 +50,8 @@
 <div class="scroll">
 <div id="preview"></div>
 <ul id="output"></ul>
-<div class="share"><button id="copy" type="button" disabled>Copy report</button><label><input id="include" type="checkbox"> include my code</label></div>
+<div class="share"><button id="fix" type="button" disabled>Copy a request for an AI</button><button id="share" class="icon" type="button" aria-label="Share the request" hidden disabled><svg><use href="#i-save"/></svg></button></div>
+<div class="share"><button id="copy" type="button" disabled>Copy report</button><label><input id="include" class="tick" type="checkbox"> include my code</label></div>
 <p id="copied" role="status"></p>
 <textarea id="report" aria-label="Report text" readonly hidden></textarea>
 </div>
@@ -59,6 +61,7 @@
 <div id="keys" role="toolbar" aria-label="Symbols" hidden></div>
 <footer class="dock">
 <button id="show" type="button" aria-expanded="false" aria-controls="sheet"><svg><use href="#i-output"/></svg><span>Output</span><b id="badge" hidden></b></button>
+<button id="paste-open" class="icon" type="button" aria-label="Paste an AI reply"><svg><use href="#i-paste"/></svg></button>
 <button id="run" class="primary" type="button"><svg><use href="#i-play"/></svg>Run</button>
 </footer>
 <dialog id="menu" aria-label="Menu">
@@ -94,6 +97,16 @@
 <button id="p-delete" type="button" class="danger"><svg><use href="#i-trash"/></svg>Delete this project</button>
 <form method="dialog"><button>Close</button></form>
 </dialog>
+<dialog id="paste" class="tall" aria-labelledby="paste-title">
+<h2 id="paste-title">Paste an AI reply</h2>
+<div class="body">
+<textarea id="paste-text" aria-labelledby="paste-title" placeholder="Paste the whole reply here. PocketCode finds the files in it." autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+<button id="paste-clip" type="button"><svg><use href="#i-paste"/></svg>Paste from the clipboard</button>
+<p id="paste-info" role="status"></p>
+<ul id="paste-list" class="changes"></ul>
+</div>
+<div class="pair"><button id="paste-no" type="button">Cancel</button><button id="paste-ok" type="button" class="primary" disabled>Use</button></div>
+</dialog>
 <dialog id="ask" aria-labelledby="ask-title">
 <form method="dialog">
 <label id="ask-title" for="ask-text"></label>
@@ -110,6 +123,7 @@
 <script src="guard.js"></script>
 <script src="runner.js"></script>
 <script src="report.js"></script>
+<script src="reply.js"></script>
 <script src="editor.js"></script>
 <script src="panels.js"></script>
 <script src="app.js"></script>

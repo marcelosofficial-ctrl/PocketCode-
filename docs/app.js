@@ -126,7 +126,7 @@ function openProject(next) {
   $('status').textContent = 'Not run yet.';
   delete $('status').dataset.state;
   $('badge').hidden = true;
-  $('stop').disabled = $('copy').disabled = true;
+  $('stop').disabled = $('copy').disabled = $('fix').disabled = $('share').disabled = true;
   $('report').hidden = true;
   $('copied').textContent = '';
   project = next;
@@ -220,7 +220,7 @@ $('run').addEventListener('click', () => {
   const pages = project.files.filter((f) => PC.isPage(f.name));
   current = PC.run(project.files, pages.find((f) => f === file) || pages.find((f) => f.name === 'index.html') || pages[0], $('preview'), render);
   $('stop').disabled = false;
-  $('copy').disabled = false;
+  $('copy').disabled = $('fix').disabled = $('share').disabled = false;
   render(current);
 });
 
@@ -278,13 +278,13 @@ $('editor').addEventListener('pointermove', (e) => {
 }, { passive: true });
 $('editor').addEventListener('pointerleave', () => { art.style.transform = ''; });
 
-$('copy').addEventListener('click', async () => {
+async function copy(text, done) {
   const out = $('report');
-  out.value = PC.report(current, navigator.userAgent, $('include').checked);
+  out.value = text;
   out.hidden = false;
   try {
-    await navigator.clipboard.writeText(out.value);
-    $('copied').textContent = 'Report copied.';
+    await navigator.clipboard.writeText(text);
+    $('copied').textContent = done;
     if (!still.matches) $('copied').animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.23,1,.32,1)' });
   } catch {
     out.focus();
@@ -292,7 +292,11 @@ $('copy').addEventListener('click', async () => {
     $('copied').textContent = 'Could not copy automatically. The text is selected: copy it by hand.';
   }
   $('copied').scrollIntoView({ block: 'nearest' });
-});
+}
+$('copy').addEventListener('click', () => copy(PC.report(current, navigator.userAgent, $('include').checked), 'Report copied.'));
+$('fix').addEventListener('click', () => copy(PC.packet(current, navigator.userAgent), 'Copied with all your files. Paste it into any AI, then bring the reply back with the clipboard button below.'));
+$('share').hidden = !navigator.share;
+$('share').addEventListener('click', () => navigator.share({ text: PC.packet(current, navigator.userAgent) }).catch(() => {})); // closing the share sheet is not an error
 
 function loadExample() {
   const files = Object.entries(EXAMPLE).map(([name, text]) => ({ name, text }));

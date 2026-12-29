@@ -115,11 +115,11 @@ pre{margin:0}
 #preview:empty::before{content:"Press Run to see your page here."}
 .app #output:empty::before{content:"Console is empty.";display:block;padding:10px 16px;color:var(--muted);font:12px var(--mono)}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:10px 12px;border-top:1px solid #1d2225}
-#copy{height:40px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r)}
+#copy,#fix{height:40px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r)}
 .share label{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:13px}
-.share input{appearance:none;-webkit-appearance:none;display:grid;place-content:center;width:18px;height:18px;margin:0;border:1px solid #4c5357;border-radius:5px;cursor:pointer}
-.share input:checked{border-color:var(--accent);background:var(--accent)}
-.share input:checked::after{content:"";width:5px;height:9px;margin-top:-2px;border:solid #0a0c0d;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tick{flex:none;appearance:none;-webkit-appearance:none;display:grid;place-content:center;width:18px;height:18px;margin:0;border:1px solid #4c5357;border-radius:5px;cursor:pointer}
+.tick:checked{border-color:var(--accent);background:var(--accent)}
+.tick:checked::after{content:"";width:5px;height:9px;margin-top:-2px;border:solid #0a0c0d;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #copied{margin:0;padding:0 16px 8px;font-size:13px;color:var(--mint)}
 #copied:empty{padding:0}
 #report{display:block;width:calc(100% - 16px);height:220px;margin:0 8px 8px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--muted);font:12px/1.5 var(--mono)}
@@ -137,9 +137,10 @@ pre{margin:0}
 #show{display:flex;align-items:center;gap:9px;height:48px;padding:0 16px;border-radius:var(--r);color:var(--text)}
 #badge{display:inline-flex;align-items:center;font:600 12px var(--mono);color:var(--red)}
 #badge::before{margin-right:5px}
+#paste-open{width:48px;height:48px;margin-left:auto;color:var(--text)}
 #run{display:flex;align-items:center;justify-content:center;gap:8px;width:48%;max-width:220px;height:48px;border-radius:var(--r);background:var(--accent);color:#0a0c0d;font-weight:700;font-size:15px;transition:background-color .16s ease,transform .12s ease-out}
 #run:active{background:#c2ec45}
-.keyboard #show,.keyboard #run{height:40px}
+.keyboard #show,.keyboard #run,.keyboard #paste-open{height:40px}
 
 /* run state: the play mark breathes, the verdict dot pops when it lands */
 body:has(#status[data-state=running]) #run svg,#status[data-state=running]::before{animation:breathe .9s ease-in-out infinite}
@@ -181,14 +182,33 @@ dialog h2{margin:0;padding:10px 12px 6px;font-size:13px;font-weight:600;color:va
 #ask label{display:block;font-weight:600}
 #ask input{width:100%;height:46px;margin-top:12px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);font:16px var(--mono);outline-offset:0}
 #ask-error{margin:8px 0 0;min-height:1.5em;color:var(--red);font-size:13px}
+dialog .pair button{justify-content:center}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 dialog .primary{background:var(--accent);color:#0a0c0d;font-weight:700}
+
+/* tall dialogs: paste a reply, history */
+dialog.tall{width:min(560px,100% - 20px);height:calc(var(--height,100dvh) - 70px);max-height:none;margin-top:calc(var(--top,0px) + 60px);flex-direction:column;overflow:hidden}
+dialog.tall[open]{display:flex}
+.tall .body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 6px}
+#paste-text{display:block;width:100%;height:112px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);font:16px/1.4 var(--mono);resize:none}
+#paste-info{margin:0;padding:4px 12px 8px;color:var(--muted);font-size:13px}
+.changes li{margin-bottom:8px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.changes .row{display:flex;align-items:center;gap:4px;padding-left:12px}
+.changes .row button{flex:1;min-width:0;padding:0 8px;font:500 13px/20px var(--mono)}
+.changes .row b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.changes .doubt{margin:0;padding:0 12px 10px 42px;color:var(--amber);font-size:13px}
+.changes summary{min-height:44px;padding:0 12px;font:500 12px var(--mono);color:var(--muted);border-top:1px solid var(--hair)}
+.changes i{font-style:normal;color:var(--mint)}.changes i+i{color:var(--red)}
+.changes pre{max-height:320px;overflow:auto;padding:8px 0;background:var(--bg);font:12px/1.55 var(--mono);tab-size:2}
+.changes pre span{display:block;width:max-content;min-width:100%;padding:0 12px}
+.changes pre .add{background:rgba(180,227,189,.12);color:var(--mint)}.changes pre .del{background:rgba(255,138,117,.1);color:var(--red)}
+.changes pre .skip{color:#6b7378}
 
 @media (hover:hover) and (pointer:fine){
 .icon:hover,dialog :is(button,a,summary):hover,#show:hover{background:#1d2225;color:var(--text)}
 #tabs button:hover,#project:hover{color:var(--text)}
 #run:hover{background:#e3ff8c}
-#empty button:hover,#copy:hover,#stop:hover:enabled,#keys button:hover{border-color:#4c5357;background:#20262a}
+#empty button:hover,#copy:hover,#fix:hover:enabled,#stop:hover:enabled,#keys button:hover{border-color:#4c5357;background:#20262a}
 }
 
 /* wide: code and output side by side */
@@ -205,6 +225,7 @@ dialog .primary{background:var(--accent);color:#0a0c0d;font-weight:700}
 #editor{right:calc(50% + 6px)}
 #sheet,.output-open #sheet{top:0;left:calc(50% + 6px);box-shadow:none;visibility:visible;transform:none;transition:none}
 #show,#close,.verdict::before{display:none}
+.dock{justify-content:end}
 #run{width:200px;height:46px}
 #empty{padding:40px}
 .verdict{min-height:52px}
