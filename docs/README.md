@@ -4,9 +4,9 @@ Static phone web app: projects of HTML/CSS/JS and text files, run in a sandbox, 
 No server, accounts, AI calls or build step. Works offline after one visit. Published by GitHub Pages straight from the working branch's `docs/`: a push goes live.
 
 ## Files
-`index.html`, `style.css`, `app.js` (files, editor, output) - `panels.js` (dialogs) - `store.js` (projects in localStorage) - `zip.js` (open and save) -
+`index.html`, `style.css`, `app.js` (files, editor, output) - `panels.js` (dialogs) - `store.js` (projects and their history in localStorage) - `zip.js` (open and save) -
 `runner.js` (sandbox, linking files, console bridge) - `guard.js` (loop guard) - `editor.js` (colouring, line numbers, symbol keys, keyboard height) - `report.js` (report, request for an AI) - `reply.js` (files in an AI's reply, line diff) -
-`sw.js`, `manifest.webmanifest`, icons - `tests.html`, `tests.js` (self-test) - `test_v1.py` (editor, runner, offline), `test_projects.py` (projects, zips), `test_reply.py` (AI request and reply).
+`sw.js`, `manifest.webmanifest`, icons - `tests.html`, `tests.js` (self-test) - `test_v1.py` (editor, runner, offline), `test_projects.py` (projects, zips), `test_reply.py` (AI request and reply), `test_history.py` (versions).
 
 ## How files run together
 - The open page runs, or else `index.html`. Its `<link rel=stylesheet>`, `<script src>` and `<img src=*.svg>` are filled in from the project; `fetch('data.json')` reads project files.
@@ -20,7 +20,7 @@ No server, accounts, AI calls or build step. Works offline after one visit. Publ
 - Run all tests. Any FAILED self-test row blocks a release.
 
 ## Test
-`python3 docs/test_v1.py`, `test_projects.py` and `test_reply.py` (need `pip install playwright && playwright install chromium`).
+`python3 docs/test_v1.py`, `test_projects.py`, `test_reply.py` and `test_history.py` (need `pip install playwright && playwright install chromium`).
 On a phone: open `tests.html` from the served app; every row must say BLOCKED, CAPPED or PASS.
 
 ## Limits

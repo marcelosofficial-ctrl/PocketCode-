@@ -4,10 +4,11 @@ Branch `design/v4-projects-2026-12-29`, built on v3.4. NOT live: the Pages branc
 
 - 4.0 projects with several files; new, rename, delete; open a zip or files; save as zip. How files link: README. A v3.4 draft becomes the first project and the old `pocketcode:draft` entry is left alone.
 - 4.1 "Copy a request for an AI" (error, rules and all files), share, and "Paste an AI reply": finds the files, shows the changes, replaces only what is ticked. Parts, cut-off and much shorter files start unticked.
-- Storage: `pocketcode:project:<id>` per project, `pocketcode:open` for the last one.
+- 4.2 History: a version at each run (with its result) and before an AI reply, added files, clear, delete and going back. Up to 30 per project; the oldest go first, and make way when the files need the space.
+- Storage: `pocketcode:project:<id>` and `pocketcode:history:<id>` per project, `pocketcode:open` for the last one.
 - Fixed on the way: a page with `<script src="app.js">` or `<link href="style.css">` used to load PocketCode's own file of that name.
 
-Tested: `test_v1.py`, `test_projects.py`, `test_reply.py`, self-test, headless Chromium. NOT RUN: real phone, iOS Safari (share sheet, file picker), Firefox.
+Tested: `test_v1.py`, `test_projects.py`, `test_reply.py`, `test_history.py`, self-test, headless Chromium. NOT RUN: real phone, iOS Safari (share sheet, file picker), Firefox.
 
 ---
 

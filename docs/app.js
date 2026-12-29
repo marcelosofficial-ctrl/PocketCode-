@@ -182,6 +182,7 @@ function render(run) {
   const waiting = !run.loaded && !run.stopped && !run.timedOut && !run.errors.length;
   const verdict = waiting ? 'Running...' : PC.verdict(run);
   $('status').textContent = verdict + (!waiting && run.truncated ? ' (output truncated)' : '');
+  if (!waiting) PC.history.mark(project.id, run.version, verdict);
   const state = waiting ? 'running' : { FAIL: 'fail', INCOMPLETE: 'partial' }[verdict] || 'clean';
   $('status').dataset.state = state;
   $('badge').dataset.state = state;
@@ -219,6 +220,7 @@ $('run').addEventListener('click', () => {
   // The open page, or else index.html, or else any page.
   const pages = project.files.filter((f) => PC.isPage(f.name));
   current = PC.run(project.files, pages.find((f) => f === file) || pages.find((f) => f.name === 'index.html') || pages[0], $('preview'), render);
+  current.version = PC.history.add(project, 'Run');
   $('stop').disabled = false;
   $('copy').disabled = $('fix').disabled = $('share').disabled = false;
   render(current);

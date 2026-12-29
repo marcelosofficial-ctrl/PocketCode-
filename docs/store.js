@@ -28,6 +28,55 @@ globalThis.PC = globalThis.PC || {};
     } catch { return null; }
   };
 
+  // Earlier versions of a project, oldest first: [{ at, why, result, files }].
+  const HISTORY = 'pocketcode:history:';
+  const MAX_VERSIONS = 30;
+  const versions = (id) => {
+    try {
+      const list = JSON.parse(localStorage.getItem(HISTORY + id));
+      return Array.isArray(list) ? list.filter((v) => v && valid({ id, name: '', files: v.files })) : [];
+    } catch { return []; }
+  };
+  // Writes what fits: the oldest versions go first.
+  const keep = (id, list) => {
+    for (let kept = list.slice(-MAX_VERSIONS); kept.length; kept = kept.slice(1)) {
+      const json = JSON.stringify(kept);
+      if (json.length > PC.LIMIT * 1.5 && kept.length > 1) continue;
+      try { return void localStorage.setItem(HISTORY + id, json); } catch { /* full: try with one less */ }
+    }
+    localStorage.removeItem(HISTORY + id);
+  };
+  // Your files matter more than old versions: when the storage is full, give up the oldest one of any project.
+  function shed() {
+    const all = Object.keys(localStorage).filter((k) => k.startsWith(HISTORY)).map((k) => [k.slice(HISTORY.length), versions(k.slice(HISTORY.length))]);
+    const [id, list] = all.sort((a, b) => (a[1][0]?.at || 0) - (b[1][0]?.at || 0))[0] || [];
+    if (id === undefined) return false;
+    keep(id, list.slice(1));
+    return true;
+  }
+
+  PC.history = {
+    list: versions,
+    // Keeps the project as it is now. The same files twice in a row are one version. Returns its time.
+    add(project, why) {
+      if (project.files.every((f) => !f.text)) return 0;
+      const list = versions(project.id);
+      const files = project.files.map(({ name, text }) => ({ name, text }));
+      const last = list.at(-1);
+      if (last && JSON.stringify(last.files) === JSON.stringify(files)) return last.at;
+      const at = Math.max(Date.now(), (last?.at || 0) + 1);
+      keep(project.id, [...list, { at, why, result: '', files }]);
+      return at;
+    },
+    mark(id, at, result) {
+      const list = versions(id);
+      const v = list.find((x) => x.at === at);
+      if (!v || v.result === result) return;
+      v.result = result;
+      keep(id, list);
+    },
+  };
+
   PC.store = {
     key: (id) => PREFIX + id,
     load: (id) => read(PREFIX + id),
@@ -35,13 +84,19 @@ globalThis.PC = globalThis.PC || {};
       .sort((a, b) => b.updated - a.updated),
     // shortcut: the whole project is rewritten on each keystroke, fine up to PC.LIMIT; move to IndexedDB for bigger ones.
     save(project) {
-      try {
-        localStorage.setItem(PREFIX + project.id, JSON.stringify(project));
-        localStorage.setItem(OPEN, project.id);
-        return true;
-      } catch { return false; }
+      do {
+        try {
+          localStorage.setItem(PREFIX + project.id, JSON.stringify(project));
+          localStorage.setItem(OPEN, project.id);
+          return true;
+        } catch { /* full: make room and try again */ }
+      } while (shed());
+      return false;
     },
-    remove(id) { localStorage.removeItem(PREFIX + id); },
+    remove(id) {
+      localStorage.removeItem(PREFIX + id);
+      localStorage.removeItem(HISTORY + id);
+    },
     fresh: (name, files) => ({
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
       name,

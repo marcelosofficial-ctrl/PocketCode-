@@ -23,6 +23,7 @@
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM13.500 7.500l3 3"/></symbol>
 <symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5H6v16h12V5h-3M9 3h6v4H9zM12 10.500v6m-2.500-2.500l2.500 2.500 2.500-2.500"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.400-5.700M4 4v5h5M12 8v4.500l3 2"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 15V4m-4 4l4-4 4 4M5 14v6h14v-6"/></symbol>
 <symbol id="i-open" viewBox="0 0 24 24"><path d="M12 4v11m-4-4l4 4 4-4M5 14v6h14v-6"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></symbol>
@@ -69,6 +70,7 @@
 <button id="m-clear" type="button"><svg><use href="#i-erase"/></svg><span></span></button>
 <button id="m-delete" type="button" class="danger"><svg><use href="#i-trash"/></svg><span></span></button>
 <hr>
+<button id="m-history" type="button"><svg><use href="#i-history"/></svg>History</button>
 <button id="m-example" type="button"><svg><use href="#i-file"/></svg>Load the example</button>
 <a href="tests.html"><svg><use href="#i-check"/></svg>Run the self-test</a>
 <details>
@@ -76,6 +78,7 @@
 <ul>
 <li>index.html can link to your other files, and fetch can read them. Imports between script files do not work yet. A project holds text files only, no photos.</li>
 <li>Projects live in this browser only. Save a zip to keep a copy: clearing website data deletes them.</li>
+<li>History keeps up to 30 versions of a project: each run, and before every replace, clear or delete. The oldest go first, sooner when space runs out.</li>
 <li>CDN scripts, fetch from the internet and remote images are blocked. eval is blocked.</li>
 <li>Tap an error that shows an arrow to jump to its line.</li>
 <li>Loops and runaway recursion are stopped after about 2 seconds without a pause. The guard covers inline handlers written in index.html, but not handlers or scripts that your code adds while running, javascript: links or huge single operations: these can freeze the page. Your draft is saved before every run.</li>
@@ -106,6 +109,14 @@
 <ul id="paste-list" class="changes"></ul>
 </div>
 <div class="pair"><button id="paste-no" type="button">Cancel</button><button id="paste-ok" type="button" class="primary" disabled>Use</button></div>
+</dialog>
+<dialog id="history" class="tall" aria-labelledby="history-title">
+<h2 id="history-title">History</h2>
+<div class="body">
+<p id="history-info"></p>
+<ul id="history-list" class="changes"></ul>
+</div>
+<form method="dialog"><button>Close</button></form>
 </dialog>
 <dialog id="ask" aria-labelledby="ask-title">
 <form method="dialog">

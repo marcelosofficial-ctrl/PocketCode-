@@ -58,6 +58,7 @@ on('m-rename', async () => {
 on('m-clear', () => {
   $('menu').close();
   if (!file.text || !confirm('Delete the code in ' + file.name + '?')) return;
+  PC.history.add(project, 'Before clearing ' + file.name);
   file.text = '';
   sync(file);
   save();
@@ -65,6 +66,7 @@ on('m-clear', () => {
 on('m-delete', () => {
   $('menu').close();
   if (file.text && !confirm('Delete ' + file.name + '?')) return;
+  PC.history.add(project, 'Before deleting ' + file.name);
   const at = project.files.indexOf(file);
   project.files.splice(at, 1);
   sync(project.files[Math.max(0, at - 1)]);
@@ -104,7 +106,7 @@ on('p-rename', async () => {
 });
 on('p-delete', () => {
   $('projects').close();
-  if (!confirm('Delete the project "' + project.name + '" and all its files from this device? This cannot be undone.')) return;
+  if (!confirm('Delete the project "' + project.name + '" with its files and history from this device? This cannot be undone.')) return;
   PC.store.remove(project.id);
   start(PC.store.list()[0] || PC.store.fresh('My project'));
 });
@@ -142,6 +144,7 @@ $('pick').addEventListener('change', async () => {
   const twin = (f) => project.files.find((o) => o.name.toLowerCase() === f.name.toLowerCase());
   const over = got.files.filter((f) => twin(f)?.text);
   if (over.length && !confirm('Replace ' + over.map((f) => f.name).join(', ') + '?')) return;
+  PC.history.add(project, 'Before adding files');
   for (const f of got.files) {
     if (twin(f)) twin(f).text = f.text;
     else project.files.push(f);
@@ -238,6 +241,7 @@ on('paste-clip', async () => {
 on('paste-no', () => $('paste').close());
 on('paste-ok', () => {
   const items = chosen();
+  PC.history.add(project, 'Before an AI reply');
   for (const { name, text } of items) {
     const old = project.files.find((f) => f.name === name);
     if (old) old.text = text;
@@ -245,5 +249,51 @@ on('paste-ok', () => {
   }
   $('paste').close();
   sync(project.files.find((f) => f.name === items[0].name));
-  if (save()) say('Changed ' + items.map((f) => f.name).join(', ') + '. Press Run to try it.');
+  if (save()) say('Changed ' + items.map((f) => f.name).join(', ') + '. Press Run to try it. History can undo it.');
+});
+
+// History: open a version to see what going back would change.
+function goBack(version) {
+  PC.history.add(project, 'Before going back');
+  // Files that exist on both sides stay the same object, so their editors keep their undo history.
+  project.files = version.files.map((v) => Object.assign(project.files.find((f) => f.name === v.name) || {}, v));
+  $('history').close();
+  sync(project.files.find((f) => f.name === file.name));
+  if (save()) say('Went back to ' + when(version.at) + '. History also has the version you left.');
+}
+
+const when = (at) => {
+  const d = new Date(at);
+  const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString() ? time : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ' + time;
+};
+
+function versionRow(v) {
+  const [word, look] = { FAIL: ['errors', 'fail'], 'NO ERRORS OBSERVED': ['no errors', 'clean'], INCOMPLETE: ['stopped early', ''] }[v.result] || ['', ''];
+  const box = make('details', {}, make('summary', {}, make('b', { textContent: v.why }), make('small', { className: look, textContent: word }), make('small', { textContent: when(v.at) })));
+  box.addEventListener('toggle', () => {
+    if (!box.open || box.childElementCount > 1) return;
+    const names = [...new Set([...v.files, ...project.files].map((f) => f.name))];
+    for (const name of names) {
+      const then = v.files.find((f) => f.name === name)?.text;
+      const now = textOf(name);
+      if (then === now) continue;
+      const part = changes(now || '', then || '');
+      part.querySelector('summary').prepend(make('b', { textContent: name + (then === undefined ? ' (goes away)' : now === undefined ? ' (comes back)' : '') }));
+      box.append(part);
+    }
+    if (box.childElementCount === 1) return void box.append(make('p', { className: 'doubt', textContent: 'The same as your files now.' }));
+    const back = make('button', { type: 'button', className: 'back', textContent: 'Go back to this version' });
+    back.addEventListener('click', () => goBack(v));
+    box.append(back);
+  });
+  return make('li', {}, box);
+}
+
+on('m-history', () => {
+  $('menu').close();
+  const list = PC.history.list(project.id).reverse();
+  $('history-info').textContent = list.length ? 'Open one to see what would change.' : 'Nothing here yet. A version is kept each time you press Run, and before anything is replaced.';
+  $('history-list').replaceChildren(...list.map(versionRow));
+  show('history');
 });
