@@ -38,6 +38,15 @@ function render(run) {
   $('badge').dataset.state = state;
   $('badge').textContent = run.errors.length || '';
   $('badge').hidden = false;
+  document.body.classList.toggle('running', state === 'running');
+  if (!waiting) run.took ??= Date.now() - run.start;
+  const facts = $('facts').querySelectorAll('dd');
+  facts[0].textContent = waiting ? '...' : (run.took / 1000).toFixed(1) + ' s';
+  facts[1].textContent = run.errors.length;
+  facts[1].parentNode.classList.toggle('bad', !!run.errors.length);
+  const lines = run.logs.length && run.logs.join('\n').split('\n').length;
+  facts[2].textContent = lines + (run.truncated ? '+' : '') + (lines === 1 ? ' line' : ' lines');
+  $('facts').hidden = false;
   const made = (run.rowEls ||= new Map());
   let fresh = 0;
   const rows = [['error', run.errors], ['loop', run.loops], ['blocked', run.blocked], ['log', run.logs], ['note', run.notes]]

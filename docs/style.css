@@ -1,6 +1,8 @@
-/* The portfolio's material: ink panels, warm off-white, lime; a trace of aqua. art.svg only shows when there is no code. */
+/* The owner's website look (choom-ops/design/WEBSITE-VIBE.md), denser: graphite, warm off-white, hairlines, mono labels.
+   Lime is a signal: Run, the open file, one mark. Other main buttons are off-white. art.svg only shows when there is no code. */
 :root{color-scheme:dark;--bg:#0b0d0e;--panel:#111416;--panel-2:#161a1d;--text:#f2efe9;--muted:#9ea3a6;--line:#2a2f32;--accent:#d6ff57;
---mint:#b4e3bd;--red:#ff8a75;--amber:#f0cd80;--hair:#22272a;--r-s:6px;--r:8px;--r-l:12px;
+--label:#8b9699;--mint:#b4e3bd;--red:#ff8a75;--amber:#e6b65c;--hair:rgba(255,255,255,.075);--r-s:8px;--r:10px;--r-l:16px;
+--land:cubic-bezier(.16,1,.3,1);--tag:500 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;
 --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -40,7 +42,7 @@ body:not(.app) iframe{height:200px}
 
 /* app shell */
 .app{position:fixed;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);left:0;right:0;top:var(--top,0);height:var(--height,100dvh);display:flex;flex-direction:column;overflow:hidden;
-background:radial-gradient(70% 30% at 96% 0%,rgba(214,255,87,.07),transparent 70%),radial-gradient(80% 32% at 0% 100%,rgba(143,233,224,.05),transparent 70%),var(--bg)}
+background:radial-gradient(70% 30% at 96% 0%,rgba(214,255,87,.075),transparent 70%),radial-gradient(80% 36% at 0% 100%,rgba(127,232,224,.075),transparent 70%),var(--bg)}
 .top{display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 10px 0 18px;min-height:calc(56px + env(safe-area-inset-top))}
 .top h1{flex:none}
 .icon{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);color:var(--muted)}
@@ -51,7 +53,7 @@ background:radial-gradient(70% 30% at 96% 0%,rgba(214,255,87,.07),transparent 70
 #tabs button[aria-selected=true]{color:var(--text)}
 #add svg{width:17px;height:17px}
 /* the underline slides to the open file (--x and --w from app.js); arrow keys move it instantly */
-#tabs::before{content:"";position:absolute;bottom:0;left:0;width:1px;height:2px;background:var(--accent);transform-origin:left;transform:translateX(calc(var(--x,0px) + 12px)) scaleX(calc(var(--n,0)));transition:transform .26s cubic-bezier(.32,.72,0,1)}
+#tabs::before{content:"";position:absolute;bottom:0;left:0;width:1px;height:2px;background:var(--accent);transform-origin:left;transform:translateX(calc(var(--x,0px) + 12px)) scaleX(calc(var(--n,0)));transition:transform .26s var(--land)}
 #tabs:has(:focus-visible)::before{transition:none}
 #project{display:flex;align-items:center;gap:4px;min-width:0;height:44px;margin-left:auto;padding:0 8px;border-radius:var(--r);font-weight:500;font-size:13px;color:var(--muted)}
 #project span{line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -62,10 +64,10 @@ background:radial-gradient(70% 30% at 96% 0%,rgba(214,255,87,.07),transparent 70
 .stage{flex:1;min-height:0;position:relative;overflow:clip;border-bottom:1px solid var(--hair)}
 #editor,.code,#sheet{position:absolute;inset:0}
 #editor,#sheet{background:var(--panel);overflow:hidden}
-#editor{z-index:0;transition:transform .36s cubic-bezier(.32,.72,0,1),opacity .36s ease}
+#editor{z-index:0;transition:transform .4s var(--land),opacity .3s ease}
 .output-open #editor{transform:scale(.96);opacity:.45}
 #empty{z-index:2}
-#editor:has(#empty:not([hidden])) .gutter{visibility:hidden}
+body.is-empty .gutter{visibility:hidden}
 .code{overflow:auto;overscroll-behavior:contain;scroll-padding:0 24px 24px 56px}
 .lines{display:flex;min-height:100%;width:max-content;min-width:100%}
 pre{margin:0}
@@ -79,32 +81,45 @@ pre{margin:0}
 
 #empty{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:24px 22px;pointer-events:none;color:var(--muted);overflow:hidden}
 #empty>*{position:relative}
-#empty>#art{position:absolute;inset:0 0 22% 0;transform:scale(1.05);transition:transform .6s cubic-bezier(.23,1,.32,1);background:url(art.svg) right top/cover no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+#empty>#art{position:absolute;inset:0 0 44% 0;transform:scale(1.05);transition:transform .6s cubic-bezier(.23,1,.32,1);background:url(art.svg) right 40%/auto 118% no-repeat;-webkit-mask-image:radial-gradient(75% 62% at 60% 42%,#000 45%,transparent);mask-image:radial-gradient(75% 62% at 60% 42%,#000 45%,transparent)}
 #empty.seen>#art{background-image:url(art.svg#still)} /* the ripple draws once */
-#empty h2{margin:0;color:var(--text);font-size:clamp(2.5rem,12vw,3.6rem);font-weight:600;line-height:.98;letter-spacing:-.05em}
+#empty h2{margin:0;color:var(--text);font-size:clamp(2.6rem,13.4vw,4.4rem);font-weight:600;line-height:.94;letter-spacing:-.06em}
+#empty .tag{margin:0 0 14px;max-width:none;font:var(--tag);letter-spacing:.06em;text-transform:uppercase;color:var(--label)}
+.facts{display:flex;align-self:stretch;margin:0}
+.facts div{flex:1;min-width:0;padding:10px 14px;border-left:1px solid var(--hair)}
+.facts div:first-child{border-left:0}
+.facts dt{font:var(--tag);letter-spacing:.06em;text-transform:uppercase;color:var(--label)}
+.facts dd{margin:3px 0 0;font:500 15px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--text);overflow-wrap:anywhere}
+#empty .facts{margin-top:22px;border-top:1px solid var(--hair)}
+#empty .facts div:first-child{padding-left:0}
+#empty .facts dd{font-size:13px}
+#facts{border-bottom:1px solid var(--hair)}
+#facts .bad dd{color:var(--red)}
 #empty p{margin:16px 0 22px;max-width:30ch;line-height:1.6}
 /* the opening arrives line by line, once */
-#empty:not(.seen)>:not(#art){animation:arrive .5s cubic-bezier(.23,1,.32,1) backwards}
-#empty:not(.seen)>p{animation-delay:60ms}#empty:not(.seen)>.starts{animation-delay:120ms}
-@media (max-height:620px){#empty>#art{opacity:.4}} /* short screens: the words sit on the lines */
+#empty:not(.seen)>:not(#art){animation:arrive .5s var(--land) backwards}
+#empty:not(.seen)>p:not(.tag){animation-delay:60ms}#empty:not(.seen)>.starts{animation-delay:120ms}#empty:not(.seen)>.facts{animation-delay:180ms}
+@media (min-width:700px){#empty>#art{left:35%}}
+@media (max-height:700px){#empty>#art{opacity:.7}#empty .facts{display:none}}
+@media (max-height:460px){#empty{padding-block:14px}#empty .tag{display:none}#empty h2{font-size:2.1rem}#empty p{margin:8px 0 14px;max-width:none}} /* short screens: the words sit on the lines */
 @keyframes arrive{from{opacity:0;transform:translateY(14px)}}
 .starts{display:flex;flex-wrap:wrap;gap:8px}
 #empty button{pointer-events:auto;height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel-2);color:var(--text)}
-#empty .primary{border-color:var(--accent);background:var(--accent);color:#0a0c0d}
+#empty .primary{border-color:var(--text);background:var(--text);color:#0a0c0d}
 .keyboard #empty{display:none}
 
 /* output sheet: rises from the bottom while the editor steps back */
-#sheet{z-index:2;top:8px;display:flex;flex-direction:column;border:solid var(--line);border-width:1px 1px 0;border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.45);visibility:hidden;transform:translateY(calc(100% + 40px));transition:transform .24s cubic-bezier(.32,.72,0,1),visibility 0s .24s}
-.output-open #sheet{visibility:visible;transform:none;transition:transform .36s cubic-bezier(.32,.72,0,1)}
+#sheet{z-index:2;top:8px;display:flex;flex-direction:column;border:solid var(--line);border-width:1px 1px 0;border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.45);visibility:hidden;transform:translateY(calc(100% + 40px));transition:transform .24s var(--land),visibility 0s .24s}
+.output-open #sheet{visibility:visible;transform:none;transition:transform .4s var(--land)}
 .verdict{position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;border-bottom:1px solid var(--hair)}
-.verdict:has([data-state=running])::after{content:"";position:absolute;left:0;bottom:0;width:30%;height:2px;background:var(--accent);animation:scan 1s cubic-bezier(.45,0,.55,1) infinite}
+.running .verdict::after{content:"";position:absolute;left:0;bottom:0;width:30%;height:2px;background:var(--accent);animation:scan 1s cubic-bezier(.45,0,.55,1) infinite}
 .verdict::before{content:"";position:absolute;top:4px;left:50%;width:34px;height:4px;margin-left:-17px;border-radius:4px;background:#3a4145} /* grip: drag down to close */
 .dragging iframe{pointer-events:none}
 @keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
 #status[data-state=clean]{color:var(--mint)}
 #status[data-state=fail]{color:var(--red)}
 #status[data-state=partial]{color:var(--amber)}
-#status{flex:1;margin:0;font:600 12px/1.4 var(--mono);letter-spacing:.04em}
+#status{flex:1;margin:0;font:600 12px/1.4 var(--mono);letter-spacing:.06em}
 #status::before,#badge::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--muted)}
 [data-state=clean]::before{background:var(--mint)!important}
 [data-state=fail]::before{background:var(--red)!important}
@@ -119,7 +134,7 @@ pre{margin:0}
 #answer label{display:block;margin-bottom:8px;font:13px/1.5 var(--mono);color:var(--amber);white-space:pre-wrap;overflow-wrap:anywhere}
 #answer div{display:flex;gap:8px}
 #answer input{flex:1;min-width:0;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);font:16px var(--mono)}
-#answer button{height:46px;padding:0 18px;border-radius:var(--r);background:var(--accent);color:#0a0c0d}
+#answer button{height:46px;padding:0 18px;border-radius:var(--r);background:var(--text);color:#0a0c0d}
 .picture{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 .picture img{max-width:100%;max-height:calc(100% - 60px);object-fit:contain;border-radius:var(--r-s);background:repeating-conic-gradient(#1b2023 0 25%,#14181a 0 50%) 0 0/16px 16px}
 .picture p{margin:0;max-width:100%;color:var(--muted);font-size:13px;text-align:center;overflow-wrap:anywhere}
@@ -156,12 +171,12 @@ pre{margin:0}
 #badge::before{margin:0}
 #run{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;max-width:240px;margin-left:auto;height:48px;border-radius:var(--r);background:var(--accent);color:#0a0c0d;font-weight:700;font-size:15px;transition:background-color .16s ease,transform .12s ease-out}
 #run:active{background:#c2ec45}
-body:has(#empty:not([hidden])) #run{background:#20262a;color:var(--text)} /* nothing to run yet: Ask an AI is the way in */
+body.is-empty #run{background:#20262a;color:var(--text)} /* nothing to run yet: Ask an AI is the way in */
 .keyboard :is(#show,#ask-ai,#paste-open,#run){height:40px}
 .keyboard :is(#ask-ai,#paste-open,#show) span{display:none}
 
 /* run state: the play mark breathes, the verdict dot pops when it lands */
-body:has(#status[data-state=running]) #run svg,#status[data-state=running]::before{animation:breathe .9s ease-in-out infinite}
+body.running #run svg,#status[data-state=running]::before{animation:breathe .9s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.35}}
 #status[data-state=clean]::before,#status[data-state=fail]::before,#status[data-state=partial]::before{animation:pop .26s cubic-bezier(.23,1,.32,1)}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
@@ -187,15 +202,16 @@ dialog details ul{padding:0 12px 8px 30px;list-style:disc;color:var(--muted);fon
 dialog form{margin-top:6px;padding-top:6px;border-top:1px solid var(--hair)}
 dialog form button{justify-content:center;min-height:42px;color:var(--muted)}
 dialog hr{height:1px;margin:6px 0;border:0;background:var(--hair)}
-dialog h2{margin:0;padding:10px 12px 6px;font-size:13px;font-weight:600;color:var(--muted)}
+dialog h2{margin:0;padding:12px 12px 8px;font:var(--tag);letter-spacing:.06em;text-transform:uppercase;color:var(--label)}
 #menu button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #projects{width:min(340px,100% - 20px)}
 #project-list{max-height:40vh;overflow:auto;overscroll-behavior:contain}
 #project-list button{flex-direction:column;align-items:flex-start;gap:0;padding-block:6px}
-#project-list button[aria-current]{background:rgba(214,255,87,.08)}
+#project-list button[aria-current]{background:rgba(255,255,255,.05)}
 #project-list b{max-width:100%;font-weight:500;overflow-wrap:anywhere}
-#project-list small{flex:none;color:var(--muted);font-size:12px}
-#project-list [aria-current] b{color:var(--accent)}
+#project-list small{flex:none;margin-top:3px;font:var(--tag);color:var(--label)}
+#project-list i{font-style:normal;color:var(--accent)}
+#project-list [aria-current] b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--accent)}
 #ask{margin-right:auto;transform-origin:center;padding:16px}
 #ask form{margin:0;padding:0;border:0}
 #ask label{display:block;font-weight:600}
@@ -204,7 +220,7 @@ dialog h2{margin:0;padding:10px 12px 6px;font-size:13px;font-weight:600;color:va
 #ask-error{margin:8px 0 0;min-height:1.5em;color:var(--red);font-size:13px}
 dialog .pair button{justify-content:center}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-dialog .primary{background:var(--accent);color:#0a0c0d;font-weight:700}
+dialog .primary{background:var(--text);color:#0a0c0d;font-weight:700}
 
 /* tall dialogs: paste a reply, history */
 dialog.tall{width:min(560px,100% - 20px);height:calc(var(--height,100dvh) - 70px);max-height:none;margin-top:calc(var(--top,0px) + 60px);flex-direction:column;overflow:hidden}
@@ -212,7 +228,7 @@ dialog.tall[open]{display:flex}
 .tall .body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 6px}
 #paste-text,#request-text{display:block;width:100%;height:112px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);font:16px/1.4 var(--mono);resize:none}
 #request-text{font:16px/1.5 var(--sans);height:150px}
-#ideas{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+#ideas{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 6px}
 dialog #ideas button{width:auto;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);font-size:13px}
 #request .pair{display:flex}
 #request .pair button{flex:1}
@@ -220,7 +236,7 @@ dialog #ideas button{width:auto;min-height:44px;padding:0 14px;border:1px solid 
 dialog#request{height:fit-content;max-height:calc(var(--height,100dvh) - 70px)}
 #request-info,#find-info,#paste-info,#history-info{margin:0;padding:4px 12px 8px;color:var(--muted);font-size:13px}
 #find-list button{flex-direction:column;align-items:flex-start;gap:2px;padding-block:7px}
-#find-list small{color:var(--muted);font-size:12px}
+#find-list small{font:var(--tag);color:var(--label)}
 #find-list span{max-width:100%;font:13px/1.4 var(--mono);white-space:pre;overflow:hidden;text-overflow:ellipsis}
 .changes li{margin-bottom:8px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .changes .row{display:flex;align-items:center;gap:4px;padding-left:12px}
@@ -244,6 +260,7 @@ dialog#request{height:fit-content;max-height:calc(var(--height,100dvh) - 70px)}
 .icon:hover,dialog :is(button,a,summary):hover,:is(#show,#ask-ai,#paste-open):hover{background:#1d2225;color:var(--text)}
 #tabs button:hover,#project:hover{color:var(--text)}
 #run:hover{background:#e3ff8c}
+#empty .primary:hover,dialog .primary:hover:enabled,#answer .primary:hover{background:#fff;color:#0a0c0d}
 #empty button:not(.primary):hover,#copy:hover,#fix:hover:enabled,#stop:hover:enabled,#keys button:hover{border-color:#4c5357;background:#20262a}
 }
 
@@ -266,7 +283,10 @@ dialog#request{height:fit-content;max-height:calc(var(--height,100dvh) - 70px)}
 :is(#ask-ai,#paste-open){flex-direction:row;gap:8px;padding:0 14px}
 :is(#ask-ai,#paste-open) span{font-size:13px}
 #run{flex:none;width:200px;height:46px}
-#empty{padding:40px}
+#empty{padding:clamp(28px,3vw,52px)}
+#empty h2{font-size:clamp(3.4rem,6vw,6.4rem)}
+#empty .facts{max-width:560px}
+#empty>#art{inset:0 0 40% 20%}
 .verdict{min-height:52px}
 #preview{height:44vh} /* not %: the symbol row appearing must not move the buttons below */
 }

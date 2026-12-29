@@ -1,5 +1,5 @@
 """Ask an AI, find in files, save as one page. Run: python3 docs/test_extras.py (needs what test_v1.py needs)."""
-import functools, http.server, sys, tempfile, threading
+import functools, http.server, re, sys, tempfile, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -53,6 +53,8 @@ with sync_playwright() as p:
     ok('What I want: Make it look much better.' in text and 'script.js\n```js' in text and 'REPORT' not in text, 'with files: they go along')
     page.click('#run')
     expect(page.locator('#output')).to_contain_text('ready')
+    expect(page.locator('#facts dd').nth(0)).to_have_text(re.compile(r'^\d+\.\d s$'))
+    ok(page.locator('#facts dd').all_inner_texts()[1:] == ['0', '1 line'] and not page.evaluate("document.body.classList.contains('running')"), 'the numbers of a run')
     page.click('#close')
     page.click('#ask-ai')
     expect(page.locator('#request-info')).to_contain_text('last run')

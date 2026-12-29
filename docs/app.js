@@ -36,6 +36,7 @@ const showEmpty = () => {
   const hide = !isEmpty() || document.activeElement === views.get(file)?.area;
   if (hide && !$('empty').hidden) $('empty').classList.add('seen'); // its artwork has drawn once
   $('empty').hidden = hide;
+  document.body.classList.toggle('is-empty', !hide); // a class: :has() on the body is slow while typing
 };
 
 const wide = matchMedia('(min-width: 900px) and (min-height: 500px)'); // output sits beside the code (style.css)
@@ -164,7 +165,8 @@ function openProject(next) {
   $('stop').disabled = $('copy').disabled = $('fix').disabled = $('share').disabled = true;
   $('report').hidden = true;
   $('copied').textContent = '';
-  $('answer').hidden = $('made').hidden = true;
+  $('answer').hidden = $('made').hidden = $('facts').hidden = true;
+  document.body.classList.remove('running');
   $('preview').classList.remove('off');
   project = next;
   say(''); // an Undo belongs to the project it came from

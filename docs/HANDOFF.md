@@ -1,3 +1,16 @@
+# v5.1 handoff (2026-12-29): the website's look
+
+Branch `design/v5.1-website-look-2026-12-29`, built on v5.0 (0fe20a0, live). NOT live until the owner says yes. Guide: `choom-ops/design/WEBSITE-VIBE.md` in DevRelay-Missions.
+
+- Lime only for Run, the open file and small marks; other main buttons are off-white. Hairlines, mono labels, slightly larger corners, the website's landing curve on the output sheet.
+- Empty screen: bigger headline, the artwork stands clear of the words, one row of facts. Phones on their side no longer cut the headline.
+- Output: time, errors and console lines of each run. Projects say Web or Python.
+- `:has()` on the body is gone (slow while typing): classes `is-empty` and `running`.
+
+Tested: nine `test_*.py`, axe-core on 10 screens, empty screen at 10 sizes from 320x568 to 1920x1080 (headless Chromium), self-test in WebKitGTK. NOT RUN: real iPhone, Safari app, Firefox, very large text settings.
+
+---
+
 # v5.0 handoff (2026-12-29): Python, pictures, ask first
 
 Branch `design/v5-2026-12-29`, built on v4.4 (acd15e5, live). NOT live until the owner says yes.

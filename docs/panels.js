@@ -128,7 +128,7 @@ const start = (next) => { openProject(next); return save(); };
 on('project', () => {
   save(); // so the open project is in the list
   $('project-list').replaceChildren(...PC.store.list().map((p) => {
-    const b = make('button', { type: 'button' }, make('b', { textContent: p.name }), make('small', { textContent: plural(p.files.length, 'file') + ', ' + new Date(p.updated).toLocaleDateString() }));
+    const b = make('button', { type: 'button' }, make('b', { textContent: p.name }), make('small', {}, make('i', { textContent: p.files.some((f) => PC.isPython(f.name)) ? 'Python' : 'Web' }), ' / ' + plural(p.files.length, 'file') + ' / ' + new Date(p.updated).toLocaleDateString()));
     if (p.id === project.id) b.setAttribute('aria-current', 'true');
     b.addEventListener('click', () => {
       $('projects').close();
