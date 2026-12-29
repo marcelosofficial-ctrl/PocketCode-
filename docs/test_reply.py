@@ -105,6 +105,19 @@ with sync_playwright() as p:
     ok('What I want you to change:' in page.input_value('#report'), 'without errors the request asks for a change')
     page.click('#close')
 
+    # handoff notes
+    page.click('#more')
+    page.click('#m-notes')
+    ok(tabs()[-1] == 'NOTES.md' and area('NOTES.md').input_value().startswith('# Notes for the next AI'), 'notes open as a file of the project')
+    area('NOTES.md').fill('# Notes\n\n## Next\nadd sound')
+    page.click('#more')
+    page.click('#m-notes')
+    ok(tabs().count('NOTES.md') == 1 and 'add sound' in area('NOTES.md').input_value(), 'opening them again keeps what was written')
+    page.click('#run')
+    page.click('#fix')
+    ok('Read NOTES.md first' in page.input_value('#report') and 'add sound' in page.input_value('#report'), 'the request carries the notes and asks for an update')
+    page.click('#close')
+
     # doubtful blocks start unticked
     def paste(reply):
         page.click('#paste-open')

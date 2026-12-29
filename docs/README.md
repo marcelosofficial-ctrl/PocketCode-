@@ -4,8 +4,8 @@ Static phone web app: projects of HTML/CSS/JS and text files, run in a sandbox, 
 No server, accounts, AI calls or build step. Works offline after one visit. Published by GitHub Pages straight from the working branch's `docs/`: a push goes live.
 
 ## Files
-`index.html`, `style.css`, `app.js` (files, editor, output) - `panels.js` (dialogs) - `store.js` (projects and their history in localStorage) - `zip.js` (open and save) -
-`runner.js` (sandbox, linking files, console bridge) - `guard.js` (loop guard) - `editor.js` (colouring, line numbers, symbol keys, keyboard height) - `report.js` (report, request for an AI) - `reply.js` (files in an AI's reply, line diff) -
+`index.html`, `style.css`, `app.js` (files, editor, output) - `motion.js` - `panels.js` (menu, projects, names) - `changes.js` (paste a reply, history) - `store.js` (projects and their history in localStorage) - `zip.js` (open and save) -
+`link.js` (one document out of many files) - `runner.js` (sandbox, console bridge) - `guard.js` (loop guard) - `editor.js` (colouring, line numbers, symbol keys, keyboard height) - `report.js` (report, request for an AI) - `reply.js` (files in an AI's reply, line diff) -
 `sw.js`, `manifest.webmanifest`, icons - `tests.html`, `tests.js` (self-test) - `test_v1.py` (editor, runner, offline), `test_projects.py` (projects, zips), `test_reply.py` (AI request and reply), `test_history.py` (versions).
 
 ## How files run together

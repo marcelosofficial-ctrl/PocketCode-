@@ -42,6 +42,7 @@ globalThis.PC = globalThis.PC || {};
       '- Give the complete content of every file you change, not just the changed part.',
       '- Put each file in its own code block, with the file name alone on the line above it.',
       '- Plain HTML, CSS and JavaScript. It runs in PocketCode, a sandbox on my phone: no CDN or other internet addresses, no npm, no import between files, no eval. localStorage is emptied on every run.',
+      ...(r.files.some((f) => /^notes\.md$/i.test(f.name)) ? ['- Read NOTES.md first. Also give it back complete, brought up to date for the next AI.'] : []),
       '',
       PC.report(r, agent),
       '',
