@@ -10,7 +10,26 @@ const shareText = (text) => navigator.share({ text }).catch(() => {}); // closin
 // After a run
 const quick = () => PC.packet(current.files, current, agent());
 $('copy').addEventListener('click', () => ($('include').checked && !mayShare(current.files)) || copy(PC.report(current, agent(), $('include').checked), 'Report copied.'));
-$('fix').addEventListener('click', () => mayShare(current.files) && copy(quick(), 'Copied with all your files. Paste it into any AI, then bring the reply back with the clipboard button below.'));
+// After an error one tap makes the request. Without one, the user says what should change.
+$('fix').addEventListener('click', async () => {
+  if ($('fix').dataset.repair !== 'true') return $('ask-ai').click();
+  if (!mayShare(current.files)) return;
+  const wrong = [...current.errors, ...current.loops].join('\n');
+  const again = wrong && project.sentError === wrong;
+  if (!await copy(PC.packet(current.files, current, agent(), again ? 'Fix the error below. Your last answer did not help, it still fails in the same way. Look for another cause.' : ''), 'Copied with all your files.')) return;
+  $('report').hidden = true;
+  project.sentError = wrong;
+  sent();
+});
+// The request is on the clipboard: what comes next.
+function sent() {
+  project.asked = true;
+  PC.store.save(project);
+  showEmpty();
+  show('sent');
+}
+on('sent-no', () => $('sent').close());
+for (const id of ['sent-ok', 'answer-in']) on(id, () => { $('sent').close(); $('paste-open').click(); });
 $('share').hidden = $('request-share').hidden = !navigator.share;
 $('share').addEventListener('click', () => mayShare(current.files) && shareText(quick()));
 
@@ -44,6 +63,7 @@ $('request').addEventListener('close', () => { // half-typed words are still the
   if (byHand) return;
   project.goal = $('request-text').value.slice(0, 5000);
   PC.store.save(project);
+  showEmpty();
 });
 on('request-no', () => $('request').close());
 on('request-share', () => mayShare(project.files) && shareText(request()));
@@ -52,8 +72,9 @@ on('request-ok', async () => {
   const text = request();
   try {
     await navigator.clipboard.writeText(text);
+    project.goal = $('request-text').value.slice(0, 5000);
     $('request').close();
-    say('Copied. Paste it into any AI, copy its whole reply, then come back and tap the clipboard button.');
+    sent();
   } catch {
     byHand = true;
     $('request-text').value = text;

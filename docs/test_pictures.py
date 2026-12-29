@@ -101,8 +101,7 @@ with sync_playwright() as p:
     ok('asks for lost.png' in text and 'BROKEN' not in text, 'a missing picture is named')
     ok(not any(u.startswith(base) and u.endswith(('cat.jpg', 'icon.png')) for u in asked), 'none was looked for on the website')  # innerHTML may start to, before it is put right
     shot('pictures-run')
-    page.click('#fix')
-    packet = page.evaluate('navigator.clipboard.readText()')
+    packet = page.evaluate('quick()')
     ok('img/cat.jpg (1600 x 1200' in packet and 'image/jpeg' not in packet, 'the AI is told the names and sizes, not the data')
 
     # history, reload

@@ -55,7 +55,17 @@ with sync_playwright() as p:
     ok(names('```js\nx\n```', [('app.js', '')]) == ['app.js'], 'no name: the only script')
     ok(names('```js\nx\n```', [('a.js', ''), ('b.js', '')], 'b.js') == ['b.js'], 'no name: the open script')
     ok(names('a.js\n```js\nx\n```', [('js/a.js', '')]) == ['js/a.js'], 'a short name finds the file in its folder')
-    ok(read('Run this:\n```bash\npython a.js\n```\n```python\nx\n```', [('index.html', 'x')]) == ([], 2), 'commands and Python are not files of a web page')
+    page.evaluate('PC.jsxTool()')
+    jsx = "import { useState } from 'react';\n\nexport default function App() {\n  const [n] = useState(1);\n\n  return <p>Don't {n}</p>;\n}"
+    html = '<!DOCTYPE html>\n<html>\n<body>\n\n<h1>Hi</h1>\n</body>\n</html>'
+    game = 'import random\n\nwhile True:\n    g = int(input("Guess: "))\n    break'
+    for text, want, why in [(jsx, [('App.jsx', jsx)], 'only the code of a component'), ('Here it is (a counter):\n\njsx\n' + jsx + '\n\nWant more (like colours)?', [('App.jsx', jsx)], 'a component between words'),
+                            ('Sure:\n\nhtml\n' + html + '\n\nEnjoy!', [('index.html', html)], 'a page between words'), (game, [('main.py', game)], 'only a Python program'),
+                            ('index.html\n<h1>x</h1>\n\n**style.css**\nh1 { color: red }\n\nscript.js\nlet a = 1;\n\na;\n\nThat is all.', [('index.html', '<h1>x</h1>\n'), ('style.css', 'h1 { color: red }\n'), ('script.js', 'let a = 1;\n\na;')], 'three files without fences'),
+                            ("I can't do that. Which colours (for example) do you want?", [], 'only words')]:
+        ok([(n, t.strip()) for n, t in read(text)[0]] == [(n, t.strip()) for n, t in want], 'copied without fences: ' + why)
+    ok(page.evaluate("PC.doubt('a.js', '// Load existing items...\\nlet a = 1; // see https://x.y/...', [], false)") == '', 'ordinary comments are no gap')
+    ok(read('Run this:\n```bash\npython a.js\n```\n```python\nx\n```', [('index.html', 'x')]) == ([('', 'x')], 1) and read('```bash\nls\n```') == ([], 1), 'commands are no files, and Python for a web page asks where it goes')
     ok(read('```python\nx\n```') == ([('main.py', 'x')], 0) and read('b.py\n```py\nx\n```', [('index.html', 'x')]) == ([('b.py', 'x')], 0), 'Python for an empty project, or with a name, is a file')
     ok(names('```\nmystery\n```') == [''], 'an unnamed block is left to choose')
     ok(names('../../x.js\n```js\nx\n```') == ['x.js'] and names('a.js and b.js\n```js\nx\n```') == ['script.js'], 'no escape paths, no pick between two names')
@@ -81,7 +91,9 @@ with sync_playwright() as p:
     page.click('#run')
     expect(page.locator('#output')).to_contain_text('m is not defined (script.js line 2)')
     page.click('#fix')
-    expect(page.locator('#copied')).to_contain_text('Copied with all your files')
+    expect(page.locator('#sent')).to_be_visible()
+    shot('sent')
+    page.click('#sent-no')
     packet = page.evaluate('navigator.clipboard.readText()').replace('\r', '')
     ok(packet.startswith('My small web app does not work') and 'm is not defined (script.js line 2)' in packet, 'request holds the error')
     had = page.evaluate('project.files.filter((f) => f.text).map((f) => [f.name, f.text])')
@@ -95,25 +107,29 @@ with sync_playwright() as p:
     page.evaluate('t => navigator.clipboard.writeText(t)', 'The variable was wrong.\n\n**script.js**\n```js\n' + fixed + '\n```\nAnd some style:\n```css\nh1 { color: rgb(9, 9, 9) }\n```\nThen run\n```bash\nls\n```')
     page.click('#paste-clip')
     expect(page.locator('#paste-info')).to_contain_text('Found 2 files')
-    ok(page.locator('#paste-ok').inner_text() == 'Use 2 files' and 'Skipped 1 block' in page.locator('#paste-info').inner_text(), 'reply read from the clipboard')
+    ok(page.locator('#paste-ok').inner_text() == 'Use 2 files and run' and 'Skipped 1 block' in page.locator('#paste-info').inner_text(), 'reply read from the clipboard')
     page.locator('#paste-list summary').first.click()
     ok(page.locator('#paste-list pre').first.inner_text().split('\n')[:3] == ['  const n = 1;', '- h.textContent = m;', '+ h.textContent = n;'], 'changes are shown before anything is replaced')
     shot('paste')
     page.click('#paste-ok')
     expect(page.locator('#notice')).to_contain_text('Changed script.js, style.css')
-    page.click('#run')
+    expect(page.locator('#undo')).to_be_visible()
     expect(page.locator('#status')).to_have_text('NO ERRORS OBSERVED', timeout=8000)
     expect(page.frame_locator('#preview iframe').locator('h1')).to_have_text('1')
     ok(True, 'fixed and running')
     page.click('#fix')
-    ok('What I want you to change:' in page.input_value('#report'), 'without errors the request asks for a change')
+    page.fill('#request-text', 'make it blue')
+    page.click('#request-ok')
+    ok('What I want: make it blue' in page.evaluate('navigator.clipboard.readText()'), 'without errors the request asks what to change')
+    page.click('#sent-no')
     page.click('#close')
 
     # a key does not leave by accident
     tab('script.js').click()
     keep = area('script.js').input_value()
-    area('script.js').fill('const key = "sk-' + 'a1' * 12 + '"')
+    area('script.js').fill('const key = "sk-' + 'a1' * 12 + '"\nnope()')
     page.click('#run')
+    expect(page.locator('#fix')).to_have_text('Fix it with an AI')
     page.evaluate("window.confirm = (m) => (window.asked = m, false)")
     page.evaluate("navigator.clipboard.writeText('before')")
     page.click('#fix')
@@ -131,13 +147,14 @@ with sync_playwright() as p:
     page.click('#m-notes')
     ok(tabs().count('NOTES.md') == 1 and 'add sound' in area('NOTES.md').input_value(), 'opening them again keeps what was written')
     page.click('#run')
-    page.click('#fix')
-    ok('Read NOTES.md first' in page.input_value('#report') and 'add sound' in page.input_value('#report'), 'the request carries the notes and asks for an update')
+    packet = page.evaluate('quick()')
+    ok('Read NOTES.md first' in packet and 'add sound' in packet, 'the request carries the notes and asks for an update')
     page.click('#close')
 
     # doubtful blocks start unticked
     def paste(reply):
         page.click('#paste-open')
+        page.wait_for_function('navigator.clipboard.readText().then(() => new Promise((r) => setTimeout(() => r(true), 50)), () => true)')
         page.fill('#paste-text', reply)
         return [t.is_checked() for t in page.locator('#paste-list .tick').all()], page.locator('.doubt').all_inner_texts()
 
@@ -145,7 +162,7 @@ with sync_playwright() as p:
     for reply, why in [('script.js\n```js\nconst n = 2;\n// ... rest of your code\n```', 'left parts out'), ('script.js\n```js\nconst n = 2;\n```', 'Much shorter'),
                        ('script.js\n```js\n' + fixed + '\nif (n) {\n```', 'cut off'), ('script.js\n```js\n' + fixed, 'ends in the middle')]:
         ticks, doubts = paste(reply)
-        ok(ticks == [False] and why in doubts[0] and page.locator('#paste-ok').is_disabled(), 'not ticked: ' + why)
+        ok(ticks == [False] and why in doubts[0] and page.locator('#paste-ok').inner_text() == 'Use anyway', 'not ticked: ' + why)
         shot('doubt')
         page.click('#paste-no')
     ticks, _ = paste('script.js\n```js\n' + fixed + '\n// 1\n```\nor\nscript.js\n```js\n' + fixed + '\n// 1\n// 2\n```')
@@ -158,10 +175,11 @@ with sync_playwright() as p:
     page.locator('#paste-list .row button').click()
     page.fill('#ask-text', 'notes.txt')
     page.click('#ask-ok')
-    expect(page.locator('#paste-ok')).to_have_text('Use 1 file')
+    expect(page.locator('#paste-ok')).to_have_text('Use 1 file and run')
     page.click('#paste-ok')
     ok(tabs()[-1] == 'notes.txt' and area('notes.txt').input_value() == 'hello', 'an unnamed block goes where the user says')
     page.click('#paste-open')
+    page.wait_for_function('navigator.clipboard.readText().then(() => new Promise((r) => setTimeout(() => r(true), 50)), () => true)')
     page.fill('#paste-text', '<img src=x onerror=appError("xss")>.js\n```js\n<img src=x onerror=appError("xss")>\n```')
     page.wait_for_timeout(200)
     ok(page.locator('#paste-list img').count() == 0 and page.evaluate('document.documentElement.scrollWidth <= 360'), 'pasted text stays text')

@@ -60,7 +60,8 @@ globalThis.PC = globalThis.PC || {};
   // Change the number when a file in vendor/libs changes.
   const CACHE = 'pocketcode:libs-1';
   const file = (key) => (key.includes('.') ? key : key + '.js');
-  const tool = () => new Promise((done, fail) => { // sucrase runs in the app: it turns JSX and TypeScript into JavaScript
+  PC.jsxTool = () => new Promise((done, fail) => { // sucrase runs in the app: it turns JSX and TypeScript into JavaScript
+    if (globalThis.Sucrase) return done();
     const s = document.createElement('script');
     s.src = 'vendor/libs/sucrase.js';
     s.onload = done;
@@ -74,7 +75,7 @@ globalThis.PC = globalThis.PC || {};
       const built = PC.link(files, page, boot);
       const keys = built.wants.filter((k) => k !== 'jsx');
       if (!built.wants.length) return built;
-      if (built.wants.includes('jsx')) await tool();
+      if (built.wants.includes('jsx')) await PC.jsxTool();
       if (!keys.length) continue;
       const got = await PC.loadFiles({ cache: CACHE, folder: 'vendor/libs/', files: Object.fromEntries(keys.map((k) => [k, file(k)])), total: keys.reduce((sum, k) => sum + LIBS[k][0], 0) }, progress);
       for (const k of keys) texts.set(k, new TextDecoder().decode(got[k]));

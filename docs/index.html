@@ -47,7 +47,7 @@
 <main class="stage">
 <div id="editor">
 <div id="panes"></div>
-<div id="empty" hidden><div id="art" aria-hidden="true"></div><p class="tag">Web pages + Python 3.14</p><h2>Code from<br>your pocket<i>.</i></h2><p>Ask any AI for the code, paste its reply, press Run.</p><div class="starts"><button id="begin" type="button" class="primary">Ask an AI</button><button id="example" type="button">Load an example</button></div><dl class="facts"><div><dt>Runs</dt><dd>On this device</dd></div><div><dt>Account</dt><dd>None needed</dd></div><div><dt>Offline</dt><dd>After first use</dd></div></dl></div>
+<div id="empty" hidden><div id="art" aria-hidden="true"></div><p class="tag">Web pages + Python 3.14</p><h2>Code from<br>your pocket<i>.</i></h2><p id="asked"></p><div class="starts"><button id="answer-in" type="button" class="primary" hidden>Paste the answer</button><button id="begin" type="button" class="primary">Ask an AI</button><button id="example" type="button">Load an example</button></div><dl class="facts"><div><dt>Runs</dt><dd>On this device</dd></div><div><dt>Account</dt><dd>None needed</dd></div><div><dt>Offline</dt><dd>After first use</dd></div></dl></div>
 </div>
 <section id="sheet" aria-label="Output">
 <div class="verdict"><p id="status" role="status">Not run yet.</p><button id="stop" type="button" disabled>Stop</button><button id="close" class="icon" type="button" aria-label="Back to code"><svg><use href="#i-down"/></svg></button></div>
@@ -57,7 +57,7 @@
 <ul id="output"></ul>
 <form id="answer" hidden><label for="answer-text"></label><div><input id="answer-text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="primary">Send</button></div></form>
 <div class="share"><button id="made" type="button" hidden><span></span></button></div>
-<div class="share"><button id="fix" type="button" disabled>Copy a request for an AI</button><button id="share" class="icon" type="button" aria-label="Share the request" hidden disabled><svg><use href="#i-save"/></svg></button></div>
+<div class="share"><button id="fix" type="button" disabled>Ask for a change</button><button id="share" class="icon" type="button" aria-label="Share the request" hidden disabled><svg><use href="#i-save"/></svg></button></div>
 <div class="share"><button id="copy" type="button" disabled>Copy report</button><label><input id="include" class="tick" type="checkbox"> include my code</label></div>
 <p id="copied" role="status"></p>
 <textarea id="report" aria-label="Report text" readonly hidden></textarea>
@@ -122,6 +122,12 @@
 <p id="request-info" role="status"></p>
 </div>
 <div class="pair"><button id="request-no" type="button">Cancel</button><button id="request-share" type="button">Share</button><button id="request-ok" type="button" class="primary">Copy request</button></div>
+</dialog>
+<dialog id="sent" aria-labelledby="sent-title">
+<h2 id="sent-title">Copied. Now give it to your AI</h2>
+<ol><li>Open your AI, paste and send.</li><li>Copy its whole answer.</li><li>Come back and paste it here.</li></ol>
+<div class="next" id="sent-links"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a></div>
+<div class="pair"><button id="sent-no" type="button">Close</button><button id="sent-ok" type="button" class="primary">Paste the answer</button></div>
 </dialog>
 <dialog id="paste" class="tall" aria-labelledby="paste-title">
 <h2 id="paste-title">Paste an AI reply</h2>

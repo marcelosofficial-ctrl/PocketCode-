@@ -26,8 +26,9 @@ const textOf = (name) => project.files.find((f) => f.name === name)?.text;
 const chosen = () => found.filter((f) => f.use);
 
 function countChosen() {
-  $('paste-ok').disabled = !chosen().length;
-  $('paste-ok').textContent = chosen().length ? 'Use ' + plural(chosen().length, 'file') : 'Use';
+  // Only grey when there is nothing to use: a button that will not say why helps nobody.
+  $('paste-ok').disabled = !found.length;
+  $('paste-ok').textContent = chosen().length ? 'Use ' + plural(chosen().length, 'file') + ' and run' : found.length ? 'Use anyway' : 'Use';
 }
 
 // A file can come from one block only, so ticking one unticks its twins.
@@ -59,39 +60,55 @@ function listFound() {
   countChosen();
 }
 
+const OURS = 'How to answer:\n- Give the complete content'; // the request itself, copied by PocketCode
 function readPasted() {
   const reply = $('paste-text').value;
-  const { items, other } = PC.readReply(reply, project.files, file.name);
+  const mine = reply.includes(OURS);
+  const { items, other } = mine ? { items: [], other: 0 } : PC.readReply(reply, project.files, file.name);
   found = items;
   // Ticked at first: named, whole and different. Of two blocks for one file, the longer.
   for (const item of [...found].sort((a, b) => a.text.length - b.text.length)) {
-    use(item, !!item.name && item.text !== textOf(item.name) && !PC.doubt(item.name, item.text, project.files, item.open));
+    use(item, !!item.name && item.text !== textOf(item.name) && (!textOf(item.name)?.trim() || !PC.doubt(item.name, item.text, project.files, item.open))); // nothing to lose in a new file
   }
-  $('paste-info').textContent = !reply.trim() ? '' : (found.length ? 'Found ' + plural(found.length, 'file') + '. Tap a name to change where it goes.'
-    : 'No files found. Use the copy button of the AI app, so that the code blocks come along.') + (other ? ' Skipped ' + plural(other, 'block') + ' that is not a file for this project.' : '');
+  $('paste-info').classList.toggle('doubt', !!reply.trim() && !found.length);
+  $('paste-info').textContent = !reply.trim() ? '' : mine ? 'This is your request, not the answer. Paste it into your AI first, then copy what it writes back.' : (found.length ? 'Found ' + plural(found.length, 'file') + '. Tap a name to change where it goes.'
+    : 'There is no code in this text. Copy the whole answer with the copy button under it, or copy only the code.') + (other ? ' Skipped ' + plural(other, 'block') + ' that is not a file for this project.' : '');
   listFound();
 }
 
+async function readClipboard(asked) {
+  try {
+    const text = await navigator.clipboard.readText();
+    if (!asked && ($('paste-text').value || !$('paste').open)) return;
+    $('paste-text').value = text;
+    readPasted();
+  } catch {
+    if (!asked) return;
+    $('paste-text').focus();
+    $('paste-info').textContent = 'The browser did not allow it. Press and hold in the box, then choose Paste.';
+  }
+}
 on('paste-open', () => {
   $('paste-text').value = '';
   readPasted();
   show('paste');
+  if (!globalThis.Sucrase) PC.jsxTool().then(() => found.some((f) => f.name) || readPasted(), () => {}); // to read JSX that comes without a name; never over what was chosen meanwhile
+  readClipboard(false); // iPhones first ask with a small "Paste" button
 });
 $('paste-text').addEventListener('input', readPasted);
-on('paste-clip', async () => {
-  try {
-    $('paste-text').value = await navigator.clipboard.readText();
-    readPasted();
-  } catch {
-    $('paste-text').focus();
-    $('paste-info').textContent = 'The browser did not allow it. Press and hold in the box, then choose Paste.';
-  }
-});
+on('paste-clip', () => readClipboard(true));
 on('paste-no', () => $('paste').close());
-on('paste-ok', () => {
-  const items = chosen();
+on('paste-ok', async () => {
+  let items = chosen();
+  if (!items.length) { // the longest block for each name
+    const all = [...found].sort((a, b) => a.text.length - b.text.length);
+    for (const item of all) if (!item.name) item.name = await ask('Which file is this? For example index.html or main.py', '', (n) => PC.badName(n)) || '';
+    items = [...new Map(all.filter((f) => f.name).map((f) => [f.name, f])).values()];
+    if (!items.length) return;
+  }
   const names = items.map((f) => f.name);
   $('paste').close();
+  project.asked = false;
   replace('Before an AI reply', () => {
     for (const { name, text } of items) {
       const old = project.files.find((f) => f.name === name);
@@ -99,7 +116,10 @@ on('paste-ok', () => {
       else project.files.push({ name, text });
     }
     sync(project.files.find((f) => f.name === names[0]));
-  }, 'Changed ' + names.join(', ') + '. Press Run to try it.', names);
+  }, 'Changed ' + names.join(', ') + '.', names);
+  const [text, back] = [$('notice').querySelector('span').textContent, undo];
+  $('run').click();
+  say(text, $('notice').classList.contains('bad'), back); // running clears the notice, and with it the way back
 });
 
 // History: open a version to see what going back would change.

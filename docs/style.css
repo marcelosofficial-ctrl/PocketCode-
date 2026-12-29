@@ -108,6 +108,8 @@ pre{margin:0}
 #empty button{pointer-events:auto;height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel-2);color:var(--text)}
 #empty .primary{border-color:var(--text);background:var(--text);color:#0a0c0d}
 .keyboard #empty{display:none}
+#asked{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow-wrap:anywhere}
+#asked b{color:var(--text);font-weight:500}
 
 /* output sheet: rises from the bottom while the editor steps back */
 #sheet{z-index:2;top:8px;display:flex;flex-direction:column;border:solid var(--line);border-width:1px 1px 0;border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.45);visibility:hidden;transform:translateY(calc(100% + 40px));transition:transform .24s var(--land),visibility 0s .24s}
@@ -144,6 +146,8 @@ pre{margin:0}
 .app #output:empty::before{content:"Console is empty.";display:block;padding:10px 16px;color:var(--muted);font:12px var(--mono)}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:10px 12px;border-top:1px solid #1d2225}
 #copy,#fix,#made{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r)}
+#fix.primary{border-color:var(--text);background:var(--text);color:#0a0c0d}
+#paste-info.doubt{color:var(--amber)}
 .share:has(>#made[hidden]){display:none}
 .share label{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:13px}
 .tick{flex:none;appearance:none;-webkit-appearance:none;display:grid;place-content:center;width:18px;height:18px;margin:0;border:1px solid #4c5357;border-radius:5px;cursor:pointer}
@@ -226,7 +230,7 @@ dialog .primary{background:var(--text);color:#0a0c0d;font-weight:700}
 /* tall dialogs: paste a reply, history */
 dialog.tall{width:min(560px,100% - 20px);height:calc(var(--height,100dvh) - 70px);max-height:none;margin-top:calc(var(--top,0px) + 60px);flex-direction:column;overflow:hidden}
 dialog.tall[open]{display:flex}
-.tall .body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 6px}
+.tall .body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 6px}
 #paste-text,#request-text{display:block;width:100%;height:112px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);font:16px/1.4 var(--mono);resize:none}
 #request-text{font:16px/1.5 var(--sans);height:150px}
 #ideas{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 6px}
@@ -235,6 +239,11 @@ dialog #ideas button{width:auto;min-height:44px;padding:0 14px;border:1px solid 
 #request .pair button{flex:1}
 #request .pair .primary{flex:2}
 dialog#request{height:fit-content;max-height:calc(var(--height,100dvh) - 70px)}
+#sent{width:min(400px,100% - 20px)}
+#sent .next{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 6px 8px}
+dialog #sent-links a{min-height:48px;justify-content:center;border:1px solid var(--line);font-weight:600}
+#sent ol{margin:0;padding:4px 12px 10px 30px;color:var(--muted);line-height:1.55}
+#sent .primary{justify-content:center}
 #request-info,#find-info,#paste-info,#history-info{margin:0;padding:4px 12px 8px;color:var(--muted);font-size:13px}
 #find-list button{flex-direction:column;align-items:flex-start;gap:2px;padding-block:7px}
 #find-list small{font:var(--tag);color:var(--label)}
@@ -262,7 +271,7 @@ dialog#request{height:fit-content;max-height:calc(var(--height,100dvh) - 70px)}
 #tabs button:hover,#project:hover{color:var(--text)}
 #run:hover{background:#e3ff8c}
 #empty .primary:hover,dialog .primary:hover:enabled,#answer .primary:hover{background:#fff;color:#0a0c0d}
-#empty button:not(.primary):hover,#copy:hover,#fix:hover:enabled,#stop:hover:enabled,#keys button:hover{border-color:#4c5357;background:#20262a}
+#empty button:not(.primary):hover,#copy:hover,#fix:not(.primary):hover:enabled,#stop:hover:enabled,#keys button:hover{border-color:#4c5357;background:#20262a}
 }
 
 @media (pointer:coarse){#report{font-size:16px}} /* smaller makes iOS zoom in when it gets the focus */

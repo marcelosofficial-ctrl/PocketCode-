@@ -5,7 +5,7 @@ globalThis.PC = globalThis.PC || {};
   const PATH = /[\p{L}\p{N}_@+./-]+\.(?:html?|css|m?js|[jt]sx|ts|py|json|svg|txt|md|csv)(?![\p{L}\p{N}_-]|\.\w)/giu;
   const KIND = { html: 'html', htm: 'html', xhtml: 'html', css: 'css', js: 'js', javascript: 'js', mjs: 'js', jsx: 'jsx', javascriptreact: 'jsx', tsx: 'tsx', typescriptreact: 'tsx', ts: 'ts', typescript: 'ts', py: 'py', python: 'py', python3: 'py', json: '', svg: '', xml: '', txt: '', text: '', plaintext: '', md: '', markdown: '', csv: '', '': '' };
   // "// ... rest of the code": the AI left something out.
-  const GAP = /(?:\/\/|\/\*|<!--|#)[^\n]{0,30}(?:\.\.\.|…|rest of|existing |unchanged|same as before|remains? the same)/i;
+  const GAP = /(?:(?<!:)\/\/|\/\*|<!--|#(?=\s))\s*(?:\.\.\.|…|[^\n]{0,30}(?:rest of (?:the|your)|(?:existing|previous|other) (?:code|styles?|functions?|content|imports?|html|css|logic)\b[^\n]{0,12}(?:here|\.\.\.|…|stays?|remains?)|unchanged|same as before|remains? the same))/i;
 
   // The one file name in a line, or ''. Two names say nothing about which is meant.
   const nameIn = (line) => {
@@ -62,10 +62,62 @@ globalThis.PC = globalThis.PC || {};
     return old > 10 && text.trim().split('\n').length < old / 2 ? 'Much shorter than your file. It may be only a part.' : '';
   };
 
+  // Code that comes without ``` fences: only the code was copied, or the text was picked up from the screen.
+  const reads = (text, kind) => {
+    const js = /^[jt]sx?$/.test(kind) && kind !== 'js' ? PC.toJs(text, 'x.' + kind) : { code: text };
+    return !js || (!js.error && (PC.guard(js.code, '') !== null || PC.guard(js.code, '', 1, 'module') !== null));
+  };
+  const kindOf = (text) => {
+    if (/^\s*<(?:!doctype|html)\b/i.test(text)) return 'html';
+    if (/\bclassName=|\bfrom\s+["']react["']|\buse(?:State|Effect|Ref)\(/.test(text)) return /^\s*(?:interface|type)\s+\w+|:\s*(?:string|number|boolean|React\.\w+)\b|\buse\w+<\w/m.test(text) ? 'tsx' : 'jsx';
+    if (/^(?:def \w+\(|class \w+[^{]*:$|from [\w.]+ import |import [\w., ]+$|print\(|if __name__|(?:for|while|if) [^{;]+:$)/m.test(text)) return 'py';
+    if (/^\s*<[a-z][^>]*>/i.test(text)) return 'html';
+    if (/[;{}=(]/.test(text) && reads(text, 'js')) return 'js';
+    return /^\s*(?:[.#@:*]?[\w-][^{};\n]*|\*)\{[^{}]*:[^{}]*\}/m.test(text) ? 'css' : '';
+  };
+  // Without the words of the AI before and after the code. Returns { kind, text }; kind '' when it is not code.
+  const PROSE = /^(?:[A-Z\d*•-][^=(){}[\]<>;]*|)$/;
+  function code(text) {
+    const page = /<(?:!doctype|html)\b[\s\S]*<\/html\s*>/i.exec(text);
+    if (page) return { kind: 'html', text: page[0] };
+    const label = (part) => part.replace(/^(?:\s*(?:html|css|javascript|typescript|[jt]sx?|python|json|copy(?: code)?)[ \t]*(?:\n|$))+/i, ''); // the small word above a code box
+    let parts = label(text).split(/\n[ \t]*\n/);
+    const prose = (part) => part.split('\n').every((l) => PROSE.test(l));
+    while (parts.length && prose(parts[0])) parts = parts.slice(1);
+    while (parts.length && prose(parts.at(-1))) parts = parts.slice(0, -1);
+    if (parts.length) parts[0] = label(parts[0]);
+    const all = parts.join('\n\n');
+    const kind = kindOf(all);
+    // Words with brackets in them look like code, so also try with less at the ends.
+    if (/^(?:[jt]sx?|)$/.test(kind) && all.length < 200000) {
+      for (let drop = 0; drop < 5; drop += 1) {
+        for (let head = 0; head <= drop && head + 1 < parts.length; head += 1) {
+          const less = label(parts.slice(head, parts.length - drop + head).join('\n\n'));
+          const k = kindOf(less);
+          if (k && (!/^[jt]sx?$/.test(k) || reads(less, k))) return { kind: k, text: less };
+        }
+      }
+    }
+    return { kind, text: all };
+  }
+  function bare(text, files, open) {
+    const sections = [];
+    for (const line of text.split('\n')) {
+      const name = /^[\s*#`]*(?:file(?:name)?\s*:\s*|\d+[.)]\s*)?([^\s*`:]+)[\s*`:]*$/i.exec(line)?.[1];
+      if (name && nameIn(name) === name.replace(/^[./]+/, '')) sections.push({ name: nameIn(name), lines: [] });
+      else sections.at(-1)?.lines.push(line);
+    }
+    const named = sections.map((s) => ({ name: known(s.name, files), text: code(s.lines.join('\n')).text, open: false })).filter((s) => s.text.trim());
+    if (named.length) return named;
+    const one = code(text);
+    if (!one.kind && !/[{};]\s*\n[\s\S]*[{};]\s*(?:\n|$)/.test(one.text)) return [];
+    return [{ name: guess(one.kind, files, open), text: one.text, open: false }];
+  }
+
   // Returns { items: [{ name, text, open }], other }: other counts blocks that are not files (commands, Python).
   PC.readReply = (reply, files, open) => {
-    let found = blocks(reply);
-    if (!found.length && /^\s*<(?:!doctype|html)\b/i.test(reply)) found = [{ info: 'html', above: '', text: PC.clean(reply), open: false }];
+    const found = blocks(reply);
+    if (!found.length) return { items: reply.trim() ? bare(PC.clean(reply), files, open) : [], other: 0 };
     const items = [];
     for (const b of found) {
       if (!b.text.trim()) continue;
@@ -75,6 +127,10 @@ globalThis.PC = globalThis.PC || {};
       const kind = Object.hasOwn(KIND, lang) ? KIND[lang] || (/^\s*<(?:!doctype|html)\b/i.test(b.text) ? 'html' : '') : null;
       if (!named && (kind === null || (kind === 'py' && !files.some((f) => PC.isPython(f.name)) && files.some((f) => f.text)))) continue; // Python for a web page is no file
       items.push({ name: named ? known(named, files) : guess(kind, files, open), text: b.text, open: b.open });
+    }
+    if (!items.length) { // rather ask than leave the user with nothing
+      const b = found.filter((x) => x.text.trim() && !/^(?:bash|sh|shell|zsh|console|terminal|powershell|cmd|bat|diff)\b/i.test(x.info)).sort((x, y) => y.text.length - x.text.length)[0];
+      if (b) items.push({ name: '', text: b.text, open: b.open });
     }
     return { items, other: found.length - items.length };
   };

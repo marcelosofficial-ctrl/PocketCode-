@@ -1,3 +1,14 @@
+# v5.3 handoff (2026-12-29): the round trip on a phone
+
+Branch `design/v5.3-phone-loop-2026-12-29`, built on v5.2 (fff354b, live). NOT live until the owner says yes.
+
+- The owner tried v5.2 on an iPhone and found two bugs. (1) Words typed in Ask an AI were invisible: Safari gave the text box a height of 0. Chromium does not, so no test saw it. `test_webkit.py` now opens every window in Safari's engine. (2) "Use" stayed grey after pasting. INFERRED cause: the code was copied without its fences. Now code without fences or names is read too, and the button is grey only when there is no code.
+- The loop: Ask, links to the AI apps, "Paste the answer" (reads the clipboard by itself), "Use and run", "Fix it with an AI" copies the error and files. The same error twice: the request tells the AI so. Your own request pasted back is explained.
+
+NOT RUN: real iPhone, Safari app, Firefox, repo CI.
+
+---
+
 # v5.2 handoff (2026-12-29): libraries and React
 
 Branch `design/v5.2-libraries-2026-12-29`, built on v5.1 (d500fbe, live). NOT live until the owner says yes.

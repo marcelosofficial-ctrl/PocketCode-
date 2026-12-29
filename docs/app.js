@@ -36,6 +36,13 @@ const showEmpty = () => {
   const hide = !isEmpty() || document.activeElement === views.get(file)?.area;
   if (hide && !$('empty').hidden) $('empty').classList.add('seen'); // its artwork has drawn once
   $('empty').hidden = hide;
+  // Your words stay in sight while the AI works on them.
+  const asked = project.asked && project.goal?.trim();
+  $('asked').replaceChildren(...(asked ? ['You asked for: ', make('b', { textContent: asked })] : ['Say what you want, give it to any AI, paste its answer. It runs right here.']));
+  $('answer-in').hidden = !asked;
+  $('begin').textContent = asked ? 'Change my words' : 'Ask an AI';
+  $('begin').classList.toggle('primary', !asked);
+  $('example').hidden = !!asked;
   document.body.classList.toggle('is-empty', !hide); // a class: :has() on the body is slow while typing
 };
 
@@ -245,8 +252,11 @@ async function copy(text, done) {
     out.focus();
     out.select();
     $('copied').textContent = 'Could not copy automatically. The text is selected: copy it by hand.';
+    $('copied').scrollIntoView({ block: 'nearest' });
+    return false;
   }
   $('copied').scrollIntoView({ block: 'nearest' });
+  return true;
 }
 // Everything copied here is meant for an AI, so ask before a key goes along.
 function loadExample() {

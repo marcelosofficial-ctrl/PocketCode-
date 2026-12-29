@@ -40,6 +40,9 @@ function render(run) {
   $('badge').hidden = false;
   document.body.classList.toggle('running', state === 'running');
   if (!waiting) run.took ??= (run.ask === null ? Date.now() : run.askedAt) - run.start - run.waited; // without the time you took to answer
+  $('fix').dataset.repair = state !== 'clean' && !waiting;
+  $('fix').textContent = $('fix').dataset.repair === 'true' ? 'Fix it with an AI' : 'Ask for a change';
+  $('fix').classList.toggle('primary', state === 'fail');
   const facts = $('facts').querySelectorAll('dd');
   $('facts').querySelector('dt').textContent = run.python ? 'Time' : 'Loaded in';
   const more = (list) => (list.length >= 200 ? '+' : ''); // runner.js keeps the first 200
