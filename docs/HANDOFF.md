@@ -5,6 +5,7 @@ Branch `design/v5.1-website-look-2026-12-29`, built on v5.0 (0fe20a0, live). NOT
 - Lime only for Run, the open file and small marks; other main buttons are off-white. Hairlines, mono labels, slightly larger corners, the website's landing curve on the output sheet.
 - Empty screen: bigger headline, the artwork stands clear of the words, one row of facts. Phones on their side no longer cut the headline.
 - Output: time, errors and console lines of each run. Projects say Web or Python.
+- Independent review: 5 small findings, 4 fixed (old run showing in the next project, waiting time counted, wrong "+", focus ring). Left: with text doubled in size the empty screen's headline is cut off, as before.
 - `:has()` on the body is gone (slow while typing): classes `is-empty` and `running`.
 
 Tested: nine `test_*.py`, axe-core on 10 screens, empty screen at 10 sizes from 320x568 to 1920x1080 (headless Chromium), self-test in WebKitGTK. NOT RUN: real iPhone, Safari app, Firefox, very large text settings.

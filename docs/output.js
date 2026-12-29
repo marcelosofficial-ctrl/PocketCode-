@@ -39,13 +39,15 @@ function render(run) {
   $('badge').textContent = run.errors.length || '';
   $('badge').hidden = false;
   document.body.classList.toggle('running', state === 'running');
-  if (!waiting) run.took ??= Date.now() - run.start;
+  if (!waiting) run.took ??= (run.ask === null ? Date.now() : run.askedAt) - run.start - run.waited; // without the time you took to answer
   const facts = $('facts').querySelectorAll('dd');
+  $('facts').querySelector('dt').textContent = run.python ? 'Time' : 'Loaded in';
+  const more = (list) => (list.length >= 200 ? '+' : ''); // runner.js keeps the first 200
   facts[0].textContent = waiting ? '...' : (run.took / 1000).toFixed(1) + ' s';
-  facts[1].textContent = run.errors.length;
+  facts[1].textContent = run.errors.length + more(run.errors);
   facts[1].parentNode.classList.toggle('bad', !!run.errors.length);
   const lines = run.logs.length && run.logs.join('\n').split('\n').length;
-  facts[2].textContent = lines + (run.truncated ? '+' : '') + (lines === 1 ? ' line' : ' lines');
+  facts[2].textContent = lines + more(run.logs) + (lines === 1 ? ' line' : ' lines');
   $('facts').hidden = false;
   const made = (run.rowEls ||= new Map());
   let fresh = 0;

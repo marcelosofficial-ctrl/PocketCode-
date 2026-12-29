@@ -55,6 +55,16 @@ with sync_playwright() as p:
     expect(page.locator('#output')).to_contain_text('ready')
     expect(page.locator('#facts dd').nth(0)).to_have_text(re.compile(r'^\d+\.\d s$'))
     ok(page.locator('#facts dd').all_inner_texts()[1:] == ['0', '1 line'] and not page.evaluate("document.body.classList.contains('running')"), 'the numbers of a run')
+    page.evaluate("openProject(PC.store.fresh('busy', [{ name: 'a.js', text: 'setInterval(() => console.log(1), 5); for (let i = 0; i < 300; i++) console.error(i)' }]))")
+    page.click('#run', force=True)
+    expect(page.locator('#facts dd').nth(1)).to_have_text('200+')
+    left = page.evaluate("""async () => { let n = 0; for (let i = 0; i < 5; i++) {
+      openProject(PC.store.fresh('next', [{ name: 'a.js', text: 'setInterval(() => console.log(1), 5)' }])); $('run').click(); await new Promise((r) => setTimeout(r, 330 + i * 10));
+      openProject(PC.store.fresh('quiet')); await new Promise((r) => setTimeout(r, 120)); n += $('output').childElementCount + !$('facts').hidden; } return n; }""")
+    ok(left == 0, 'a run does not show up in the next project')
+    page.evaluate("openSheet(false); openProject(PC.store.list().find((p) => p.name === 'My project'))")
+    page.click('#run')
+    expect(page.locator('#output')).to_contain_text('ready')
     page.click('#close')
     page.click('#ask-ai')
     expect(page.locator('#request-info')).to_contain_text('last run')

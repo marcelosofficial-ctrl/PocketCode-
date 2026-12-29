@@ -138,7 +138,7 @@ globalThis.PC = globalThis.PC || {};
     const run = {
       files: files.map((f) => ({ ...f })), frame, errors: [], logs: [], blocked: [], loops: [], notes: built.notes,
       truncated: false, loaded: false, stopped: false, timedOut: false, start: Date.now(), end: 0,
-      python, step: python ? 'Getting Python ready...' : '', ask: null, made: [], // Python: what it is doing, the question of input(), files it wrote
+      python, step: python ? 'Getting Python ready...' : '', ask: null, askedAt: 0, waited: 0, made: [], // Python: what it is doing, the question of input(), files it wrote
     };
     let pending = 0;
     let begun = false; // pasted code can send any message, so only start once
@@ -155,7 +155,7 @@ globalThis.PC = globalThis.PC || {};
       if (d.type === 'loaded') run.loaded = true;
       else if (python && d.type === 'frame') return void started.then((send) => { if (!run.stopped && !begun) { begun = true; send(); } });
       else if (python && d.type === 'ready') { run.step = ''; run.start = Date.now(); }
-      else if (python && d.type === 'ask') run.ask = d.text.slice(0, 500);
+      else if (python && d.type === 'ask') { run.ask = d.text.slice(0, 500); run.askedAt = Date.now(); }
       else if (python && d.type === 'made') run.made = PC.madeFiles(d.text);
       else if (Object.hasOwn(lists, d.type)) add(lists[d.type], d.text + (d.type === 'error' ? built.where(d.line | 0) : ''));
       else return;
@@ -178,6 +178,7 @@ globalThis.PC = globalThis.PC || {};
     });
     run.answer = (text) => {
       run.ask = null;
+      run.waited += Date.now() - run.askedAt;
       frame.contentWindow.postMessage({ answer: text }, '*');
       changed();
     };
@@ -185,6 +186,7 @@ globalThis.PC = globalThis.PC || {};
       if (run.stopped) return;
       run.stopped = true;
       run.end = Date.now();
+      clearTimeout(pending); // or this run shows up in a project opened next
       clearTimeout(timer);
       removeEventListener('message', onMessage);
       document.removeEventListener('securitypolicyviolation', onViolation);
