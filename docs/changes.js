@@ -22,6 +22,7 @@ function changes(before, after, name) {
 
 // Paste an AI reply
 let found = [];
+let touched = false; // the user changed a name or a tick
 const textOf = (name) => project.files.find((f) => f.name === name)?.text;
 const chosen = () => found.filter((f) => f.use);
 
@@ -36,18 +37,21 @@ function use(item, yes) {
   if (yes) for (const f of found) if (f.name === item.name) f.use = false;
   item.use = yes;
 }
+// Two files whose names differ only in capitals are one file.
+const rename = (item, to) => { item.name = project.files.find((f) => f.name.toLowerCase() === to.toLowerCase())?.name || to; };
 
 function listFound() {
   $('paste-list').replaceChildren(...found.map((item) => {
     const old = textOf(item.name);
     const tick = make('input', { type: 'checkbox', className: 'tick', checked: item.use, disabled: !item.name });
     tick.setAttribute('aria-label', 'Use ' + (item.name || 'this block'));
-    tick.addEventListener('change', () => { use(item, tick.checked); listFound(); });
+    tick.addEventListener('change', () => { touched = true; use(item, tick.checked); listFound(); });
     const name = make('button', { type: 'button' }, make('b', { textContent: item.name ? PC.short(item.name) : 'Choose a file name' }), make('small', { textContent: !item.name ? '' : old === undefined ? 'new' : old === item.text ? 'same' : 'replace' }));
     name.addEventListener('click', async () => {
       const to = await ask('Put this in which file?', item.name, (n) => PC.badName(n));
       if (!to) return;
-      item.name = project.files.find((f) => f.name.toLowerCase() === to.toLowerCase())?.name || to;
+      touched = true;
+      rename(item, to);
       use(item, true);
       listFound();
     });
@@ -62,8 +66,10 @@ function listFound() {
 
 const OURS = 'How to answer:\n- Give the complete content'; // the request itself, copied by PocketCode
 function readPasted() {
-  const reply = $('paste-text').value;
+  let reply = $('paste-text').value;
+  if (reply.includes(OURS) && reply.includes(PC.END)) reply = reply.slice(reply.lastIndexOf(PC.END) + PC.END.length).trim() || OURS; // copied together with the request
   const mine = reply.includes(OURS);
+  touched = false;
   const { items, other } = mine ? { items: [], other: 0 } : PC.readReply(reply, project.files, file.name);
   found = items;
   // Ticked at first: named, whole and different. Of two blocks for one file, the longer.
@@ -92,7 +98,7 @@ on('paste-open', () => {
   $('paste-text').value = '';
   readPasted();
   show('paste');
-  if (!globalThis.Sucrase) PC.jsxTool().then(() => found.some((f) => f.name) || readPasted(), () => {}); // to read JSX that comes without a name; never over what was chosen meanwhile
+  if (!globalThis.Sucrase) PC.jsxTool().then(() => touched || readPasted(), () => {}); // to read JSX that comes without a name
   readClipboard(false); // iPhones first ask with a small "Paste" button
 });
 $('paste-text').addEventListener('input', readPasted);
@@ -102,13 +108,23 @@ on('paste-ok', async () => {
   let items = chosen();
   if (!items.length) { // the longest block for each name
     const all = [...found].sort((a, b) => a.text.length - b.text.length);
-    for (const item of all) if (!item.name) item.name = await ask('Which file is this? For example index.html or main.py', '', (n) => PC.badName(n)) || '';
-    items = [...new Map(all.filter((f) => f.name).map((f) => [f.name, f])).values()];
-    if (!items.length) return;
+    for (const item of all) {
+      if (item.name) continue;
+      const to = await ask('Which file is this? For example index.html or main.py', '', (n) => PC.badName(n));
+      if (!to || !$('paste').open) return;
+      touched = true;
+      rename(item, to);
+      listFound();
+    }
+    items = [...new Map(all.map((f) => [f.name, f])).values()];
   }
+  if (!items.length || !$('paste').open) return;
   const names = items.map((f) => f.name);
+  const news = items.filter((f) => f.text !== textOf(f.name)).map((f) => f.name);
+  const { asked } = project;
   $('paste').close();
   project.asked = false;
+  project.tried = project.sentError; // if it comes back, the answer did not help
   replace('Before an AI reply', () => {
     for (const { name, text } of items) {
       const old = project.files.find((f) => f.name === name);
@@ -116,10 +132,12 @@ on('paste-ok', async () => {
       else project.files.push({ name, text });
     }
     sync(project.files.find((f) => f.name === names[0]));
-  }, 'Changed ' + names.join(', ') + '.', names);
+  }, news.length ? 'Changed ' + news.join(', ') + '.' : 'Nothing new: your files were already like this.', news);
   const [text, back] = [$('notice').querySelector('span').textContent, undo];
   $('run').click();
-  say(text, $('notice').classList.contains('bad'), back); // running clears the notice, and with it the way back
+  say(text, $('notice').classList.contains('bad'), () => { project.asked = asked; back(); }); // running clears the notice, and with it the way back
+  $('run').style.pointerEvents = 'none'; // Run lies where this button was: a double tap must not run again
+  setTimeout(() => { $('run').style.pointerEvents = ''; }, 600);
 });
 
 // History: open a version to see what going back would change.

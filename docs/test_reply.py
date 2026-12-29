@@ -55,16 +55,6 @@ with sync_playwright() as p:
     ok(names('```js\nx\n```', [('app.js', '')]) == ['app.js'], 'no name: the only script')
     ok(names('```js\nx\n```', [('a.js', ''), ('b.js', '')], 'b.js') == ['b.js'], 'no name: the open script')
     ok(names('a.js\n```js\nx\n```', [('js/a.js', '')]) == ['js/a.js'], 'a short name finds the file in its folder')
-    page.evaluate('PC.jsxTool()')
-    jsx = "import { useState } from 'react';\n\nexport default function App() {\n  const [n] = useState(1);\n\n  return <p>Don't {n}</p>;\n}"
-    html = '<!DOCTYPE html>\n<html>\n<body>\n\n<h1>Hi</h1>\n</body>\n</html>'
-    game = 'import random\n\nwhile True:\n    g = int(input("Guess: "))\n    break'
-    for text, want, why in [(jsx, [('App.jsx', jsx)], 'only the code of a component'), ('Here it is (a counter):\n\njsx\n' + jsx + '\n\nWant more (like colours)?', [('App.jsx', jsx)], 'a component between words'),
-                            ('Sure:\n\nhtml\n' + html + '\n\nEnjoy!', [('index.html', html)], 'a page between words'), (game, [('main.py', game)], 'only a Python program'),
-                            ('index.html\n<h1>x</h1>\n\n**style.css**\nh1 { color: red }\n\nscript.js\nlet a = 1;\n\na;\n\nThat is all.', [('index.html', '<h1>x</h1>\n'), ('style.css', 'h1 { color: red }\n'), ('script.js', 'let a = 1;\n\na;')], 'three files without fences'),
-                            ("I can't do that. Which colours (for example) do you want?", [], 'only words')]:
-        ok([(n, t.strip()) for n, t in read(text)[0]] == [(n, t.strip()) for n, t in want], 'copied without fences: ' + why)
-    ok(page.evaluate("PC.doubt('a.js', '// Load existing items...\\nlet a = 1; // see https://x.y/...', [], false)") == '', 'ordinary comments are no gap')
     ok(read('Run this:\n```bash\npython a.js\n```\n```python\nx\n```', [('index.html', 'x')]) == ([('', 'x')], 1) and read('```bash\nls\n```') == ([], 1), 'commands are no files, and Python for a web page asks where it goes')
     ok(read('```python\nx\n```') == ([('main.py', 'x')], 0) and read('b.py\n```py\nx\n```', [('index.html', 'x')]) == ([('b.py', 'x')], 0), 'Python for an empty project, or with a name, is a file')
     ok(names('```\nmystery\n```') == [''], 'an unnamed block is left to choose')

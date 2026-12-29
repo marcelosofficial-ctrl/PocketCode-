@@ -65,6 +65,34 @@ with sync_playwright() as p:
     ok('did not help' in clip(), 'the same error again: the AI is told so')
     page.click('#sent-no')
 
+    # closing and tapping Fix again without a new answer blames nobody; nor does the same error after a good run
+    page.evaluate("project.sentError = project.tried = ''")
+    page.click('#fix')
+    page.click('#sent-no')
+    page.click('#fix')
+    ok('did not help' not in clip(), 'asking twice is no failed answer')
+    good = 'index.html\n```html\n<h1>fine</h1>\n```'
+    request = clip()
+    put(request + '\n\nChatGPT said:\n\n' + good)
+    page.click('#sent-ok')
+    expect(page.locator('#paste-ok')).to_have_text('Use 1 file and run')
+    page.locator('#paste-ok').dblclick()
+    expect(status).to_have_text('NO ERRORS OBSERVED')
+    ok(page.evaluate('project.files[0].text') == '<h1>fine</h1>' and page.locator('#undo').is_visible(), 'request and answer copied together: the answer; a double tap keeps Undo')
+    ok(page.evaluate('project.sentError') == '', 'a good run closes the case')
+
+    # Use anyway: Cancel cancels, and capitals make no second file
+    before = page.evaluate('JSON.stringify(project.files)')
+    page.evaluate('(t) => { $("paste-open").click(); return new Promise((r) => setTimeout(r, 150)).then(() => { $("paste-text").value = t; readPasted(); }); }', '```\nhello\n```')
+    page.click('#paste-ok')
+    page.click('#ask-no')
+    ok(page.locator('#paste').is_visible() and page.evaluate('JSON.stringify(project.files)') == before, 'Cancel changes nothing')
+    page.click('#paste-ok')
+    page.fill('#ask-text', 'Index.html')
+    page.click('#ask-ok')
+    expect(page.locator('#paste')).to_be_hidden()
+    ok(page.evaluate('project.files.filter((f) => /^index/i.test(f.name)).length') == 1, 'capitals make no second file')
+
     # without permission to read the clipboard nothing opens or breaks by itself
     ctx.clear_permissions()
     page.evaluate("Object.defineProperty(navigator, 'clipboard', { value: { readText: () => Promise.reject(new Error('no')) } })")

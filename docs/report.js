@@ -32,6 +32,7 @@ globalThis.PC = globalThis.PC || {};
   const SECRET = /\b(?:sk-[\w-]{20}|sk_live_\w{16}|gh[pousr]_\w{30}|github_pat_\w{30}|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abprs]-[\w-]{10})|-----BEGIN [A-Z ]*PRIVATE KEY/;
   PC.secretIn = (files) => files.find((f) => SECRET.test(f.text))?.name || '';
 
+  PC.END = '(End of the request)'; // someone may copy it together with the answer
   // A request any AI can answer, in the form reply.js reads back. run: the last run, if these files have run. goal: the user's words.
   PC.packet = (files, run, agent, goal = '') => {
     const python = files.some((f) => PC.isPython(f.name));
@@ -58,6 +59,7 @@ globalThis.PC = globalThis.PC || {};
       ...(files.some((f) => /^notes\.md$/i.test(f.name)) ? ['- Read NOTES.md first. Also give it back complete, brought up to date for the next AI.'] : []),
       ...(run ? ['', PC.report(run, agent)] : []),
       ...(blocks.length ? ['', 'FILES', '', blocks.join('\n\n')] : []),
+      '', PC.END,
     ].join('\n');
   };
 })();

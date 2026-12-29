@@ -5,7 +5,7 @@ function mayShare(files) {
   const name = PC.secretIn(files);
   return !name || confirm(name + ' seems to hold a secret key. Anyone who gets the text can use it. Go on?');
 }
-const shareText = (text) => navigator.share({ text }).catch(() => {}); // closing the share sheet is not an error
+const shareText = (text, then) => navigator.share({ text }).then(then, () => {}); // closing the share sheet is not an error
 
 // After a run
 const quick = () => PC.packet(current.files, current, agent());
@@ -15,7 +15,7 @@ $('fix').addEventListener('click', async () => {
   if ($('fix').dataset.repair !== 'true') return $('ask-ai').click();
   if (!mayShare(current.files)) return;
   const wrong = [...current.errors, ...current.loops].join('\n');
-  const again = wrong && project.sentError === wrong;
+  const again = wrong && project.tried === wrong;
   if (!await copy(PC.packet(current.files, current, agent(), again ? 'Fix the error below. Your last answer did not help, it still fails in the same way. Look for another cause.' : ''), 'Copied with all your files.')) return;
   $('report').hidden = true;
   project.sentError = wrong;
@@ -66,7 +66,7 @@ $('request').addEventListener('close', () => { // half-typed words are still the
   showEmpty();
 });
 on('request-no', () => $('request').close());
-on('request-share', () => mayShare(project.files) && shareText(request()));
+on('request-share', () => mayShare(project.files) && shareText(request(), () => { $('request').close(); project.asked = true; PC.store.save(project); showEmpty(); }));
 on('request-ok', async () => {
   if (!mayShare(project.files)) return;
   const text = request();
@@ -77,6 +77,10 @@ on('request-ok', async () => {
     sent();
   } catch {
     byHand = true;
+    project.goal = $('request-text').value.slice(0, 5000);
+    project.asked = true; // the empty screen then offers "Paste the answer"
+    PC.store.save(project);
+    showEmpty();
     $('request-text').value = text;
     $('request-text').select();
     $('request-info').textContent = 'Could not copy automatically. The text is selected: copy it by hand.';
