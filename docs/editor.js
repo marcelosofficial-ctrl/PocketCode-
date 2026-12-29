@@ -44,7 +44,7 @@ globalThis.PC = globalThis.PC || {};
     const pane = area.closest('.code');
     const nodes = [];
     let at = 0;
-    for (const [start, end, kind] of code.length > MAX_PAINT ? [] : LANGS[area.id](code)) {
+    for (const [start, end, kind] of code.length > MAX_PAINT ? [] : (LANGS[area.dataset.lang] || (() => []))(code)) {
       if (start < at) continue;
       const span = document.createElement('span');
       span.className = kind;
@@ -83,7 +83,7 @@ globalThis.PC = globalThis.PC || {};
     const close = PAIRS[ch];
     if (!close || !/^[\s)\]}>;,]?$/.test(next)) return false;
     // No pair after a word (it's), an escape, the same quote, or for a backtick outside JS.
-    if (close === ch && (/[\w\\]$/.test(value.slice(0, at)) || value[at - 1] === ch || (ch === '`' && area.id !== 'js'))) return false;
+    if (close === ch && (/[\w\\]$/.test(value.slice(0, at)) || value[at - 1] === ch || (ch === '`' && area.dataset.lang !== 'js'))) return false;
     insert(area, ch + close);
     area.setSelectionRange(at + 1, at + 1);
     return true;
@@ -112,8 +112,8 @@ globalThis.PC = globalThis.PC || {};
   const SYMBOLS = [...'(){}[]<>/="\';:.,!+-*&|`$#'];
   const FIRST = { html: '<>/="', css: '{}:;-#.', js: '(){}=;\'.' }; // what each file needs most
 
-  PC.keys = (bar, box, target) => {
-    const order = [...new Set([...FIRST[box], ...SYMBOLS])];
+  PC.keys = (bar, lang, target) => {
+    const order = [...new Set([...(FIRST[lang] || ''), ...SYMBOLS])];
     bar.scrollLeft = 0;
     bar.replaceChildren(...[...ARROWS, ...order.map((c) => [c, c])].map(([name, action, icon]) => {
       const b = document.createElement('button');

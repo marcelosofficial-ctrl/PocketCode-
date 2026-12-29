@@ -1,3 +1,15 @@
+# v4 handoff (2026-12-29): phone RevDev
+
+Branch `design/v4-projects-2026-12-29`, built on v3.4. NOT live: the Pages branch is untouched.
+
+- 4.0 projects with several files; new, rename, delete; open a zip or files; save as zip. How files link: README. A v3.4 draft becomes the first project and the old `pocketcode:draft` entry is left alone.
+- Storage: `pocketcode:project:<id>` per project, `pocketcode:open` for the last one.
+- Fixed on the way: a page with `<script src="app.js">` or `<link href="style.css">` used to load PocketCode's own file of that name.
+
+Tested: `test_v1.py`, `test_projects.py`, self-test, headless Chromium. NOT RUN: real phone, iOS Safari (share sheet, file picker), Firefox.
+
+---
+
 # v3.4 handoff (2026-12-28): pull the output down to close it
 
 Branch `design/v3.4-2026-12-28`, built on v3.3. The Pages branch is untouched, so nothing is live.

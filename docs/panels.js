@@ -1,0 +1,151 @@
+'use strict';
+// Dialogs: menu, projects, names. Uses project, file, views, sync, save, say and openProject from app.js,
+// which loads after this file, so nothing here may touch them before a tap.
+const $ = (id) => document.getElementById(id);
+const show = (id) => $(id).showModal();
+const on = (id, action) => $(id).addEventListener('click', action);
+for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); // backdrop
+
+// Ask for a name. check(value) returns why it cannot be used, or ''. Resolves to the name, or null if cancelled.
+function ask(title, value, check) {
+  const box = $('ask');
+  const input = $('ask-text');
+  $('ask-title').textContent = title;
+  $('ask-error').textContent = '';
+  input.value = value;
+  box.showModal();
+  input.focus();
+  input.setSelectionRange(0, value.includes('.') ? value.lastIndexOf('.') : value.length);
+  return new Promise((done) => {
+    let answer = null;
+    box.querySelector('form').onsubmit = (e) => {
+      const name = input.value.trim();
+      const why = check(name);
+      $('ask-error').textContent = why;
+      if (why) e.preventDefault();
+      else answer = name;
+    };
+    box.addEventListener('close', () => done(answer), { once: true });
+  });
+}
+on('ask-no', () => $('ask').close());
+
+// Files
+on('add', async () => {
+  const name = await ask('New file', '', (n) => PC.badName(n, project.files));
+  if (!name) return;
+  const made = { name, text: '' };
+  project.files.push(made);
+  sync(made);
+  save();
+  views.get(made).area.focus();
+});
+
+on('more', () => {
+  for (const [id, verb] of [['m-rename', 'Rename '], ['m-clear', 'Clear '], ['m-delete', 'Delete ']]) $(id).querySelector('span').textContent = verb + file.name;
+  $('m-delete').disabled = project.files.length === 1;
+  show('menu');
+});
+on('m-example', () => { $('menu').close(); loadExample(); });
+on('m-rename', async () => {
+  $('menu').close();
+  const name = await ask('Rename ' + file.name, file.name, (n) => PC.badName(n, project.files.filter((f) => f !== file)));
+  if (!name) return;
+  file.name = name;
+  sync(file);
+  save();
+});
+on('m-clear', () => {
+  $('menu').close();
+  if (!file.text || !confirm('Delete the code in ' + file.name + '?')) return;
+  file.text = '';
+  sync(file);
+  save();
+});
+on('m-delete', () => {
+  $('menu').close();
+  if (file.text && !confirm('Delete ' + file.name + '?')) return;
+  const at = project.files.indexOf(file);
+  project.files.splice(at, 1);
+  sync(project.files[Math.max(0, at - 1)]);
+  save();
+});
+
+// Projects
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+const goodTitle = (n) => (n && n.length <= 60 ? '' : 'Type a name, up to 60 characters.');
+const start = (next) => { openProject(next); return save(); };
+
+on('project', () => {
+  save(); // so the open project is in the list
+  $('project-list').replaceChildren(...PC.store.list().map((p) => {
+    const b = make('button', { type: 'button' }, make('b', { textContent: p.name }), make('small', { textContent: plural(p.files.length, 'file') + ', ' + new Date(p.updated).toLocaleDateString() }));
+    if (p.id === project.id) b.setAttribute('aria-current', 'true');
+    b.addEventListener('click', () => {
+      $('projects').close();
+      if (p.id !== project.id) start(p);
+    });
+    return make('li', {}, b);
+  }));
+  show('projects');
+});
+on('p-new', async () => {
+  $('projects').close();
+  const name = await ask('New project', '', goodTitle);
+  if (name) start(PC.store.fresh(name));
+});
+on('p-rename', async () => {
+  $('projects').close();
+  const name = await ask('Rename this project', project.name, goodTitle);
+  if (!name) return;
+  project.name = name;
+  sync(file);
+  save();
+});
+on('p-delete', () => {
+  $('projects').close();
+  if (!confirm('Delete the project "' + project.name + '" and all its files from this device? This cannot be undone.')) return;
+  PC.store.remove(project.id);
+  start(PC.store.list()[0] || PC.store.fresh('My project'));
+});
+
+// Save as zip: the share sheet on a phone (Save to Files, AirDrop), otherwise a download.
+on('p-save', async () => {
+  $('projects').close();
+  const name = (project.name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'project') + '.zip';
+  const zip = new File([PC.pack(project)], name, { type: 'application/zip' });
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [zip] })) {
+    try { return void await navigator.share({ files: [zip] }); } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = make('a', { href: URL.createObjectURL(zip), download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  say('Saved ' + name + '.');
+});
+
+// A zip becomes a new project. Loose files join the open one.
+on('p-open', () => { $('projects').close(); $('pick').click(); });
+$('pick').addEventListener('change', async () => {
+  const picked = [...$('pick').files];
+  $('pick').value = '';
+  const zip = picked.find((f) => /\.zip$/i.test(f.name));
+  let got;
+  try { got = zip ? PC.unpack(new Uint8Array(await zip.arrayBuffer())) : await PC.readFiles(picked); } catch { return say('Could not open ' + (zip || picked[0]).name + '.', true); }
+  const left = got.skipped.length ? ' Left out (not text, too big or a name PocketCode cannot use): ' + got.skipped.slice(0, 5).join(', ') + (got.skipped.length > 5 ? ' and ' + (got.skipped.length - 5) + ' more.' : '.') : '';
+  if (!got.files.length) return say('Nothing to open.' + left, true);
+  if (zip) {
+    const next = PC.store.fresh(zip.name.replace(/\.zip$/i, '').slice(0, 60) || 'Project', got.files);
+    next.open = got.files.find((f) => f.name === 'index.html')?.name;
+    if (start(next)) say('Opened ' + plural(got.files.length, 'file') + ' as a new project.' + left);
+    return;
+  }
+  const twin = (f) => project.files.find((o) => o.name.toLowerCase() === f.name.toLowerCase());
+  const over = got.files.filter((f) => twin(f)?.text);
+  if (over.length && !confirm('Replace ' + over.map((f) => f.name).join(', ') + '?')) return;
+  for (const f of got.files) {
+    if (twin(f)) twin(f).text = f.text;
+    else project.files.push(f);
+  }
+  sync(twin(got.files[0]));
+  if (save()) say('Added ' + plural(got.files.length, 'file') + '.' + left);
+});

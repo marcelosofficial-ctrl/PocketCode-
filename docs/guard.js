@@ -7,7 +7,7 @@ globalThis.PC = globalThis.PC || {};
   const LOOPS = new Set(['ForStatement', 'ForInStatement', 'ForOfStatement', 'WhileStatement', 'DoWhileStatement']);
   const FUNCTIONS = new Set(['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression']);
 
-  // Returns the guarded code, or null if it cannot be parsed.
+  // box: the file name to report. Returns the guarded code, or null if it cannot be parsed.
   function guard(code, box, firstLine = 1, sourceType = 'script', handler = false) {
     const inserts = [];
     const walk = (node) => {
@@ -15,13 +15,13 @@ globalThis.PC = globalThis.PC || {};
       if (!node || typeof node.type !== 'string') return;
       if (LOOPS.has(node.type)) {
         const { start, end, type } = node.body;
-        const check = `__pcg(${firstLine + node.loc.start.line - 1},'${box}');`;
+        const check = `__pcg(${firstLine + node.loc.start.line - 1},${JSON.stringify(box)});`;
         if (type === 'BlockStatement') inserts.push([start + 1, check]);
         else inserts.push([start, '{' + check], [end, '}']);
       }
       if (FUNCTIONS.has(node.type)) { // recursion has no loop, so check on every call too
         const { start, end, type, body } = node.body;
-        const check = `__pcg(${firstLine + node.loc.start.line - 1},'${box}',1)`;
+        const check = `__pcg(${firstLine + node.loc.start.line - 1},${JSON.stringify(box)},1)`;
         if (type !== 'BlockStatement') inserts.push([start, `(${check},`], [end, ')']);
         else { // stay behind "use strict"; the leading ; covers a directive without one
           const directive = body.filter((s) => s.directive).pop();
@@ -36,9 +36,9 @@ globalThis.PC = globalThis.PC || {};
 
   const lines = (s) => s.split('\n').length;
 
-  // on*="..." attributes written in the HTML box. A scanner, not one regex, so that text in
+  // on*="..." attributes written in an HTML file. A scanner, not one regex, so that text in
   // comments, raw-text elements and other attribute values is never rewritten.
-  function guardHandlers(html) {
+  function guardHandlers(html, page) {
     const skip = /<!--[\s\S]*?(?:-->|$)|<([a-z][^\s/>]*)/gi;
     const attr = /([\s/]*)(?:([^\s/>][^\s/>=]*)(\s*=\s*)?("[^"]*"|'[^']*'|(?!["'])[^\s>]*)?)?/y;
     const edits = [];
@@ -52,7 +52,7 @@ globalThis.PC = globalThis.PC || {};
         // The browser's own entity decoding, in an inert document.
         const code = new DOMParser().parseFromString(`<p title="${value.replace(/"/g, '&quot;')}">`, 'text/html').querySelector('p').title;
         const start = at + all.length - raw.length;
-        const safe = guard(code, 'HTML', lines(html.slice(0, start)), 'script', true);
+        const safe = guard(code, page, lines(html.slice(0, start)), 'script', true);
         if (safe !== null && safe !== code) edits.push([start, raw.length, `"${safe.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`]);
       }
       skip.lastIndex = at;
@@ -65,15 +65,15 @@ globalThis.PC = globalThis.PC || {};
     return edits.reverse().reduce((out, [at, size, text]) => out.slice(0, at) + text + out.slice(at + size), html);
   }
 
-  // Inline <script> blocks and handlers in the HTML box. Unparseable ones are left for the browser to report.
-  PC.guardHtml = (html) => guardHandlers(html.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script\s*>)/gi, (all, open, code, close, offset) => {
+  // Inline <script> blocks and handlers in an HTML file. Unparseable ones are left for the browser to report.
+  PC.guardHtml = (html, page) => guardHandlers(html.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script\s*>)/gi, (all, open, code, close, offset) => {
     if (/\ssrc\s*=/i.test(open)) return all;
     const type = (/\stype\s*=\s*["']?([^"'\s>]+)/i.exec(open) || [])[1] || '';
     const isModule = type.toLowerCase() === 'module';
     if (type && !isModule && !/javascript/i.test(type)) return all;
     const line = lines(html.slice(0, offset + open.length));
-    const safe = guard(code, 'HTML', line, isModule ? 'module' : 'script');
+    const safe = guard(code, page, line, isModule ? 'module' : 'script');
     return safe === null ? all : open + safe + close;
-  }));
+  }), page);
   PC.guard = guard;
 })();

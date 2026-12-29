@@ -23,7 +23,7 @@ globalThis.PC = globalThis.PC || {};
     if (r.notes.length) lines.push('Runner notes:' + list(r.notes));
     lines.push('Note: output is produced by the pasted code and is not independently verified.');
     if (includeCode) {
-      for (const [box, code] of Object.entries(r.parts)) if (code) lines.push('', box.toUpperCase() + ' box:', '```', code, '```');
+      for (const f of r.files) if (f.text) lines.push('', f.name + ':', '```', f.text, '```');
     }
     return lines.join('\n');
   };

@@ -1,7 +1,7 @@
 'use strict';
 // Offline cache. BUMP VERSION whenever any file in FILES changes, or users keep the old one.
-const VERSION = 'pocketcode:v3.4';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'runner.js', 'guard.js', 'report.js', 'editor.js', 'vendor/acorn.js',
+const VERSION = 'pocketcode:v4.0';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'panels.js', 'store.js', 'zip.js', 'runner.js', 'guard.js', 'report.js', 'editor.js', 'vendor/acorn.js', 'vendor/fflate.js',
   'manifest.webmanifest', 'icon.svg', 'art.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'tests.html', 'tests.js'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION)

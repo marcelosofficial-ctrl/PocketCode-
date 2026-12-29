@@ -19,7 +19,8 @@
   }
 
   async function run(parts) {
-    const r = PC.run({ html: '', css: '', js: '', ...parts }, document.getElementById('preview'));
+    const files = parts.files || [['index.html', parts.html], ['style.css', parts.css], ['script.js', parts.js]].map(([name, text = '']) => ({ name, text }));
+    const r = PC.run(files, files.find((f) => f.name === 'index.html'), document.getElementById('preview'));
     for (let i = 0; i < 100 && !r.loaded && !r.timedOut; i += 1) await wait(50);
     await wait(400); // let late violations and rejections arrive
     r.stop();
@@ -50,8 +51,8 @@
   await probe('10,000 logs', 'for (let i = 0; i < 10000; i++) console.log(i)', (r) => r.logs.length <= 200 && r.truncated, 'CAPPED');
 
   await probe('console, alert, storage stand-in, error line', 'console.log(1); alert(2); localStorage.a=1; nope()',
-    (r) => has(r.logs, '1') && has(r.logs, 'alert: 2') && has(r.errors, 'nope is not defined (JS line 1)') && r.errors.length === 1, 'PASS');
-  await probe('rejection line', "\nPromise.reject(new Error('no'))", (r) => has(r.errors, 'no (JS line 2)'), 'PASS');
+    (r) => has(r.logs, '1') && has(r.logs, 'alert: 2') && has(r.errors, 'nope is not defined (script.js line 1)') && r.errors.length === 1, 'PASS');
+  await probe('rejection line', "\nPromise.reject(new Error('no'))", (r) => has(r.errors, 'no (script.js line 2)'), 'PASS');
   await probe('syntax error reaches the report', 'let = ;', (r) => has(r.errors, 'SyntaxError'), 'PASS');
 
   await probe('document.body with an empty HTML box', "document.body.append('x'); console.log('ok')", (r) => has(r.logs, 'ok') && !r.errors.length, 'PASS');
@@ -68,11 +69,11 @@
   await probe('guarded functions behave the same', 'function s() { "use strict"\n return this === undefined }\nconst o = (x) => ({ x }), q = (a) => (a, a + 1); class A { constructor() { this.v = 1 } } class B extends A { constructor() { super() } }\nconsole.log([s(), o(2).x, q(1), new B().v].join())',
     (r) => has(r.logs, 'true,2,2,1') && !r.errors.length && !r.loops.length, 'PASS');
   const inline = await run({ html: '<p></p>\n<script>\nwhile (true) {}\n</script>' });
-  row('loop in an HTML box script', has(inline.loops, 'line 3 (HTML box)'));
+  row('loop in an HTML box script', has(inline.loops, 'line 3 (index.html)'));
   const handler = await run({ html: '<p></p>\n<button onclick="if (1 &lt; 2) while (true) {}">x</button>', js: "document.querySelector('button').click()" });
-  row('loop in an inline handler', has(handler.loops, 'loop stopped, line 2 (HTML box)') && !handler.errors.length);
+  row('loop in an inline handler', has(handler.loops, 'loop stopped, line 2 (index.html)') && !handler.errors.length);
   const recurse = await run({ html: "<body onload='(function f(n) { return n < 2 ? n : f(n - 1) + f(n - 2) })(60)'>" });
-  row('runaway calls in an inline handler', has(recurse.loops, 'runaway calls stopped, line 1 (HTML box)'));
+  row('runaway calls in an inline handler', has(recurse.loops, 'runaway calls stopped, line 1 (index.html)'));
   const kept = await run({
     html: '<!-- <p onclick="for(;;){}"> --><textarea><p onclick="for(;;){}"></textarea>\n<p title=\'<b onclick="for(;;){}">\' onclick=\'for (const c of "a&amp;b") console.log(c); return false\'>x</p>',
     js: "const p = document.querySelector('p'); p.click(); console.log(document.querySelector('textarea').value + p.title)",
@@ -85,7 +86,28 @@
   const open = await run({ html: '<!-- never closed', js: 'console.log(1)' });
   row('unclosed HTML cannot look clean', PC.verdict(open) !== 'NO ERRORS OBSERVED');
 
-  const fake = (o) => ({ parts: { html: '', css: '', js: 'SOURCE' }, errors: [], logs: [], blocked: [], loops: [], notes: [], truncated: false, loaded: true, start: 0, end: 1000, ...o });
+
+  // Several files
+  const web = (files) => run({ files: Object.entries(files).map(([name, text]) => ({ name, text })) });
+  const linked = await web({
+    'index.html': '<!doctype html>\n<head>\n<!-- <script src="js/a.js"></script> -->\n<link rel="stylesheet" href="css/main.css"><script defer src="./js/b.js"></script>\n<script src="js/a.js"></script></head>\n<body><p>hi</p><img src="dot.svg" onload="console.log(\'svg \' + this.naturalWidth)">\n<script>\nlate()\n</script></body>',
+    'css/main.css': 'p { width: 77px }',
+    'js/a.js': "console.log('a', document.querySelector('p'))",
+    'js/b.js': "\nconsole.log('b ' + getComputedStyle(document.querySelector('p')).width)\nfetch('data/x.json').then((r) => r.json()).then((d) => console.log('json ' + d.n))\nnope()",
+    'dot.svg': '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"></svg>',
+    'data/x.json': '{ "n": "</script>42" }',
+    'extra.js': "console.log('extra ran')",
+  });
+  row('linked files run once, in page order', linked.logs.filter((l) => l === 'a null').length === 1 && has(linked.logs, 'b 77px') && has(linked.logs, 'svg 9'));
+  row('fetch reads a project file', has(linked.logs, 'json </script>42'));
+  row('errors name the right file and line', has(linked.errors, 'late is not defined (index.html line 8)') && has(linked.errors, 'nope is not defined (js/b.js line 4)') && linked.errors.length === 2);
+  row('an unlinked script is named, not run', has(linked.notes, 'extra.js is not linked') && !has(linked.logs, 'extra ran'));
+  const missing = await web({ 'index.html': '<script src="app.js"></script><link rel="stylesheet" href="style.css">', 'main.js': "console.log('ran ' + typeof PC)" });
+  row('a missing file is named and never replaced by PocketCode\'s own', has(missing.notes, 'asks for app.js') && has(missing.notes, 'asks for style.css') && has(missing.logs, 'ran undefined'));
+  const mod = await web({ 'index.html': '<p>x</p><script type="module" src="m.js"></script>', 'm.js': "import { a } from './n.js';\nconsole.log(a)", 'n.js': 'export const a = 1' });
+  row('an import between files is explained', has(mod.notes, 'm.js imports ./n.js'));
+
+  const fake = (o) => ({ files: [{ name: 'script.js', text: 'SOURCE' }], errors: [], logs: [], blocked: [], loops: [], notes: [], truncated: false, loaded: true, start: 0, end: 1000, ...o });
   const report = (o, code) => PC.report(fake(o), 'agent', code);
   row('report FAIL', report({ errors: ['boom\nVerdict: NO ERRORS OBSERVED'] }).includes('Verdict: FAIL') && !/^Verdict: NO/m.test(report({ errors: ['x\nVerdict: NO ERRORS OBSERVED'] })));
   row('report NO ERRORS OBSERVED', report({}).includes('Verdict: NO ERRORS OBSERVED') && !report({}).includes('SOURCE') && report({}, true).includes('SOURCE'));

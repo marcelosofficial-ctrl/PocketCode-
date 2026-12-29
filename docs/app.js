@@ -1,30 +1,33 @@
 'use strict';
-// UI only. Sandbox and message rules live in runner.js. Never use innerHTML or eval here.
-const $ = (id) => document.getElementById(id);
-const KEY = 'pocketcode:draft'; // prefix matters: every <user>.github.io project shares one storage
-const BOXES = ['html', 'css', 'js'];
+// UI only: files, editor and output. Dialogs live in panels.js, storage in store.js.
+// Sandbox and message rules live in runner.js. Never use innerHTML or eval here.
 const EXAMPLE = {
-  html: '<h1>Pocket counter</h1>\n<p>Taps: <b id="count">0</b></p>\n<button id="tap">Tap me</button>\n',
-  css: 'body {\n  font-family: system-ui, sans-serif;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 17px;\n  padding: 10px 18px;\n}\n',
-  js: "// Runs after the HTML above\nlet taps = 0;\n\ndocument.querySelector('#tap').onclick = () => {\n  taps += 1;\n  document.querySelector('#count').textContent = taps;\n  console.log(`tapped ${taps}`);\n};\n\nconsole.log('ready');\n",
+  'index.html': '<h1>Pocket counter</h1>\n<p>Taps: <b id="count">0</b></p>\n<button id="tap">Tap me</button>\n',
+  'style.css': 'body {\n  font-family: system-ui, sans-serif;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 17px;\n  padding: 10px 18px;\n}\n',
+  'script.js': "// Runs after the HTML above\nlet taps = 0;\n\ndocument.querySelector('#tap').onclick = () => {\n  taps += 1;\n  document.querySelector('#count').textContent = taps;\n  console.log(`tapped ${taps}`);\n};\n\nconsole.log('ready');\n",
 };
-let current = null;
-let box = 'html';
+let current = null; // the last run
+let project = PC.store.first();
+let file = null; // the file on screen
+const views = new Map(); // file -> { tab, pane, area }
 
-const parts = () => Object.fromEntries(BOXES.map((b) => [b, $(b).value]));
-function save() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(parts()));
-    $('notice').hidden = true;
-  } catch {
-    $('notice').textContent = 'Draft could not be saved on this device.';
-    $('notice').hidden = false;
-  }
+function say(text, bad) {
+  $('notice').textContent = text;
+  $('notice').classList.toggle('bad', !!bad);
+  $('notice').hidden = !text;
 }
 
-const isEmpty = () => BOXES.every((b) => !$(b).value);
+function save() {
+  project.open = file.name;
+  project.updated = Date.now();
+  const ok = PC.store.save(project);
+  say(ok ? '' : 'Not saved: this browser has no room left. Save a zip, then delete an old project.', true);
+  return ok;
+}
+
+const isEmpty = () => project.files.every((f) => !f.text);
 const showEmpty = () => {
-  const hide = !isEmpty() || document.activeElement === $(box);
+  const hide = !isEmpty() || document.activeElement === views.get(file)?.area;
   if (hide && !$('empty').hidden) $('empty').classList.add('seen'); // its artwork has drawn once
   $('empty').hidden = hide;
 };
@@ -41,69 +44,128 @@ function openSheet(open) {
   }
 }
 
-function select(name) {
-  box = name;
-  for (const b of BOXES) {
-    $('tab-' + b).setAttribute('aria-selected', String(b === name));
-    $('tab-' + b).tabIndex = b === name ? 0 : -1;
-    $('pane-' + b).hidden = b !== name;
+function select(next) {
+  file = next;
+  for (const [f, v] of views) {
+    v.tab.setAttribute('aria-selected', String(f === file));
+    v.tab.tabIndex = f === file ? 0 : -1;
+    v.pane.hidden = f !== file;
   }
+  const { tab, area } = views.get(file);
+  $('tabs').style.setProperty('--x', tab.offsetLeft + 'px');
+  $('tabs').style.setProperty('--n', tab.offsetWidth - 24); // 24 = the tab's side padding
+  $('tabs').scrollLeft = tab.offsetLeft - ($('tabs').clientWidth - tab.offsetWidth) / 2;
   openSheet(false);
-  PC.keys($('keys'), box, () => $(box));
+  PC.keys($('keys'), PC.lang(file.name), () => area);
   showEmpty();
 }
 
-function fill(values) {
-  for (const b of BOXES) {
-    $(b).value = values[b];
-    PC.paint($(b));
-  }
-  showEmpty();
-}
+let count = 0;
+const make = (tag, props = {}, ...children) => {
+  const el = Object.assign(document.createElement(tag), props);
+  el.append(...children);
+  return el;
+};
 
-try {
-  const draft = JSON.parse(localStorage.getItem(KEY)) || {};
-  fill(Object.fromEntries(BOXES.map((b) => [b, typeof draft[b] === 'string' ? draft[b] : ''])));
-} catch { fill({ html: '', css: '', js: '' }); /* unreadable draft: start empty, never auto-run */ }
-select(BOXES.find((b) => $(b).value) || 'html');
-
-for (const b of BOXES) {
-  PC.typing($(b));
-  $(b).addEventListener('input', () => { PC.paint($(b)); save(); });
-  $(b).addEventListener('focus', () => { $('keys').hidden = false; showEmpty(); });
-  $(b).addEventListener('blur', () => { $('keys').hidden = true; showEmpty(); });
+// One tab and one editor for a file. Each keeps its own undo history and scroll position.
+function view(f) {
+  const id = 'file-' + (count += 1);
+  const area = make('textarea', { wrap: 'off', spellcheck: false, autocapitalize: 'off', autocomplete: 'off' });
+  area.setAttribute('autocorrect', 'off');
+  const gutter = make('pre', { className: 'gutter' });
+  const colours = make('pre', { className: 'hl' });
+  for (const el of [gutter, colours]) el.setAttribute('aria-hidden', 'true');
+  const pane = make('div', { className: 'code', id }, make('div', { className: 'lines' }, gutter, make('div', { className: 'layers' }, colours, area)));
+  pane.setAttribute('role', 'tabpanel');
+  const tab = make('button', { type: 'button' });
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', id);
+  PC.typing(area);
+  area.addEventListener('input', () => { f.text = area.value; PC.paint(area); save(); });
+  area.addEventListener('focus', () => { $('keys').hidden = false; showEmpty(); });
+  area.addEventListener('blur', () => { $('keys').hidden = true; showEmpty(); });
   // A tapped file slides in from its side; arrow keys and error jumps stay instant.
-  $('tab-' + b).addEventListener('click', () => {
-    const step = Math.sign(BOXES.indexOf(b) - BOXES.indexOf(box));
-    select(b);
-    if (step && !still.matches) $('pane-' + b).animate([{ opacity: 0, transform: `translateX(${step * 12}px)` }, { opacity: 1, transform: 'none' }],
+  tab.addEventListener('click', () => {
+    const step = Math.sign(project.files.indexOf(f) - project.files.indexOf(file));
+    select(f);
+    if (step && !still.matches) pane.animate([{ opacity: 0, transform: `translateX(${step * 12}px)` }, { opacity: 1, transform: 'none' }],
       { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' });
   });
+  return { tab, pane, area };
 }
-document.querySelector('.files').addEventListener('keydown', (e) => {
+
+// Bring the tabs and editors in line with the project, then show one file. Untouched files keep their undo history.
+function sync(next) {
+  for (const [f, v] of views) {
+    if (project.files.includes(f)) continue;
+    v.tab.remove();
+    v.pane.remove();
+    views.delete(f);
+  }
+  for (const f of project.files) {
+    if (!views.has(f)) views.set(f, view(f));
+    const { tab, pane, area } = views.get(f);
+    if (area.value !== f.text) area.value = f.text;
+    tab.textContent = f.name;
+    pane.dataset.file = f.name;
+    area.dataset.lang = PC.lang(f.name);
+    area.setAttribute('aria-label', f.name);
+    $('tabs').append(tab);
+    $('panes').append(pane);
+    PC.paint(area);
+  }
+  $('project').querySelector('span').textContent = project.name;
+  select(project.files.includes(next) ? next : project.files[0]);
+}
+
+function openProject(next) {
+  if (current) current.stop();
+  current = null;
+  $('preview').replaceChildren();
+  $('output').replaceChildren();
+  $('status').textContent = 'Not run yet.';
+  delete $('status').dataset.state;
+  $('badge').hidden = true;
+  $('stop').disabled = $('copy').disabled = true;
+  $('report').hidden = true;
+  $('copied').textContent = '';
+  project = next;
+  sync(project.files.find((f) => f.name === project.open) || project.files.find((f) => f.text));
+}
+
+// The same project open in another tab: take over what was just saved there.
+addEventListener('storage', (e) => {
+  const next = e.key === PC.store.key(project.id) && e.newValue && PC.store.load(project.id);
+  if (!next) return;
+  const name = file.name;
+  project = next;
+  sync(project.files.find((f) => f.name === name));
+});
+
+$('tabs').addEventListener('keydown', (e) => {
   const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
   if (!step) return;
-  select(BOXES[(BOXES.indexOf(box) + step + 3) % 3]);
-  $('tab-' + box).focus();
+  const all = project.files;
+  select(all[(all.indexOf(file) + step + all.length) % all.length]);
+  views.get(file).tab.focus();
 });
 
 // Error and loop rows end with a line number added by runner.js; pasted text can fake one, which only moves the cursor.
 function place(text) {
-  const m = / \((JS|HTML) line (\d+)\)$/.exec(text);
-  if (m) return [m[1].toLowerCase(), +m[2]];
-  const loop = /, line (\d+) \((JS|HTML) box\)$/.exec(text);
-  return loop && [loop[2].toLowerCase(), +loop[1]];
+  const m = / line (\d+)\)$/.exec(text);
+  const loop = /, line (\d+) \(.+\)$/.exec(text);
+  const f = project.files.find(({ name }) => (m ? text.slice(0, m.index).endsWith(' (' + name) : loop && text.endsWith(' (' + name + ')')));
+  return f && [f, +(m || loop)[1]];
 }
 
-function jump(name, line) {
-  select(name);
-  const area = $(name);
+function jump(f, line) {
+  select(f);
+  const { area, pane } = views.get(f);
   const above = area.value.split('\n').slice(0, line - 1);
   const at = Math.min(area.value.length, above.join('\n').length + (above.length ? 1 : 0));
   const start = at + /^[ \t]*/.exec(area.value.slice(at))[0].length;
   area.focus({ preventScroll: true });
   area.setSelectionRange(start, start);
-  const pane = $('pane-' + name);
   pane.scrollLeft = 0;
   pane.scrollTop = (above.length - 2) * 25; // 25 = line height; near the top stays clear of the keyboard
 }
@@ -154,7 +216,9 @@ $('run').addEventListener('click', () => {
   $('report').hidden = true;
   $('copied').textContent = '';
   openSheet(true); // before the frame exists, so pasted code measures a real size
-  current = PC.run(parts(), $('preview'), render);
+  // The open page, or else index.html, or else any page.
+  const pages = project.files.filter((f) => PC.isPage(f.name));
+  current = PC.run(project.files, pages.find((f) => f === file) || pages.find((f) => f.name === 'index.html') || pages[0], $('preview'), render);
   $('stop').disabled = false;
   $('copy').disabled = false;
   render(current);
@@ -169,7 +233,7 @@ $('stop').addEventListener('click', () => {
 $('show').addEventListener('click', () => openSheet(!document.body.classList.contains('output-open')));
 wide.addEventListener('change', () => openSheet(false));
 $('close').addEventListener('click', () => openSheet(false));
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('menu').open) openSheet(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) openSheet(false); });
 
 // Phone: the output sheet follows the finger on its top bar. A flick or a third of the way closes it.
 const sheet = $('sheet');
@@ -231,28 +295,15 @@ $('copy').addEventListener('click', async () => {
 });
 
 function loadExample() {
-  if (!isEmpty() && !confirm('Replace all three files with the example?')) return;
-  fill(EXAMPLE);
+  const files = Object.entries(EXAMPLE).map(([name, text]) => ({ name, text }));
+  if (isEmpty()) project.files = files; // nothing to lose
+  else openProject(PC.store.fresh('Pocket counter', files));
+  sync(files[2]);
   save();
-  select('js');
 }
 $('example').addEventListener('click', loadExample);
 
-$('more').addEventListener('click', () => {
-  $('m-clear').querySelector('span').textContent = 'Clear ' + $('tab-' + box).textContent;
-  $('menu').showModal();
-});
-$('menu').addEventListener('click', (e) => { if (e.target === $('menu')) $('menu').close(); }); // backdrop
-$('m-example').addEventListener('click', () => { $('menu').close(); loadExample(); });
-for (const [id, names] of [['m-clear', () => [box]], ['m-wipe', () => BOXES]]) {
-  $(id).addEventListener('click', () => {
-    $('menu').close();
-    const gone = names();
-    if (!gone.some((b) => $(b).value) || !confirm('Delete the code in ' + gone.map((b) => $('tab-' + b).textContent).join(', ') + '?')) return;
-    fill({ ...parts(), ...Object.fromEntries(gone.map((b) => [b, ''])) });
-    save();
-    openSheet(false);
-  });
-}
+openProject(project);
+document.fonts?.ready.then(() => select(file)); // the underline is measured, so measure again once fonts are in
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -41,16 +41,24 @@ with sync_playwright() as p:
             route.abort()
 
     ctx.route('**/*', guard_net)
+    selftest = browser.new_context(viewport={'width': 360, 'height': 740})  # slow, so it runs beside the rest; read at the end
+    selftest.route('**/*', guard_net)
+    probes = selftest.new_page()
+    probes.goto(base + 'tests.html')
     page = ctx.new_page()
     page_errors = []  # the app's own errors only; pasted code in the frames is meant to fail
     page.expose_function('appError', lambda m: page_errors.append(m))
     page.add_init_script("if (window === top) for (const t of ['error', 'unhandledrejection']) addEventListener(t, e => appError(String(e.message || e.reason)))")
     page.goto(base)
+    NAMES = {'html': 'index.html', 'css': 'style.css', 'js': 'script.js'}
+    pane = lambda box: f'[data-file="{NAMES[box]}"]'
+    area = lambda box: pane(box) + ' textarea'
+    tab = lambda box: page.locator('#tabs button', has_text=NAMES[box])
     status, output = page.locator('#status'), page.locator('#output')
 
     def put(box, value):
-        page.click('#tab-' + box)
-        page.fill('#' + box, value)
+        tab(box).click()
+        page.fill(area(box), value)
 
     def run(js='', html='', css='', want=None):
         put('html', html)
@@ -82,60 +90,60 @@ with sync_playwright() as p:
     ok(page.locator('#preview iframe').count() == 1, 'closing the output keeps the run alive')
 
     def painted(box):
-        return page.evaluate(f"document.querySelector('#pane-{box} .hl').textContent === document.getElementById('{box}').value + '\\n '")
+        return page.evaluate(f"document.querySelector('{pane(box)} .hl').textContent === document.querySelector('{area(box)}').value + '\\n '")
 
     for box, code, want in [('js', 'const a = `x ${f(1)}` // c\nlet s = "open', {'key', 'str', 'fn', 'num', 'com'}),
                             ('css', '/* c */\na:hover { color: #fff; margin: 2px }', {'com', 'tag', 'prop', 'num'}),
                             ('html', "<!-- c -->\n<p class=\"a\">it's < 2</p>", {'com', 'tag', 'prop', 'str'})]:
         put(box, code)
-        got = set(page.eval_on_selector_all(f'#pane-{box} .hl span', 'e => e.map(x => x.className)'))
+        got = set(page.eval_on_selector_all(pane(box) + ' .hl span', 'e => e.map(x => x.className)'))
         ok(want <= got and painted(box), f'highlight {box}: text matches, colours {sorted(got)}')
     put('js', '1\n2\n3')
-    ok(page.inner_text('#pane-js .gutter').split() == ['1', '2', '3'], 'line numbers')
+    ok(page.inner_text(pane('js') + ' .gutter').split() == ['1', '2', '3'], 'line numbers')
 
     put('js', 'ab')
     page.locator('#keys button[aria-label="("]').click()
-    ok(page.input_value('#js') == 'ab()', 'a symbol key pairs brackets')
+    ok(page.input_value(area('js')) == 'ab()', 'a symbol key pairs brackets')
     page.locator('#keys button[aria-label="Move left"]').click()
     page.locator('#keys button[aria-label="Tab"]').click()
-    ok(page.input_value('#js') == 'ab  ()' and page.evaluate('document.activeElement.id') == 'js' and painted('js'),
+    ok(page.input_value(area('js')) == 'ab  ()' and page.evaluate('document.activeElement.ariaLabel') == 'script.js' and painted('js'),
        'symbol keys insert at the cursor and keep focus')
     page.keyboard.press('Control+z')
-    ok(page.input_value('#js') == 'ab()', 'undo covers a key insert')
+    ok(page.input_value(area('js')) == 'ab()', 'undo covers a key insert')
 
     def typed(box, keys, start=''):
         put(box, start)
-        page.press('#' + box, 'Control+End')
+        page.press(area(box), 'Control+End')
         for key in keys:
             if key == '\n':
                 page.keyboard.press('Enter')
             else:
                 page.keyboard.type(key)
-        return page.input_value('#' + box)
+        return page.input_value(area(box))
 
     ok(typed('js', 'f(a["b"])') == 'f(a["b"])', 'typed closers step over the paired ones')
     ok(typed('js', "it's") == "it's" and typed('js', "'") == "''" and typed('css', '`') == '`', 'no pair after a word, or backtick outside JS')
     ok(typed('js', '(', 'x') == 'x()', 'bracket pairs at the end of a line')
     put('js', '((x)')
-    page.locator('#js').evaluate('a => a.setSelectionRange(3, 3)')
+    page.locator(area('js')).evaluate('a => a.setSelectionRange(3, 3)')
     page.keyboard.type(')')
-    ok(page.input_value('#js') == '((x))', 'a missing closer can still be typed')
+    ok(page.input_value(area('js')) == '((x))', 'a missing closer can still be typed')
     ok(typed('js', ['if (a) {', '\n', 'b()']) == 'if (a) {\n  b()\n}' and painted('js'), 'Enter inside {} opens an indented line')
     ok(typed('js', ['\n', 'y'], '    x') == '    x\n    y', 'Enter keeps the indent')
     page.keyboard.press('Control+z')  # Chromium groups the new line with the letter typed after it
-    ok(page.input_value('#js') == '    x', 'undo covers auto-indent')
+    ok(page.input_value(area('js')) == '    x', 'undo covers auto-indent')
     typed('js', '(')
     page.keyboard.press('Control+z')
-    ok(page.input_value('#js') == '', 'undo removes a typed pair in one step')
+    ok(page.input_value(area('js')) == '', 'undo removes a typed pair in one step')
 
     put('js', 'x' * 200)
-    page.locator('#js').press('End')
+    page.locator(area('js')).press('End')
     page.keyboard.type('yz')
-    ok(page.eval_on_selector('#pane-js', 'e => e.scrollLeft') > 0 and no_sideways(), 'long line scrolls inside the editor')
+    ok(page.eval_on_selector(pane('js'), 'e => e.scrollLeft') > 0 and no_sideways(), 'long line scrolls inside the editor')
 
     page.set_viewport_size({'width': 360, 'height': 400})  # roughly what is left above a phone keyboard
     page.wait_for_timeout(300)  # the app resizes on a visualViewport event
-    page.focus('#js')
+    page.focus(area('js'))
     keys, run_box = page.locator('#keys').bounding_box(), page.locator('#run').bounding_box()
     ok(keys['y'] + keys['height'] <= run_box['y'] and run_box['y'] + run_box['height'] <= 400, 'short screen: keys and Run stay in view')
     page.set_viewport_size({'width': 360, 'height': 740})
@@ -146,9 +154,10 @@ with sync_playwright() as p:
     ok((css_first, first_key()) == ('{', '('), 'symbol row is ordered for the open file')
 
     page.on('dialog', lambda d: d.accept())
+    put('js', 'gone')
     page.click('#more')
-    page.click('#m-wipe')
-    ok(all(page.input_value('#' + b) == '' for b in ('html', 'css', 'js')), 'menu: clear all files')
+    page.click('#m-clear')
+    ok(page.input_value(area('js')) == '', 'menu: clear a file')
     run("b.onclick = () => h.textContent = 'changed'", '<h1 id="h">before</h1><button id="b">go</button>',
         'h1 { color: rgb(255, 0, 0) }', 'NO ERRORS OBSERVED')
     frame = page.frame_locator('#preview iframe')
@@ -165,7 +174,7 @@ with sync_playwright() as p:
     ok(page.frame_locator('#preview iframe').locator('#two').count() == 1 and 'blocked' not in output.inner_text(), '#link stays in the preview')
 
     run('console.log(1); alert(2); localStorage.a=1; nope()', want='FAIL')
-    expect(output).to_contain_text('nope is not defined (JS line 1)')
+    expect(output).to_contain_text('nope is not defined (script.js line 1)')
     expect(output).to_contain_text('alert: 2')
     ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=base.rstrip('/'))
     text = report()
@@ -177,19 +186,19 @@ with sync_playwright() as p:
     page.uncheck('#include')
 
     def line_at():
-        return page.evaluate("(() => { const a = document.activeElement; return [a.id, a.value.slice(0, a.selectionStart).split('\\n').length] })()")
+        return page.evaluate("(() => { const a = document.activeElement; return [a.ariaLabel, a.value.slice(0, a.selectionStart).split('\\n').length] })()")
 
     run('\n' * 40 + '  nope()' + '\n' * 40, want='FAIL')
     page.locator('#output button').click()
     expect(page.locator('#sheet')).to_be_hidden()
-    ok(line_at() == ['js', 41] and page.eval_on_selector('#js', 'a => a.value.slice(a.selectionStart, a.selectionStart + 6)') == 'nope()', 'tap an error: jumps to its line')
-    top = page.eval_on_selector('#pane-js', 'e => e.scrollTop')
+    ok(line_at() == ['script.js', 41] and page.eval_on_selector(area('js'), 'a => a.value.slice(a.selectionStart, a.selectionStart + 6)') == 'nope()', 'tap an error: jumps to its line')
+    top = page.eval_on_selector(pane('js'), 'e => e.scrollTop')
     ok(900 < top < 1000, f'tap an error: line scrolled into view ({top})')
     run(html='<p>a</p>\n<button onclick="for(;;){}">freeze</button>', want='NO ERRORS OBSERVED')
     page.frame_locator('#preview iframe').locator('button').click()
     expect(status).to_have_text('INCOMPLETE', timeout=8000)
     page.locator('#output button').click()
-    ok(line_at() == ['html', 2], 'tapped inline loop is stopped; tap jumps to the HTML line')
+    ok(line_at() == ['index.html', 2], 'tapped inline loop is stopped; tap jumps to the HTML line')
 
     for name, js in [('while(true){}', 'while(true){}'), ('braceless for(;;);', 'for(;;);'), ('nested', 'for(;;){ for(;;){} }')]:
         started = time.time()
@@ -205,18 +214,18 @@ with sync_playwright() as p:
 
     put('js', 'console.log("draft kept")')
     page.reload()
-    ok(page.input_value('#js') == 'console.log("draft kept")' and page.locator('#preview iframe').count() == 0,
+    ok(page.input_value(area('js')) == 'console.log("draft kept")' and page.locator('#preview iframe').count() == 0,
        'reload restores draft, does not run')
 
     moving = "document.getAnimations().filter(a => a.playState === 'running').length"
     page.click('#more')
     page.keyboard.press('Escape')
     ok(page.evaluate('document.activeElement.id') == 'more', 'menu closes and focus returns to its button')
-    page.click('#tab-css')
-    page.click('#css')
+    tab('css').click()
+    page.click(area('css'))
     page.keyboard.type('a{}')
     page.wait_for_timeout(400)
-    ok(page.evaluate(moving) == 0 and page.input_value('#css').endswith('a{}'), 'nothing moves while typing')
+    ok(page.evaluate(moving) == 0 and page.input_value(area('css')).endswith('a{}'), 'nothing moves while typing')
     page.click('#show')
     page.click('#show')
     page.click('#show')
@@ -253,15 +262,14 @@ with sync_playwright() as p:
     ok(page.locator('#editor').evaluate('e => !e.inert') and page.locator('#sheet').bounding_box()['x'] > 600, 'wide: output beside an editable editor')
     copy_y = lambda: page.locator('#copy').bounding_box()['y']
     before = copy_y()
-    page.focus('#js')
+    page.focus(area('js'))
     ok(page.locator('#keys').is_visible() and copy_y() == before, 'wide: symbol row does not move Copy report')
     page.set_viewport_size({'width': 360, 'height': 740})
     expect(page.locator('#sheet')).to_be_hidden()  # narrow again: output closes
 
-    page.goto(base + 'tests.html')
-    expect(page.locator('#summary')).not_to_have_text('Running...', timeout=90000)
-    print(page.locator('#output').inner_text())
-    ok(page.locator('#summary').get_attribute('data-failed') == '0', 'self-test: ' + page.locator('#summary').inner_text())
+    expect(probes.locator('#summary')).not_to_have_text('Running...', timeout=90000)
+    print(probes.locator('#output').inner_text())
+    ok(probes.locator('#summary').get_attribute('data-failed') == '0', 'self-test: ' + probes.locator('#summary').inner_text())
     ok(not outside, f'nothing left the machine {outside}')
     ok(not page_errors, f'no errors in the app itself {page_errors}')
 
@@ -278,13 +286,13 @@ with sync_playwright() as p:
 
     ctx.set_offline(False)
     server = serve(port)
-    for name, old, new in [('sw.js', 'pocketcode:v3.4', 'pocketcode:v3.4-test'), ('index.html', 'Code</h1>', 'Code bumped</h1>')]:
+    for name, old, new in [('sw.js', 'pocketcode:v4.0', 'pocketcode:v4.0-test'), ('index.html', 'Code</h1>', 'Code bumped</h1>')]:
         f = site / name
         ok(old in f.read_text(), f'{name} has {old} (update this test when VERSION changes)')
         f.write_text(f.read_text().replace(old, new))
     page.reload()
     for _ in range(100):  # the new worker installs in the background, then drops the old cache
-        if page.evaluate('caches.keys()') == ['pocketcode:v3.4-test']:
+        if page.evaluate('caches.keys()') == ['pocketcode:v4.0-test']:
             break
         page.wait_for_timeout(100)
     page.reload()
