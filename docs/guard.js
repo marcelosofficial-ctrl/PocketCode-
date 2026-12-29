@@ -52,8 +52,9 @@ globalThis.PC = globalThis.PC || {};
         // The browser's own entity decoding, in an inert document.
         const code = new DOMParser().parseFromString(`<p title="${value.replace(/"/g, '&quot;')}">`, 'text/html').querySelector('p').title;
         const start = at + all.length - raw.length;
-        const safe = guard(code, page, lines(html.slice(0, start)), 'script', true);
-        if (safe !== null && safe !== code) edits.push([start, raw.length, `"${safe.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`]);
+        const line = lines(html.slice(0, start));
+        const safe = guard(code, page, line, 'script', true);
+        if (safe !== null) edits.push([start, raw.length, `"${`try{${safe}\n}catch(e){__pce(e,${JSON.stringify(` (${page} line ${line})`)})}`.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/\n}catch/, '&#10;}catch')}"`]); // no new line: the lines after it keep their numbers
       }
       skip.lastIndex = at;
       if (/^(script|style|textarea|title|xmp|iframe|noembed|noframes|noscript)$/i.test(tag[1])) {

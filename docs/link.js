@@ -42,7 +42,18 @@ globalThis.PC = globalThis.PC || {};
       if (safe === null) notes.push('Loop guard could not read ' + name + ', so it ran unguarded.');
       return safe ?? code;
     };
-    const put = (code, name, type, from) => {
+    // Safari hides what went wrong in a script written inside a sandboxed page ("Script error."), but not in one with an
+    // address of its own. So each script goes in as text and __pcs (runner.js) gives it a blob address, in the same place.
+    // Its lines get numbers far above those of the document.
+    let far = 1e7;
+    const put = (code, name, type, from = 1, attrs = '') => {
+      if (boot) {
+        const count = lineCount(code);
+        segments.push([far, far + count - 1, name, from]);
+        emit(`<script>__pcs(${[code, far, attrs || (type ? `type="${type.replace(/"/g, '&quot;')}"` : '')].map(json).join()})</script>`);
+        far += count;
+        return;
+      }
       emit(type ? `<script type="${type.replace(/"/g, '&quot;')}">\n` : '<script>\n');
       emit(code.replace(/<\/script/gi, '<\\/script'), name, from);
       emit('\n</script>');
@@ -106,11 +117,18 @@ globalThis.PC = globalThis.PC || {};
         const isStyle = /^link$/i.test(tag || '') && /\bstylesheet\b/i.test(attr(otherAttrs, 'rel') || '');
         const ref = scriptAttrs !== undefined ? attr(scriptAttrs, 'src') : tag && attr(otherAttrs, isStyle ? 'href' : 'src');
         if (ref === null && scriptAttrs !== undefined && /^module$/i.test(attr(scriptAttrs, 'type') || '')) {
-          const open = all.indexOf('>', scriptAttrs.length) + 1;
+          const open = '<script'.length + scriptAttrs.length + 1;
           const code = all.slice(open).replace(/<\/script\s*>$/i, '');
-          if (!PC.isModule(code)) continue;
+          if (!boot && !PC.isModule(code)) continue;
           copy(m.index);
           loadModule(page.name + ' script ' + (modules.size + 1), code, { name: page.name, line: lineCount(html.slice(0, m.index + open)) });
+          at = m.index + all.length;
+          continue;
+        }
+        if (boot && ref === null && scriptAttrs !== undefined && /^(?:|(?:text|application)\/(?:java|ecma)script)$/i.test(attr(scriptAttrs, 'type') || '')) {
+          const open = '<script'.length + scriptAttrs.length + 1;
+          copy(m.index);
+          put(all.slice(open).replace(/<\/script\s*>$/i, ''), page.name, '', lineCount(html.slice(0, m.index + open)), scriptAttrs.replace(/\s(?:defer|async)\b(?:=(?:"[^"]*"|'[^']*'|[^\s>]*))?/gi, '').trim()); // no effect on an inline script
           at = m.index + all.length;
           continue;
         }

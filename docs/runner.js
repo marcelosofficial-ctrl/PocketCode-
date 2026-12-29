@@ -85,16 +85,26 @@ globalThis.PC = globalThis.PC || {};
       }
     };
 
+    // A script with an address of its own, right here in the page (see put in link.js). base: the number of its first line.
+    const bases = {};
+    window.__pcs = (code, base, attrs) => {
+      const at = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+      bases[at] = base;
+      document.write('<script ' + attrs + ' src="' + at + '"><\/script>');
+    };
+    // Errors in on...="" attributes: guard.js catches them, for the same reason.
+    window.__pce = (e, where) => { if (!e || !e.pcLoop) send('error', 'Uncaught ' + fmt(e) + where); };
+
     addEventListener('error', (e) => {
       if (e.error && e.error.pcLoop) return e.preventDefault();
       if (e.target && e.target !== window) return send('log', '[warn] failed to load <' + e.target.nodeName.toLowerCase() + '>');
-      send('error', e.message, e.lineno);
+      send('error', e.message, bases[e.filename] ? bases[e.filename] + e.lineno - 1 : e.lineno);
     }, true);
     addEventListener('unhandledrejection', (e) => {
       const r = e.reason;
       if (r && r.pcLoop) return e.preventDefault();
-      const at = /about:srcdoc:(\d+)/.exec((r && r.stack) || '');
-      send('error', 'Unhandled rejection: ' + fmt(r), at && at[1]);
+      const [, file, line] = /(about:srcdoc|blob:[\w:/.-]+?):(\d+)/.exec((r && r.stack) || '') || [];
+      send('error', 'Unhandled rejection: ' + fmt(r), bases[file] ? bases[file] + +line - 1 : line);
     });
     document.addEventListener('securitypolicyviolation', (e) => send('blocked', e.effectiveDirective + ' ' + (e.blockedURI || 'inline')));
     // In srcdoc a "#..." link resolves to the app's own address and would blank the preview.

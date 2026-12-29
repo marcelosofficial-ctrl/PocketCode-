@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d0e">
 <title>PocketCode</title>
@@ -47,7 +47,7 @@
 <main class="stage">
 <div id="editor">
 <div id="panes"></div>
-<div id="empty" hidden><div id="art" aria-hidden="true"></div><h2>Code from<br>your pocket<i>.</i></h2><p>HTML, CSS and JavaScript in a sandbox. Type or paste, then Run.</p><button id="example" type="button">Load an example<svg><use href="#i-right"/></svg></button></div>
+<div id="empty" hidden><div id="art" aria-hidden="true"></div><h2>Code from<br>your pocket<i>.</i></h2><p>Web pages and Python. Ask any AI for the code, paste its reply, press Run.</p><div class="starts"><button id="begin" type="button" class="primary">Ask an AI</button><button id="example" type="button">Load an example</button></div></div>
 </div>
 <section id="sheet" aria-label="Output">
 <div class="verdict"><p id="status" role="status">Not run yet.</p><button id="stop" type="button" disabled>Stop</button><button id="close" class="icon" type="button" aria-label="Back to code"><svg><use href="#i-down"/></svg></button></div>
@@ -67,8 +67,8 @@
 <div id="keys" role="toolbar" aria-label="Symbols" hidden></div>
 <footer class="dock">
 <button id="show" type="button" aria-expanded="false" aria-controls="sheet"><svg><use href="#i-output"/></svg><span>Output</span><b id="badge" hidden></b></button>
-<button id="ask-ai" class="icon" type="button" aria-label="Ask an AI"><svg><use href="#i-ask"/></svg></button>
-<button id="paste-open" class="icon" type="button" aria-label="Paste an AI reply"><svg><use href="#i-paste"/></svg></button>
+<button id="ask-ai" type="button"><svg><use href="#i-ask"/></svg><span>Ask AI</span></button>
+<button id="paste-open" type="button" aria-label="Paste an AI reply"><svg><use href="#i-paste"/></svg><span aria-hidden="true">Paste</span></button>
 <button id="run" class="primary" type="button"><svg><use href="#i-play"/></svg>Run</button>
 </footer>
 <dialog id="menu" aria-label="Menu">
@@ -85,7 +85,8 @@
 <details>
 <summary><svg><use href="#i-info"/></svg>Limits<svg class="chev"><use href="#i-down"/></svg></summary>
 <ul>
-<li>index.html can link to your other files, and fetch can read them. Script files can import each other, but not libraries from the internet. A project holds text files only, no photos.</li>
+<li>index.html can link to your other files, and fetch can read them. Script files can import each other, but not libraries from the internet. Photos (png, jpg, gif, webp) work in pages, styles and code. A camera photo is made smaller when you add it.</li>
+<li>Python: the standard library only. No pip, internet, windows or threads. The first Python run downloads about 6 MB, then it works offline. It needs iOS 16.4 or newer. After each answer to input(), the program quietly starts again from the top with your answers.</li>
 <li>Projects live in this browser only. Save a zip to keep a copy: clearing website data deletes them.</li>
 <li>History keeps up to 30 versions of a project: each run, and before every replace, clear or delete. The oldest go first, sooner when space runs out.</li>
 <li>CDN scripts, fetch from the internet and remote images are blocked. eval is blocked.</li>
@@ -166,6 +167,7 @@
 <script src="modules.js"></script>
 <script src="assets.js"></script>
 <script src="link.js"></script>
+<script src="python-driver.js"></script>
 <script src="python.js"></script>
 <script src="runner.js"></script>
 <script src="report.js"></script>
@@ -173,6 +175,7 @@
 <script src="editor.js"></script>
 <script src="panels.js"></script>
 <script src="changes.js"></script>
+<script src="output.js"></script>
 <script src="app.js"></script>
 <script src="ask.js"></script>
 <script src="extras.js"></script>

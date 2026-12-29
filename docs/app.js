@@ -191,79 +191,6 @@ $('tabs').addEventListener('keydown', (e) => {
   views.get(file).tab.focus();
 });
 
-// Error and loop rows end with a line number added by runner.js; pasted text can fake one, which only moves the cursor.
-function place(text) {
-  const m = / line (\d+)\)$/.exec(text);
-  const loop = /, line (\d+) \(.+\)$/.exec(text);
-  const f = project.files.find(({ name }) => (m ? text.slice(0, m.index).endsWith(' (' + name) : loop && text.endsWith(' (' + name + ')')));
-  return f && [f, +(m || loop)[1]];
-}
-
-function jump(f, line) {
-  select(f);
-  const { area, pane } = views.get(f);
-  const above = area.value.split('\n').slice(0, line - 1);
-  const at = Math.min(area.value.length, above.join('\n').length + (above.length ? 1 : 0));
-  const start = at + /^[ \t]*/.exec(area.value.slice(at))[0].length;
-  area.focus({ preventScroll: true });
-  area.setSelectionRange(start, start);
-  pane.scrollLeft = 0;
-  pane.scrollTop = (above.length - 2) * 25; // 25 = line height; near the top stays clear of the keyboard
-}
-
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-// Only rows that are new slide in, never while typing. Unchanged rows are reused so a re-render does not cut them off.
-function enter(li, order) {
-  if (still.matches || order > 7 || document.activeElement?.tagName === 'TEXTAREA') return;
-  li.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
-    { duration: 180, delay: order * 30, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' });
-}
-
-function render(run) {
-  const waiting = !run.loaded && !run.stopped && !run.timedOut && !run.errors.length;
-  const verdict = waiting ? (run.ask !== null ? 'Waiting for your answer' : run.step || 'Running...') : PC.verdict(run);
-  $('status').textContent = verdict + (!waiting && run.truncated ? ' (output truncated)' : '');
-  if (!waiting) PC.history.mark(project.id, run.version, verdict);
-  const state = waiting ? (run.ask !== null ? 'partial' : 'running') : { FAIL: 'fail', INCOMPLETE: 'partial' }[verdict] || 'clean';
-  $('status').dataset.state = state;
-  $('badge').dataset.state = state;
-  $('badge').textContent = run.errors.length || '';
-  $('badge').hidden = false;
-  const made = (run.rowEls ||= new Map());
-  let fresh = 0;
-  const rows = [['error', run.errors], ['loop', run.loops], ['blocked', run.blocked], ['log', run.logs], ['note', run.notes]]
-    .flatMap(([kind, list]) => list.map((text, i) => {
-      const shown = (kind === 'blocked' ? 'blocked: ' : '') + text;
-      const old = made.get(kind + i);
-      if (old?.textContent === shown) return old;
-      const li = document.createElement('li');
-      made.set(kind + i, li);
-      enter(li, fresh++);
-      li.className = kind;
-      const to = (kind === 'error' || kind === 'loop') && place(text);
-      const el = to ? li.appendChild(document.createElement('button')) : li;
-      el.textContent = shown;
-      if (to) {
-        el.type = 'button';
-        el.addEventListener('click', () => jump(...to));
-      }
-      return li;
-    }));
-  $('output').replaceChildren(...rows);
-  const ask = waiting && run.ask !== null;
-  if (ask && $('answer').hidden) {
-    $('answer').querySelector('label').textContent = run.ask || 'The program waits for text';
-    $('answer').hidden = false;
-    $('answer-text').value = '';
-    $('answer-text').focus({ preventScroll: true });
-    $('answer').scrollIntoView({ block: 'nearest' });
-  }
-  $('answer').hidden = !ask;
-  const wrote = run.made.filter((f) => f.text !== null && !PC.badName(f.name) && textOf(f.name) !== f.text);
-  $('made').hidden = !wrote.length;
-  $('made').querySelector('span').textContent = 'Keep ' + (wrote.length === 1 ? PC.short(wrote[0].name) : wrote.length + ' files') + ' the program wrote';
-}
-
 $('answer').addEventListener('submit', (e) => {
   e.preventDefault();
   current.answer($('answer-text').value);
@@ -328,6 +255,7 @@ function loadExample() {
   save();
 }
 $('example').addEventListener('click', loadExample);
+$('begin').addEventListener('click', () => $('ask-ai').click());
 
 openProject(project);
 PC.pictures.tidy().catch(() => {});

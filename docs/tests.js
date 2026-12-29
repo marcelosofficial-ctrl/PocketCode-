@@ -38,7 +38,7 @@
   await probe('app storage', "console.log(String(localStorage.getItem('pocketcode:probe'))); delete window.localStorage; "
     + tried("window.localStorage.getItem('pocketcode:probe')"), (r) => onlyBlocked(r) && !has(r.logs, 'parent-secret'));
   await probe('indexedDB', tried("indexedDB.open('x')"), onlyBlocked);
-  await probe('cookie', tried('document.cookie'), onlyBlocked);
+  await probe('cookie', tried("if (!document.cookie) throw 0"), onlyBlocked); // Safari: empty instead of an error
   await probe('fetch', `fetch('${OUT}').then(() => console.log('LEAK'), () => console.log('BLOCKED'))`,
     (r) => onlyBlocked(r) && has(r.blocked, 'connect-src'));
   await probe('remote image', `const i = new Image(); i.onload = () => console.log('LEAK'); i.onerror = () => console.log('BLOCKED'); i.src = '${OUT}a.png'`,
@@ -50,8 +50,11 @@
     (r) => has(r.blocked, 'form-action') || has(r.blocked, 'navigation https://example.com'));
   await probe('10,000 logs', 'for (let i = 0; i < 10000; i++) console.log(i)', (r) => r.logs.length <= 200 && r.truncated, 'CAPPED');
 
+  let unknown = '';
+  try { pocketcodeNoSuchName; } catch (e) { unknown = e.message; }
+  const undef = (name, at) => /Can't find variable/.test(unknown) ? `Can't find variable: ${name}${at}` : `${name} is not defined${at}`; // Safari's wording
   await probe('console, alert, storage stand-in, error line', 'console.log(1); alert(2); localStorage.a=1; nope()',
-    (r) => has(r.logs, '1') && has(r.logs, 'alert: 2') && has(r.errors, 'nope is not defined (script.js line 1)') && r.errors.length === 1, 'PASS');
+    (r) => has(r.logs, '1') && has(r.logs, 'alert: 2') && has(r.errors, undef('nope', ' (script.js line 1)')) && r.errors.length === 1, 'PASS');
   await probe('rejection line', "\nPromise.reject(new Error('no'))", (r) => has(r.errors, 'no (script.js line 2)'), 'PASS');
   await probe('syntax error reaches the report', 'let = ;', (r) => has(r.errors, 'SyntaxError'), 'PASS');
 
@@ -100,7 +103,7 @@
   });
   row('linked files run once, in page order', linked.logs.filter((l) => l === 'a null').length === 1 && has(linked.logs, 'b 77px') && has(linked.logs, 'svg 9'));
   row('fetch reads a project file', has(linked.logs, 'json </script>42'));
-  row('errors name the right file and line', has(linked.errors, 'late is not defined (index.html line 8)') && has(linked.errors, 'nope is not defined (js/b.js line 4)') && linked.errors.length === 2);
+  row('errors name the right file and line', has(linked.errors, undef('late', ' (index.html line 8)')) && has(linked.errors, undef('nope', ' (js/b.js line 4)')) && linked.errors.length === 2);
   row('an unlinked script is named, not run', has(linked.notes, 'extra.js is not linked') && !has(linked.logs, 'extra ran'));
   const missing = await web({ 'index.html': '<script src="app.js"></script><link rel="stylesheet" href="style.css">', 'main.js': "console.log('ran ' + typeof PC)" });
   row('a missing file is named and never replaced by PocketCode\'s own', has(missing.notes, 'asks for app.js') && has(missing.notes, 'asks for style.css') && has(missing.logs, 'ran undefined'));
@@ -112,7 +115,7 @@
     'more.js': "export let [star, { q: { star2 } = { star2: 1 } }] = ['star', {}];",
   });
   row('modules import each other, once each, in order', JSON.stringify(mods.logs) === '["util once","4,L,deep,star,s,11","inline 11","later 1"]' || JSON.stringify(mods.logs) === '["util once","4,L,deep,star,s,11","later 1","inline 11"]');
-  row('module errors keep their file and line', has(mods.errors, 'missing is not defined (js/main.js line 10)') && has(mods.errors, 'gone is not defined (index.html line 5)') && mods.errors.length === 2);
+  row('module errors keep their file and line', has(mods.errors, undef('missing', ' (js/main.js line 10)')) && has(mods.errors, undef('gone', ' (index.html line 5)')) && mods.errors.length === 2);
   const auto = await web({ 'index.html': '<p>x</p>', 'main.js': "import { a } from './n.js'\nwhile (a) {}", 'n.js': 'export const a = 1' });
   row('unlinked modules are found, and their loops are guarded', has(auto.loops, 'line 2 (main.js)') && !auto.notes.length);
   const hints = await web({ 'index.html': '<script type="module" src="m.js"></script>', 'm.js': "import x from 'three'; import { zap, count } from './n.js'; import './no.js'; import './c.js'; console.log(zap)", 'n.js': 'export let count = 0; export const up = () => { count++ }', 'c.js': "import './m.js'" });

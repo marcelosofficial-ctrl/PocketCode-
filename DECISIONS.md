@@ -48,3 +48,10 @@ Only record decisions that have actually been made. Proposals belong in the open
 - **Status:** Accepted. Decided by Claude under owner delegation: "for pocketcode, do whatever fits our project best. be self autonomous. make the choices that are best for us."
 - **Decision:** HTML/CSS/JS first (no Python in v1); CDN libraries blocked; verdict "NO ERRORS OBSERVED" instead of PASS; build in `docs/`. See `docs/HANDOFF.md`.
 - **Boundary:** $0, no accounts or publishing. Does not change the P39/P40 orchestration gates. GitHub Pages stays an owner action.
+
+## D-V2: Python runs in the browser with self-hosted Pyodide (2026-12-29)
+- **Status:** Proposed on `design/v5-2026-12-29`; accepted when the owner publishes v5.0. The owner asked for Python in the app.
+- **Decision:** Pyodide 314.0.8 (MPL-2.0) served from `docs/vendor/pyodide/`, loaded only when a project runs Python, in a worker made by the sandboxed frame. No pip and no network.
+- **Policy change:** the CSP gains `'wasm-unsafe-eval'` and `blob:` in `script-src`, and `blob:` in `worker-src`. Needed for WebAssembly, for the Python worker, and for real error messages in Safari. `connect-src 'none'`, no `'unsafe-eval'` and no `allow-same-origin` stay.
+- **Rejected:** MicroPython (too little of the standard library), Skulpt and Brython (need `eval`), a server (cost, accounts).
+- **Boundary:** $0. This is not a claim that WebAssembly is a hostile-code sandbox for a server; the code runs on the user's own device, with no network and no access to the app's storage. It does not change the P39/P40 gates.

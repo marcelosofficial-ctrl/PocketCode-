@@ -168,7 +168,8 @@ with sync_playwright() as p:
     page.click('#stop')
     ok(page.locator('#preview iframe').count() == 0, 'stop removes the frame')
 
-    run("addEventListener('hashchange', () => console.log('hash ' + location.hash))", '<a id="a" href="#two">go</a><p id="two">2</p>', want='NO ERRORS OBSERVED')
+    run("addEventListener('hashchange', () => console.log('hash ' + location.hash)); console.log('ready')", '<a id="a" href="#two">go</a><p id="two">2</p>', want='NO ERRORS OBSERVED')
+    expect(output).to_contain_text('ready')  # the status may still be the last run's, and a tap before the script counts for nothing
     page.frame_locator('#preview iframe').locator('#a').click()
     expect(output).to_contain_text('hash #two')
     ok(page.frame_locator('#preview iframe').locator('#two').count() == 1 and 'blocked' not in output.inner_text(), '#link stays in the preview')
