@@ -30,6 +30,27 @@ function ask(title, value, check) {
 }
 on('ask-no', () => $('ask').close());
 
+// Replace or remove code, with a way back: an Undo button now, a version in the history later.
+// names: files to point out in the tabs.
+function replace(why, act, done, names = []) {
+  const before = project.files.map((f) => ({ ...f }));
+  const shown = file.name;
+  PC.history.add(project, why);
+  act();
+  const ok = save();
+  say(ok ? done : $('notice').querySelector('span').textContent, !ok, () => {
+    putBack(before, shown);
+    if (save()) say('Undone.');
+  });
+  if (!still.matches) for (const f of project.files) if (names.includes(f.name)) views.get(f).tab.animate([{ backgroundColor: 'rgba(214,255,87,.28)' }, { backgroundColor: 'rgba(214,255,87,0)' }], 600);
+}
+
+// Files that exist on both sides stay the same object, so their editors keep their undo history.
+function putBack(files, shown) {
+  project.files = files.map((v) => Object.assign(project.files.find((f) => f.name === v.name) || {}, v));
+  sync(project.files.find((f) => f.name === shown));
+}
+
 // Files
 on('add', async () => {
   const name = await ask('New file', '', (n) => PC.badName(n, project.files));
@@ -42,7 +63,7 @@ on('add', async () => {
 });
 
 on('more', () => {
-  for (const [id, verb] of [['m-rename', 'Rename '], ['m-clear', 'Clear '], ['m-delete', 'Delete ']]) $(id).querySelector('span').textContent = verb + file.name;
+  for (const [id, verb] of [['m-rename', 'Rename '], ['m-clear', 'Clear '], ['m-delete', 'Delete ']]) $(id).querySelector('span').textContent = verb + PC.short(file.name);
   $('m-delete').disabled = project.files.length === 1;
   show('menu');
 });
@@ -66,20 +87,19 @@ on('m-rename', async () => {
 });
 on('m-clear', () => {
   $('menu').close();
-  if (!file.text || !confirm('Delete the code in ' + file.name + '?')) return;
-  PC.history.add(project, 'Before clearing ' + file.name);
-  file.text = '';
-  sync(file);
-  save();
+  if (!file.text) return;
+  replace('Before clearing ' + PC.short(file.name), () => {
+    file.text = '';
+    sync(file);
+  }, 'Cleared ' + PC.short(file.name) + '.');
 });
 on('m-delete', () => {
   $('menu').close();
-  if (file.text && !confirm('Delete ' + file.name + '?')) return;
-  PC.history.add(project, 'Before deleting ' + file.name);
-  const at = project.files.indexOf(file);
-  project.files.splice(at, 1);
-  sync(project.files[Math.max(0, at - 1)]);
-  save();
+  replace('Before deleting ' + PC.short(file.name), () => {
+    const at = project.files.indexOf(file);
+    project.files.splice(at, 1);
+    sync(project.files[Math.max(0, at - 1)]);
+  }, 'Deleted ' + PC.short(file.name) + '.');
 });
 
 // Projects
@@ -151,13 +171,12 @@ $('pick').addEventListener('change', async () => {
     return;
   }
   const twin = (f) => project.files.find((o) => o.name.toLowerCase() === f.name.toLowerCase());
-  const over = got.files.filter((f) => twin(f)?.text);
-  if (over.length && !confirm('Replace ' + over.map((f) => f.name).join(', ') + '?')) return;
-  PC.history.add(project, 'Before adding files');
-  for (const f of got.files) {
-    if (twin(f)) twin(f).text = f.text;
-    else project.files.push(f);
-  }
-  sync(twin(got.files[0]));
-  if (save()) say('Added ' + plural(got.files.length, 'file') + '.' + left);
+  const over = got.files.filter((f) => twin(f)?.text).map((f) => twin(f).name);
+  replace('Before adding files', () => {
+    for (const f of got.files) {
+      if (twin(f)) twin(f).text = f.text;
+      else project.files.push(f);
+    }
+    sync(twin(got.files[0]));
+  }, 'Added ' + plural(got.files.length, 'file') + (over.length ? ', replacing ' + over.join(', ') : '') + '.' + left, got.files.map((f) => twin(f)?.name || f.name));
 });

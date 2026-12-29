@@ -1,3 +1,18 @@
+# v4.4 handoff (2026-12-29): safer, imports, Undo
+
+Branch `design/v4.4-2026-12-29`, built on v4.3 (3ba1e29, live). NOT live until the owner says yes.
+
+- Safety: WebRTC removed from the sandbox (a test page got 3 packets out through it before, 0 after); a zip is measured before it is unpacked; a warning before copying a request that seems to hold a secret key; long lines in a pasted reply or CSS file no longer freeze the page (1 to 3 s before, under 0.3 s now, tested).
+- `import` and `export` between script files (`modules.js`).
+- Undo after every replace, clear, delete and added file, instead of a question first. The changed tab lights up.
+- Small screens: long file names show their end, long project names wrap, the project list scrolls inside the menu.
+
+Tested (headless Chromium): the four `test_*.py`, self-test 44 rows, a 320 px pass with very long names, axe-core. NOT RUN: real phone, iOS Safari, Firefox, repo CI.
+
+Next: publish on the owner's yes (back up the Pages branch, then fast-forward). Later: photos in projects, Python (needs a decision about the runtime).
+
+---
+
 # v4 handoff (2026-12-29): phone RevDev
 
 Branch `design/v4-projects-2026-12-29`, built on v3.4. NOT live: the Pages branch is untouched.

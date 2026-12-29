@@ -34,26 +34,52 @@ globalThis.PC = globalThis.PC || {};
       emit(file.text.replace(/<\/style/gi, '<\\/style'), file.name);
       emit('\n</style>');
     };
-    const script = (file, type) => {
-      const isModule = /^module$/i.test(type || '');
-      let code = file.text;
-      if (!type || isModule || /javascript/i.test(type)) {
-        const safe = PC.guard(code, file.name, 1, isModule ? 'module' : 'script');
-        if (safe === null) notes.push('Loop guard could not read ' + file.name + ', so it ran unguarded.');
-        else code = safe;
-        const from = isModule && /^\s*(?:import|export)\b[^;'"]*["'](\.[^"']+)/m.exec(file.text);
-        if (from) notes.push(file.name + ' imports ' + from[1] + '. Imports between files do not work here yet: use one <script src> per file.');
-      }
+    const guarded = (code, name, isModule) => {
+      const safe = PC.guard(code, name, 1, isModule ? 'module' : 'script');
+      if (safe === null) notes.push('Loop guard could not read ' + name + ', so it ran unguarded.');
+      return safe ?? code;
+    };
+    const put = (code, name, type, from) => {
       emit(type ? `<script type="${type.replace(/"/g, '&quot;')}">\n` : '<script>\n');
-      emit(code.replace(/<\/script/gi, '<\\/script'), file.name);
+      emit(code.replace(/<\/script/gi, '<\\/script'), name, from);
       emit('\n</script>');
     };
 
+    // A module runs once, after the files it needs.
+    const modules = new Map(); // file name -> what PC.module found
+    const loadModule = (name, text, inline) => { // inline: { name, line } of a script inside the page
+      if (modules.has(name)) return;
+      const m = PC.module(name, text, (ref) => find(ref, name));
+      modules.set(name, m);
+      if (m) {
+        for (const f of m.needs) {
+          used.add(f);
+          if (modules.has(f.name) && !done.has(f.name)) notes.push(name + ' and ' + f.name + ' import each other. That does not work here: move the shared part to a third file.');
+          loadModule(f.name, f.text);
+        }
+        notes.push(...m.notes);
+        for (const [f, wanted] of m.wants) {
+          const other = modules.get(f.name);
+          if (other?.exports && !other.exports.has(wanted)) notes.push(name + ' wants "' + wanted + '" from ' + f.name + ', which does not export it.');
+          if (other?.changing.includes(wanted)) notes.push(f.name + ' changes "' + wanted + '" later, but ' + name + ' only sees its first value here. Export a function that returns it.');
+        }
+      }
+      done.add(name);
+      const code = m ? m.code : text;
+      if (inline) put(code, inline.name, 'module', inline.line); // guardHtml has been over it
+      else put(guarded(code, name, true), name, 'module');
+    };
+    const done = new Set();
+    const script = (file, type) => {
+      if (/^module$/i.test(type || '')) loadModule(file.name, file.text);
+      else put(!type || /javascript/i.test(type) ? guarded(file.text, file.name) : file.text, file.name, type);
+    };
+
     // undefined: not a project path (another site, data:). null: a project path with no such file.
-    const find = (ref) => {
+    const find = (ref, base = page.name) => {
       if (!ref || /^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(ref)) return undefined;
       try {
-        const path = decodeURIComponent(new URL(ref, 'http://x/' + page.name).pathname.slice(1));
+        const path = decodeURIComponent(new URL(ref, 'http://x/' + base).pathname.slice(1));
         return files.find((f) => f.name === path) || null;
       } catch { return null; }
     };
@@ -70,6 +96,15 @@ globalThis.PC = globalThis.PC || {};
         const [all, scriptAttrs, tag, otherAttrs] = m;
         const isStyle = /^link$/i.test(tag || '') && /\bstylesheet\b/i.test(attr(otherAttrs, 'rel') || '');
         const ref = scriptAttrs !== undefined ? attr(scriptAttrs, 'src') : tag && attr(otherAttrs, isStyle ? 'href' : 'src');
+        if (ref === null && scriptAttrs !== undefined && /^module$/i.test(attr(scriptAttrs, 'type') || '')) {
+          const open = all.indexOf('>', scriptAttrs.length) + 1;
+          const code = all.slice(open).replace(/<\/script\s*>$/i, '');
+          if (!PC.isModule(code)) continue;
+          copy(m.index);
+          loadModule(page.name + ' script ' + (modules.size + 1), code, { name: page.name, line: lineCount(html.slice(0, m.index + open)) });
+          at = m.index + all.length;
+          continue;
+        }
         const file = find(ref);
         if (file === undefined) continue;
         copy(m.index);
@@ -104,7 +139,7 @@ globalThis.PC = globalThis.PC || {};
     };
     rest(/\.css$/i).forEach((f) => style(f));
     late.forEach((add) => add());
-    rest(/\.m?js$/i).forEach((f) => script(f, /\.mjs$/i.test(f.name) ? 'module' : ''));
+    rest(/\.m?js$/i).forEach((f) => script(f, /\.mjs$/i.test(f.name) || PC.isModule(f.text) ? 'module' : ''));
     emit('\n<script>window.__pcEnd=1</script>');
 
     const where = (at) => {

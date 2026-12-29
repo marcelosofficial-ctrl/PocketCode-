@@ -34,7 +34,7 @@
 </svg>
 <header class="top">
 <h1>Pocket<span>/</span>Code</h1>
-<button id="project" type="button" aria-haspopup="dialog" aria-label="Projects"><span></span><svg><use href="#i-down"/></svg></button>
+<button id="project" type="button" aria-haspopup="dialog"><span></span><svg><use href="#i-down"/></svg></button>
 <button id="more" class="icon" type="button" aria-label="Menu" aria-haspopup="dialog"><svg><use href="#i-more"/></svg></button>
 </header>
 <nav class="files" aria-label="Files">
@@ -58,7 +58,7 @@
 </div>
 </section>
 </main>
-<p id="notice" role="alert" hidden></p>
+<div id="notice" role="alert" hidden><span></span><button id="undo" type="button" hidden>Undo</button></div>
 <div id="keys" role="toolbar" aria-label="Symbols" hidden></div>
 <footer class="dock">
 <button id="show" type="button" aria-expanded="false" aria-controls="sheet"><svg><use href="#i-output"/></svg><span>Output</span><b id="badge" hidden></b></button>
@@ -77,7 +77,7 @@
 <details>
 <summary><svg><use href="#i-info"/></svg>Limits<svg class="chev"><use href="#i-down"/></svg></summary>
 <ul>
-<li>index.html can link to your other files, and fetch can read them. Imports between script files do not work yet. A project holds text files only, no photos.</li>
+<li>index.html can link to your other files, and fetch can read them. Script files can import each other, but not libraries from the internet. A project holds text files only, no photos.</li>
 <li>Projects live in this browser only. Save a zip to keep a copy: clearing website data deletes them.</li>
 <li>History keeps up to 30 versions of a project: each run, and before every replace, clear or delete. The oldest go first, sooner when space runs out.</li>
 <li>CDN scripts, fetch from the internet and remote images are blocked. eval is blocked.</li>
@@ -133,6 +133,7 @@
 <script src="store.js"></script>
 <script src="zip.js"></script>
 <script src="guard.js"></script>
+<script src="modules.js"></script>
 <script src="link.js"></script>
 <script src="runner.js"></script>
 <script src="report.js"></script>

@@ -92,6 +92,32 @@ with sync_playwright() as p:
     page.reload()
     ok('util.js' not in tabs(), 'delete a file')
 
+    page.click('#add')
+    answer('components/navigation/really-long-sidebar-menu.css')
+    ok(tabs()[-1] == '\u2026long-sidebar-menu.css' and page.locator('#tabs button').last.get_attribute('aria-label') == 'components/navigation/really-long-sidebar-menu.css', 'a long path shows its end')
+    page.click('#more')
+    page.click('#m-delete')
+
+    # undo
+    tab('script.js').click()
+    was = area('script.js').input_value()
+    page.click('#more')
+    page.click('#m-clear')
+    ok(area('script.js').input_value() == '' and page.locator('#undo').is_visible(), 'clear a file, no question asked')
+    shot('undo')
+    page.click('#undo')
+    ok(area('script.js').input_value() == was and page.locator('#undo').is_hidden(), 'Undo brings the code back')
+    page.click('#more')
+    page.click('#m-delete')
+    page.click('#undo')
+    page.reload()
+    ok(area('script.js').input_value() == was and tabs() == ['index.html', 'style.css', 'script.js'], 'Undo brings a deleted file back, for good')
+    page.click('#more')
+    page.click('#m-clear')
+    area('script.js').fill('new')
+    ok(page.locator('#undo').is_hidden(), 'typing ends the Undo, so it cannot drop new code')
+    area('script.js').fill(was)
+
     # projects
     projects('#p-new')
     answer('Second')
@@ -132,6 +158,13 @@ with sync_playwright() as p:
     page.set_input_files('#pick', {'name': 'x.zip', 'mimeType': 'application/zip', 'buffer': b'not a zip'})
     expect(page.locator('#notice')).to_contain_text('Could not open x.zip')
     ok(len(stored()) == 4, 'a broken zip changes nothing')
+
+    page.set_input_files('#pick', {'name': 'bomb.zip', 'mimeType': 'application/zip', 'buffer': zipped({**{f'w\\f{i}.txt': 'a' * 90000 for i in range(400)}})})
+    expect(page.locator('#notice')).to_contain_text('Opened 11 files')
+    ok('and 384 more' in page.locator('#notice').inner_text() and tabs()[0] == 'f0.txt', 'a zip that unpacks huge stops at the limit; Windows paths work')
+    projects('#p-delete')
+    page.click('#project')
+    page.locator('#project-list button', has_text='site').click()
 
     # loose files join the open project
     page.set_input_files('#pick', [{'name': 'data.json', 'mimeType': 'application/json', 'buffer': b'{"a": 1}'}, {'name': 'pic.jpg', 'mimeType': 'image/jpeg', 'buffer': b'\xff\xd8'}])

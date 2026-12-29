@@ -10,6 +10,7 @@ globalThis.PC = globalThis.PC || {};
 
   PC.ext = (name) => name.slice(name.lastIndexOf('.') + 1).toLowerCase();
   PC.lang = (name) => LANGS[PC.ext(name)] || 'text';
+  PC.short = (name) => (name.length > 22 ? '\u2026' + name.slice(-21) : name); // the end of a path tells files apart
   PC.isPage = (name) => /\.html?$/i.test(name);
   PC.clean = (text) => text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'); // as a textarea keeps it
 

@@ -61,6 +61,9 @@ with sync_playwright() as p:
     ok(read('n.md\n````md\n```js\nx\n```\n````') == ([('n.md', '```js\nx\n```')], 0), 'longer fence holds a shorter one')
     ok(read('<!doctype html>\n<p>x') == ([('index.html', '<!doctype html>\n<p>x')], 0) and read('just words') == ([], 0), 'bare page, bare words')
 
+    ok(page.evaluate("(() => { const t = performance.now(); PC.readReply('a'.repeat(200000) + '\\n```js\\nx\\n```', [], ''); return performance.now() - t })()") < 300, 'a very long line does not hang it')
+    ok(page.evaluate("(() => { const a = document.querySelectorAll('textarea')[1]; a.value = 'a{b:url(data:x,' + 'A'.repeat(29000) + ')}'; const t = performance.now(); PC.paint(a); a.value = ''; PC.paint(a); return performance.now() - t })()") < 300, 'embedded data in a style does not hang the editor')
+
     # comparing
     diff = lambda a, b: ''.join(op for op, _ in page.evaluate('([a, b]) => PC.diff(a, b)', [a, b]))
     ok(diff('a\nb\nc', 'a\nx\nc') == ' -+ ' and diff('', 'a\nb') == '++' and diff('a', '') == '-' and diff('a\na', 'a') in (' -', '- ') and diff('a\nb\nc\nd', 'b\nq\nd') == '- -+ ', 'line diff')
@@ -104,6 +107,19 @@ with sync_playwright() as p:
     page.click('#fix')
     ok('What I want you to change:' in page.input_value('#report'), 'without errors the request asks for a change')
     page.click('#close')
+
+    # a key does not leave by accident
+    tab('script.js').click()
+    keep = area('script.js').input_value()
+    area('script.js').fill('const key = "sk-' + 'a1' * 12 + '"')
+    page.click('#run')
+    page.evaluate("window.confirm = (m) => (window.asked = m, false)")
+    page.evaluate("navigator.clipboard.writeText('before')")
+    page.click('#fix')
+    page.wait_for_timeout(100)
+    ok('script.js seems to hold a secret key' in page.evaluate('asked') and page.evaluate('navigator.clipboard.readText()') == 'before', 'a secret key: asks first, and No copies nothing')
+    page.click('#close')
+    area('script.js').fill(keep)
 
     # handoff notes
     page.click('#more')

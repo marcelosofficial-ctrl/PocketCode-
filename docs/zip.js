@@ -26,14 +26,18 @@ globalThis.PC = globalThis.PC || {};
 
   PC.unpack = (bytes) => {
     const skipped = [];
+    let count = 0;
+    let size = 0;
     const found = Object.entries(fflate.unzipSync(bytes, {
       filter: (f) => {
-        if (f.name.endsWith('/') || JUNK.test(f.name)) return false;
-        const good = f.originalSize <= PC.LIMIT && !PC.badName(f.name.split('/').pop()); // before unpacking: a zip can claim to be huge
-        if (!good) skipped.push(f.name);
+        const name = f.name.replace(/\\/g, '/');
+        if (name.endsWith('/') || JUNK.test(name)) return false;
+        // Before unpacking, and in total: a small zip can hold thousands of huge files.
+        const good = count < MAX_FILES && size + f.originalSize <= PC.LIMIT && !PC.badName(name.split('/').pop());
+        if (good) { count += 1; size += f.originalSize; } else skipped.push(name);
         return good;
       },
-    }));
+    })).map(([name, data]) => [name.replace(/\\/g, '/'), data]);
     const root = found.length ? found[0][0].split('/')[0] + '/' : ''; // most zips wrap everything in one folder
     const cut = found.every(([name]) => name.startsWith(root)) ? root.length : 0;
     const out = sort(found.map(([name, data]) => [name.slice(cut), data]));

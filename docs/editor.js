@@ -10,7 +10,7 @@ globalThis.PC = globalThis.PC || {};
   const byRegex = (re, names) => (code) => [...code.matchAll(re)]
     .map((m) => [m.index, m.index + m[0].length, names[m.slice(1).findIndex((g) => g !== undefined)]]);
 
-  const css = byRegex(/(\/\*[\s\S]*?(?:\*\/|$))|("[^"\n]*"|'[^'\n]*')|(@[\w-]+)|([\w-]+(?=\s*:[^{};]*(?:;|\}|$)))|(#[\da-fA-F]{3,8}\b|-?(?<![\w-])\d*\.?\d+(?:%|[a-z]+)?)|([^{}\s;/][^{};/]*(?=\{))/g,
+  const css = byRegex(/(\/\*[\s\S]*?(?:\*\/|$))|("[^"\n]*"|'[^'\n]*')|(@[\w-]+)|((?<![\w-])[\w-]{1,80}(?=\s*:[^{};]{0,300}(?:;|\}|$)))|(#[\da-fA-F]{3,8}\b|-?(?<![\w-])\d*\.?\d+(?:%|[a-z]+)?)|((?<![^{}\s;/])[^{}\s;/][^{};/]{0,300}(?=\{))/g,
     ['com', 'str', 'key', 'prop', 'num', 'tag']);
 
   const attrs = byRegex(/("[^"]*"?|'[^']*'?)|(^<[/!]?[\w-]*|\/?>$)|([\w:-]+)/g, ['str', 'tag', 'prop']);

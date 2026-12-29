@@ -28,6 +28,10 @@ globalThis.PC = globalThis.PC || {};
     return lines.join('\n');
   };
 
+  // The name of a file that seems to hold a secret key, or ''.
+  const SECRET = /\b(?:sk-[\w-]{20}|sk_live_\w{16}|gh[pousr]_\w{30}|github_pat_\w{30}|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abprs]-[\w-]{10})|-----BEGIN [A-Z ]*PRIVATE KEY/;
+  PC.secretIn = (files) => files.find((f) => SECRET.test(f.text))?.name || '';
+
   // A request any AI can answer, in the form reply.js reads back.
   PC.packet = (r, agent) => {
     const failed = PC.verdict(r) !== 'NO ERRORS OBSERVED';

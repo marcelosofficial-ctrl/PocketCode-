@@ -9,6 +9,7 @@ globalThis.PC = globalThis.PC || {};
 
   // The one file name in a line, or ''. Two names say nothing about which is meant.
   const nameIn = (line) => {
+    if (line.length > 300) return ''; // not a caption, and slow to search
     const names = [...new Set((line.match(PATH) || []).map((n) => n.replace(/^[./]+/, '')))].filter((n) => !PC.badName(n));
     return names.length === 1 ? names[0] : '';
   };

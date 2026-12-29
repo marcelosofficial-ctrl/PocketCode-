@@ -104,8 +104,20 @@
   row('an unlinked script is named, not run', has(linked.notes, 'extra.js is not linked') && !has(linked.logs, 'extra ran'));
   const missing = await web({ 'index.html': '<script src="app.js"></script><link rel="stylesheet" href="style.css">', 'main.js': "console.log('ran ' + typeof PC)" });
   row('a missing file is named and never replaced by PocketCode\'s own', has(missing.notes, 'asks for app.js') && has(missing.notes, 'asks for style.css') && has(missing.logs, 'ran undefined'));
-  const mod = await web({ 'index.html': '<p>x</p><script type="module" src="m.js"></script>', 'm.js': "import { a } from './n.js';\nconsole.log(a)", 'n.js': 'export const a = 1' });
-  row('an import between files is explained', has(mod.notes, 'm.js imports ./n.js'));
+  const mods = await web({
+    'index.html': '<p>x</p>\n<script type="module">\nimport { n } from "./js/main.js";\nconsole.log("inline " + n);\ngone();\n</script>\n<script type="module" src="js/main.js"></script>',
+    'js/main.js': "import def, { a as one, b, Shape } from './util.js';\nimport * as all from \"../lib.js\";\nimport {\n  deep,\n  star\n} from '../lib.js';\nexport const n = one + b();\nconsole.log([def(2), all.default, deep, star, new Shape().s, n].join());\nimport('./util.js').then((u) => console.log('later ' + u.a));\nmissing()",
+    'js/util.js': "export const a = 1; export function b() { return 10 }\nexport class Shape { s = 's' }\nexport default (x) => x * 2;\nconsole.log('util once')",
+    'lib.js': "const d = 'deep'; export { d as deep }; export * from './more.js'; export default 'L'",
+    'more.js': "export let [star, { q: { star2 } = { star2: 1 } }] = ['star', {}];",
+  });
+  row('modules import each other, once each, in order', JSON.stringify(mods.logs) === '["util once","4,L,deep,star,s,11","inline 11","later 1"]' || JSON.stringify(mods.logs) === '["util once","4,L,deep,star,s,11","later 1","inline 11"]');
+  row('module errors keep their file and line', has(mods.errors, 'missing is not defined (js/main.js line 10)') && has(mods.errors, 'gone is not defined (index.html line 5)') && mods.errors.length === 2);
+  const auto = await web({ 'index.html': '<p>x</p>', 'main.js': "import { a } from './n.js'\nwhile (a) {}", 'n.js': 'export const a = 1' });
+  row('unlinked modules are found, and their loops are guarded', has(auto.loops, 'line 2 (main.js)') && !auto.notes.length);
+  const hints = await web({ 'index.html': '<script type="module" src="m.js"></script>', 'm.js': "import x from 'three'; import { zap, count } from './n.js'; import './no.js'; import './c.js'; console.log(zap)", 'n.js': 'export let count = 0; export const up = () => { count++ }', 'c.js': "import './m.js'" });
+  row('import problems are explained', ['imports three, which is not a file path', 'wants "zap" from n.js', 'n.js changes "count" later', './no.js, which is not in this project', 'import each other'].every((t) => has(hints.notes, t)));
+  await probe('WebRTC', "console.log(typeof RTCPeerConnection === 'undefined' ? 'BLOCKED' : 'LEAK')", onlyBlocked);
 
   const fake = (o) => ({ files: [{ name: 'script.js', text: 'SOURCE' }], errors: [], logs: [], blocked: [], loops: [], notes: [], truncated: false, loaded: true, start: 0, end: 1000, ...o });
   const report = (o, code) => PC.report(fake(o), 'agent', code);

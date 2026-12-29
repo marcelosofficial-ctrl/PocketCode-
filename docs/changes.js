@@ -41,7 +41,7 @@ function listFound() {
     const tick = make('input', { type: 'checkbox', className: 'tick', checked: item.use, disabled: !item.name });
     tick.setAttribute('aria-label', 'Use ' + (item.name || 'this block'));
     tick.addEventListener('change', () => { use(item, tick.checked); listFound(); });
-    const name = make('button', { type: 'button' }, make('b', { textContent: item.name || 'Choose a file name' }), make('small', { textContent: !item.name ? '' : old === undefined ? 'new' : old === item.text ? 'same' : 'replace' }));
+    const name = make('button', { type: 'button' }, make('b', { textContent: item.name ? PC.short(item.name) : 'Choose a file name' }), make('small', { textContent: !item.name ? '' : old === undefined ? 'new' : old === item.text ? 'same' : 'replace' }));
     name.addEventListener('click', async () => {
       const to = await ask('Put this in which file?', item.name, (n) => PC.badName(n));
       if (!to) return;
@@ -89,25 +89,22 @@ on('paste-clip', async () => {
 on('paste-no', () => $('paste').close());
 on('paste-ok', () => {
   const items = chosen();
-  PC.history.add(project, 'Before an AI reply');
-  for (const { name, text } of items) {
-    const old = project.files.find((f) => f.name === name);
-    if (old) old.text = text;
-    else project.files.push({ name, text });
-  }
+  const names = items.map((f) => f.name);
   $('paste').close();
-  sync(project.files.find((f) => f.name === items[0].name));
-  if (save()) say('Changed ' + items.map((f) => f.name).join(', ') + '. Press Run to try it. History can undo it.');
+  replace('Before an AI reply', () => {
+    for (const { name, text } of items) {
+      const old = project.files.find((f) => f.name === name);
+      if (old) old.text = text;
+      else project.files.push({ name, text });
+    }
+    sync(project.files.find((f) => f.name === names[0]));
+  }, 'Changed ' + names.join(', ') + '. Press Run to try it.', names);
 });
 
 // History: open a version to see what going back would change.
 function goBack(version) {
-  PC.history.add(project, 'Before going back');
-  // Files that exist on both sides stay the same object, so their editors keep their undo history.
-  project.files = version.files.map((v) => Object.assign(project.files.find((f) => f.name === v.name) || {}, v));
   $('history').close();
-  sync(project.files.find((f) => f.name === file.name));
-  if (save()) say('Went back to ' + when(version.at) + '. History also has the version you left.');
+  replace('Before going back', () => putBack(version.files, file.name), 'Went back to ' + when(version.at) + '.', version.files.filter((v) => v.text !== textOf(v.name)).map((v) => v.name));
 }
 
 const when = (at) => {
@@ -145,3 +142,13 @@ on('m-history', () => {
   $('history-list').replaceChildren(...list.map(versionRow));
   show('history');
 });
+
+// Send the report or the request out.
+function mayShare() {
+  const name = PC.secretIn(current.files);
+  return !name || confirm(name + ' seems to hold a secret key. Anyone who gets the text can use it. Go on?');
+}
+$('copy').addEventListener('click', () => ($('include').checked && !mayShare()) || copy(PC.report(current, navigator.userAgent, $('include').checked), 'Report copied.'));
+$('fix').addEventListener('click', () => mayShare() && copy(PC.packet(current, navigator.userAgent), 'Copied with all your files. Paste it into any AI, then bring the reply back with the clipboard button below.'));
+$('share').hidden = !navigator.share;
+$('share').addEventListener('click', () => mayShare() && navigator.share({ text: PC.packet(current, navigator.userAgent) }).catch(() => {})); // closing the share sheet is not an error

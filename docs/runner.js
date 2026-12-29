@@ -43,6 +43,9 @@ globalThis.PC = globalThis.PC || {};
       return w;
     };
 
+    // The CSP does not cover WebRTC, which could send data out. A frame made by the code still has its own.
+    for (const k of ['RTCPeerConnection', 'webkitRTCPeerConnection']) delete window[k];
+
     // fetch('data.json') answers from the project. Anything else goes on to the real fetch, which the CSP blocks.
     const realFetch = window.fetch.bind(window);
     window.fetch = (what, ...rest) => {

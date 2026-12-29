@@ -11,11 +11,17 @@ let project = PC.store.first();
 let file = null; // the file on screen
 const views = new Map(); // file -> { tab, pane, area }
 
-function say(text, bad) {
-  $('notice').textContent = text;
+// undo: what the Undo button does. The notice goes with the next edit or run, so Undo never drops newer typing.
+let undo = null;
+function say(text, bad, back) {
+  undo = back;
+  $('undo').hidden = !back;
+  $('notice').querySelector('span').textContent = text;
   $('notice').classList.toggle('bad', !!bad);
   $('notice').hidden = !text;
 }
+
+$('undo').addEventListener('click', () => undo());
 
 function save() {
   project.open = file.name;
@@ -106,7 +112,8 @@ function sync(next) {
     if (!views.has(f)) views.set(f, view(f));
     const { tab, pane, area } = views.get(f);
     if (area.value !== f.text) area.value = f.text;
-    tab.textContent = f.name;
+    tab.textContent = PC.short(f.name);
+    tab.setAttribute('aria-label', f.name);
     pane.dataset.file = f.name;
     area.dataset.lang = PC.lang(f.name);
     area.setAttribute('aria-label', f.name);
@@ -115,6 +122,7 @@ function sync(next) {
     PC.paint(area);
   }
   $('project').querySelector('span').textContent = project.name;
+  $('project').setAttribute('aria-label', project.name + ', projects');
   select(project.files.includes(next) ? next : project.files[0]);
 }
 
@@ -252,11 +260,7 @@ async function copy(text, done) {
   }
   $('copied').scrollIntoView({ block: 'nearest' });
 }
-$('copy').addEventListener('click', () => copy(PC.report(current, navigator.userAgent, $('include').checked), 'Report copied.'));
-$('fix').addEventListener('click', () => copy(PC.packet(current, navigator.userAgent), 'Copied with all your files. Paste it into any AI, then bring the reply back with the clipboard button below.'));
-$('share').hidden = !navigator.share;
-$('share').addEventListener('click', () => navigator.share({ text: PC.packet(current, navigator.userAgent) }).catch(() => {})); // closing the share sheet is not an error
-
+// Everything copied here is meant for an AI, so ask before a key goes along.
 function loadExample() {
   const files = Object.entries(EXAMPLE).map(([name, text]) => ({ name, text }));
   if (isEmpty()) project.files = files; // nothing to lose
