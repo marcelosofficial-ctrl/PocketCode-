@@ -138,6 +138,7 @@ function openProject(next) {
   $('report').hidden = true;
   $('copied').textContent = '';
   project = next;
+  say(''); // an Undo belongs to the project it came from
   sync(project.files.find((f) => f.name === project.open) || project.files.find((f) => f.text));
 }
 
@@ -147,6 +148,7 @@ addEventListener('storage', (e) => {
   if (!next) return;
   const name = file.name;
   project = next;
+  say('');
   sync(project.files.find((f) => f.name === name));
 });
 

@@ -116,6 +116,15 @@ with sync_playwright() as p:
     page.click('#m-clear')
     area('script.js').fill('new')
     ok(page.locator('#undo').is_hidden(), 'typing ends the Undo, so it cannot drop new code')
+    page.click('#more')
+    page.click('#m-clear')
+    page.evaluate("openProject(PC.store.fresh('other', [{ name: 'index.html', text: 'other' }]))")
+    ok(page.locator('#undo').is_hidden(), 'opening another project ends the Undo, so it cannot land in the wrong one')
+    page.evaluate("openProject(PC.store.load(PC.store.list().find((p) => p.name !== 'other').id))")
+    page.click('#more')
+    page.click('#m-clear')
+    page.evaluate("dispatchEvent(new StorageEvent('storage', { key: PC.store.key(project.id), newValue: 'x' }))")
+    ok(page.locator('#undo').is_hidden(), 'changes from another tab end the Undo')
     area('script.js').fill(was)
 
     # projects
