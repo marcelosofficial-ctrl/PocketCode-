@@ -65,6 +65,7 @@ on('add', async () => {
 on('more', () => {
   for (const [id, verb] of [['m-rename', 'Rename '], ['m-clear', 'Clear '], ['m-delete', 'Delete ']]) $(id).querySelector('span').textContent = verb + PC.short(file.name);
   $('m-delete').disabled = project.files.length === 1;
+  $('m-clear').hidden = PC.isPicture(file.name);
   show('menu');
 });
 on('m-example', () => { $('menu').close(); loadExample(); });
@@ -79,7 +80,7 @@ on('m-notes', () => {
 });
 on('m-rename', async () => {
   $('menu').close();
-  const name = await ask('Rename ' + file.name, file.name, (n) => PC.badName(n, project.files.filter((f) => f !== file)));
+  const name = await ask('Rename ' + file.name, file.name, (n) => PC.badName(n, project.files.filter((f) => f !== file), PC.isPicture(file.name)));
   if (!name) return;
   file.name = name;
   sync(file);
@@ -105,6 +106,18 @@ on('m-delete', () => {
 // Projects
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 const goodTitle = (n) => (n && n.length <= 60 ? '' : 'Type a name, up to 60 characters.');
+on('made', () => {
+  const files = current.made.filter((f) => f.text !== null && !PC.badName(f.name));
+  replace('Before keeping files a program wrote', () => {
+    for (const f of files) {
+      const old = project.files.find((o) => o.name === f.name);
+      if (old) old.text = f.text;
+      else project.files.push({ ...f });
+    }
+    sync(project.files.find((f) => f.name === files[0].name));
+  }, 'Added ' + files.map((f) => f.name).join(', ') + '.', files.map((f) => f.name));
+  $('made').hidden = true;
+});
 const start = (next) => { openProject(next); return save(); };
 
 on('project', () => {
@@ -125,6 +138,11 @@ on('p-new', async () => {
   const name = await ask('New project', '', goodTitle);
   if (name) start(PC.store.fresh(name));
 });
+on('p-python', async () => {
+  $('projects').close();
+  const name = await ask('New Python project', '', goodTitle);
+  if (name) start(PC.store.fresh(name, [{ name: 'main.py', text: '' }]));
+});
 on('p-rename', async () => {
   $('projects').close();
   const name = await ask('Rename this project', project.name, goodTitle);
@@ -143,6 +161,7 @@ on('p-delete', () => {
 // Save as zip: the share sheet on a phone (Save to Files, AirDrop), otherwise a download.
 on('p-save', async () => {
   $('projects').close();
+  await loadPictures();
   const name = (project.name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'project') + '.zip';
   const zip = new File([PC.pack(project)], name, { type: 'application/zip' });
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [zip] })) {
@@ -154,15 +173,19 @@ on('p-save', async () => {
   say('Saved ' + name + '.');
 });
 
-// A zip becomes a new project. Loose files join the open one.
+// A zip becomes a new project. Loose files and photos join the open one.
 on('p-open', () => { $('projects').close(); $('pick').click(); });
-$('pick').addEventListener('change', async () => {
-  const picked = [...$('pick').files];
-  $('pick').value = '';
+on('m-photos', () => { $('menu').close(); $('photos').click(); });
+for (const id of ['pick', 'photos']) $(id).addEventListener('change', async () => {
+  const picked = [...$(id).files];
+  $(id).value = '';
+  if (!picked.length) return;
+  const into = project;
   const zip = picked.find((f) => /\.zip$/i.test(f.name));
   let got;
-  try { got = zip ? PC.unpack(new Uint8Array(await zip.arrayBuffer())) : await PC.readFiles(picked); } catch { return say('Could not open ' + (zip || picked[0]).name + '.', true); }
-  const left = got.skipped.length ? ' Left out (not text, too big or a name PocketCode cannot use): ' + got.skipped.slice(0, 5).join(', ') + (got.skipped.length > 5 ? ' and ' + (got.skipped.length - 5) + ' more.' : '.') : '';
+  try { got = zip ? await PC.unpack(new Uint8Array(await zip.arrayBuffer())) : await PC.readFiles(picked, project.files); } catch { return say('Could not open ' + (zip || picked[0]).name + '.', true); }
+  const left = got.skipped.length ? ' Left out (too big, or not a file PocketCode can use): ' + got.skipped.slice(0, 5).join(', ') + (got.skipped.length > 5 ? ' and ' + (got.skipped.length - 5) + ' more.' : '.') : '';
+  if (into !== project) return say('Nothing added: another project was opened meanwhile.', true);
   if (!got.files.length) return say('Nothing to open.' + left, true);
   if (zip) {
     const next = PC.store.fresh(zip.name.replace(/\.zip$/i, '').slice(0, 60) || 'Project', got.files);

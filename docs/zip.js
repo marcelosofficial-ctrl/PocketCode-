@@ -1,48 +1,87 @@
 'use strict';
-// Projects in and out as .zip (vendor/fflate.js) or as single text files.
+// Projects in and out as .zip (vendor/fflate.js) or as single files.
 globalThis.PC = globalThis.PC || {};
 (() => {
   const MAX_FILES = 100;
-  const JUNK = /(^|\/)(\.|__MACOSX\/|node_modules\/)/;
+  const ALL_PICTURES = 20000000; // bytes, all pictures of one zip together
+  const JUNK = /(^|\/)(\.|__MACOSX\/|node_modules\/|__pycache__\/)/;
 
-  PC.pack = (project) => fflate.zipSync(Object.fromEntries(project.files.map((f) => [f.name, fflate.strToU8(f.text)])));
+  // Pictures that are gone from this browser cannot be packed: PC.pictures.load first.
+  PC.pack = (project) => fflate.zipSync(Object.fromEntries(project.files.map((f) => {
+    if (!PC.isPicture(f.name)) return [f.name, fflate.strToU8(f.text)];
+    const p = PC.pictures.get(f.text);
+    return p && [f.name, [p.bytes, { level: 0 }]]; // already compressed
+  }).filter(Boolean)));
 
-  // entries: [name, bytes]. Returns the usable text files and the names left out. Everything here is untrusted.
-  function sort(entries) {
+  // entries: [name, bytes]. Returns the usable files and the names left out. Everything here is untrusted.
+  async function sort(entries, asIs) {
     const files = [];
     const skipped = [];
     let size = 0;
     for (const [name, bytes] of entries) {
-      let text = null;
-      if (files.length < MAX_FILES && size + bytes.length <= PC.LIMIT && !PC.badName(name, files)) {
-        try { text = PC.clean(new TextDecoder('utf-8', { fatal: true }).decode(bytes)); } catch { /* not text */ }
-      }
-      if (text === null) { skipped.push(name); continue; }
-      size += bytes.length;
-      files.push({ name, text });
+      let file = null;
+      try {
+        if (files.length >= MAX_FILES) { /* full */ }
+        else if (PC.isPicture(name) || /\.hei[cf]$/i.test(name)) {
+          const got = await PC.pictures.add(name, bytes, asIs);
+          if (!PC.badName(got.name, files, true)) file = got;
+        } else if (size + bytes.length <= PC.LIMIT && !PC.badName(name, files)) {
+          file = { name, text: PC.clean(new TextDecoder('utf-8', { fatal: true }).decode(bytes)) };
+          size += bytes.length;
+        }
+      } catch { /* not text, not a picture, or no room */ }
+      if (file) files.push(file);
+      else skipped.push(name);
     }
     return { files, skipped };
   }
 
-  PC.unpack = (bytes) => {
+  PC.unpack = async (bytes) => {
     const skipped = [];
     let count = 0;
     let size = 0;
+    let pictures = 0;
     const found = Object.entries(fflate.unzipSync(bytes, {
       filter: (f) => {
         const name = f.name.replace(/\\/g, '/');
         if (name.endsWith('/') || JUNK.test(name)) return false;
         // Before unpacking, and in total: a small zip can hold thousands of huge files.
-        const good = count < MAX_FILES && size + f.originalSize <= PC.LIMIT && !PC.badName(name.split('/').pop());
-        if (good) { count += 1; size += f.originalSize; } else skipped.push(name);
-        return good;
+        const picture = PC.isPicture(name);
+        const good = count < MAX_FILES && !PC.badName(name.split('/').pop(), [], picture)
+          && (picture ? pictures + f.originalSize <= ALL_PICTURES : size + f.originalSize <= PC.LIMIT);
+        if (!good) { skipped.push(name); return false; }
+        count += 1;
+        if (picture) pictures += f.originalSize; else size += f.originalSize;
+        return true;
       },
     })).map(([name, data]) => [name.replace(/\\/g, '/'), data]);
     const root = found.length ? found[0][0].split('/')[0] + '/' : ''; // most zips wrap everything in one folder
     const cut = found.every(([name]) => name.startsWith(root)) ? root.length : 0;
-    const out = sort(found.map(([name, data]) => [name.slice(cut), data]));
+    const out = await sort(found.map(([name, data]) => [name.slice(cut), data]), true);
     return { files: out.files, skipped: [...skipped, ...out.skipped] };
   };
 
-  PC.readFiles = async (list) => sort(await Promise.all(list.map(async (f) => [f.name, f.size > PC.LIMIT ? new Uint8Array(PC.LIMIT + 1) : new Uint8Array(await f.arrayBuffer())])));
+  const PHOTO = 60000000; // bytes: a camera photo is big before it is shrunk
+  // A photo's own name can hold spaces, or be the same for each one (image.jpg on an iPhone): make it fit a web page.
+  const tidyName = (name, taken) => {
+    const dot = name.lastIndexOf('.');
+    const base = name.slice(0, dot).normalize('NFC').replace(/[^\p{L}\p{N}_@-]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'photo';
+    for (let n = 1; ; n += 1) {
+      const next = base + (n > 1 ? '-' + n : '');
+      if (!taken.has(next.toLowerCase())) { taken.add(next.toLowerCase()); return next + name.slice(dot).toLowerCase(); }
+    }
+  };
+  // files: the project's own, so that a new photo never replaces an old one.
+  PC.readFiles = async (list, files = []) => {
+    const taken = new Set(files.filter((f) => PC.isPicture(f.name)).map((f) => f.name.replace(/\.[^.]*$/, '').toLowerCase()));
+    const out = { files: [], skipped: [] };
+    for (const f of list) { // one at a time: ten camera photos at once are too much for a phone
+      const photo = PC.isPicture(f.name) || /\.hei[cf]$/i.test(f.name);
+      const fits = f.size <= (photo ? PHOTO : PC.LIMIT) && out.files.length < MAX_FILES;
+      const got = fits ? await sort([[photo ? tidyName(f.name, taken) : f.name, new Uint8Array(await f.arrayBuffer())]]) : { files: [], skipped: [f.name] };
+      if (got.files.length && !out.files.some((o) => o.name === got.files[0].name)) out.files.push(...got.files);
+      else out.skipped.push(f.name);
+    }
+    return out;
+  };
 })();

@@ -2,8 +2,8 @@
 // Finds the files in an AI's reply and compares them with the project. Decides nothing: the user picks what goes in.
 globalThis.PC = globalThis.PC || {};
 (() => {
-  const PATH = /[\p{L}\p{N}_@+./-]+\.(?:html?|css|m?js|json|svg|txt|md|csv)(?![\p{L}\p{N}_-]|\.\w)/giu;
-  const KIND = { html: 'html', htm: 'html', xhtml: 'html', css: 'css', js: 'js', javascript: 'js', mjs: 'js', json: '', svg: '', xml: '', txt: '', text: '', plaintext: '', md: '', markdown: '', csv: '', '': '' };
+  const PATH = /[\p{L}\p{N}_@+./-]+\.(?:html?|css|m?js|py|json|svg|txt|md|csv)(?![\p{L}\p{N}_-]|\.\w)/giu;
+  const KIND = { html: 'html', htm: 'html', xhtml: 'html', css: 'css', js: 'js', javascript: 'js', mjs: 'js', py: 'py', python: 'py', python3: 'py', json: '', svg: '', xml: '', txt: '', text: '', plaintext: '', md: '', markdown: '', csv: '', '': '' };
   // "// ... rest of the code": the AI left something out.
   const GAP = /(?:\/\/|\/\*|<!--|#)[^\n]{0,30}(?:\.\.\.|…|rest of|existing |unchanged|same as before|remains? the same)/i;
 
@@ -48,7 +48,7 @@ globalThis.PC = globalThis.PC || {};
   function guess(kind, files, open) {
     if (!kind) return '';
     const all = files.filter((f) => PC.lang(f.name) === kind && !/\.(json|svg)$/i.test(f.name));
-    const usual = { html: 'index.html', css: 'style.css', js: 'script.js' }[kind];
+    const usual = { html: 'index.html', css: 'style.css', js: 'script.js', py: 'main.py' }[kind];
     return (all.length === 1 ? all[0] : all.find((f) => f.name === open) || all.find((f) => f.name === usual))?.name || usual;
   }
 
@@ -72,7 +72,7 @@ globalThis.PC = globalThis.PC || {};
       const lang = /^[\w+#-]*/.exec(b.info)[0].toLowerCase();
       const named = nameIn(b.info.replace(/[:="'{}]/g, ' ')) || (first && nameIn(first[1])) || (Object.hasOwn(KIND, lang) ? nameIn(b.above) : '');
       const kind = Object.hasOwn(KIND, lang) ? KIND[lang] || (/^\s*<(?:!doctype|html)\b/i.test(b.text) ? 'html' : '') : null;
-      if (!named && kind === null) continue;
+      if (!named && (kind === null || (kind === 'py' && !files.some((f) => PC.isPython(f.name)) && files.some((f) => f.text)))) continue; // Python for a web page is no file
       items.push({ name: named ? known(named, files) : guess(kind, files, open), text: b.text, open: b.open });
     }
     return { items, other: found.length - items.length };

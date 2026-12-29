@@ -3,6 +3,7 @@
 globalThis.PC = globalThis.PC || {};
 (() => {
   const lineCount = (s) => s.split('\n').length;
+  const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c'); // safe inside a script tag
 
   const attr = (attrs, name) => {
     const m = new RegExp(`(?:^|\\s)${name}(?:\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))|(?=[\\s/]|$))`, 'i').exec(attrs);
@@ -13,7 +14,8 @@ globalThis.PC = globalThis.PC || {};
 
   // One document out of many files. The page goes in as written; linked styles and scripts are written in place of
   // their tags. If it links none of the project's styles (or scripts), all of them are added at the end instead.
-  // boot runs before everything else in the document, as text. Returns { doc, where, notes }.
+  // boot runs before everything else in the document, as text. Without it the document is for use outside PocketCode,
+  // so it gets no loop guard. Returns { doc, where, notes }.
   PC.link = (files, page, boot) => {
     const notes = [];
     const segments = []; // which lines of the document came from which file
@@ -31,10 +33,11 @@ globalThis.PC = globalThis.PC || {};
     // Every file starts on a line of its own, so that a line belongs to one file.
     const style = (file, media) => {
       emit(media ? `<style media="${media.replace(/"/g, '&quot;')}">\n` : '<style>\n');
-      emit(file.text.replace(/<\/style/gi, '<\\/style'), file.name);
+      emit(urls(file.text, file.name).replace(/<\/style/gi, '<\\/style'), file.name);
       emit('\n</style>');
     };
     const guarded = (code, name, isModule) => {
+      if (!boot) return code;
       const safe = PC.guard(code, name, 1, isModule ? 'module' : 'script');
       if (safe === null) notes.push('Loop guard could not read ' + name + ', so it ran unguarded.');
       return safe ?? code;
@@ -84,12 +87,18 @@ globalThis.PC = globalThis.PC || {};
       } catch { return null; }
     };
 
-    const data = Object.fromEntries(files.filter((f) => !/\.(html?|css|m?js)$/i.test(f.name)).map((f) => [f.name, f.text]));
+    const missing = (ref) => notes.push(page.name + ' asks for ' + ref + ', which is not in this project.');
+    const urls = (css, base) => PC.cssUrls(css, (ref) => find(ref, base), (ref) => notes.push(base + ' asks for ' + ref + ', which is not in this project.'));
+
+    const pictures = files.filter((f) => PC.isPicture(f.name));
+    const shown = Object.fromEntries(pictures.map((f) => [f.name, PC.address(f)]).filter(([name, to]) => to || void notes.push(name + ' is gone from this browser. Add it again.')));
+    const data = Object.fromEntries(files.filter((f) => !/\.(html?|css|m?js)$/i.test(f.name) && !pictures.includes(f)).map((f) => [f.name, f.text]));
     emit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
-      + `<script>(${boot})(${[page ? page.name : '', data].map((v) => JSON.stringify(v).replace(/</g, '\\u003c')).join()})</script>\n`);
+      + `<script>${boot ? `(${boot})(${json(page ? page.name : '')});` : ''}(${PC.inPage})(${[page ? page.name : '', data, shown].map(json).join()})</script>\n`);
 
     if (page) {
-      const html = PC.guardHtml(page.text, page.name);
+      const html = (boot ? PC.guardHtml(page.text, page.name) : page.text)
+        .replace(/<style\b[\s\S]*?<\/style|\sstyle\s*=\s*(?:"[^"]*"|'[^']*')/gi, (css) => urls(css, page.name));
       let at = 0;
       const copy = (to) => { emit(html.slice(at, to), page.name, lineCount(html.slice(0, at))); at = to; };
       for (const m of html.matchAll(TAGS)) {
@@ -109,12 +118,12 @@ globalThis.PC = globalThis.PC || {};
         if (file === undefined) continue;
         copy(m.index);
         if (scriptAttrs === undefined && !isStyle) {
-          // <img>: only svg files can be in a project
-          if (file && /\.svg$/i.test(file.name)) emit(all.replace(ref, () => 'data:image/svg+xml,' + encodeURIComponent(file.text).replace(/'/g, '%27')), page.name, lineCount(html.slice(0, at)));
-          else continue;
+          const to = file && PC.address(file);
+          if (to) emit(all.replace(ref, () => to), page.name, lineCount(html.slice(0, at)));
+          else { if (!file) missing(ref); continue; }
         } else if (!file) {
           // Dropped, or the browser would load a file of PocketCode itself that has the same name.
-          notes.push(page.name + ' asks for ' + ref + ', which is not in this project.');
+          missing(ref);
         } else {
           used.add(file);
           if (isStyle) style(file, attr(otherAttrs, 'media'));
@@ -140,12 +149,12 @@ globalThis.PC = globalThis.PC || {};
     rest(/\.css$/i).forEach((f) => style(f));
     late.forEach((add) => add());
     rest(/\.m?js$/i).forEach((f) => script(f, /\.mjs$/i.test(f.name) || PC.isModule(f.text) ? 'module' : ''));
-    emit('\n<script>window.__pcEnd=1</script>');
+    if (boot) emit('\n<script>window.__pcEnd=1</script>');
 
     const where = (at) => {
       const s = segments.findLast(([from, to]) => at >= from && at <= to);
       return s ? ` (${s[2]} line ${at - s[0] + s[3]})` : '';
     };
-    return { doc, where, notes };
+    return { doc, where, notes: [...new Set(notes)] };
   };
 })();

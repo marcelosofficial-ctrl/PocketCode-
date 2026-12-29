@@ -1,16 +1,16 @@
 'use strict';
 // Offline cache. BUMP VERSION whenever any file in FILES changes, or users keep the old one.
-const VERSION = 'pocketcode:v4.4';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'motion.js', 'panels.js', 'changes.js', 'store.js', 'zip.js', 'modules.js', 'link.js', 'runner.js', 'guard.js', 'report.js', 'reply.js', 'editor.js', 'vendor/acorn.js', 'vendor/fflate.js',
+const VERSION = 'pocketcode:v5.0';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'motion.js', 'panels.js', 'changes.js', 'ask.js', 'store.js', 'pictures.js', 'zip.js', 'modules.js', 'assets.js', 'link.js', 'python.js', 'python-load.js', 'runner.js', 'guard.js', 'report.js', 'reply.js', 'editor.js', 'vendor/acorn.js', 'vendor/fflate.js',
   'manifest.webmanifest', 'icon.svg', 'art.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'tests.html', 'tests.js'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION)
   .then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))
   .then(() => self.skipWaiting())));
 
-// Only delete our own old caches: other projects share this origin on github.io.
+// Only delete our own old caches: other projects share this origin on github.io. python-load.js looks after its own.
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
-  .then((keys) => Promise.all(keys.filter((k) => k.startsWith('pocketcode:') && k !== VERSION).map((k) => caches.delete(k))))
+  .then((keys) => Promise.all(keys.filter((k) => k.startsWith('pocketcode:v') && k !== VERSION).map((k) => caches.delete(k))))
   .then(() => self.clients.claim())));
 
 self.addEventListener('fetch', (e) => {

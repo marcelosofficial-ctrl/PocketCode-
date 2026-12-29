@@ -5,18 +5,21 @@ globalThis.PC = globalThis.PC || {};
   const PREFIX = 'pocketcode:project:'; // prefix matters: every <user>.github.io project shares one storage
   const OPEN = 'pocketcode:open';
   const DRAFT = 'pocketcode:draft'; // up to v3.4. Read once and left in place, so going back loses nothing.
-  const NAME = /^[\p{L}\p{N}_@+][\p{L}\p{N}_@+ .-]*(\/[\p{L}\p{N}_@+][\p{L}\p{N}_@+ .-]*)*\.(html?|css|m?js|json|svg|txt|md|csv)$/iu;
-  const LANGS = { html: 'html', htm: 'html', svg: 'html', css: 'css', js: 'js', mjs: 'js', json: 'js' };
+  const NAME = /^[\p{L}\p{N}_@+][\p{L}\p{N}_@+ .-]*(\/[\p{L}\p{N}_@+][\p{L}\p{N}_@+ .-]*)*\.(html?|css|m?js|py|json|svg|txt|md|csv|png|jpe?g|gif|webp)$/iu;
+  const LANGS = { html: 'html', htm: 'html', svg: 'html', css: 'css', js: 'js', mjs: 'js', json: 'js', py: 'py' };
 
   PC.ext = (name) => name.slice(name.lastIndexOf('.') + 1).toLowerCase();
   PC.lang = (name) => LANGS[PC.ext(name)] || 'text';
   PC.short = (name) => (name.length > 22 ? '\u2026' + name.slice(-21) : name); // the end of a path tells files apart
+  PC.isPicture = (name) => /\.(?:png|jpe?g|gif|webp)$/i.test(name); // svg is text
+  PC.isPython = (name) => /\.py$/i.test(name);
   PC.isPage = (name) => /\.html?$/i.test(name);
   PC.clean = (text) => text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'); // as a textarea keeps it
 
-  // Why a file name cannot be used, or ''.
-  PC.badName = (name, others = []) => {
-    if (name.length > 80 || !NAME.test(name)) return 'Use a name like notes.txt or css/main.css. Endings: html, css, js, mjs, json, svg, txt, md, csv.';
+  // Why a file name cannot be used, or ''. picture: the file holds a picture.
+  PC.badName = (name, others = [], picture = false) => {
+    if (name.length > 80 || !NAME.test(name)) return 'Use a name like notes.txt or css/main.css. Endings: html, css, js, py, json, svg, txt, md, csv.';
+    if (PC.isPicture(name) !== picture) return picture ? 'Keep the ending of a picture: png, jpg, gif or webp.' : 'For a picture, use Add photos in the menu.';
     return others.some((f) => f.name.toLowerCase() === name.toLowerCase()) ? 'This project already has ' + name + '.' : '';
   };
 

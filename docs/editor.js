@@ -37,7 +37,10 @@ globalThis.PC = globalThis.PC || {};
     return out.sort((a, b) => a[0] - b[0]);
   }
 
-  const LANGS = { html, css, js };
+  const python = byRegex(/(#[^\n]*)|((?:\b[rbfuRBFU]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|(@[\w.]+|\b(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|match|case|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b)|(\b\d[\w.]*)|(\b[A-Za-z_]\w*(?=\())/g,
+    ['com', 'str', 'key', 'num', 'fn']);
+
+  const LANGS = { html, css, js, py: python };
 
   PC.paint = (area) => {
     const code = area.value;
@@ -83,7 +86,8 @@ globalThis.PC = globalThis.PC || {};
     const close = PAIRS[ch];
     if (!close || !/^[\s)\]}>;,]?$/.test(next)) return false;
     // No pair after a word (it's), an escape, the same quote, or for a backtick outside JS.
-    if (close === ch && (/[\w\\]$/.test(value.slice(0, at)) || value[at - 1] === ch || (ch === '`' && area.dataset.lang !== 'js'))) return false;
+    const prefix = area.dataset.lang === 'py' && /(?:^|\W)[rbfu]{1,2}$/i.test(value.slice(0, at)); // f"..."
+    if (close === ch && ((!prefix && /[\w\\]$/.test(value.slice(0, at))) || value[at - 1] === ch || (ch === '`' && area.dataset.lang !== 'js'))) return false;
     insert(area, ch + close);
     area.setSelectionRange(at + 1, at + 1);
     return true;
@@ -94,10 +98,11 @@ globalThis.PC = globalThis.PC || {};
     const { value, selectionStart: at, selectionEnd: end } = area;
     const before = value.slice(value.lastIndexOf('\n', at - 1) + 1, at);
     const indent = /^[ \t]*/.exec(before)[0];
-    const open = /[([{]$/.exec(before);
+    const python = area.dataset.lang === 'py';
+    const open = python ? /[([{:]$/.exec(before) : /[([{]$/.exec(before);
     if (!indent && !open) return false;
-    const split = open && value[end] === PAIRS[open[0]];
-    insert(area, '\n' + indent + (open ? '  ' : '') + (split ? '\n' + indent : ''));
+    const split = open && PAIRS[open[0]] && value[end] === PAIRS[open[0]];
+    insert(area, '\n' + indent + (open ? (python ? '    ' : '  ') : '') + (split ? '\n' + indent : ''));
     if (split) area.setSelectionRange(area.selectionStart - indent.length - 1, area.selectionStart - indent.length - 1);
     return true;
   }
@@ -110,7 +115,7 @@ globalThis.PC = globalThis.PC || {};
 
   const ARROWS = [['Tab', '  ', 'i-tab'], ['Move left', -1, 'i-left'], ['Move right', 1, 'i-right']];
   const SYMBOLS = [...'(){}[]<>/="\';:.,!+-*&|`$#'];
-  const FIRST = { html: '<>/="', css: '{}:;-#.', js: '(){}=;\'.' }; // what each file needs most
+  const FIRST = { html: '<>/="', css: '{}:;-#.', js: '(){}=;\'.', py: '()":=\'[]_#' }; // what each file needs most
 
   PC.keys = (bar, lang, target) => {
     const order = [...new Set([...(FIRST[lang] || ''), ...SYMBOLS])];
@@ -130,7 +135,7 @@ globalThis.PC = globalThis.PC || {};
       b.addEventListener('mousedown', (e) => e.preventDefault());
       b.addEventListener('click', () => {
         const area = target();
-        if (typeof action === 'string') return void (pair(area, action) || insert(area, action));
+        if (typeof action === 'string') return void (pair(area, action) || insert(area, icon && lang === 'py' ? '    ' : action));
         area.focus();
         const at = Math.max(0, (action < 0 ? area.selectionStart : area.selectionEnd) + action);
         area.setSelectionRange(at, at);

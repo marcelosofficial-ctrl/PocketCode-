@@ -62,7 +62,7 @@ function select(next) {
   $('tabs').style.setProperty('--n', tab.offsetWidth - 24); // 24 = the tab's side padding
   $('tabs').scrollLeft = tab.offsetLeft - ($('tabs').clientWidth - tab.offsetWidth) / 2;
   openSheet(false);
-  PC.keys($('keys'), PC.lang(file.name), () => area);
+  if (area) PC.keys($('keys'), PC.lang(file.name), () => area);
   showEmpty();
 }
 
@@ -76,6 +76,22 @@ const make = (tag, props = {}, ...children) => {
 // One tab and one editor for a file. Each keeps its own undo history and scroll position.
 function view(f) {
   const id = 'file-' + (count += 1);
+  const tab = make('button', { type: 'button' });
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', id);
+  // A tapped file slides in from its side; arrow keys and error jumps stay instant.
+  tab.addEventListener('click', () => {
+    const { pane } = views.get(f);
+    const step = Math.sign(project.files.indexOf(f) - project.files.indexOf(file));
+    select(f);
+    if (step && !still.matches) pane.animate([{ opacity: 0, transform: `translateX(${step * 12}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' });
+  });
+  if (PC.isPicture(f.name)) {
+    const pane = make('div', { className: 'code picture', id }, make('img', { alt: '' }), make('p'));
+    pane.setAttribute('role', 'tabpanel');
+    return { tab, pane };
+  }
   const area = make('textarea', { wrap: 'off', spellcheck: false, autocapitalize: 'off', autocomplete: 'off' });
   area.setAttribute('autocorrect', 'off');
   const gutter = make('pre', { className: 'gutter' });
@@ -83,21 +99,22 @@ function view(f) {
   for (const el of [gutter, colours]) el.setAttribute('aria-hidden', 'true');
   const pane = make('div', { className: 'code', id }, make('div', { className: 'lines' }, gutter, make('div', { className: 'layers' }, colours, area)));
   pane.setAttribute('role', 'tabpanel');
-  const tab = make('button', { type: 'button' });
-  tab.setAttribute('role', 'tab');
-  tab.setAttribute('aria-controls', id);
   PC.typing(area);
   area.addEventListener('input', () => { f.text = area.value; PC.paint(area); save(); });
   area.addEventListener('focus', () => { $('keys').hidden = false; showEmpty(); });
   area.addEventListener('blur', () => { $('keys').hidden = true; showEmpty(); });
-  // A tapped file slides in from its side; arrow keys and error jumps stay instant.
-  tab.addEventListener('click', () => {
-    const step = Math.sign(project.files.indexOf(f) - project.files.indexOf(file));
-    select(f);
-    if (step && !still.matches) pane.animate([{ opacity: 0, transform: `translateX(${step * 12}px)` }, { opacity: 1, transform: 'none' }],
-      { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' });
-  });
   return { tab, pane, area };
+}
+
+function showPicture(f, pane) {
+  const [img, about] = pane.children;
+  const picture = PC.pictures.get(f.text);
+  about.textContent = PC.pictures.about(f.text) + (picture ? '. Use it in your code as ' + f.name : '. This browser no longer has it. Add it again.');
+  if (img.dataset.shows === f.text || !picture) return;
+  img.dataset.shows = f.text;
+  img.alt = f.name;
+  URL.revokeObjectURL(img.src);
+  img.src = URL.createObjectURL(new Blob([picture.bytes], { type: picture.type }));
 }
 
 // Bring the tabs and editors in line with the project, then show one file. Untouched files keep their undo history.
@@ -111,19 +128,29 @@ function sync(next) {
   for (const f of project.files) {
     if (!views.has(f)) views.set(f, view(f));
     const { tab, pane, area } = views.get(f);
-    if (area.value !== f.text) area.value = f.text;
+    if (area && area.value !== f.text) area.value = f.text;
     tab.textContent = PC.short(f.name);
     tab.setAttribute('aria-label', f.name);
     pane.dataset.file = f.name;
-    area.dataset.lang = PC.lang(f.name);
-    area.setAttribute('aria-label', f.name);
+    pane.setAttribute('aria-label', f.name);
     $('tabs').append(tab);
     $('panes').append(pane);
+    if (!area) { showPicture(f, pane); continue; }
+    area.dataset.lang = PC.lang(f.name);
+    area.setAttribute('aria-label', f.name);
     PC.paint(area);
   }
   $('project').querySelector('span').textContent = project.name;
   $('project').setAttribute('aria-label', project.name + ', projects');
   select(project.files.includes(next) ? next : project.files[0]);
+}
+
+// Pictures come from the browser's database, a moment after the rest.
+async function loadPictures() {
+  const { files } = project;
+  if (PC.pictures.ready(files)) return;
+  await PC.pictures.load(files);
+  if (files === project.files) for (const [f, { pane, area }] of views) if (!area) showPicture(f, pane);
 }
 
 function openProject(next) {
@@ -137,9 +164,12 @@ function openProject(next) {
   $('stop').disabled = $('copy').disabled = $('fix').disabled = $('share').disabled = true;
   $('report').hidden = true;
   $('copied').textContent = '';
+  $('answer').hidden = $('made').hidden = true;
+  $('preview').classList.remove('off');
   project = next;
   say(''); // an Undo belongs to the project it came from
   sync(project.files.find((f) => f.name === project.open) || project.files.find((f) => f.text));
+  loadPictures();
 }
 
 // The same project open in another tab: take over what was just saved there.
@@ -150,6 +180,7 @@ addEventListener('storage', (e) => {
   project = next;
   say('');
   sync(project.files.find((f) => f.name === name));
+  loadPictures();
 });
 
 $('tabs').addEventListener('keydown', (e) => {
@@ -190,10 +221,10 @@ function enter(li, order) {
 
 function render(run) {
   const waiting = !run.loaded && !run.stopped && !run.timedOut && !run.errors.length;
-  const verdict = waiting ? 'Running...' : PC.verdict(run);
+  const verdict = waiting ? (run.ask !== null ? 'Waiting for your answer' : run.step || 'Running...') : PC.verdict(run);
   $('status').textContent = verdict + (!waiting && run.truncated ? ' (output truncated)' : '');
   if (!waiting) PC.history.mark(project.id, run.version, verdict);
-  const state = waiting ? 'running' : { FAIL: 'fail', INCOMPLETE: 'partial' }[verdict] || 'clean';
+  const state = waiting ? (run.ask !== null ? 'partial' : 'running') : { FAIL: 'fail', INCOMPLETE: 'partial' }[verdict] || 'clean';
   $('status').dataset.state = state;
   $('badge').dataset.state = state;
   $('badge').textContent = run.errors.length || '';
@@ -219,17 +250,43 @@ function render(run) {
       return li;
     }));
   $('output').replaceChildren(...rows);
+  const ask = waiting && run.ask !== null;
+  if (ask && $('answer').hidden) {
+    $('answer').querySelector('label').textContent = run.ask || 'The program waits for text';
+    $('answer').hidden = false;
+    $('answer-text').value = '';
+    $('answer-text').focus({ preventScroll: true });
+    $('answer').scrollIntoView({ block: 'nearest' });
+  }
+  $('answer').hidden = !ask;
+  const wrote = run.made.filter((f) => f.text !== null && !PC.badName(f.name) && textOf(f.name) !== f.text);
+  $('made').hidden = !wrote.length;
+  $('made').querySelector('span').textContent = 'Keep ' + (wrote.length === 1 ? PC.short(wrote[0].name) : wrote.length + ' files') + ' the program wrote';
 }
 
-$('run').addEventListener('click', () => {
+$('answer').addEventListener('submit', (e) => {
+  e.preventDefault();
+  current.answer($('answer-text').value);
+});
+
+// The open page or script runs, except that main.py speaks for every Python file. Otherwise index.html, or what there is.
+function startFile() {
+  const all = project.files.filter((f) => f.text && (PC.isPage(f.name) || PC.isPython(f.name)));
+  const named = (name) => all.find((f) => f.name === name);
+  if (PC.isPython(file.name) && named('main.py')) return named('main.py');
+  return all.find((f) => f === file) || named('index.html') || named('main.py') || all[0] || project.files.find((f) => PC.isPage(f.name));
+}
+
+$('run').addEventListener('click', async () => {
   save(); // before running: pasted code may freeze the page
+  if (!PC.pictures.ready(project.files)) await loadPictures();
   if (current) current.stop();
   $('report').hidden = true;
   $('copied').textContent = '';
   openSheet(true); // before the frame exists, so pasted code measures a real size
-  // The open page, or else index.html, or else any page.
-  const pages = project.files.filter((f) => PC.isPage(f.name));
-  current = PC.run(project.files, pages.find((f) => f === file) || pages.find((f) => f.name === 'index.html') || pages[0], $('preview'), render);
+  $('answer').hidden = true;
+  current = PC.run(project.files, startFile(), $('preview'), render);
+  $('preview').classList.toggle('off', current.python); // Python has no page to look at
   current.version = PC.history.add(project, 'Run');
   $('stop').disabled = false;
   $('copy').disabled = $('fix').disabled = $('share').disabled = false;
@@ -273,6 +330,7 @@ function loadExample() {
 $('example').addEventListener('click', loadExample);
 
 openProject(project);
+PC.pictures.tidy().catch(() => {});
 document.fonts?.ready.then(() => select(file)); // the underline is measured, so measure again once fonts are in
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

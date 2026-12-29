@@ -2,7 +2,8 @@
 // Dialogs that show changes before making them: paste an AI reply, history. Helpers come from panels.js and app.js.
 
 // One changed file: lines added and removed, and the changes themselves when opened.
-function changes(before, after) {
+function changes(before, after, name) {
+  if (PC.isPicture(name)) return make('p', { className: 'doubt' }, name + ': ' + (after ? PC.pictures.about(after) : 'goes away'));
   const lines = PC.diff(before, after);
   const total = (op) => lines.filter(([o]) => o === op).length;
   const box = make('details', {}, make('summary', {}, make('i', { textContent: '+' + total('+') }), make('i', { textContent: '-' + total('-') }), 'lines'));
@@ -52,7 +53,7 @@ function listFound() {
     const li = make('li', {}, make('div', { className: 'row' }, tick, name));
     const doubt = item.name && PC.doubt(item.name, item.text, project.files, item.open);
     if (doubt) li.append(make('p', { className: 'doubt', textContent: doubt }));
-    if (old !== item.text) li.append(changes(old || '', item.text));
+    if (old !== item.text) li.append(changes(old || '', item.text, item.name));
     return li;
   }));
   countChosen();
@@ -104,7 +105,7 @@ on('paste-ok', () => {
 // History: open a version to see what going back would change.
 function goBack(version) {
   $('history').close();
-  replace('Before going back', () => putBack(version.files, file.name), 'Went back to ' + when(version.at) + '.', version.files.filter((v) => v.text !== textOf(v.name)).map((v) => v.name));
+  replace('Before going back', () => { putBack(version.files, file.name); loadPictures(); }, 'Went back to ' + when(version.at) + '.', version.files.filter((v) => v.text !== textOf(v.name)).map((v) => v.name));
 }
 
 const when = (at) => {
@@ -123,8 +124,8 @@ function versionRow(v) {
       const then = v.files.find((f) => f.name === name)?.text;
       const now = textOf(name);
       if (then === now) continue;
-      const part = changes(now || '', then || '');
-      part.querySelector('summary').prepend(make('b', { textContent: name + (then === undefined ? ' (goes away)' : now === undefined ? ' (comes back)' : '') }));
+      const part = changes(now || '', then || '', name);
+      part.querySelector('summary')?.prepend(make('b', { textContent: name + (then === undefined ? ' (goes away)' : now === undefined ? ' (comes back)' : '') }));
       box.append(part);
     }
     if (box.childElementCount === 1) return void box.append(make('p', { className: 'doubt', textContent: 'The same as your files now.' }));
@@ -143,12 +144,3 @@ on('m-history', () => {
   show('history');
 });
 
-// Send the report or the request out.
-function mayShare() {
-  const name = PC.secretIn(current.files);
-  return !name || confirm(name + ' seems to hold a secret key. Anyone who gets the text can use it. Go on?');
-}
-$('copy').addEventListener('click', () => ($('include').checked && !mayShare()) || copy(PC.report(current, navigator.userAgent, $('include').checked), 'Report copied.'));
-$('fix').addEventListener('click', () => mayShare() && copy(PC.packet(current, navigator.userAgent), 'Copied with all your files. Paste it into any AI, then bring the reply back with the clipboard button below.'));
-$('share').hidden = !navigator.share;
-$('share').addEventListener('click', () => mayShare() && navigator.share({ text: PC.packet(current, navigator.userAgent) }).catch(() => {})); // closing the share sheet is not an error

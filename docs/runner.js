@@ -8,8 +8,7 @@ globalThis.PC = globalThis.PC || {};
   const MAX_TEXT = 2000;
 
   // Runs inside the sandbox before any pasted code. It is sent as text: keep it self-contained.
-  // data: the project's text files that are not page, style or script, for fetch().
-  function bootstrap(page, data) {
+  function bootstrap(page) {
     const up = window.parent; // captured: pasted code may declare its own `parent`
     const later = window.setTimeout.bind(window);
     const now = Date.now;
@@ -45,16 +44,6 @@ globalThis.PC = globalThis.PC || {};
 
     // The CSP does not cover WebRTC, which could send data out. A frame made by the code still has its own.
     for (const k of ['RTCPeerConnection', 'webkitRTCPeerConnection']) delete window[k];
-
-    // fetch('data.json') answers from the project. Anything else goes on to the real fetch, which the CSP blocks.
-    const realFetch = window.fetch.bind(window);
-    window.fetch = (what, ...rest) => {
-      let path = '';
-      if (typeof what === 'string' && !/^([a-z][\w+.-]*:|\/\/)/i.test(what)) {
-        try { path = decodeURIComponent(new URL(what, 'http://x/' + page).pathname.slice(1)); } catch { /* not a path */ }
-      }
-      return Object.hasOwn(data, path) ? Promise.resolve(new Response(data[path])) : realFetch(what, ...rest);
-    };
 
     // The real storage throws in a sandbox. In-memory stand-ins, named in the output on first use.
     let noted = false;
@@ -121,17 +110,20 @@ globalThis.PC = globalThis.PC || {};
     });
   }
 
-  // files: [{ name, text }]. page: the file to show, or undefined to run the scripts on an empty page.
+  // files: [{ name, text }]. page: the file to show, a .py file, or undefined to run the scripts on an empty page.
   PC.run = (files, page, holder, onChange = () => {}) => {
-    const built = PC.link(files, page, bootstrap);
+    const python = !!page && PC.isPython(page.name);
+    const built = python ? { doc: PC.pythonDoc(), where: () => '', notes: [] } : PC.link(files, page, bootstrap);
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-scripts allow-forms');
-    frame.title = 'Your code, running in a sandbox';
+    frame.title = python ? 'Python, running in a sandbox' : 'Your code, running in a sandbox';
     const run = {
       files: files.map((f) => ({ ...f })), frame, errors: [], logs: [], blocked: [], loops: [], notes: built.notes,
       truncated: false, loaded: false, stopped: false, timedOut: false, start: Date.now(), end: 0,
+      python, step: python ? 'Getting Python ready...' : '', ask: null, made: [], // Python: what it is doing, the question of input(), files it wrote
     };
     let pending = 0;
+    let begun = false; // pasted code can send any message, so only start once
     const changed = () => { pending = pending || setTimeout(() => { pending = 0; onChange(run); }, 50); };
     const add = (list, text) => {
       if (list.length >= MAX_ITEMS || text.length > MAX_TEXT) run.truncated = true;
@@ -143,6 +135,10 @@ globalThis.PC = globalThis.PC || {};
       const d = e.data;
       if (!d || typeof d.type !== 'string' || typeof d.text !== 'string') return;
       if (d.type === 'loaded') run.loaded = true;
+      else if (python && d.type === 'frame') return void started.then((send) => { if (!run.stopped && !begun) { begun = true; send(); } });
+      else if (python && d.type === 'ready') { run.step = ''; run.start = Date.now(); }
+      else if (python && d.type === 'ask') run.ask = d.text.slice(0, 500);
+      else if (python && d.type === 'made') run.made = PC.madeFiles(d.text);
       else if (Object.hasOwn(lists, d.type)) add(lists[d.type], d.text + (d.type === 'error' ? built.where(d.line | 0) : ''));
       else return;
       changed();
@@ -151,7 +147,22 @@ globalThis.PC = globalThis.PC || {};
     const onViolation = (e) => {
       if (e.effectiveDirective === 'frame-src') { add(run.blocked, 'navigation ' + e.blockedURI); changed(); }
     };
-    const timer = setTimeout(() => { if (!run.loaded) { run.timedOut = true; changed(); } }, 5000);
+    // Python has a Stop button that always works, so it may take its time.
+    const timer = python ? 0 : setTimeout(() => { if (!run.loaded) { run.timedOut = true; changed(); } }, 5000);
+    const started = python && PC.loadPython((percent) => { run.step = 'Downloading Python, only this once: ' + percent + '%'; changed(); }).then(({ api, asm, std, wasm }) => () => {
+      run.step = 'Getting Python ready...';
+      frame.contentWindow.postMessage({ job: PC.pythonJob(run.files, page), api, asm, std, wasm }, '*', [api, asm, std, wasm]);
+      changed();
+    }, (e) => () => {
+      run.errors.push('Python could not be loaded: ' + e.message + '. The first time needs the internet.');
+      run.loaded = true;
+      changed();
+    });
+    run.answer = (text) => {
+      run.ask = null;
+      frame.contentWindow.postMessage({ answer: text }, '*');
+      changed();
+    };
     run.stop = () => {
       if (run.stopped) return;
       run.stopped = true;
