@@ -88,13 +88,14 @@ globalThis.PC = globalThis.PC || {};
       .sort((a, b) => b.updated - a.updated),
     // shortcut: the whole project is rewritten on each keystroke, fine up to PC.LIMIT; move to IndexedDB for bigger ones.
     save(project) {
+      const json = JSON.stringify(project);
       do {
         try {
-          localStorage.setItem(PREFIX + project.id, JSON.stringify(project));
+          localStorage.setItem(PREFIX + project.id, json);
           localStorage.setItem(OPEN, project.id);
           return true;
         } catch { /* full: make room and try again */ }
-      } while (shed());
+      } while (json.length < PC.LIMIT * 2 && shed()); // one far too big project must not cost the history of all others
       return false;
     },
     remove(id) {

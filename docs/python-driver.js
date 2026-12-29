@@ -3,7 +3,7 @@ globalThis.PC = globalThis.PC || {};
 // Runs in the worker, as Python. The program starts again from the top for each answer to input(), because a worker
 // cannot wait: what it already printed is not shown twice (see `skip` below).
 PC.pythonDriver = `
-import ast, asyncio, builtins, json, os, random, shutil, sys, time, types
+import ast, asyncio, builtins, gc, io, json, os, random, shutil, sys, time, types
 
 class _Ask(BaseException):
     pass
@@ -33,8 +33,12 @@ def _pc_async(main, *, debug=None, loop_factory=None):
 asyncio.run = _pc_async
 asyncio.new_event_loop = _Loop
 
+_pc_home = os.getcwd()
+_pc_seed = random.seed
+_pc_path = list(sys.path)
+
 def _pc_run(main, answers, seed, clean):
-    home = os.getcwd()
+    home = _pc_home
     before = set(sys.modules)
     left = list(answers)
     asked = []
@@ -64,9 +68,12 @@ def _pc_run(main, answers, seed, clean):
     result = {'kind': 'done'}
     builtins.input = ask
     sys.argv = [main]
-    sys.path[:] = [home] + [p for p in sys.path if p not in ('', home)]
+    sys.path[:] = list(dict.fromkeys([os.path.dirname(os.path.join(home, main)), home] + [p for p in _pc_path if p]))
     if seed is not None:
-        random.seed(seed)
+        # Every round has to draw the same numbers, or a guessing game changes its secret. The seed itself is a strong one.
+        random.seed = lambda a=None, version=2: _pc_seed(seed if a is None else a, version)
+        random.seed()
+        os.urandom = random._urandom = random.Random('os' + seed).randbytes
     module = types.ModuleType('__main__')
     module.__file__ = main
     old_main = sys.modules['__main__']
@@ -104,6 +111,12 @@ def _pc_run(main, answers, seed, clean):
             if str(getattr(sys.modules[name], '__file__', '') or '').startswith(home):
                 del sys.modules[name]
         return json.dumps({'kind': 'ask', 'text': asked[0]})
+    for thing in gc.get_objects():  # Python writes unclosed files at its exit, which never comes here
+        if type(thing) in (io.TextIOWrapper, io.BufferedWriter, io.BufferedRandom):
+            try:
+                thing.flush()
+            except Exception:
+                pass
     made = []
     for folder, folders, names in os.walk(home):
         folders[:] = [d for d in folders if d != '__pycache__']
@@ -121,7 +134,15 @@ def _pc_run(main, answers, seed, clean):
     return json.dumps(result)
 
 def _pc_files(files):
-    home = os.getcwd()
+    home = _pc_home
+    os.chdir(home)
+    shutil.rmtree('/tmp', ignore_errors=True)
+    os.makedirs('/tmp', exist_ok=True)
+    if 'logging' in sys.modules:
+        logging = sys.modules['logging']
+        for logger in [logging.root, *logging.root.manager.loggerDict.values()]:
+            getattr(logger, 'handlers', []).clear()
+        logging.root.setLevel(logging.WARNING)
     for name in os.listdir(home):
         path = os.path.join(home, name)
         shutil.rmtree(path) if os.path.isdir(path) else os.remove(path)

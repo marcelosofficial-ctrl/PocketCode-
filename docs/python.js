@@ -158,7 +158,7 @@ globalThis.PC = globalThis.PC || {};
   // What the worker needs to know about one run.
   PC.pythonJob = (files, main) => ({
     main: main.name,
-    seed: Date.now() % 1000000, // the same surprises again when input() starts the program over
+    seed: [...crypto.getRandomValues(new Uint32Array(4))].join('-'), // the same surprises again when input() starts the program over
     asks: files.some((f) => PC.isPython(f.name) && /\binput\s*\(/.test(f.text)),
     files: files.map((f) => [f.name, PC.isPicture(f.name) ? PC.pictures.get(f.text)?.bytes : f.text]).filter(([, data]) => data !== undefined),
   });

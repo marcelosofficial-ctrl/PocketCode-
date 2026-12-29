@@ -108,6 +108,11 @@ const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 const goodTitle = (n) => (n && n.length <= 60 ? '' : 'Type a name, up to 60 characters.');
 on('made', () => {
   const files = current.made.filter((f) => f.text !== null && !PC.badName(f.name));
+  const newer = files.find((f) => project.files.find((o) => o.name === f.name)?.text !== current.files.find((o) => o.name === f.name)?.text);
+  if (newer) return say('You changed ' + newer.name + ' after this run. Run again, then keep the result.', true);
+  const names = new Set(files.map((f) => f.name));
+  const size = [...project.files.filter((f) => !names.has(f.name)), ...files].reduce((n, f) => n + f.text.length, 0);
+  if (size > PC.LIMIT) return say('These files are too big to keep: a project holds up to 1 million characters.', true);
   replace('Before keeping files a program wrote', () => {
     for (const f of files) {
       const old = project.files.find((o) => o.name === f.name);
@@ -173,7 +178,9 @@ on('p-save', async () => {
   $('projects').close();
   await loadPictures();
   const name = fileTitle() + '.zip';
-  await handOut(new File([PC.pack(project)], name, { type: 'application/zip' }), 'Saved ' + name + '.');
+  const loss = PC.packLoss(project);
+  await handOut(new File([PC.pack(project)], name, { type: 'application/zip' }), 'Saved ' + name + '. ' + loss);
+  if (loss) say('Saved ' + name + '. ' + loss, true);
 });
 
 // A zip becomes a new project. Loose files and photos join the open one.

@@ -34,8 +34,10 @@ $('find-text').addEventListener('input', listHits);
 on('p-page', async () => {
   $('projects').close();
   await loadPictures();
-  const page = startFile();
-  if (!page || PC.isPython(page.name)) return say('This project has no web page to save.', true);
+  const pages = project.files.filter((f) => PC.isPage(f.name));
+  const page = pages.find((f) => f === file) || pages.find((f) => f.name === 'index.html') || pages[0];
+  if (!page) return say('This project has no web page to save.', true);
+  if (!mayShare(project.files)) return;
   const { doc, notes } = PC.link(project.files, page);
   await handOut(new File([doc], fileTitle() + '.html', { type: 'text/html' }), notes[0] ? 'Saved, but: ' + notes[0] : 'Saved as one web page. It opens in any browser.');
 });

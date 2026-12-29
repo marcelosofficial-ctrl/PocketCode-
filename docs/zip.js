@@ -3,7 +3,7 @@
 globalThis.PC = globalThis.PC || {};
 (() => {
   const MAX_FILES = 100;
-  const ALL_PICTURES = 20000000; // bytes, all pictures of one zip together
+  const ALL_PICTURES = 50000000; // bytes, all pictures of one zip together
   const JUNK = /(^|\/)(\.|__MACOSX\/|node_modules\/|__pycache__\/)/;
 
   // Pictures that are gone from this browser cannot be packed: PC.pictures.load first.
@@ -12,6 +12,15 @@ globalThis.PC = globalThis.PC || {};
     const p = PC.pictures.get(f.text);
     return p && [f.name, [p.bytes, { level: 0 }]]; // already compressed
   }).filter(Boolean)));
+
+  // What a zip of this project would lose, as a sentence, or ''.
+  PC.packLoss = (project) => {
+    const pictures = project.files.filter((f) => PC.isPicture(f.name));
+    const gone = pictures.filter((f) => !PC.pictures.get(f.text)).map((f) => f.name);
+    if (gone.length) return 'Not in the zip, because this browser no longer has them: ' + gone.slice(0, 5).join(', ') + (gone.length > 5 ? ' and ' + (gone.length - 5) + ' more.' : '.');
+    if (project.files.length > MAX_FILES || pictures.reduce((n, f) => n + PC.pictures.get(f.text).bytes.length, 0) > ALL_PICTURES) return 'It is too big for PocketCode to open again in one piece (100 files, 50 MB of pictures).';
+    return '';
+  };
 
   // entries: [name, bytes]. Returns the usable files and the names left out. Everything here is untrusted.
   async function sort(entries, asIs) {

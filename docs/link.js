@@ -10,7 +10,7 @@ globalThis.PC = globalThis.PC || {};
     return m && (m[1] ?? m[2] ?? m[3] ?? '');
   };
   const ATTRS = `((?:"[^"]*"|'[^']*'|[^'">])*)`;
-  const TAGS = new RegExp(`<!--[\\s\\S]*?(?:-->|$)|<script\\b${ATTRS}>[\\s\\S]*?</script\\s*>|<(link|img)\\b${ATTRS}>`, 'gi');
+  const TAGS = new RegExp(`<!--[\\s\\S]*?(?:-->|$)|<textarea\\b[\\s\\S]*?(?:</textarea|$)|<iframe\\b(?:"[^"]*"|'[^']*'|[^'">])*>|<script\\b${ATTRS}>[\\s\\S]*?</script\\s*>|<(link|img)\\b${ATTRS}>`, 'gi');
 
   // One document out of many files. The page goes in as written; linked styles and scripts are written in place of
   // their tags. If it links none of the project's styles (or scripts), all of them are added at the end instead.
@@ -46,8 +46,9 @@ globalThis.PC = globalThis.PC || {};
     // address of its own. So each script goes in as text and __pcs (runner.js) gives it a blob address, in the same place.
     // Its lines get numbers far above those of the document.
     let far = 1e7;
+    let plain = !boot; // in a <template> too: its scripts run when code copies them, long after the page was written
     const put = (code, name, type, from = 1, attrs = '') => {
-      if (boot) {
+      if (!plain) {
         const count = lineCount(code);
         segments.push([far, far + count - 1, name, from]);
         emit(`<script>__pcs(${[code, far, attrs || (type ? `type="${type.replace(/"/g, '&quot;')}"` : '')].map(json).join()})</script>`);
@@ -101,19 +102,23 @@ globalThis.PC = globalThis.PC || {};
     const missing = (ref) => notes.push(page.name + ' asks for ' + ref + ', which is not in this project.');
     const urls = (css, base) => PC.cssUrls(css, (ref) => find(ref, base), (ref) => notes.push(base + ' asks for ' + ref + ', which is not in this project.'));
 
-    const pictures = files.filter((f) => PC.isPicture(f.name));
+    const pictures = files.filter((f) => PC.isPicture(f.name) || /\.svg$/i.test(f.name));
     const shown = Object.fromEntries(pictures.map((f) => [f.name, PC.address(f)]).filter(([name, to]) => to || void notes.push(name + ' is gone from this browser. Add it again.')));
-    const data = Object.fromEntries(files.filter((f) => !/\.(html?|css|m?js)$/i.test(f.name) && !pictures.includes(f)).map((f) => [f.name, f.text]));
+    // Notes and Python files stay out of a saved page, unless the page asks for them.
+    const needed = (f) => !/\.(md|py)$/i.test(f.name) || files.some((o) => /\.(html?|m?js)$/i.test(o.name) && o.text.includes(f.name.split('/').pop()));
+    const data = Object.fromEntries(files.filter((f) => !/\.(html?|css|m?js)$/i.test(f.name) && !PC.isPicture(f.name) && (boot || needed(f))).map((f) => [f.name, f.text]));
     emit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       + (!boot && !pictures.length && !Object.keys(data).length ? '' : `<script>${boot ? `(${boot})(${json(page ? page.name : '')});` : ''}(${PC.inPage})(${[page ? page.name : '', data, shown].map(json).join()})</script>\n`));
 
     if (page) {
       const html = (boot ? PC.guardHtml(page.text, page.name) : page.text)
         .replace(/<style\b[\s\S]*?<\/style|\sstyle\s*=\s*(?:"[^"]*"|'[^']*')/gi, (css) => urls(css, page.name));
+      const templates = [...html.matchAll(/<template\b[\s\S]*?(?:<\/template|$)/gi)].map((t) => [t.index, t.index + t[0].length]);
       let at = 0;
       const copy = (to) => { emit(html.slice(at, to), page.name, lineCount(html.slice(0, at))); at = to; };
       for (const m of html.matchAll(TAGS)) {
         const [all, scriptAttrs, tag, otherAttrs] = m;
+        plain = !boot || templates.some(([from, to]) => m.index > from && m.index < to);
         const isStyle = /^link$/i.test(tag || '') && /\bstylesheet\b/i.test(attr(otherAttrs, 'rel') || '');
         const ref = scriptAttrs !== undefined ? attr(scriptAttrs, 'src') : tag && attr(otherAttrs, isStyle ? 'href' : 'src');
         if (ref === null && scriptAttrs !== undefined && /^module$/i.test(attr(scriptAttrs, 'type') || '')) {
@@ -137,7 +142,7 @@ globalThis.PC = globalThis.PC || {};
         copy(m.index);
         if (scriptAttrs === undefined && !isStyle) {
           const to = file && PC.address(file);
-          if (to) emit(all.replace(ref, () => to), page.name, lineCount(html.slice(0, at)));
+          if (to) emit(all.replace(/(\ssrc\s*=\s*)("[^"]*"|'[^']*'|[^\s>]+)/i, (_, start) => `${start}"${to}"`), page.name, lineCount(html.slice(0, at)));
           else { if (!file) missing(ref); continue; }
         } else if (!file) {
           // Dropped, or the browser would load a file of PocketCode itself that has the same name.
@@ -155,6 +160,7 @@ globalThis.PC = globalThis.PC || {};
         at = m.index + all.length;
       }
       copy(html.length);
+      plain = !boot;
     }
 
     emit('\n<body>'); // makes document.body exist even when the page is empty

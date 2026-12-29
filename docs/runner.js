@@ -12,6 +12,7 @@ globalThis.PC = globalThis.PC || {};
     const up = window.parent; // captured: pasted code may declare its own `parent`
     const later = window.setTimeout.bind(window);
     const now = Date.now;
+    const { URL, Blob, Node } = window; // a game may have its own class Blob
     const sent = {};
     // One past the parent's limits, so the parent can tell that something was cut.
     const send = (type, text, line) => {
@@ -90,6 +91,13 @@ globalThis.PC = globalThis.PC || {};
     window.__pcs = (code, base, attrs) => {
       const at = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
       bases[at] = base;
+      if (document.readyState !== 'loading') { // code put this script in later: document.write would wipe the page
+        const s = document.createElement('script');
+        s.src = at;
+        s.async = false;
+        if (/type="module"/i.test(attrs)) s.type = 'module';
+        return void (document.currentScript || document.body.lastChild).after(s);
+      }
       document.write('<script ' + attrs + ' src="' + at + '"><\/script>');
     };
     // Errors in on...="" attributes: guard.js catches them, for the same reason.

@@ -8,7 +8,9 @@ Branch `design/v5-2026-12-29`, built on v4.4 (acd15e5, live). NOT live until the
 - Design: labelled buttons in the bottom bar, clearer empty screen, 44 px targets, Run no longer cut off at 320 px.
 - Fixed: in the Safari engine a mistake in JavaScript showed only "Script error." and no line (11 of 44 self-test rows failed there). Now the real message, file and line. The live v4.4 most likely has this on iPhones (INFERRED, its code is the same).
 
-Tested 2026-12-29: eight `test_*.py` in headless Chromium; self-test 44/44 in Chromium and in WebKitGTK 2.52 (Safari's engine on Linux); Python, `input()` and pictures by hand-written script in WebKitGTK; axe-core 0 problems on 10 screens. Python start: about 2 s in Chromium, 3 to 4 s in WebKitGTK, on a cloud computer.
+- Independent review (2026-12-29): no way out of the sandbox and no data leak found; 14 bugs, all fixed on this branch and kept fixed by `test_review.py`. The fixes themselves had no second review.
+
+Tested 2026-12-29: nine `test_*.py` in headless Chromium; self-test 44/44 in Chromium and in WebKitGTK 2.52 (Safari's engine on Linux); Python, `input()` and pictures by hand-written script in WebKitGTK; axe-core 0 problems on 10 screens. Python start: about 2 s in Chromium, 3 to 4 s in WebKitGTK, on a cloud computer.
 NOT RUN: a real iPhone (speed, memory, photo picker, share sheet), the Safari app, Firefox, repo CI.
 
 Next: the owner's yes, then back up the Pages branch and fast-forward it. Later: numpy or other packages only if asked for (each adds megabytes).

@@ -7,7 +7,7 @@ No server, accounts, AI calls or build step. Works offline after one visit. Publ
 `index.html`, `style.css`, `app.js` (files, editor, run), `output.js` (the output list) - `motion.js` - `panels.js` (menu, projects, names) - `changes.js` (paste a reply, history) - `store.js` (projects and their history in localStorage) - `zip.js` (open and save) -
 `link.js` (one document out of many files) - `runner.js` (sandbox, console bridge) - `guard.js` (loop guard) - `editor.js` (colouring, line numbers, symbol keys, keyboard height) - `modules.js` (`import` and `export` between files) - `report.js` (report, request for an AI, secret-key check) - `reply.js` (files in an AI's reply, line diff) - `ask.js` (Ask an AI, share) - `extras.js` (find in files, save as one web page) -
 `python.js` (Python in the sandbox), `python-driver.js` (its Python side), `python-load.js` (gets the runtime once), `vendor/pyodide/` - `pictures.js` (picture storage), `assets.js` (project files a page asks for by name) -
-`sw.js`, `manifest.webmanifest`, icons - `tests.html`, `tests.js` (self-test) - `test_v1.py` (editor, runner, offline), `test_projects.py` (projects, zips), `test_reply.py` (AI request and reply), `test_history.py` (versions), `test_python.py`, `test_python_safe.py` (what Python must not reach), `test_pictures.py`, `test_extras.py`.
+`sw.js`, `manifest.webmanifest`, icons - `tests.html`, `tests.js` (self-test) - `test_v1.py` (editor, runner, offline), `test_projects.py` (projects, zips), `test_reply.py` (AI request and reply), `test_history.py` (versions), `test_python.py`, `test_python_safe.py` (what Python must not reach), `test_pictures.py`, `test_extras.py`, `test_review.py` (what the v5.0 review found).
 
 ## How files run together
 - The open page runs, or else `index.html`. Its `<link rel=stylesheet>`, `<script src>` and `<img src=*.svg>` are filled in from the project; `fetch('data.json')` reads project files.
@@ -21,7 +21,7 @@ No server, accounts, AI calls or build step. Works offline after one visit. Publ
 - The open `.py` file runs, or else `main.py`. Files can import each other and `open()` project files. New files the program writes can be kept with one tap.
 - Pyodide 314.0.8 (CPython 3.14.2), served from here: 13.4 MB on disk, about 6 MB to download, once, and only at the first Python run. It has its own cache `pocketcode:python-314.0.8`; `sw.js` leaves it alone.
 - It runs in a worker made by the sandboxed frame, so it has no network and no storage, and an endless loop cannot freeze the page: Stop ends it.
-- `input()` starts the program over with the answers so far, hides what was already shown and keeps `random` the same. Work done before an `input()` is done again; the clock moves on.
+- `input()` starts the program over with the answers so far, hides what was already shown and keeps `random`, `secrets` and `uuid` the same (an unseeded `random.Random()` still changes). Work done before an `input()` is done again; the clock moves on.
 - To update: replace the four files, then `CACHE` and `TOTAL` in `python-load.js` and `lockFileContents` in `python.js`.
 
 ## Rules for changes
@@ -32,7 +32,7 @@ No server, accounts, AI calls or build step. Works offline after one visit. Publ
 - Run all tests. Any FAILED self-test row blocks a release.
 
 ## Test
-`python3 docs/test_v1.py`, `test_projects.py`, `test_reply.py`, `test_history.py`, `test_python.py`, `test_python_safe.py`, `test_pictures.py` and `test_extras.py` (need `pip install playwright && playwright install chromium`, `test_pictures.py` also `pillow`). The flick check in `test_v1.py` can fail when the computer is busy; run it alone.
+`python3 docs/test_v1.py`, `test_projects.py`, `test_reply.py`, `test_history.py`, `test_python.py`, `test_python_safe.py`, `test_pictures.py`, `test_extras.py` and `test_review.py` (need `pip install playwright && playwright install chromium`, `test_pictures.py` also `pillow`). The flick check in `test_v1.py` can fail when the computer is busy; run it alone.
 On a phone: open `tests.html` from the served app; every row must say BLOCKED, CAPPED or PASS.
 
 ## Limits

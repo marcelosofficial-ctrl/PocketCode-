@@ -7,7 +7,8 @@ globalThis.PC = globalThis.PC || {};
     : PC.isPicture(f.name) ? PC.pictures.url(f.text) : '');
 
   // url(photo.jpg) in styles. find(ref) returns a file, null or undefined as in link.js. missing(ref) is told what is not there.
-  PC.cssUrls = (css, find, missing) => css.replace(/url\(\s*(["']?)([^"')\s]+)\1\s*\)/gi, (all, quote, ref) => {
+  PC.cssUrls = (css, find, missing) => css.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^"')\s]+))\s*\)/gi, (all, a, b, c) => {
+    const ref = a ?? b ?? c;
     const file = find(ref);
     if (file === null) missing(ref);
     const to = file && PC.address(file);
@@ -17,6 +18,7 @@ globalThis.PC = globalThis.PC || {};
   // Runs inside the page, before any pasted code. It is sent as text: keep it self-contained.
   // data: { name: text } for fetch(). pictures: { name: data address } for names that scripts put together.
   PC.inPage = function (page, data, pictures) {
+    const { URL, Blob, Response } = window; // pasted code may use these names for itself
     const home = document.baseURI.replace(/[^/]*$/, '');
     const path = (ref) => {
       let to = String(ref);
@@ -29,8 +31,10 @@ globalThis.PC = globalThis.PC || {};
     const made = {};
     const swap = (ref) => {
       const name = path(ref);
-      return Object.hasOwn(pictures, name) ? (made[name] ||= URL.createObjectURL(blob(name))) : ref;
+      return Object.hasOwn(pictures, name) ? (made[name] ||= /^data:image\/svg/.test(pictures[name]) ? pictures[name] : URL.createObjectURL(blob(name))) : ref;
     };
+    // The other way round, so that img.src.includes('off.png') works.
+    const nameOf = (address) => Object.keys(pictures).find((name) => address && (made[name] === address || pictures[name] === address));
 
     // fetch('data.json') answers from the project. Anything else goes on to the real fetch.
     const realFetch = window.fetch.bind(window);
@@ -43,15 +47,20 @@ globalThis.PC = globalThis.PC || {};
 
     // img.src = 'cat.png', also for images that never enter the page (canvas games).
     const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
-    Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, set(v) { src.set.call(this, swap(v)); } });
+    Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, get() { const v = src.get.call(this); const name = nameOf(v); return name ? home + encodeURI(name) : v; }, set(v) { src.set.call(this, swap(v)); } });
     const setAttribute = Element.prototype.setAttribute;
     Element.prototype.setAttribute = function (name, value) {
       return setAttribute.call(this, name, this instanceof HTMLImageElement && /^src$/i.test(name) ? swap(value) : value);
     };
+    const getAttribute = Element.prototype.getAttribute;
+    Element.prototype.getAttribute = function (name) {
+      const v = getAttribute.call(this, name);
+      return (v && this instanceof HTMLImageElement && /^src$/i.test(name) && nameOf(v)) || v;
+    };
     // Images and backgrounds that arrive as text (innerHTML, el.style.background = ...).
     const fix = (el) => {
       if (el instanceof HTMLImageElement) {
-        const ref = el.getAttribute('src');
+        const ref = getAttribute.call(el, 'src');
         if (ref && swap(ref) !== ref) el.src = ref;
       }
       const style = el.getAttribute('style');
