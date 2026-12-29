@@ -1,6 +1,6 @@
 'use strict';
 // Adds a time check at the top of every loop and function body without adding lines, so error line
-// numbers stay right. The check itself (__pcg) is defined in runner.js.
+// numbers stay right. The check itself (__pcg) is defined in inside.js.
 // Idea from jsbin/loop-protect (MIT); parser is vendor/acorn.js (MIT).
 globalThis.PC = globalThis.PC || {};
 (() => {

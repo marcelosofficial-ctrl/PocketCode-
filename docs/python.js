@@ -3,17 +3,10 @@
 // has the frame's rules (no network, no storage, no app), and an endless loop cannot freeze the phone.
 globalThis.PC = globalThis.PC || {};
 (() => {
-  // progress(percent) while downloading, the first time only. Resolves to { api, asm, std, wasm } as ArrayBuffers.
-  PC.loadPython = (progress) => new Promise((done, fail) => {
-    const w = new Worker('python-load.js');
-    const end = (act, value) => { w.terminate(); act(value); };
-    w.onmessage = ({ data }) => {
-      if ('percent' in data) progress(data.percent);
-      else if (data.files) end(done, data.files);
-      else end(fail, new Error(data.failed));
-    };
-    w.onerror = () => end(fail, new Error('the loader did not start'));
-  });
+  // Change the version together with vendor/pyodide.
+  const PYTHON = { cache: 'pocketcode:python-314.0.8', folder: 'vendor/pyodide/', total: 13470000,
+    files: { api: 'pyodide.js', asm: 'pyodide.asm.mjs', std: 'python_stdlib.zip', wasm: 'pyodide.asm.wasm' } };
+  PC.loadPython = (progress) => PC.loadFiles(PYTHON, progress); // { api, asm, std, wasm } as ArrayBuffers
 
   // The worker. It is sent as text: keep it self-contained.
   function work(DRIVER) {

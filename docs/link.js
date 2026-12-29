@@ -15,12 +15,16 @@ globalThis.PC = globalThis.PC || {};
   // One document out of many files. The page goes in as written; linked styles and scripts are written in place of
   // their tags. If it links none of the project's styles (or scripts), all of them are added at the end instead.
   // boot runs before everything else in the document, as text. Without it the document is for use outside PocketCode,
-  // so it gets no loop guard. Returns { doc, where, notes }.
+  // so it gets no loop guard. Returns { doc, where, notes, errors, wants }.
   PC.link = (files, page, boot) => {
     const notes = [];
     const segments = []; // which lines of the document came from which file
     const used = new Set();
     const late = [];
+    const wants = new Set(); // libraries that are not here yet: see PC.linkAll
+    const errors = [];
+    files = PC.oldTailwind(files);
+    page = page && files.find((f) => f.name === page.name);
     let doc = '';
     let line = 1;
     const emit = (text, name, from = 1) => {
@@ -32,62 +36,31 @@ globalThis.PC = globalThis.PC || {};
 
     // Every file starts on a line of its own, so that a line belongs to one file.
     const style = (file, media) => {
-      emit(media ? `<style media="${media.replace(/"/g, '&quot;')}">\n` : '<style>\n');
-      emit(urls(file.text, file.name).replace(/<\/style/gi, '<\\/style'), file.name);
+      const tailwind = /@(?:tailwind|apply)\b|@import\s+["']tailwindcss["']/.test(file.text);
+      if (tailwind) library('tailwind');
+      emit(tailwind ? '<style type="text/tailwindcss">\n' : media ? `<style media="${media.replace(/"/g, '&quot;')}">\n` : '<style>\n');
+      emit(urls(tailwind ? file.text.replace(/@(?:tailwind|import)[^;\n]*;?/g, '') : file.text, file.name).replace(/<\/style/gi, '<\\/style'), file.name);
       emit('\n</style>');
     };
-    const guarded = (code, name, isModule) => {
-      if (!boot) return code;
-      const safe = PC.guard(code, name, 1, isModule ? 'module' : 'script');
-      if (safe === null) notes.push('Loop guard could not read ' + name + ', so it ran unguarded.');
-      return safe ?? code;
-    };
     // Safari hides what went wrong in a script written inside a sandboxed page ("Script error."), but not in one with an
-    // address of its own. So each script goes in as text and __pcs (runner.js) gives it a blob address, in the same place.
+    // address of its own. So each script goes in as text and __pcs (inside.js) gives it a blob address, in the same place.
     // Its lines get numbers far above those of the document.
     let far = 1e7;
+    let farther = 1e9; // libraries: inside.js looks past them for the line that matters
     let plain = !boot; // in a <template> too: its scripts run when code copies them, long after the page was written
     const put = (code, name, type, from = 1, attrs = '') => {
       if (!plain) {
         const count = lineCount(code);
-        segments.push([far, far + count - 1, name, from]);
-        emit(`<script>__pcs(${[code, far, attrs || (type ? `type="${type.replace(/"/g, '&quot;')}"` : '')].map(json).join()})</script>`);
-        far += count;
+        const at = /^library /.test(name) ? farther : far;
+        segments.push([at, at + count - 1, name, from]);
+        emit(`<script>__pcs(${[code, at, attrs || (type ? `type="${type.replace(/"/g, '&quot;')}"` : '')].map(json).join()})</script>`);
+        if (at === far) far += count;
+        else farther += count;
         return;
       }
       emit(type ? `<script type="${type.replace(/"/g, '&quot;')}">\n` : '<script>\n');
       emit(code.replace(/<\/script/gi, '<\\/script'), name, from);
       emit('\n</script>');
-    };
-
-    // A module runs once, after the files it needs.
-    const modules = new Map(); // file name -> what PC.module found
-    const loadModule = (name, text, inline) => { // inline: { name, line } of a script inside the page
-      if (modules.has(name)) return;
-      const m = PC.module(name, text, (ref) => find(ref, name));
-      modules.set(name, m);
-      if (m) {
-        for (const f of m.needs) {
-          used.add(f);
-          if (modules.has(f.name) && !done.has(f.name)) notes.push(name + ' and ' + f.name + ' import each other. That does not work here: move the shared part to a third file.');
-          loadModule(f.name, f.text);
-        }
-        notes.push(...m.notes);
-        for (const [f, wanted] of m.wants) {
-          const other = modules.get(f.name);
-          if (other?.exports && !other.exports.has(wanted)) notes.push(name + ' wants "' + wanted + '" from ' + f.name + ', which does not export it.');
-          if (other?.changing.includes(wanted)) notes.push(f.name + ' changes "' + wanted + '" later, but ' + name + ' only sees its first value here. Export a function that returns it.');
-        }
-      }
-      done.add(name);
-      const code = m ? m.code : text;
-      if (inline) put(code, inline.name, 'module', inline.line); // guardHtml has been over it
-      else put(guarded(code, name, true), name, 'module');
-    };
-    const done = new Set();
-    const script = (file, type) => {
-      if (/^module$/i.test(type || '')) loadModule(file.name, file.text);
-      else put(!type || /javascript/i.test(type) ? guarded(file.text, file.name) : file.text, file.name, type);
     };
 
     // undefined: not a project path (another site, data:). null: a project path with no such file.
@@ -99,14 +72,16 @@ globalThis.PC = globalThis.PC || {};
       } catch { return null; }
     };
 
+    const { library, js, toJs, babel, script, loadModule, mount } = PC.scripts({ files, boot, emit, put, style: (f) => style(f), find, used, notes, errors, wants });
+
     const missing = (ref) => notes.push(page.name + ' asks for ' + ref + ', which is not in this project.');
     const urls = (css, base) => PC.cssUrls(css, (ref) => find(ref, base), (ref) => notes.push(base + ' asks for ' + ref + ', which is not in this project.'));
 
     const pictures = files.filter((f) => PC.isPicture(f.name) || /\.svg$/i.test(f.name));
     const shown = Object.fromEntries(pictures.map((f) => [f.name, PC.address(f)]).filter(([name, to]) => to || void notes.push(name + ' is gone from this browser. Add it again.')));
     // Notes and Python files stay out of a saved page, unless the page asks for them.
-    const needed = (f) => !/\.(md|py)$/i.test(f.name) || files.some((o) => /\.(html?|m?js)$/i.test(o.name) && o.text.includes(f.name.split('/').pop()));
-    const data = Object.fromEntries(files.filter((f) => !/\.(html?|css|m?js)$/i.test(f.name) && !PC.isPicture(f.name) && (boot || needed(f))).map((f) => [f.name, f.text]));
+    const needed = (f) => !/\.(md|py)$/i.test(f.name) || files.some((o) => /\.(html?|m?js|[jt]sx|ts)$/i.test(o.name) && o.text.includes(f.name.split('/').pop()));
+    const data = Object.fromEntries(files.filter((f) => !/\.(html?|css|m?js|[jt]sx|ts)$/i.test(f.name) && !PC.isPicture(f.name) && (boot || needed(f))).map((f) => [f.name, f.text]));
     emit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       + (!boot && !pictures.length && !Object.keys(data).length ? '' : `<script>${boot ? `(${boot})(${json(page ? page.name : '')});` : ''}(${PC.inPage})(${[page ? page.name : '', data, shown].map(json).join()})</script>\n`));
 
@@ -126,7 +101,7 @@ globalThis.PC = globalThis.PC || {};
           const code = all.slice(open).replace(/<\/script\s*>$/i, '');
           if (!boot && !PC.isModule(code)) continue;
           copy(m.index);
-          loadModule(page.name + ' script ' + (modules.size + 1), code, { name: page.name, line: lineCount(html.slice(0, m.index + open)) });
+          loadModule('', code, { name: page.name, line: lineCount(html.slice(0, m.index + open)) });
           at = m.index + all.length;
           continue;
         }
@@ -137,6 +112,23 @@ globalThis.PC = globalThis.PC || {};
           at = m.index + all.length;
           continue;
         }
+        if (ref === null && scriptAttrs !== undefined && PC.BABEL.test(attr(scriptAttrs, 'type') || '')) {
+          const open = '<script'.length + scriptAttrs.length + 1;
+          const from = lineCount(html.slice(0, m.index + open));
+          copy(m.index);
+          late.push(() => babel(toJs(all.slice(open).replace(/<\/script\s*>$/i, ''), page.name, true, from), page.name, from));
+          at = m.index + all.length;
+          continue;
+        }
+        const cdn = (isStyle || scriptAttrs !== undefined) && /^(?:https?:)?\/\//i.test(ref || '');
+        const key = cdn ? PC.library(ref) : undefined;
+        if (key !== undefined) {
+          copy(m.index);
+          library(key);
+          at = m.index + all.length;
+          continue;
+        }
+        if (cdn && !isStyle) notes.push(page.name + ' asks for ' + ref + ', which PocketCode does not have. Its libraries: ' + PC.LIBRARIES + '.');
         const file = find(ref);
         if (file === undefined) continue;
         copy(m.index);
@@ -153,7 +145,7 @@ globalThis.PC = globalThis.PC || {};
           else {
             const type = attr(scriptAttrs, 'type');
             // An inline script ignores defer and async, so those wait for the end of the page.
-            if (attr(scriptAttrs, 'defer') !== null || attr(scriptAttrs, 'async') !== null) late.push(() => script(file, type));
+            if (PC.BABEL.test(type || '') || attr(scriptAttrs, 'defer') !== null || attr(scriptAttrs, 'async') !== null) late.push(() => script(file, type));
             else script(file, type);
           }
         }
@@ -164,21 +156,24 @@ globalThis.PC = globalThis.PC || {};
     }
 
     emit('\n<body>'); // makes document.body exist even when the page is empty
+    const react = files.filter((f) => /\.[jt]sx$/i.test(f.name) || (PC.isScript(f.name) && js(f) !== f.text));
+    if (react.length && !page?.text.trim()) emit('<div id="root"></div>');
     const rest = (test) => {
-      const all = files.filter((f) => test.test(f.name));
+      const all = files.filter((f) => test.test(f.name) && !/\.config\.\w+$/i.test(f.name)); // settings of build tools
       const linked = all.some((f) => used.has(f));
       if (linked) for (const f of all) if (!used.has(f) && f.text) notes.push(f.name + ' is not linked from ' + page.name + ', so it was not used.');
       return linked ? [] : all;
     };
     rest(/\.css$/i).forEach((f) => style(f));
     late.forEach((add) => add());
-    rest(/\.m?js$/i).forEach((f) => script(f, /\.mjs$/i.test(f.name) || PC.isModule(f.text) ? 'module' : ''));
+    rest(/\.(?:m?js|[jt]sx|ts)$/i).forEach((f) => script(f, /\.(?:mjs|[jt]sx|ts)$/i.test(f.name) || PC.isModule(js(f)) ? 'module' : ''));
+    mount(react);
     if (boot) emit('\n<script>window.__pcEnd=1</script>');
 
     const where = (at) => {
       const s = segments.findLast(([from, to]) => at >= from && at <= to);
       return s ? ` (${s[2]} line ${at - s[0] + s[3]})` : '';
     };
-    return { doc, where, notes: [...new Set(notes)] };
+    return { doc, where, notes: [...new Set(notes)], errors, wants: [...wants] };
   };
 })();

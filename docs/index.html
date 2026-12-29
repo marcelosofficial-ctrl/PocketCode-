@@ -86,11 +86,12 @@
 <details>
 <summary><svg><use href="#i-info"/></svg>Limits<svg class="chev"><use href="#i-down"/></svg></summary>
 <ul>
-<li>index.html can link to your other files, and fetch can read them. Script files can import each other, but not libraries from the internet. Photos (png, jpg, gif, webp) work in pages, styles and code. A camera photo is made smaller when you add it.</li>
+<li>index.html can link to your other files, and fetch can read them. Script files can import each other. Photos (png, jpg, gif, webp) work in pages, styles and code. A camera photo is made smaller when you add it.</li>
+<li>Libraries: React 18 (.jsx and .tsx files run directly), Tailwind, Bootstrap, Lucide icons, Recharts, Framer Motion, Chart.js, three.js, D3, jQuery, lodash and confetti. Use the usual CDN tag or import: PocketCode puts in its own copy, whatever version was asked for. Each downloads once, then works offline. Others do not work.</li>
 <li>Python: the standard library only. No pip, internet, windows or threads. The first Python run downloads about 6 MB, then it works offline. It needs iOS 16.4 or newer. After each answer to input(), the program quietly starts again from the top with your answers.</li>
 <li>Projects live in this browser only. Save a zip to keep a copy: clearing website data deletes them.</li>
 <li>History keeps up to 30 versions of a project: each run, and before every replace, clear or delete. The oldest go first, sooner when space runs out.</li>
-<li>CDN scripts, fetch from the internet and remote images are blocked. eval is blocked.</li>
+<li>Other CDN scripts, fetch from the internet and remote images are blocked. eval is blocked.</li>
 <li>Tap an error that shows an arrow to jump to its line.</li>
 <li>Loops and runaway recursion are stopped after about 2 seconds without a pause. The guard covers inline handlers written in index.html, but not handlers or scripts that your code adds while running, javascript: links or huge single operations: these can freeze the page. Your draft is saved before every run.</li>
 <li>Memory-hungry code can still crash the tab. WebRTC is not covered by the sandbox rules, so do not assume no network is possible.</li>
@@ -157,7 +158,7 @@
 <div class="pair"><button id="ask-no" type="button">Cancel</button><button id="ask-ok" class="primary">Save</button></div>
 </form>
 </dialog>
-<input id="pick" type="file" multiple hidden accept=".zip,.html,.htm,.css,.js,.mjs,.py,.json,.svg,.txt,.md,.csv,.png,.jpg,.jpeg,.gif,.webp">
+<input id="pick" type="file" multiple hidden accept=".zip,.html,.htm,.css,.js,.mjs,.jsx,.tsx,.ts,.py,.json,.svg,.txt,.md,.csv,.png,.jpg,.jpeg,.gif,.webp">
 <input id="photos" type="file" multiple hidden accept="image/*">
 <script src="vendor/acorn.js"></script>
 <script src="vendor/fflate.js"></script>
@@ -167,9 +168,12 @@
 <script src="guard.js"></script>
 <script src="modules.js"></script>
 <script src="assets.js"></script>
+<script src="libs.js"></script>
+<script src="scripts.js"></script>
 <script src="link.js"></script>
 <script src="python-driver.js"></script>
 <script src="python.js"></script>
+<script src="inside.js"></script>
 <script src="runner.js"></script>
 <script src="report.js"></script>
 <script src="reply.js"></script>

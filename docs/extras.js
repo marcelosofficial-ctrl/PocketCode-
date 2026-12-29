@@ -38,6 +38,7 @@ on('p-page', async () => {
   const page = pages.find((f) => f === file) || pages.find((f) => f.name === 'index.html') || pages[0];
   if (!page) return say('This project has no web page to save.', true);
   if (!mayShare(project.files)) return;
-  const { doc, notes } = PC.link(project.files, page);
+  const { doc, notes } = await PC.linkAll(project.files, page).catch((e) => ({ notes: [e.message] }));
+  if (!doc) return say('The libraries could not be loaded: ' + notes[0] + '.', true);
   await handOut(new File([doc], fileTitle() + '.html', { type: 'text/html' }), notes[0] ? 'Saved, but: ' + notes[0] : 'Saved as one web page. It opens in any browser.');
 });

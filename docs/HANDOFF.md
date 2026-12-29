@@ -1,3 +1,15 @@
+# v5.2 handoff (2026-12-29): libraries and React
+
+Branch `design/v5.2-libraries-2026-12-29`, built on v5.1 (d500fbe, live). NOT live until the owner says yes.
+
+- Code that asks for React, Tailwind, Bootstrap, Lucide, Recharts, Framer Motion, Chart.js, three.js, D3, jQuery, lodash or confetti now runs: PocketCode puts in its own copy. Decision D-V3 in `DECISIONS.md`. CSP and sandbox unchanged.
+- `.jsx`, `.tsx`, `.ts` and Babel pages run; a lone component shows itself. Errors keep file and line. How: README.
+- `runner.js` was split (`inside.js`), `python-load.js` became `load.js`.
+
+Tested 2026-12-29 in headless Chromium: ten `test_*.py`, self-test 44/44. In WebKitGTK (Safari's engine on Linux): React, Tailwind, Recharts, Chart.js and three.js pages. NOT RUN: real iPhone, Safari app, Firefox, repo CI.
+
+---
+
 # v5.1 handoff (2026-12-29): the website's look
 
 Branch `design/v5.1-website-look-2026-12-29`, built on v5.0 (0fe20a0, live). NOT live until the owner says yes. Guide: `choom-ops/design/WEBSITE-VIBE.md` in DevRelay-Missions.
@@ -63,108 +75,4 @@ Next: owner tries it on the phone, then publish on a yes (back up the Pages bran
 
 ---
 
-# v3.4 handoff (2026-12-28): pull the output down to close it
-
-Branch `design/v3.4-2026-12-28`, built on v3.3. The Pages branch is untouched, so nothing is live.
-
-- Phones: the output sheet follows the finger on its top bar. A flick or a third of the way closes it; less springs back; pulling up resists. The Code button and arrow still work.
-- Empty screen: the pocket artwork leans a little toward the pointer; the opening arrives line by line, once.
-- Cache is `pocketcode:v3.4`, and `test_v1.py` now pins the same text and has drag checks.
-
-Tested: headless Edge at 390x844 and 1280x800 with a separate script (drag, close button, report, wide layout, reduced motion, self-test 34/34, no app errors). NOT RUN: `test_v1.py` itself (Python playwright is not on this laptop), real phone, iOS Safari, Firefox.
-
----
-
-# v3.3 handoff (2026-12-28): less round, more editor
-
-Branch `design/v3.3-2026-12-28` (the Pages branch is untouched, so nothing is live).
-
-- Radii 6/8/12 instead of pills; underline file tabs; full-bleed editor on phones; lime Run.
-- Console rows have thin-line icons (arrow = tap to jump) instead of dotted links; menu icons; own checkbox; art and app icon are flat lime lines, no gradient.
-- Motion (transform/opacity, off under reduced motion): tapped tab slides in, output sheet rises while the editor steps back, preview fades up, progress line while running, cross-fade to the self-test where supported.
-- Cache is `pocketcode:v3.2.1`, not v3.3: `test_v1.py` pins the text `pocketcode:v3.2`. Update both together when the test may be edited.
-
-Tested: `test_v1.py` ALL OK; screenshots at 390x844 and 1280x800, headless Chromium. NOT RUN: real phone and keyboard, iOS Safari, Firefox, frame rate, published URL.
-
----
-
-# v3.2 handoff (2026-12-28): portfolio look and motion
-
-v3.2 adds short transform/opacity motion (tabs, sheet, menu from its button, press, run state, new output rows, one-time art ripple); off under reduced motion, none while typing. Frame rate not measured.
-
-Local branch `design/v3-2026-12-28`, NOT pushed (a push to the Pages branch goes live).
-
-- Look: the portfolio's ink, warm off-white, lime `#d6ff57` and a trace of aqua (owner rejected the pink of v3); `art.svg` (pocket contour lines) on the empty state and empty preview, never behind code; `POCKET/CODE` wordmark; segmented file tabs; glass pill dock; new icons; cache `pocketcode:v3.2`.
-- At 900px+ wide (500px+ tall), code and output sit side by side.
-- Highlighting already existed; only its colours changed. Draft format, sandbox flags and CSP unchanged.
-
-Tested: `test_v1.py` ALL OK and screenshots at 390x844 and 1280x800, headless Chromium. NOT RUN: real phone and keyboard, iOS Safari (glass, safe areas), Firefox, installed-app icon, published URL.
-
----
-
-# v2.1 handoff (2026-12-28)
-
-Local branch `design/v2.1-2026-12-28`, NOT pushed (a push to the Pages branch goes live). v2 below is now live.
-
-## Done
-- Loop guard covers `on*=` handlers written in the HTML box.
-- Enter keeps indent (one step deeper after `([{`); brackets and quotes pair, from the keyboard and the symbol keys. Uses `beforeinput`, so undo works; composing input is left alone.
-- Tap an error or loop row with a line number to jump there.
-- Cache `pocketcode:v2.1`. Draft format unchanged.
-
-## Not closed, on purpose
-Handlers and scripts added while the code runs (`innerHTML`, `setAttribute`, new `<script>`) and `javascript:` links are unguarded. The guard rewrites source before the run; catching these needs the parser inside the sandbox and a hook on every way of adding code, and any missed way still freezes. `eval`/`Function` need nothing: the CSP blocks them (self-test rows).
-
-## Tested / not run
-`test_v1.py` ALL OK and a 390x844 check, headless Chromium only. NOT RUN: real phone keyboard (Android, iOS), Safari, Firefox, published URL.
-
-## Next action
-Owner or lead: review, publish, then on the phone type brackets and Enter, and tap an error.
-
----
-
-# v2 handoff (2026-12-28): redesign
-
-Owner reviewed the published v1 on a phone and asked for a much better design. v2 is on local branch `design/v2-2026-12-28`, NOT pushed (a push to the Pages branch goes live).
-
-## v2 decisions
-- Identity: indigo denim, one copper topstitch, pocket mark. No new dependencies.
-- One file at a time (tabs), line numbers, colouring (`editor.js`; JS via acorn's tokenizer), symbol keys ordered per file, output as a sheet, Run at thumb height.
-- Loop guard now also checks function calls (runaway recursion).
-- Draft key and format unchanged.
-
-## v2 tested
-Headless desktop Chromium only, 360x740 and 390x844, including offline reload and a v1 to v2 upgrade keeping the draft.
-
-## v2 not run
-Owner's phone; iOS Safari; Android Chrome; a real on-screen keyboard; Firefox; installed-app icon; published URL.
-
-## v2 next action
-Owner or lead: review and publish. Then on the phone: close and reopen the app once or twice to get v2, run `tests.html`, type with the keyboard up.
-
----
-
-# v1 handoff (2026-12-28)
-
-## Decisions (made by Claude under owner delegation)
-Owner, 2026-12-28: "for pocketcode, do whatever fits our project best. be self autonomous. make the choices that are best for us."
-1. HTML/CSS/JS first; no Python in v1.  2. CDN libraries blocked in v1.
-3. Verdict wording "NO ERRORS OBSERVED", not PASS.  4. Start the build.
-Also: `console.error` and `console.assert` failures count toward FAIL, so the clean verdict is never shown beside an error.
-
-## Done
-Plan tasks 1-7 built in `docs/` and tested in headless desktop Chromium at 360px. Licences and limits (task 8 docs) are in README.md.
-
-## Not run
-Owner's phone; iOS Safari; Android Chrome; Firefox; installing to the home screen; the published GitHub Pages URL; repo CI (docs/ is outside its paths).
-
-## Next action (v1, superseded)
-Owner: enable GitHub Pages (branch above, folder `/docs`), open `tests.html` then the app on the phone, try airplane mode.
-Next agent: record phone results here; fix any FAILED row before anything else.
-
-## How to test
-`python3 docs/test_v1.py` - must end with `ALL OK`.
-
-## Repo rule conflicts seen
-- BOOT.md and START_HERE_AI.md say GitHub connector only and one unit per turn. This build used a git clone and several units, as the task from the owner's session directed.
-- PRODUCT_SPEC.md says "provisionally Python"; decision 1 supersedes it for v1 only. PRODUCT_SPEC.md was not edited.
+Older handoffs (v1 to v3.4): `git show d500fbe:docs/HANDOFF.md`.

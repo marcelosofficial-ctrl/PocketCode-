@@ -18,6 +18,10 @@ globalThis.PC = globalThis.PC || {};
     .flatMap((m) => (m[0].startsWith('<!--') ? [[m.index, m.index + m[0].length, 'com']]
       : attrs(m[0]).map(([a, b, c]) => [a + m.index, b + m.index, c])));
 
+  // JSX and TypeScript, which acorn cannot read.
+  const jsx = byRegex(/(\/\*[\s\S]*?(?:\*\/|$)|(?<!:)\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|(?<!\w)'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`?)|(\b(?:async|await|break|case|catch|class|const|continue|default|do|else|export|extends|false|finally|for|from|function|if|import|in|interface|let|new|null|of|return|switch|this|throw|true|try|type|typeof|undefined|var|while)\b(?!=))|(<\/?[A-Za-z][\w.]*|\/?>(?=\s*[<{\n]))|(\b\d[\w.]*)|(\b[A-Za-z_$][\w$]*(?=\())/g,
+    ['com', 'str', 'key', 'tag', 'num', 'fn']);
+
   const WORDS = new Set(['let', 'async', 'await', 'of', 'static', 'yield', 'get', 'set']);
   function js(code) {
     const out = [];
@@ -33,7 +37,9 @@ globalThis.PC = globalThis.PC || {};
         else if (label === 'name' && /^\s*\(/.test(code.slice(t.end, t.end + 8))) kind = 'fn';
         if (kind) out.push([t.start, t.end, kind]);
       }
-    } catch { /* half-typed code: the rest stays plain */ }
+    } catch { // half-typed code: the rest stays plain
+      if (/<\/|\/>/.test(code)) return jsx(code);
+    }
     return out.sort((a, b) => a[0] - b[0]);
   }
 

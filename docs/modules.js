@@ -26,7 +26,7 @@ globalThis.PC = globalThis.PC || {};
   const text = (n) => (n.type === 'Literal' ? n.value : n.name); // export { a as 'b' }
 
   // find(ref) returns the project file for a path written in this module, or undefined / null (see link.js).
-  // Returns { code, needs: [files], exports: Set or null, changing: [names], notes }, or null if it cannot be read.
+  // Returns { code, needs: [files], libs, exports: Set or null, changing: [names], notes }, or null if it cannot be read.
   PC.module = (name, code, find) => {
     let tree;
     try { tree = parse(code); } catch { return null; }
@@ -37,27 +37,38 @@ globalThis.PC = globalThis.PC || {};
     const getters = []; // [exported name, expression]
     const locals = new Map(); // local name -> exported name
     const wants = []; // [file, imported name]
+    const libs = []; // [library, imported name or '']
     let open = false; // has "export *", so its list of names is not complete
     const cut = (from, to, by = '') => edits.push([from, to, by + '\n'.repeat(code.slice(from, to).split('\n').length - 1)]);
     const from = (source) => {
-      const file = /^[./]/.test(source.value) ? find(source.value) : undefined; // a bare 'three' is a library
-      if (file && /\.m?js$/i.test(file.name)) {
-        if (!needs.includes(file)) needs.push(file);
-        return [file, `window.__pcx[${JSON.stringify(file.name)}]`];
+      const path = source.value.replace(/^@\//, '/src/');
+      // Build tools let you leave out the ending, and import styles, pictures and data. So does this.
+      const file = /^[./]/.test(path) ? ['', '.jsx', '.tsx', '.js', '.ts', '/index.jsx', '/index.tsx', '/index.js', '/index.ts'].reduce((hit, end) => hit || find(path + end), null) || (path !== source.value && find(path.slice(4))) || null : undefined; // a bare 'three' is a library
+      const library = file === undefined && PC.library(source.value);
+      if (library) {
+        libs.push([library, '']);
+        return [null, PC.libraryGlobal(library) ? `window.__pcx[${JSON.stringify('library ' + library)}]` : '{}', library];
       }
-      notes.push(name + ' imports ' + source.value + (file ? ', which is not a script. Read it with fetch() instead.'
-        : file === null ? ', which is not in this project.' : ', which is not a file path. Libraries from the internet do not work here.'));
+      if (file && (PC.isScript(file.name) || /\.css$/i.test(file.name))) {
+        if (!needs.includes(file)) needs.push(file);
+        return /\.css$/i.test(file.name) ? [null, '{}'] : [file, `window.__pcx[${JSON.stringify(file.name)}]`];
+      }
+      if (file && PC.address(file)) return [null, `{ default: ${JSON.stringify(PC.address(file))} }`];
+      if (file && /\.json$/i.test(file.name)) return [null, `{ default: JSON.parse(${JSON.stringify(file.text).replace(/[\u2028\u2029]/g, ' ')}) }`];
+      if (library !== '') notes.push(name + ' imports ' + source.value + (file ? ', which is not a script. Read it with fetch() instead.'
+        : file === null ? ', which is not in this project.' : ', which PocketCode does not have. Its libraries: ' + PC.LIBRARIES + '.'));
       return [null, '{}'];
     };
 
     for (const n of tree.body) {
       if (n.type === 'ImportDeclaration') {
-        const [file, space] = from(n.source);
+        const [file, space, library] = from(n.source);
         for (const s of n.specifiers) {
           if (s.type === 'ImportNamespaceSpecifier') { head.push(`const ${s.local.name} = ${space};`); continue; }
           const wanted = s.type === 'ImportDefaultSpecifier' ? 'default' : text(s.imported);
           head.push(`const { ${JSON.stringify(wanted)}: ${s.local.name} } = ${space};`);
           if (file) wants.push([file, wanted]);
+          if (library) libs.push([library, wanted]);
         }
         cut(n.start, n.end);
       } else if (n.type === 'ExportNamedDeclaration') {
@@ -96,7 +107,7 @@ globalThis.PC = globalThis.PC || {};
 
     const changing = new Set(); // exported and set again later: importers here keep the first value
     each(tree, (n) => {
-      if (n.type === 'ImportExpression' && n.source.type === 'Literal' && find(n.source.value)) cut(n.start, n.end, `Promise.resolve(${from(n.source)[1]})`);
+      if (n.type === 'ImportExpression' && n.source.type === 'Literal' && (find(n.source.value) || PC.library(n.source.value))) cut(n.start, n.end, `Promise.resolve(${from(n.source)[1]})`);
       const target = n.type === 'AssignmentExpression' ? n.left : n.type === 'UpdateExpression' ? n.argument : null;
       if (target?.type === 'Identifier' && locals.has(target.name)) changing.add(locals.get(target.name));
     });
@@ -105,6 +116,6 @@ globalThis.PC = globalThis.PC || {};
     const own = getters.map(([as, value]) => `${JSON.stringify(as)}: { enumerable: true, configurable: true, get: () => ${value} }`).join(', ');
     const start = `const __pcm = ((window.__pcx ||= {})[${key}] ||= {}); ${head.join(' ')} Object.defineProperties(__pcm, { ${own} }); `;
     const body = edits.sort((a, b) => b[0] - a[0] || b[1] - a[1]).reduce((out, [a, b, by]) => out.slice(0, a) + by + out.slice(b), code).replace(/^#!.*/, '');
-    return { code: start + body, needs, wants, exports: open ? null : new Set(getters.map(([as]) => as)), changing: [...changing], notes };
+    return { code: start + body, needs, wants, libs, exports: open ? null : new Set(getters.map(([as]) => as)), changing: [...changing], notes };
   };
 })();

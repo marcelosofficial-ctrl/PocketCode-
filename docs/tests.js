@@ -118,8 +118,8 @@
   row('module errors keep their file and line', has(mods.errors, undef('missing', ' (js/main.js line 10)')) && has(mods.errors, undef('gone', ' (index.html line 5)')) && mods.errors.length === 2);
   const auto = await web({ 'index.html': '<p>x</p>', 'main.js': "import { a } from './n.js'\nwhile (a) {}", 'n.js': 'export const a = 1' });
   row('unlinked modules are found, and their loops are guarded', has(auto.loops, 'line 2 (main.js)') && !auto.notes.length);
-  const hints = await web({ 'index.html': '<script type="module" src="m.js"></script>', 'm.js': "import x from 'three'; import { zap, count } from './n.js'; import './no.js'; import './c.js'; console.log(zap)", 'n.js': 'export let count = 0; export const up = () => { count++ }', 'c.js': "import './m.js'" });
-  row('import problems are explained', ['imports three, which is not a file path', 'wants "zap" from n.js', 'n.js changes "count" later', './no.js, which is not in this project', 'import each other'].every((t) => has(hints.notes, t)));
+  const hints = await web({ 'index.html': '<script type="module" src="m.js"></script>', 'm.js': "import x from 'zustand'; import { zap, count } from './n.js'; import './no.js'; import './c.js'; console.log(zap)", 'n.js': 'export let count = 0; export const up = () => { count++ }', 'c.js': "import './m.js'" });
+  row('import problems are explained', ['imports zustand, which PocketCode does not have', 'wants "zap" from n.js', 'n.js changes "count" later', './no.js, which is not in this project', 'import each other'].every((t) => has(hints.notes, t)));
   await probe('WebRTC', "console.log(typeof RTCPeerConnection === 'undefined' ? 'BLOCKED' : 'LEAK')", onlyBlocked);
 
   const fake = (o) => ({ files: [{ name: 'script.js', text: 'SOURCE' }], errors: [], logs: [], blocked: [], loops: [], notes: [], truncated: false, loaded: true, start: 0, end: 1000, ...o });

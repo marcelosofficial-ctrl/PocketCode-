@@ -55,3 +55,10 @@ Only record decisions that have actually been made. Proposals belong in the open
 - **Policy change:** the CSP gains `'wasm-unsafe-eval'` and `blob:` in `script-src`, and `blob:` in `worker-src`. Needed for WebAssembly, for the Python worker, and for real error messages in Safari. `connect-src 'none'`, no `'unsafe-eval'` and no `allow-same-origin` stay.
 - **Rejected:** MicroPython (too little of the standard library), Skulpt and Brython (need `eval`), a server (cost, accounts).
 - **Boundary:** $0. This is not a claim that WebAssembly is a hostile-code sandbox for a server; the code runs on the user's own device, with no network and no access to the app's storage. It does not change the P39/P40 gates.
+
+## D-V3: Popular libraries are served from the app itself (2026-12-29)
+- **Status:** Proposed on `design/v5.2-libraries-2026-12-29`; accepted when the owner publishes v5.2. Replaces "CDN libraries blocked" of D-V1 for the libraries listed.
+- **Decision:** a fixed set of MIT and ISC libraries lives in `docs/vendor/libs/` (4.3 MB, each downloaded only when a project uses it). A CDN address or import that means one of them gets that copy. JSX and TypeScript are turned into JavaScript on the phone with Sucrase.
+- **Policy change:** none. The CSP and the sandbox stay as they were; nothing is loaded from other sites.
+- **Rejected:** opening the CSP to CDNs (any page could then send data out through addresses), Babel (3 MB), Vue and Alpine (need `eval`), p5.js (LGPL, 1 MB; only if asked for).
+- **Boundary:** $0. One version of each library, not the version a page asks for.

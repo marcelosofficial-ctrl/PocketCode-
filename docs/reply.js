@@ -2,8 +2,8 @@
 // Finds the files in an AI's reply and compares them with the project. Decides nothing: the user picks what goes in.
 globalThis.PC = globalThis.PC || {};
 (() => {
-  const PATH = /[\p{L}\p{N}_@+./-]+\.(?:html?|css|m?js|py|json|svg|txt|md|csv)(?![\p{L}\p{N}_-]|\.\w)/giu;
-  const KIND = { html: 'html', htm: 'html', xhtml: 'html', css: 'css', js: 'js', javascript: 'js', mjs: 'js', py: 'py', python: 'py', python3: 'py', json: '', svg: '', xml: '', txt: '', text: '', plaintext: '', md: '', markdown: '', csv: '', '': '' };
+  const PATH = /[\p{L}\p{N}_@+./-]+\.(?:html?|css|m?js|[jt]sx|ts|py|json|svg|txt|md|csv)(?![\p{L}\p{N}_-]|\.\w)/giu;
+  const KIND = { html: 'html', htm: 'html', xhtml: 'html', css: 'css', js: 'js', javascript: 'js', mjs: 'js', jsx: 'jsx', javascriptreact: 'jsx', tsx: 'tsx', typescriptreact: 'tsx', ts: 'ts', typescript: 'ts', py: 'py', python: 'py', python3: 'py', json: '', svg: '', xml: '', txt: '', text: '', plaintext: '', md: '', markdown: '', csv: '', '': '' };
   // "// ... rest of the code": the AI left something out.
   const GAP = /(?:\/\/|\/\*|<!--|#)[^\n]{0,30}(?:\.\.\.|…|rest of|existing |unchanged|same as before|remains? the same)/i;
 
@@ -47,8 +47,8 @@ globalThis.PC = globalThis.PC || {};
 
   function guess(kind, files, open) {
     if (!kind) return '';
-    const all = files.filter((f) => PC.lang(f.name) === kind && !/\.(json|svg)$/i.test(f.name));
-    const usual = { html: 'index.html', css: 'style.css', js: 'script.js', py: 'main.py' }[kind];
+    const all = files.filter((f) => (/^(?:[jt]sx|ts)$/.test(kind) ? PC.ext(f.name) : PC.lang(f.name)) === kind && !/\.(json|svg)$/i.test(f.name));
+    const usual = { html: 'index.html', css: 'style.css', js: 'script.js', jsx: 'App.jsx', tsx: 'App.tsx', ts: 'script.ts', py: 'main.py' }[kind];
     return (all.length === 1 ? all[0] : all.find((f) => f.name === open) || all.find((f) => f.name === usual))?.name || usual;
   }
 
@@ -57,6 +57,7 @@ globalThis.PC = globalThis.PC || {};
     if (open) return 'The reply ends in the middle of this file.';
     if (GAP.test(text)) return 'The AI left parts out here. Ask it for the complete file.';
     if (/\.m?js$/i.test(name) && PC.guard(text, name) === null && PC.guard(text, name, 1, 'module') === null) return 'This does not read as JavaScript. It may be cut off.';
+    if (/\.(?:[jt]sx|ts)$/i.test(name) && PC.toJs(text, name)?.error) return 'This does not read as ' + PC.ext(name).toUpperCase() + '. It may be cut off.';
     const old = files.find((f) => f.name === name)?.text.trim().split('\n').length || 0;
     return old > 10 && text.trim().split('\n').length < old / 2 ? 'Much shorter than your file. It may be only a part.' : '';
   };
