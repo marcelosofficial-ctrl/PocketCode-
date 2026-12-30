@@ -84,6 +84,7 @@ globalThis.PC = globalThis.PC || {};
 
   PC.store = {
     key: (id) => PREFIX + id,
+    savedKey: (id) => SAVED + id,
     load: (id) => read(PREFIX + id),
     list: () => Object.keys(localStorage).filter((k) => k.startsWith(PREFIX)).map(read).filter(Boolean)
       .sort((a, b) => b.updated - a.updated),

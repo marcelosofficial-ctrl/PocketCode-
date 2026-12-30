@@ -49,6 +49,26 @@ try:
                 Path(sys.argv[1], f'webkit-{name}{"-keyboard" if keyboard else ""}.png').write_bytes(base64.b64decode(call('GET', s + '/screenshot')))
             print('FAIL' if hidden else 'ok  ', name, 'with the keyboard up' if keyboard else '', hidden or '')
             failed += hidden
+    # a question, and a page that reloads itself: Safari reports errors and messages its own way
+    page = '<p id="o"></p><button id="q">Q</button><button id="r">R</button><script>const o = document.getElementById("o"); o.textContent = "n" + localStorage.getItem("n"); document.getElementById("q").onclick = () => { if (confirm("Sure?")) localStorage.n = 5; }; document.getElementById("r").onclick = () => { localStorage.n = 6; location.reload(); };</script>'
+    js("document.querySelectorAll('dialog[open]').forEach((d) => d.close()); document.documentElement.classList.remove('keyboard'); openProject(PC.store.fresh('t', [{ name: 'index.html', text: " + json.dumps(page) + " }])); $('run').click();")
+    time.sleep(1.5)
+
+    def inner(code):
+        call('POST', s + '/frame', {'id': call('POST', s + '/element', {'using': 'css selector', 'value': '#preview iframe'})})
+        out = js(code)
+        call('POST', s + '/frame', {'id': None})
+        time.sleep(.8)
+        return out
+
+    inner("setTimeout(() => document.getElementById('q').click())")
+    inner("setTimeout(() => [...document.documentElement.lastElementChild.shadowRoot.querySelectorAll('button')].at(-1).click())")
+    got = js("return PC.store.saved(project.id) + JSON.stringify(current.errors)")
+    inner("setTimeout(() => document.getElementById('r').click())")
+    got += inner("return document.getElementById('o').textContent")
+    good = got == '{"n":"5"}[]n6'
+    print('ok  ' if good else 'FAIL', 'a question and a reload', '' if good else got)
+    failed += [] if good else [got]
     call('DELETE', s)
 finally:
     for p in reversed(programs):

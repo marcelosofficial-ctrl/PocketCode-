@@ -56,6 +56,7 @@ globalThis.PC = globalThis.PC || {};
       filter: (f) => {
         const name = f.name.replace(/\\/g, '/');
         if (name.endsWith('/') || JUNK.test(name)) return false;
+        if (name.split('/').pop() === SAVED && f.originalSize < 3100000) return true; // has its own limit: PC.saved
         // Before unpacking, and in total: a small zip can hold thousands of huge files.
         const picture = PC.isPicture(name);
         const good = count < MAX_FILES && !PC.badName(name.split('/').pop(), [], picture)
@@ -68,9 +69,9 @@ globalThis.PC = globalThis.PC || {};
     })).map(([name, data]) => [name.replace(/\\/g, '/'), data]);
     const root = found.length ? found[0][0].split('/')[0] + '/' : ''; // most zips wrap everything in one folder
     const cut = found.every(([name]) => name.startsWith(root)) ? root.length : 0;
-    const out = await sort(found.map(([name, data]) => [name.slice(cut), data]), true);
-    const saved = out.files.find((f) => f.name === SAVED);
-    return { files: out.files.filter((f) => f !== saved), skipped: [...skipped, ...out.skipped], saved: saved ? PC.saved(saved.text) : '' };
+    const kept = found.find(([name]) => name.slice(cut) === SAVED);
+    const out = await sort(found.filter((f) => f !== kept).map(([name, data]) => [name.slice(cut), data]), true);
+    return { files: out.files, skipped: [...skipped, ...out.skipped], saved: kept ? PC.saved(new TextDecoder().decode(kept[1])) : '' };
   };
 
   const PHOTO = 60000000; // bytes: a camera photo is big before it is shrunk

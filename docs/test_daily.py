@@ -45,7 +45,7 @@ with sync_playwright() as p:
     expect(inside.locator('#n')).to_have_text('none')
     inside.locator('#add').click()
     inside.locator('#add').click()
-    page.wait_for_timeout(400)
+    page.wait_for_timeout(700)
     run()
     expect(inside.locator('#n')).to_have_text('2')
     ok(True, 'what the app keeps is there on the next run')
@@ -71,6 +71,86 @@ with sync_playwright() as p:
     inside.locator('dialog button', has_text='OK').click()
     expect(inside.locator('#out')).to_have_text('hi Ana')
     ok(True, 'two questions in a row, one with text')
+
+    # what the first review of this found
+    new('more', '''<ul id="l"></ul><form id="f"><input id="v"><button id="s">Save</button></form><button id="r">Reset</button><button id="w">Wait</button><button id="t">Loop</button><button id="a">Twice</button><div id="row"><button id="c">X</button></div><p id="o"></p><script>
+const $ = (i) => document.getElementById(i); let list = ['a', 'b']; let rows = 0; const out = (x) => { $('o').textContent = x; };
+const draw = () => { $('l').innerHTML = list.map((x, i) => '<li>' + x + '<button onclick="del(' + i + ')">Del</button></li>').join(''); };
+function del(i) { if (confirm('Delete?')) list.splice(i, 1); draw(); } draw();
+$('f').onsubmit = (e) => { if (!confirm('Send?')) { e.preventDefault(); return out('not sent'); } e.preventDefault(); out('sent ' + $('v').value); };
+$('r').onclick = () => { localStorage.clear(); location.reload(); };
+$('w').onclick = async () => { await null; out(confirm('Go?') ? 'went' : 'stayed'); };
+$('t').onclick = () => { let n; do { n = prompt('Number') } while (!(n > 0)); out('n' + n); };
+$('a').onclick = () => { alert('one'); alert('two'); };
+$('row').onclick = () => { rows += 1; }; $('c').onclick = () => { out((confirm('X?') ? 'x' : 'no') + rows); };
+document.addEventListener('click', (e) => { if (e.target.id === 'o' && confirm('Again?')) out('again'); });
+if (localStorage.getItem('n')) out('n=' + localStorage.n + ('n' in localStorage) + localStorage.hasOwnProperty('n') + localStorage.hasOwnProperty('z') + (localStorage + '')); localStorage.n = +(localStorage.n || 0) + 1;</''' + 'script>')
+    run()
+    out = inside.locator('#o')
+
+    def answer(button, text=None):
+        if text is not None:
+            inside.locator('dialog input').fill(text)
+        inside.locator('dialog button', has_text=button).click()
+
+    inside.locator('#l button').first.click()
+    answer('OK')
+    expect(inside.locator('#l li')).to_have_count(1)
+    ok(inside.locator('#l li').inner_text().startswith('b'), 'a list that is drawn again after the question')
+    inside.locator('#v').fill('me')
+    inside.locator('#s').click()
+    answer('Cancel')
+    expect(out).to_have_text('not sent')
+    inside.locator('#v').press('Enter')
+    answer('OK')
+    expect(out).to_have_text('sent me')
+    ok(True, 'a form that asks before it sends')
+    inside.locator('#w').click()
+    answer('OK')
+    expect(out).to_have_text('went')
+    inside.locator('#t').click()
+    answer('OK', '0')
+    answer('OK', '7')
+    expect(out).to_have_text('n7')
+    ok(True, 'after an await, and asking until the answer is good')
+    inside.locator('#a').click()
+    ok(inside.locator('dialog p').inner_text() == 'one', 'two messages: the first')
+    answer('OK')
+    ok(inside.locator('dialog p').inner_text() == 'two', 'then the second')
+    answer('OK')
+    inside.locator('#c').click()
+    answer('OK')
+    expect(out).to_have_text('x0')
+    out.click()
+    answer('OK')
+    expect(out).to_have_text('again')
+    ok(inside.locator('dialog').count() == 0, 'a page that listens to every tap')
+    expect(status).to_have_text('NO ERRORS OBSERVED')
+    page.wait_for_timeout(300)
+    inside.locator('body').evaluate('() => location.reload()')
+    expect(out).to_have_text('n=1truetruefalse[object Storage]')
+    page.wait_for_timeout(300)
+    ok('"n":"2"' in page.evaluate('PC.store.saved(project.id)'), 'a page that reloads itself keeps its newest data')
+    inside.locator('#r').click()
+    page.wait_for_timeout(500)
+    ok(out.inner_text() == '' and page.evaluate('PC.store.saved(project.id)') == '{"n":"1"}', 'and a reset is a reset')
+    page.evaluate("current.stop(true); PC.store.keep(project.id, '{}')")
+    ok(page.evaluate("PC.saved(JSON.stringify({ a: 'x'.repeat(500001) }))") == '', 'more than the limit is not taken from the page')
+    size = page.evaluate('''() => { const p = { files: [{ name: 'a.txt', text: 'x'.repeat(900000) }] }; const s = JSON.stringify({ k: '電'.repeat(400000) });
+      return PC.unpack(PC.pack(p, s)).then((z) => [z.files.length, z.saved === s]); }''')
+    ok(size == [1, True], 'a big project and big data fit in one zip')
+
+    # another tab with newer data
+    page.evaluate("([p]) => openProject(PC.store.list().find((x) => x.name === p))", ['hours'])
+    run()
+    tab = page.context.new_page()
+    tab.goto(base)
+    tab.evaluate("PC.store.keep(project.id, '{\"n\":\"41\"}')")
+    expect(page.locator('#notice')).to_contain_text('another tab')
+    ok(page.evaluate('current.stopped && PC.store.saved(project.id)') == '{"n":"41"}', 'a second tab: the newer data stays')
+    page.evaluate("PC.store.keep(project.id, '{}')")
+    tab.close()
+    run()
 
     # full screen, remembered
     inside.locator('#add').click()
@@ -119,12 +199,12 @@ with sync_playwright() as p:
     new('bad', '''<p id="r"></p><script>
 let r = []; try { localStorage.big = 'x'.repeat(600000); r.push('no') } catch (e) { r.push(e.name) }
 localStorage.setItem('__proto__', 'p'); localStorage.setItem('<' + '/script><script>top.x=1//', '\\u2028');
-for (const t of ['[1]', '{"a":1}', 'null', '{oops', '"x"']) parent.postMessage({ type: 'keep', text: t }, '*');
+for (const v of [1, {}, undefined, 'x'.repeat(500001)]) parent.postMessage({ type: 'keep', text: 'bad', value: v }, '*');
 r.push(Object.keys(localStorage).length, localStorage.length, 'zz' in localStorage, localStorage.getItem('zz')); document.getElementById('r').textContent = r.join()</''' + 'script>')
     run()
     ok(inside.locator('#r').inner_text() == 'QuotaExceededError,2,2,false,', 'too much is refused as in a browser')
     page.wait_for_timeout(300)
-    ok('__proto__' in page.evaluate('PC.store.saved(project.id)'), 'only text entries are kept')
+    ok('__proto__' in page.evaluate('PC.store.saved(project.id)') and 'bad' not in page.evaluate('PC.store.saved(project.id)'), 'only text entries are kept')
     run()
     ok(inside.locator('#r').inner_text() == 'QuotaExceededError,2,2,false,' and errors == [], 'odd names survive')
     b.close()

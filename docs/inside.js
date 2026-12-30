@@ -3,7 +3,7 @@
 globalThis.PC = globalThis.PC || {};
 (() => {
   // Runs inside the sandbox before any pasted code. It is sent as text: keep it self-contained.
-  PC.inside = function (page, saved = {}) {
+  PC.inside = function (page, saved, asks, turn) { // turn: see boot in runner.js
     const up = window.parent; // captured: pasted code may declare its own `parent`
     const later = window.setTimeout.bind(window);
     const now = Date.now;
@@ -23,6 +23,7 @@ globalThis.PC = globalThis.PC || {};
       } catch { return Object.prototype.toString.call(v); }
     };
 
+    up.postMessage({ type: 'boot', text: '', line: turn }, '*');
     for (const k of ['log', 'info', 'debug', 'table']) console[k] = (...a) => send('log', a.map(fmt).join(' '));
     console.warn = (...a) => send('log', '[warn] ' + a.map(fmt).join(' '));
     // Where an error came from: the first place in the code itself, as numbers from 1e9 on are libraries (link.js).
@@ -39,55 +40,7 @@ globalThis.PC = globalThis.PC || {};
     };
     console.assert = (ok, ...a) => { if (!ok) send('error', 'console.assert failed ' + a.map(fmt).join(' ')); };
 
-    // The sandbox shows no browser windows, and nothing here can wait for an answer. So the question appears in the page, the
-    // code is told Cancel, and after OK the same click is done again with the answer ready.
-    let clicked = null;
-    let again = null; // the answers so far, while a click is repeated
-    addEventListener('click', (e) => { clicked = e.composedPath()[0]; later(() => { clicked = null; }); }, true);
-    let box = null;
-    const panel = (text, value, done) => { // value: undefined without a text field. done: undefined for a message
-      box?.remove();
-      box = document.createElement('div');
-      const root = box.attachShadow({ mode: 'open' }); // out of reach of the page's own styles
-      const el = (name, to, props) => to.appendChild(Object.assign(document.createElement(name), props));
-      el('style', root, { textContent: 'dialog{box-sizing:border-box;width:min(320px,100vw - 32px);max-height:80vh;overflow:auto;padding:18px;border:0;border-radius:14px;background:#1b2023;color:#f2efe9;font:16px/1.45 system-ui,sans-serif}dialog::backdrop{background:rgba(0,0,0,.5)}p{margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}input{box-sizing:border-box;width:100%;margin:0 0 14px;padding:10px;border:1px solid #59636a;border-radius:8px;background:#0a0c0d;color:inherit;font:inherit}form{margin:0}div{display:flex;justify-content:flex-end;gap:8px}button{min-width:76px;min-height:44px;border:1px solid #59636a;border-radius:8px;background:none;color:inherit;font:inherit}button:last-child{background:#f2efe9;color:#0a0c0d}' });
-      const win = el('dialog', root, {});
-      const form = el('form', win, {});
-      el('p', form, { textContent: text.slice(0, 1000) });
-      const input = value !== undefined && el('input', form, { value });
-      input?.setAttribute?.('aria-label', text.slice(0, 200));
-      const row = el('div', form, {});
-      if (done) el('button', row, { type: 'button', textContent: 'Cancel', onclick: () => win.close() });
-      el('button', row, { textContent: 'OK' });
-      const mine = box;
-      win.onclose = () => mine.remove();
-      form.onsubmit = (e) => { e.preventDefault(); win.close(); mine.remove(); done?.(input ? input.value : true); };
-      document.documentElement.append(box);
-      win.showModal();
-    };
-    const question = (kind, m, no, value) => {
-      if (again?.length) return again.shift();
-      const el = clicked;
-      send('log', kind + (el ? ': ' : ' (answered Cancel): ') + fmt(m));
-      if (!el) return no;
-      const before = asked;
-      panel(fmt(m), kind === 'prompt' ? String(value ?? '') : undefined, (answer) => {
-        if (!el.isConnected) return;
-        asked = [...before, answer];
-        again = [...asked];
-        el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
-        again = null;
-        asked = [];
-      });
-      return no;
-    };
-    let asked = []; // answers given before, when one click asks several questions
-    window.alert = (m = '') => {
-      send('log', 'alert: ' + fmt(m));
-      if (document.documentElement) panel(fmt(m));
-    };
-    window.confirm = (m = '') => question('confirm', m, false);
-    window.prompt = (m = '', text = '') => question('prompt', m, null, text);
+    const asking = asks(send, fmt, later);
     const open = window.open.bind(window);
     window.open = (...a) => {
       const w = open(...a); // the sandbox does the blocking; this only records it
@@ -101,37 +54,34 @@ globalThis.PC = globalThis.PC || {};
     // The real storage throws in a sandbox. Stand-ins: the app keeps what is in localStorage with the project (runner.js).
     const ROOM = 500000; // characters
     let noted = false;
-    let telling = false;
     for (const name of ['localStorage', 'sessionStorage']) {
       const kept = name === 'localStorage';
       const m = new Map(kept ? Object.entries(saved) : []);
       let size = [...m].reduce((n, [k, v]) => n + k.length + v.length, 0);
-      const tell = () => {
-        if (!kept || telling) return;
-        telling = true;
-        later(() => { telling = false; up.postMessage({ type: 'keep', text: JSON.stringify(Object.fromEntries(m)) }, '*'); });
-      };
+      // Each change at once: a page that reloads itself or is closed gets no chance to say it later.
+      const tell = (k, v) => { if (kept) up.postMessage({ type: 'keep', text: k, value: v, line: turn }, '*'); };
       const drop = (k) => {
         if (!m.has(k)) return;
         size -= k.length + m.get(k).length;
         m.delete(k);
-        tell();
+        tell(k, null);
       };
       const put = (k, v) => {
         const next = size + v.length + (m.has(k) ? -m.get(k).length : k.length);
         if (next > ROOM) throw new DOMException('PocketCode keeps up to 500,000 characters for each project.', 'QuotaExceededError');
         size = next;
         m.set(k, v);
-        tell();
+        tell(k, v);
       };
-      const store = new Proxy({
+      const store = new Proxy(Object.assign(Object.create(Storage.prototype), {
         getItem: (k) => (m.has(String(k)) ? m.get(String(k)) : null),
         setItem: (k, v) => put(String(k), String(v)),
         removeItem: (k) => drop(String(k)),
         clear: () => { for (const k of [...m.keys()]) drop(k); },
         key: (i) => [...m.keys()][i] ?? null,
-      }, {
-        get: (t, k) => (k === 'length' ? m.size : Object.hasOwn(t, k) ? t[k] : m.get(k)),
+      }), {
+        get: (t, k) => (k === 'length' ? m.size : Object.hasOwn(t, k) ? t[k] : m.has(k) ? m.get(k) : k in Storage.prototype ? Reflect.get(t, k) : undefined),
+        has: (t, k) => m.has(k) || k in t,
         set: (t, k, v) => (put(k, String(v)), true),
         deleteProperty: (t, k) => (drop(k), true),
         ownKeys: () => [...m.keys()],
@@ -177,7 +127,7 @@ globalThis.PC = globalThis.PC || {};
     window.__pce = (e, where) => { if (!e || !e.pcLoop) send('error', 'Uncaught ' + fmt(e) + where); };
 
     addEventListener('error', (e) => {
-      if (e.error && e.error.pcLoop) return e.preventDefault();
+      if (e.error ? e.error.pcLoop : asking()) return e.preventDefault(); // Safari hides which error it was
       if (e.target && e.target !== window) return send('log', '[warn] failed to load <' + e.target.nodeName.toLowerCase() + '>');
       if (e.error && e.error === told) return;
       // A SyntaxError has no stack of its own.

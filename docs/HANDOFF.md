@@ -5,13 +5,15 @@ Branch `design/v5.4-daily-use-2026-12-30`, built on v5.3 (1cb8da0, live). NOT li
 - Four realistic AI answers (work hours, yen to CAD, flashcards, pay script) were used on a phone-sized WebKitGTK screen. All were read and ran, but apps forgot everything on each run, got half a screen, and Delete buttons did nothing because `confirm` always said Cancel.
 - Now: `localStorage` stays with the project; Full screen, remembered per project; `alert`, `confirm` and `prompt` work after a tap; the menu can empty what an app saved; "No internet in PocketCode" instead of "blocked: connect-src". Sandbox and CSP unchanged. How: README, Limits.
 
-NOT RUN: real iPhone, Safari app, Firefox, repo CI.
+- Independent review: 21 findings. Fixed: all of the high ones (reload brought back old data, questions that could not be answered or closed, zips without the data) and most others; the fixes had no second review. Left: a message in full screen about an error only says FAIL; data saved in `pagehide` is lost on Run; no history for the data.
+
+Tested in headless Chromium: fourteen `test_*.py`, self-test 44/44; `test_webkit.py` in WebKitGTK. NOT RUN: real iPhone, Safari app, Firefox, repo CI.
 
 ---
 
 # v5.3 handoff (2026-12-29): the round trip on a phone
 
-Branch `design/v5.3-phone-loop-2026-12-29`, built on v5.2 (fff354b, live). NOT live until the owner says yes.
+Branch `design/v5.3-phone-loop-2026-12-29`, built on v5.2 (fff354b). LIVE since 2026-12-29.
 
 - The owner tried v5.2 on an iPhone and found two bugs. (1) Words typed in Ask an AI were invisible: Safari gave the text box a height of 0. Chromium does not, so no test saw it. `test_webkit.py` now opens every window in Safari's engine. (2) "Use" stayed grey after pasting. INFERRED cause: the code was copied without its fences. Now code without fences or names is read too, and the button is grey only when there is no code.
 - The loop: Ask, links to the AI apps, "Paste the answer" (reads the clipboard by itself), "Use and run", "Fix it with an AI" copies the error and files. The same error twice: the request tells the AI so. Your own request pasted back is explained.
@@ -83,23 +85,4 @@ Tested (headless Chromium): the four `test_*.py`, self-test 44 rows, a 320 px pa
 
 Next: publish on the owner's yes (back up the Pages branch, then fast-forward). Later: photos in projects, Python (needs a decision about the runtime).
 
----
-
-# v4 handoff (2026-12-29): phone RevDev
-
-Branch `design/v4-projects-2026-12-29`, built on v3.4. NOT live: the Pages branch is untouched.
-
-- 4.0 projects with several files; new, rename, delete; open a zip or files; save as zip. How files link: README. A v3.4 draft becomes the first project and the old `pocketcode:draft` entry is left alone.
-- 4.1 "Copy a request for an AI" (error, rules and all files), share, and "Paste an AI reply": finds the files, shows the changes, replaces only what is ticked. Parts, cut-off and much shorter files start unticked.
-- 4.2 History: a version at each run (with its result) and before an AI reply, added files, clear, delete and going back. Up to 30 per project; the oldest go first, and make way when the files need the space.
-- 4.3 Notes for the next AI: a `NOTES.md` file in the project. The request tells the AI to read it and return it updated.
-- Storage: `pocketcode:project:<id>` and `pocketcode:history:<id>` per project, `pocketcode:open` for the last one.
-- Fixed on the way: a page with `<script src="app.js">` or `<link href="style.css">` used to load PocketCode's own file of that name.
-
-Tested: `test_v1.py`, `test_projects.py`, `test_reply.py`, `test_history.py`, self-test, headless Chromium. NOT RUN: real phone, iOS Safari (share sheet, file picker, clipboard prompt), Firefox, repo CI.
-
-Next: owner tries it on the phone, then publish on a yes (back up the Pages branch first, then fast-forward). Later: `import` between files, photos in projects, Python.
-
----
-
-Older handoffs (v1 to v3.4): `git show d500fbe:docs/HANDOFF.md`.
+Older handoffs: git history of this file.

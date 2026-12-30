@@ -47,20 +47,6 @@ const showEmpty = () => {
 };
 
 const wide = matchMedia('(min-width: 900px) and (min-height: 500px)'); // output sits beside the code (style.css)
-// The running page takes the whole screen. The project remembers it.
-function fullScreen(on) {
-  document.body.classList.toggle('full', on);
-  $('status').dataset.name = project.name;
-  $('close').setAttribute('aria-label', on ? 'Leave full screen' : 'Back to code');
-}
-for (const [id, on] of [['full', true], ['close', false]]) $(id).addEventListener('click', () => {
-  if (!on && !document.body.classList.contains('full')) return openSheet(false);
-  fullScreen(on);
-  openSheet(true); // the phone may have been turned meanwhile
-  $(on ? 'close' : 'full').focus({ preventScroll: true });
-  project.full = on;
-  PC.store.save(project);
-});
 function openSheet(open) {
   if (!open) fullScreen(false);
   document.body.classList.toggle('output-open', open);
@@ -200,6 +186,11 @@ function openProject(next) {
 
 // The same project open in another tab: take over what was just saved there.
 addEventListener('storage', (e) => {
+  if (current && !current.stopped && (e.key === PC.store.savedKey(project.id) || (e.key === PC.store.key(project.id) && !e.newValue))) {
+    current.stop(true);
+    $('stop').click();
+    say('This app is also open in another tab, which has newer data. Press Run to go on here.', true);
+  }
   const next = e.key === PC.store.key(project.id) && e.newValue && PC.store.load(project.id);
   if (!next) return;
   const name = file.name;

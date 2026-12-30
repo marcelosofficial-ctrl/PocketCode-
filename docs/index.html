@@ -91,7 +91,7 @@
 <li>index.html can link to your other files, and fetch can read them. Script files can import each other. Photos (png, jpg, gif, webp) work in pages, styles and code. A camera photo is made smaller when you add it.</li>
 <li>Libraries: React 18 (.jsx and .tsx files run directly), Tailwind, Bootstrap, Lucide icons, Recharts, Framer Motion, Chart.js, three.js, D3, jQuery, lodash and confetti. Use the usual CDN tag or import: PocketCode puts in its own copy, whatever version was asked for. Each downloads once, then works offline. Others do not work.</li>
 <li>Python: the standard library only. No pip, internet, windows or threads. The first Python run downloads about 6 MB, then it works offline. It needs iOS 16.4 or newer. After each answer to input(), the program quietly starts again from the top with your answers.</li>
-<li>What your app puts in localStorage stays with its project, up to 500,000 characters, and goes into the zip. alert, confirm and prompt work after a tap.</li>
+<li>What your app puts in localStorage stays with its project, up to 500,000 characters, and goes into the zip. alert, confirm and prompt work after a tap. While the page is loading, or from a timer, the answer is always Cancel.</li>
 <li>Projects live in this browser only. Save a zip to keep a copy: clearing website data deletes them.</li>
 <li>History keeps up to 30 versions of a project: each run, and before every replace, clear or delete. The oldest go first, sooner when space runs out.</li>
 <li>Other CDN scripts, fetch from the internet and remote images are blocked. eval is blocked.</li>
@@ -184,6 +184,7 @@
 <script src="python-driver.js"></script>
 <script src="python.js"></script>
 <script src="inside.js"></script>
+<script src="asks.js"></script>
 <script src="runner.js"></script>
 <script src="report.js"></script>
 <script src="reply.js"></script>

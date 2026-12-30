@@ -72,7 +72,10 @@ on('more', () => {
 on('m-empty', () => {
   $('menu').close();
   const { id } = project;
-  if (current) current.stop(); // or it would write everything back
+  if (current) { // or it would write everything back
+    current.stop(true);
+    $('stop').click();
+  }
   const saved = PC.store.saved(id);
   PC.store.keep(id, '{}');
   say('Emptied what your app had saved. Press Run to start it fresh.', false, () => say(PC.store.keep(id, saved) ? 'Undone.' : 'Could not undo: no room left.'));
@@ -168,6 +171,7 @@ on('p-rename', async () => {
 on('p-delete', () => {
   $('projects').close();
   if (!confirm('Delete the project "' + project.name + '" with its files and history from this device? This cannot be undone.')) return;
+  if (current) current.stop(true);
   PC.store.remove(project.id);
   start(PC.store.list()[0] || PC.store.fresh('My project'));
 });

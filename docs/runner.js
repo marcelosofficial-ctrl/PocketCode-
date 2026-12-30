@@ -6,20 +6,40 @@ globalThis.PC = globalThis.PC || {};
 (() => {
   const MAX_ITEMS = 200;
   const MAX_TEXT = 2000;
+  const ROOM = 500000; // characters, as in inside.js
 
   // What a page keeps in localStorage, as JSON, or '' when it is not that. Hostile text like everything else.
   PC.saved = (text) => {
+    if (text.length > 3100000) return ''; // each character can take six in JSON
     try {
       const d = JSON.parse(text);
-      return text.length < 3100000 && d && typeof d === 'object' && !Array.isArray(d) && Object.values(d).every((v) => typeof v === 'string') ? JSON.stringify(d) : '';
+      return d && typeof d === 'object' && !Array.isArray(d) && Object.values(d).every((v) => typeof v === 'string')
+        && Object.entries(d).reduce((n, [k, v]) => n + k.length + v.length, 0) <= ROOM ? JSON.stringify(d) : '';
     } catch { return ''; }
   };
 
   // box: { saved, keep(json) }, what this project's page kept last time and where to put it now.
   // files: [{ name, text }]. page: the file to show, a .py file, or undefined to run the scripts on an empty page.
   PC.run = (files, page, holder, onChange = () => {}, box = {}) => {
-    const saved = PC.saved(box.saved || '{}') || '{}';
-    const inside = `(page) => (${PC.inside})(page, JSON.parse(${JSON.stringify(saved).replace(/</g, '\\u003c')}))`; // text: a literal would lose a key named __proto__
+    const kept = new Map(Object.entries(JSON.parse(PC.saved(box.saved || '{}') || '{}')));
+    let size = [...kept].reduce((n, [k, v]) => n + k.length + v.length, 0);
+    const json = () => JSON.stringify(Object.fromEntries(kept));
+    // A page that reloads itself starts from this same text, with the data of the start of the run. So its boot is counted: a second
+    // one in the same turn gets the text again with the newest data, and what it says in between does not count.
+    let turn = crypto.getRandomValues(new Uint32Array(1))[0];
+    let booted = false;
+    const start = () => `(JSON.parse(${JSON.stringify(json()).replace(/</g, '\\u003c')}), ${turn})`; // text: a literal would lose a key named __proto__
+    const inside = `(page) => ((saved, turn) => (${PC.inside})(page, saved, ${PC.asks}, turn))${start()}`;
+    const boot = () => {
+      if (!booted) return void (booted = true);
+      if (start() === starts) return; // nothing new
+      const old = starts;
+      turn += 1;
+      booted = false;
+      starts = start();
+      frame.srcdoc = built.doc = built.doc.replace(old, () => starts);
+    };
+    let starts = start();
     const python = !!page && PC.isPython(page.name);
     let built = python ? { doc: PC.pythonDoc(), where: () => '', notes: [], errors: [], wants: [] } : PC.link(files, page, inside);
     const frame = document.createElement('iframe');
@@ -37,25 +57,37 @@ globalThis.PC = globalThis.PC || {};
       if (list.length >= MAX_ITEMS || text.length > MAX_TEXT) run.truncated = true;
       if (list.length < MAX_ITEMS) list.push(text.slice(0, MAX_TEXT));
     };
-    // At once, then at most five times a second: a phone may close the app any moment.
-    let latest = null;
+    // One change of what the page keeps. value: null removes it. Saved at once, then at most five times a second.
     let writing = 0;
+    let news = false;
     const write = () => {
-      const json = latest;
-      latest = null;
+      clearTimeout(writing);
       writing = 0;
-      if (json === null) return;
-      box.keep(json);
+      if (!news) return;
+      news = false;
+      box.keep(json());
       if (!run.stopped) writing = setTimeout(write, 200);
+    };
+    const keep = (key, value) => {
+      const next = size - (kept.has(key) ? key.length + kept.get(key).length : 0) + (value === null ? 0 : key.length + value.length);
+      if (next > ROOM) return; // inside.js has refused it already, unless the code speaks for itself
+      size = next;
+      if (value === null) kept.delete(key);
+      else kept.set(key, value);
+      news = true;
+      if (!writing) write();
     };
     const lists = { error: run.errors, log: run.logs, blocked: run.blocked, loop: run.loops, note: run.notes };
     const onMessage = (e) => {
-      if (e.source !== frame.contentWindow || e.origin !== 'null') return;
       const d = e.data;
+      // The last words of a page that reloads itself arrive without a sender: then the number of the turn, a random one, tells.
+      const last = e.source === null && d && d.type === 'keep' && d.line === turn;
+      if ((e.source !== frame.contentWindow && !last) || e.origin !== 'null') return;
       if (!d || typeof d.type !== 'string' || typeof d.text !== 'string') return;
+      if (d.type === 'boot' && !python) return void (d.line === turn && boot());
       if (d.type === 'keep' && box.keep && !python) {
-        latest = PC.saved(d.text) || latest;
-        if (!writing) write();
+        if (d.line !== turn || !booted) return;
+        if (typeof d.value === 'string' || d.value === null) keep(d.text, d.value);
         return;
       }
       if (d.type === 'loaded') run.loaded = true;
@@ -88,8 +120,9 @@ globalThis.PC = globalThis.PC || {};
       frame.contentWindow.postMessage({ answer: text }, '*');
       changed();
     };
-    run.stop = () => {
+    run.stop = (forget) => { // forget: what the page kept is gone or newer elsewhere, so write nothing more
       if (run.stopped) return;
+      if (forget) news = false;
       run.stopped = true;
       run.end = Date.now();
       clearTimeout(pending); // or this run shows up in a project opened next

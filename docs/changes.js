@@ -135,6 +135,7 @@ on('paste-ok', async () => {
   }, news.length ? 'Changed ' + news.join(', ') + '.' : 'Nothing new: your files were already like this.', news);
   const [text, bad, back] = [$('notice').querySelector('span').textContent, $('notice').classList.contains('bad'), undo];
   $('run').click();
+  fullScreen(false); // what changed, and the way back, stay in sight
   say(text, bad, () => { project.asked = asked; back(); }); // running clears the notice, and with it the way back
   $('run').style.pointerEvents = 'none'; // Run lies where this button was: a double tap must not run again
   setTimeout(() => { $('run').style.pointerEvents = ''; }, 600);

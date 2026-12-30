@@ -39,7 +39,7 @@ function render(run) {
   $('badge').textContent = run.errors.length || '';
   $('badge').hidden = false;
   document.body.classList.toggle('running', state === 'running');
-  $('full').hidden = !!run.python;
+  $('full').hidden = !!run.python || run.stopped;
   if (state === 'fail' && run.took === undefined) fullScreen(false); // it did not even start: show why
   if (!waiting) run.took ??= (run.ask === null ? Date.now() : run.askedAt) - run.start - run.waited; // without the time you took to answer
   $('fix').dataset.repair = state !== 'clean' && !waiting;
@@ -90,3 +90,18 @@ function render(run) {
   $('made').hidden = !wrote.length;
   $('made').querySelector('span').textContent = 'Keep ' + (wrote.length === 1 ? PC.short(wrote[0].name) : wrote.length + ' files') + ' the program wrote';
 }
+
+// The running page takes the whole screen. The project remembers it.
+function fullScreen(on) {
+  document.body.classList.toggle('full', on);
+  $('status').dataset.name = project.name;
+  $('close').setAttribute('aria-label', on ? 'Leave full screen' : 'Back to code');
+}
+for (const [id, on] of [['full', true], ['close', false]]) $(id).addEventListener('click', () => {
+  if (!on && !document.body.classList.contains('full')) return openSheet(false);
+  fullScreen(on);
+  openSheet(true); // the phone may have been turned meanwhile
+  $(on ? 'close' : 'full').focus({ preventScroll: true });
+  project.full = on;
+  PC.store.save(project);
+});
