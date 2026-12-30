@@ -7,7 +7,9 @@ globalThis.PC = globalThis.PC || {};
   const JUNK = /(^|\/)(\.|__MACOSX\/|node_modules\/|__pycache__\/)/;
 
   // Pictures that are gone from this browser cannot be packed: PC.pictures.load first.
-  PC.pack = (project) => fflate.zipSync(Object.fromEntries(project.files.map((f) => {
+  // saved: what the project's page keeps in localStorage, as JSON or ''.
+  const SAVED = 'pocketcode-saved.json';
+  PC.pack = (project, saved = '') => fflate.zipSync(Object.fromEntries([...project.files, ...(saved ? [{ name: SAVED, text: saved }] : [])].map((f) => {
     if (!PC.isPicture(f.name)) return [f.name, fflate.strToU8(f.text)];
     const p = PC.pictures.get(f.text);
     return p && [f.name, [p.bytes, { level: 0 }]]; // already compressed
@@ -67,7 +69,8 @@ globalThis.PC = globalThis.PC || {};
     const root = found.length ? found[0][0].split('/')[0] + '/' : ''; // most zips wrap everything in one folder
     const cut = found.every(([name]) => name.startsWith(root)) ? root.length : 0;
     const out = await sort(found.map(([name, data]) => [name.slice(cut), data]), true);
-    return { files: out.files, skipped: [...skipped, ...out.skipped] };
+    const saved = out.files.find((f) => f.name === SAVED);
+    return { files: out.files.filter((f) => f !== saved), skipped: [...skipped, ...out.skipped], saved: saved ? PC.saved(saved.text) : '' };
   };
 
   const PHOTO = 60000000; // bytes: a camera photo is big before it is shrunk

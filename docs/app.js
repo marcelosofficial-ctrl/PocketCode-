@@ -47,7 +47,22 @@ const showEmpty = () => {
 };
 
 const wide = matchMedia('(min-width: 900px) and (min-height: 500px)'); // output sits beside the code (style.css)
+// The running page takes the whole screen. The project remembers it.
+function fullScreen(on) {
+  document.body.classList.toggle('full', on);
+  $('status').dataset.name = project.name;
+  $('close').setAttribute('aria-label', on ? 'Leave full screen' : 'Back to code');
+}
+for (const [id, on] of [['full', true], ['close', false]]) $(id).addEventListener('click', () => {
+  if (!on && !document.body.classList.contains('full')) return openSheet(false);
+  fullScreen(on);
+  openSheet(true); // the phone may have been turned meanwhile
+  $(on ? 'close' : 'full').focus({ preventScroll: true });
+  project.full = on;
+  PC.store.save(project);
+});
 function openSheet(open) {
+  if (!open) fullScreen(false);
   document.body.classList.toggle('output-open', open);
   $('show').setAttribute('aria-expanded', String(open));
   $('show').querySelector('span').textContent = open ? 'Code' : 'Output';
@@ -174,6 +189,8 @@ function openProject(next) {
   $('copied').textContent = '';
   $('answer').hidden = $('made').hidden = $('facts').hidden = true;
   document.body.classList.remove('running');
+  fullScreen(false);
+  $('full').hidden = true;
   $('preview').classList.remove('off');
   project = next;
   say(''); // an Undo belongs to the project it came from
@@ -221,7 +238,12 @@ $('run').addEventListener('click', async () => {
   $('copied').textContent = '';
   openSheet(true); // before the frame exists, so pasted code measures a real size
   $('answer').hidden = true;
-  current = PC.run(project.files, startFile(), $('preview'), render);
+  const { id } = project;
+  current = PC.run(project.files, startFile(), $('preview'), render, {
+    saved: PC.store.saved(id),
+    keep: (json) => PC.store.keep(id, json) || say('What your app wants to keep was not saved: this browser has no room left.', true),
+  });
+  fullScreen(!!project.full && !current.python);
   $('preview').classList.toggle('off', current.python); // Python has no page to look at
   current.version = PC.history.add(project, 'Run');
   $('stop').disabled = false;
@@ -236,9 +258,8 @@ $('stop').addEventListener('click', () => {
 });
 
 $('show').addEventListener('click', () => openSheet(!document.body.classList.contains('output-open')));
-wide.addEventListener('change', () => openSheet(false));
-$('close').addEventListener('click', () => openSheet(false));
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) openSheet(false); });
+wide.addEventListener('change', () => document.body.classList.contains('full') || openSheet(false)); // turning the phone keeps the full screen
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) $('close').click(); });
 
 async function copy(text, done) {
   const out = $('report');

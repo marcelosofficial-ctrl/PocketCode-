@@ -1,3 +1,14 @@
+# v5.4 handoff (2026-12-30): apps you can use every day
+
+Branch `design/v5.4-daily-use-2026-12-30`, built on v5.3 (1cb8da0, live). NOT live until the owner says yes.
+
+- Four realistic AI answers (work hours, yen to CAD, flashcards, pay script) were used on a phone-sized WebKitGTK screen. All were read and ran, but apps forgot everything on each run, got half a screen, and Delete buttons did nothing because `confirm` always said Cancel.
+- Now: `localStorage` stays with the project; Full screen, remembered per project; `alert`, `confirm` and `prompt` work after a tap; the menu can empty what an app saved; "No internet in PocketCode" instead of "blocked: connect-src". Sandbox and CSP unchanged. How: README, Limits.
+
+NOT RUN: real iPhone, Safari app, Firefox, repo CI.
+
+---
+
 # v5.3 handoff (2026-12-29): the round trip on a phone
 
 Branch `design/v5.3-phone-loop-2026-12-29`, built on v5.2 (fff354b, live). NOT live until the owner says yes.

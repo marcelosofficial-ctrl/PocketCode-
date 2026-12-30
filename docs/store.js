@@ -3,6 +3,7 @@
 globalThis.PC = globalThis.PC || {};
 (() => {
   const PREFIX = 'pocketcode:project:'; // prefix matters: every <user>.github.io project shares one storage
+  const SAVED = 'pocketcode:saved:';
   const OPEN = 'pocketcode:open';
   const DRAFT = 'pocketcode:draft'; // up to v3.4. Read once and left in place, so going back loses nothing.
   const NAME = /^[\p{L}\p{N}_@+][\p{L}\p{N}_@+ .-]*(\/[\p{L}\p{N}_@+][\p{L}\p{N}_@+ .-]*)*\.(html?|css|m?js|[jt]sx|ts|py|json|svg|txt|md|csv|png|jpe?g|gif|webp)$/iu;
@@ -98,7 +99,15 @@ globalThis.PC = globalThis.PC || {};
       } while (json.length < PC.LIMIT * 2 && shed()); // one far too big project must not cost the history of all others
       return false;
     },
+    // What the project's own page keeps in localStorage, as JSON.
+    saved: (id) => localStorage.getItem(SAVED + id) || '',
+    keep(id, json) {
+      if (json === '{}') return localStorage.removeItem(SAVED + id), true;
+      do try { return localStorage.setItem(SAVED + id, json), true; } catch { /* full: make room and try again */ } while (shed());
+      return false;
+    },
     remove(id) {
+      localStorage.removeItem(SAVED + id);
       localStorage.removeItem(PREFIX + id);
       localStorage.removeItem(HISTORY + id);
     },

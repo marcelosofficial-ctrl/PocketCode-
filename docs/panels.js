@@ -66,7 +66,16 @@ on('more', () => {
   for (const [id, verb] of [['m-rename', 'Rename '], ['m-clear', 'Clear '], ['m-delete', 'Delete ']]) $(id).querySelector('span').textContent = verb + PC.short(file.name);
   $('m-delete').disabled = project.files.length === 1;
   $('m-clear').hidden = PC.isPicture(file.name);
+  $('m-empty').hidden = !PC.store.saved(project.id);
   show('menu');
+});
+on('m-empty', () => {
+  $('menu').close();
+  const { id } = project;
+  if (current) current.stop(); // or it would write everything back
+  const saved = PC.store.saved(id);
+  PC.store.keep(id, '{}');
+  say('Emptied what your app had saved. Press Run to start it fresh.', false, () => say(PC.store.keep(id, saved) ? 'Undone.' : 'Could not undo: no room left.'));
 });
 on('m-example', () => { $('menu').close(); loadExample(); });
 // Handoff notes are a plain file, so they travel with the zip, the history and every AI request (report.js).
@@ -179,7 +188,7 @@ on('p-save', async () => {
   await loadPictures();
   const name = fileTitle() + '.zip';
   const loss = PC.packLoss(project);
-  await handOut(new File([PC.pack(project)], name, { type: 'application/zip' }), 'Saved ' + name + '. ' + loss);
+  await handOut(new File([PC.pack(project, PC.store.saved(project.id))], name, { type: 'application/zip' }), 'Saved ' + name + '. ' + loss);
   if (loss) say('Saved ' + name + '. ' + loss, true);
 });
 
@@ -200,6 +209,7 @@ for (const id of ['pick', 'photos']) $(id).addEventListener('change', async () =
   if (zip) {
     const next = PC.store.fresh(zip.name.replace(/\.zip$/i, '').slice(0, 60) || 'Project', got.files);
     next.open = got.files.find((f) => f.name === 'index.html')?.name;
+    if (got.saved) PC.store.keep(next.id, got.saved);
     if (start(next)) say('Opened ' + plural(got.files.length, 'file') + ' as a new project.' + left);
     return;
   }

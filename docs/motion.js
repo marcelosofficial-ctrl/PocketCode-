@@ -5,7 +5,7 @@ const sheet = $('sheet');
 const bar = sheet.querySelector('.verdict');
 let drag = null;
 bar.addEventListener('pointerdown', (e) => {
-  if (wide.matches || !e.isPrimary || e.button || e.target.closest('button')) return;
+  if (wide.matches || !e.isPrimary || e.button || e.target.closest('button') || document.body.classList.contains('full')) return;
   bar.setPointerCapture(e.pointerId);
   drag = { from: e.clientY, y: 0, at: e.timeStamp, speed: 0 };
   sheet.style.transition = 'none';

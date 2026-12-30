@@ -16,6 +16,7 @@
 <symbol id="i-more" viewBox="0 0 24 24"><path stroke-width="2.800" d="M5 12h0M12 12h0M19 12h0"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></symbol>
 <symbol id="i-output" viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12.500 17H19"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6l-6 6 6 6"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></symbol>
@@ -50,7 +51,7 @@
 <div id="empty" hidden><div id="art" aria-hidden="true"></div><p class="tag">Web pages + Python 3.14</p><h2>Code from<br>your pocket<i>.</i></h2><p id="asked"></p><div class="starts"><button id="answer-in" type="button" class="primary" hidden>Paste the answer</button><button id="begin" type="button" class="primary">Ask an AI</button><button id="example" type="button">Load an example</button></div><dl class="facts"><div><dt>Runs</dt><dd>On this device</dd></div><div><dt>Account</dt><dd>None needed</dd></div><div><dt>Offline</dt><dd>After first use</dd></div></dl></div>
 </div>
 <section id="sheet" aria-label="Output">
-<div class="verdict"><p id="status" role="status">Not run yet.</p><button id="stop" type="button" disabled>Stop</button><button id="close" class="icon" type="button" aria-label="Back to code"><svg><use href="#i-down"/></svg></button></div>
+<div class="verdict"><p id="status" role="status">Not run yet.</p><button id="stop" type="button" disabled>Stop</button><button id="full" class="icon" type="button" aria-label="Full screen" hidden><svg><use href="#i-full"/></svg></button><button id="close" class="icon" type="button" aria-label="Back to code"><svg><use href="#i-down"/></svg></button></div>
 <div class="scroll">
 <dl id="facts" class="facts" hidden><div><dt>Loaded in</dt><dd></dd></div><div><dt>Errors</dt><dd></dd></div><div><dt>Console</dt><dd></dd></div></dl>
 <div id="preview"></div>
@@ -81,6 +82,7 @@
 <button id="m-find" type="button"><svg><use href="#i-find"/></svg>Find in files</button>
 <button id="m-history" type="button"><svg><use href="#i-history"/></svg>History</button>
 <button id="m-notes" type="button"><svg><use href="#i-edit"/></svg>Notes for the next AI</button>
+<button id="m-empty" type="button"><svg><use href="#i-erase"/></svg>Empty what the app has saved</button>
 <button id="m-example" type="button"><svg><use href="#i-file"/></svg>Load the example</button>
 <a href="tests.html"><svg><use href="#i-check"/></svg>Run the self-test</a>
 <details>
@@ -89,6 +91,7 @@
 <li>index.html can link to your other files, and fetch can read them. Script files can import each other. Photos (png, jpg, gif, webp) work in pages, styles and code. A camera photo is made smaller when you add it.</li>
 <li>Libraries: React 18 (.jsx and .tsx files run directly), Tailwind, Bootstrap, Lucide icons, Recharts, Framer Motion, Chart.js, three.js, D3, jQuery, lodash and confetti. Use the usual CDN tag or import: PocketCode puts in its own copy, whatever version was asked for. Each downloads once, then works offline. Others do not work.</li>
 <li>Python: the standard library only. No pip, internet, windows or threads. The first Python run downloads about 6 MB, then it works offline. It needs iOS 16.4 or newer. After each answer to input(), the program quietly starts again from the top with your answers.</li>
+<li>What your app puts in localStorage stays with its project, up to 500,000 characters, and goes into the zip. alert, confirm and prompt work after a tap.</li>
 <li>Projects live in this browser only. Save a zip to keep a copy: clearing website data deletes them.</li>
 <li>History keeps up to 30 versions of a project: each run, and before every replace, clear or delete. The oldest go first, sooner when space runs out.</li>
 <li>Other CDN scripts, fetch from the internet and remote images are blocked. eval is blocked.</li>

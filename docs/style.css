@@ -301,6 +301,19 @@ dialog #sent-links a{min-height:48px;justify-content:center;border:1px solid var
 #preview{height:44vh} /* not %: the symbol row appearing must not move the buttons below */
 }
 
+/* the running page on the whole screen; the frame must not move in the document, or it starts again */
+.full.app{display:flex}
+.full :is(.top,.files,.dock,#keys,#editor,#facts,#output,.share,#copied,#report,#stop,#full,#notice:not(.bad)),.full .verdict::before{display:none}
+.full .stage{flex:1;margin:0;border:0;border-radius:0}
+.full #sheet,.full.output-open #sheet{inset:0;border:0;border-radius:0;visibility:visible;transform:none}
+.full .verdict{min-height:0;padding:calc(env(safe-area-inset-top) + 2px) 6px 2px 16px}
+.full #close{display:grid;place-items:center}
+.full #close svg{transform:none}
+.full #status[data-state=clean]{font-size:0}
+.full #status[data-state=clean]::after{content:attr(data-name);font:600 13px/1.4 var(--mono)}
+.full .scroll{overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.full #preview{height:100%;margin:0;border:0;border-radius:0}
+
 /* page to self-test and back: a cross-fade where the browser supports it */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media (prefers-reduced-transparency:reduce){.dock,dialog{background:var(--panel-2);-webkit-backdrop-filter:none;backdrop-filter:none}}

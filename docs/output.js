@@ -39,6 +39,8 @@ function render(run) {
   $('badge').textContent = run.errors.length || '';
   $('badge').hidden = false;
   document.body.classList.toggle('running', state === 'running');
+  $('full').hidden = !!run.python;
+  if (state === 'fail' && run.took === undefined) fullScreen(false); // it did not even start: show why
   if (!waiting) run.took ??= (run.ask === null ? Date.now() : run.askedAt) - run.start - run.waited; // without the time you took to answer
   $('fix').dataset.repair = state !== 'clean' && !waiting;
   if (state === 'clean') project.sentError = project.tried = ''; // solved: the same error later is a new one
@@ -57,7 +59,7 @@ function render(run) {
   let fresh = 0;
   const rows = [['error', run.errors], ['loop', run.loops], ['blocked', run.blocked], ['log', run.logs], ['note', run.notes]]
     .flatMap(([kind, list]) => list.map((text, i) => {
-      const shown = (kind === 'blocked' ? 'blocked: ' : '') + text;
+      const shown = (kind === 'blocked' ? (/^connect-src /.test(text) ? 'No internet in PocketCode: ' + text.slice(12) : 'blocked: ' + text) : text);
       const old = made.get(kind + i);
       if (old?.textContent === shown) return old;
       const li = document.createElement('li');

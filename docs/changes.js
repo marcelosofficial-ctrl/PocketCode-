@@ -133,9 +133,9 @@ on('paste-ok', async () => {
     }
     sync(project.files.find((f) => f.name === names[0]));
   }, news.length ? 'Changed ' + news.join(', ') + '.' : 'Nothing new: your files were already like this.', news);
-  const [text, back] = [$('notice').querySelector('span').textContent, undo];
+  const [text, bad, back] = [$('notice').querySelector('span').textContent, $('notice').classList.contains('bad'), undo];
   $('run').click();
-  say(text, $('notice').classList.contains('bad'), () => { project.asked = asked; back(); }); // running clears the notice, and with it the way back
+  say(text, bad, () => { project.asked = asked; back(); }); // running clears the notice, and with it the way back
   $('run').style.pointerEvents = 'none'; // Run lies where this button was: a double tap must not run again
   setTimeout(() => { $('run').style.pointerEvents = ''; }, 600);
 });
