@@ -152,6 +152,7 @@ pre{margin:0}
 #safe{padding:12px;border-top:1px solid #1d2225;font-size:13px}
 #safe p{margin:0 0 10px}
 #safe button{min-height:44px;margin-right:8px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r)}
+.changes .fine{margin:0;padding:0 12px 10px;color:var(--muted);font-size:13px}
 #give-name{padding:4px 12px 12px;overflow-wrap:anywhere}
 .share label{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:13px}
 .tick{flex:none;appearance:none;-webkit-appearance:none;display:grid;place-content:center;width:18px;height:18px;margin:0;border:1px solid #4c5357;border-radius:5px;cursor:pointer}

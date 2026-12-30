@@ -43,7 +43,7 @@ No server, accounts, AI calls or build step. Works offline after one visit. Publ
 
 ## Test
 `python3 docs/test_v1.py`, `test_projects.py`, `test_reply.py`, `test_history.py`, `test_python.py`, `test_python_safe.py`, `test_pictures.py`, `test_extras.py`, `test_libs.py`, `test_libs_more.py`, `test_bare.py`, `test_loop.py`, `test_daily.py`, `test_return.py` and `test_review.py` (need `pip install playwright && playwright install chromium`, `test_pictures.py` also `pillow`). The flick check in `test_v1.py` can fail on a busy computer. `test_webkit.py` needs `apt install webkit2gtk-driver xvfb`; run it before every release, because Chromium hides Safari's layout bugs.
-On a phone: open `tests.html` from the served app; every row must say BLOCKED, CAPPED or PASS.
+On a phone: open `tests.html`; every row must say BLOCKED, CAPPED or PASS.
 
 ## Limits
 - Projects are stored only in this browser: about 5 million characters for the whole site, 1 million and 100 files per opened zip (checked before unpacking). Clearing website data deletes them.
@@ -52,7 +52,7 @@ On a phone: open `tests.html` from the served app; every row must say BLOCKED, C
 - Python: standard library only. No pip, internet, threads or windows. Needs iOS 16.4.
 - CDN scripts other than the libraries above, web fonts, internet, remote images and eval are blocked.
 - Leaving the page (link, or form sent without preventDefault) is blocked and empties the preview.
-- The loop guard covers loops and function calls (runaway recursion). It also covers inline `on*=` handlers written in an HTML file. It misses handlers and scripts added while the code runs (`innerHTML`, `setAttribute`, a new `<script>`: the guard rewrites source before the run), `javascript:` links and huge single operations. These can freeze a phone. `eval` and `Function` are blocked by the CSP, so they cannot.
+- The loop guard covers loops and function calls (runaway recursion). It also covers inline `on*=` handlers written in an HTML file. It misses handlers and scripts added while the code runs (`innerHTML`, `setAttribute`, a new `<script>`: the guard rewrites source before the run), `javascript:` links and huge single operations. These can freeze a phone.
 - `localStorage` is a stand-in that stays with the project (`pocketcode:saved:<id>`, up to 500,000 characters, also in the zip); `sessionStorage` starts empty on every run. The page sends its content by message; `PC.saved` lets only text entries through. History does not cover it. When the page reloads itself, `runner.js` starts it again with the newest data (`boot`). When another tab writes newer data, the run here stops.
 - `alert`, `confirm` and `prompt` appear in the page. A question stops the handler that asked; then the same event is dispatched again with the answer (`asks.js`). So what a tap does before it asks happens twice, a `try` around it sees an error, and a question that no tap started (loading, timers, after a real wait) is answered Cancel. IndexedDB does not work.
 - `#` links change `location.hash` instead of navigating.

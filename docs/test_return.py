@@ -67,6 +67,7 @@ with sync_playwright() as p:
         got = (d.value.suggested_filename, Path(d.value.path()).read_text())
         ok(got == ('c.txt', 'hi you') if id_ == 'c' else got[1] == 'x,y' and got[0].endswith('urs.csv') and '/' not in got[0] and '\u202e' not in got[0], 'a file the app made is saved: ' + id_)
     page.click('#close')
+    ok(page.evaluate("+$('tabs').style.getPropertyValue('--n')") > 20, 'the open tab is marked again after full screen')
     page.click('#safe-ok')
     page.wait_for_timeout(2300)
     page.reload()

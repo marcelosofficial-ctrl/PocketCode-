@@ -60,7 +60,8 @@ function openSheet(open) {
 }
 
 const underline = () => {
-  const { tab } = views.get(file);
+  const { tab } = views.get(file) || {};
+  if (!tab) return;
   $('tabs').style.setProperty('--x', tab.offsetLeft + 'px');
   $('tabs').style.setProperty('--n', tab.offsetWidth - 24); // 24 = the tab's side padding
 };

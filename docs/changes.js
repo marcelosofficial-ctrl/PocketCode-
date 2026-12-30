@@ -58,7 +58,7 @@ function listFound() {
     const li = make('li', {}, make('div', { className: 'row' }, tick, name));
     const doubt = item.name && PC.doubt(item.name, item.text, project.files, item.open);
     if (doubt) li.append(make('p', { className: 'doubt', textContent: doubt }));
-    else if (item.added === item.name) li.append(make('p', { textContent: 'Only a few rules, so they go at the end. Nothing is removed.' }));
+    else if (item.added === item.name) li.append(make('p', { className: 'fine', textContent: 'Only a few rules, so they go at the end. Nothing is removed.' }));
     if (old !== item.text) li.append(changes(old || '', item.text, item.name));
     return li;
   }));

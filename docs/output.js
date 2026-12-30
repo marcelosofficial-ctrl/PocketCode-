@@ -94,6 +94,7 @@ function render(run) {
 // The running page takes the whole screen. The project remembers it.
 function fullScreen(on) {
   document.body.classList.toggle('full', on);
+  if (!on) underline(); // the tabs had no size while they were hidden
   $('status').dataset.name = project.name;
   $('close').setAttribute('aria-label', on ? 'Leave full screen' : 'Back to code');
 }
