@@ -55,6 +55,7 @@
 <div class="scroll">
 <dl id="facts" class="facts" hidden><div><dt>Loaded in</dt><dd></dd></div><div><dt>Errors</dt><dd></dd></div><div><dt>Console</dt><dd></dd></div></dl>
 <div id="preview"></div>
+<div id="safe" hidden><p>An iPhone can delete what your app saved after 7 days without a visit. To keep it, tap your browser's Share button, then Add to Home Screen, and use PocketCode from there. It starts empty there, so save a zip first and open it there.</p><button id="safe-zip" type="button">Save a zip</button><button id="safe-ok" type="button">Got it</button></div>
 <ul id="output"></ul>
 <form id="answer" hidden><label for="answer-text"></label><div><input id="answer-text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="primary">Send</button></div></form>
 <div class="share"><button id="made" type="button" hidden><span></span></button></div>
@@ -91,8 +92,8 @@
 <li>index.html can link to your other files, and fetch can read them. Script files can import each other. Photos (png, jpg, gif, webp) work in pages, styles and code. A camera photo is made smaller when you add it.</li>
 <li>Libraries: React 18 (.jsx and .tsx files run directly), Tailwind, Bootstrap, Lucide icons, Recharts, Framer Motion, Chart.js, three.js, D3, jQuery, lodash and confetti. Use the usual CDN tag or import: PocketCode puts in its own copy, whatever version was asked for. Each downloads once, then works offline. Others do not work.</li>
 <li>Python: the standard library only. No pip, internet, windows or threads. The first Python run downloads about 6 MB, then it works offline. It needs iOS 16.4 or newer. After each answer to input(), the program quietly starts again from the top with your answers.</li>
-<li>What your app puts in localStorage stays with its project, up to 500,000 characters, and goes into the zip. alert, confirm and prompt work after a tap. While the page is loading, or from a timer, the answer is always Cancel.</li>
-<li>Projects live in this browser only. Save a zip to keep a copy: clearing website data deletes them.</li>
+<li>What your app puts in localStorage stays with its project, up to 500,000 characters, and goes into the zip. An app that ran well opens as an app next time. Files it exports (up to 5 MB) are handed to you to save. alert, confirm and prompt work after a tap. While the page is loading, or from a timer, the answer is always Cancel.</li>
+<li>Projects live in this browser only. Save a zip to keep a copy: clearing website data deletes them, and an iPhone does that itself after 7 days without a visit, unless PocketCode is on the Home Screen.</li>
 <li>History keeps up to 30 versions of a project: each run, and before every replace, clear or delete. The oldest go first, sooner when space runs out.</li>
 <li>Other CDN scripts, fetch from the internet and remote images are blocked. eval is blocked.</li>
 <li>Tap an error that shows an arrow to jump to its line.</li>
@@ -125,6 +126,11 @@
 <p id="request-info" role="status"></p>
 </div>
 <div class="pair"><button id="request-no" type="button">Cancel</button><button id="request-share" type="button">Share</button><button id="request-ok" type="button" class="primary">Copy request</button></div>
+</dialog>
+<dialog id="give" aria-labelledby="give-title">
+<h2 id="give-title">Your app made a file</h2>
+<p id="give-name"></p>
+<div class="pair"><button id="give-no" type="button">Cancel</button><button id="give-ok" type="button" class="primary">Save</button></div>
 </dialog>
 <dialog id="sent" aria-labelledby="sent-title">
 <h2 id="sent-title">Copied. Now give it to your AI</h2>

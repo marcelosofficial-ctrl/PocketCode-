@@ -37,6 +37,7 @@ function replace(why, act, done, names = []) {
   const shown = file.name;
   PC.history.add(project, why);
   act();
+  project.ready = false;
   const ok = save();
   say(ok ? done : $('notice').querySelector('span').textContent, !ok, () => {
     putBack(before, shown);
@@ -144,7 +145,9 @@ on('project', () => {
     if (p.id === project.id) b.setAttribute('aria-current', 'true');
     b.addEventListener('click', () => {
       $('projects').close();
-      if (p.id !== project.id) start(p);
+      if (p.id === project.id) return;
+      start(p);
+      resume();
     });
     return make('li', {}, b);
   }));

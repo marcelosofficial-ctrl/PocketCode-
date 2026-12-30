@@ -149,7 +149,7 @@ with sync_playwright() as p:
         return [t.is_checked() for t in page.locator('#paste-list .tick').all()], page.locator('.doubt').all_inner_texts()
 
     before = page.evaluate('JSON.stringify(project.files)')
-    for reply, why in [('script.js\n```js\nconst n = 2;\n// ... rest of your code\n```', 'left parts out'), ('script.js\n```js\nconst n = 2;\n```', 'Much shorter'),
+    for reply, why in [('script.js\n```js\nconst n = 2;\n// ... rest of your code\n```', 'left parts out'), ('script.js\n```js\nconst n = 2;\n```', 'only a part'),
                        ('script.js\n```js\n' + fixed + '\nif (n) {\n```', 'cut off'), ('script.js\n```js\n' + fixed, 'ends in the middle')]:
         ticks, doubts = paste(reply)
         ok(ticks == [False] and why in doubts[0] and page.locator('#paste-ok').inner_text() == 'Use anyway', 'not ticked: ' + why)

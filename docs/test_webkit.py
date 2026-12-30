@@ -69,6 +69,18 @@ try:
     good = got == '{"n":"5"}[]n6'
     print('ok  ' if good else 'FAIL', 'a question and a reload', '' if good else got)
     failed += [] if good else [got]
+    # an export, and coming back to the app
+    page = '<h1 id="o">app</h1><button id="q">Q</button><script>document.getElementById("q").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["x"])); a.download = "x.csv"; a.click(); };</script>'
+    js("project.asked = false; openProject(PC.store.fresh('e', [{ name: 'index.html', text: " + json.dumps(page) + " }])); $('run').click();")
+    time.sleep(2.6)
+    inner("setTimeout(() => document.getElementById('q').click())")
+    got = str(js("return $('give').open && $('give-name').textContent + gift.size"))
+    call('POST', s + '/refresh', {})
+    time.sleep(2)
+    got += ' ' + inner("return document.getElementById('o').textContent") + js("return document.body.className")
+    good = got.startswith('x.csv, 1 bytes1 app') and 'full' in got
+    print('ok  ' if good else 'FAIL', 'an export, and coming back to the app', '' if good else got)
+    failed += [] if good else [got]
     call('DELETE', s)
 finally:
     for p in reversed(programs):

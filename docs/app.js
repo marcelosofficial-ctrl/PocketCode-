@@ -59,6 +59,12 @@ function openSheet(open) {
   }
 }
 
+const underline = () => {
+  const { tab } = views.get(file);
+  $('tabs').style.setProperty('--x', tab.offsetLeft + 'px');
+  $('tabs').style.setProperty('--n', tab.offsetWidth - 24); // 24 = the tab's side padding
+};
+
 function select(next) {
   file = next;
   for (const [f, v] of views) {
@@ -67,8 +73,7 @@ function select(next) {
     v.pane.hidden = f !== file;
   }
   const { tab, area } = views.get(file);
-  $('tabs').style.setProperty('--x', tab.offsetLeft + 'px');
-  $('tabs').style.setProperty('--n', tab.offsetWidth - 24); // 24 = the tab's side padding
+  underline();
   $('tabs').scrollLeft = tab.offsetLeft - ($('tabs').clientWidth - tab.offsetWidth) / 2;
   openSheet(false);
   if (area) PC.keys($('keys'), PC.lang(file.name), () => area);
@@ -109,7 +114,7 @@ function view(f) {
   const pane = make('div', { className: 'code', id }, make('div', { className: 'lines' }, gutter, make('div', { className: 'layers' }, colours, area)));
   pane.setAttribute('role', 'tabpanel');
   PC.typing(area);
-  area.addEventListener('input', () => { f.text = area.value; PC.paint(area); save(); });
+  area.addEventListener('input', () => { f.text = area.value; project.ready = false; PC.paint(area); save(); });
   area.addEventListener('focus', () => { $('keys').hidden = false; showEmpty(); });
   area.addEventListener('blur', () => { $('keys').hidden = true; showEmpty(); });
   return { tab, pane, area };
@@ -222,6 +227,7 @@ function startFile() {
 }
 
 $('run').addEventListener('click', async () => {
+  project.ready = false; // see resume() in extras.js
   save(); // before running: pasted code may freeze the page
   if (!PC.pictures.ready(project.files)) await loadPictures();
   if (current) current.stop();
@@ -232,9 +238,13 @@ $('run').addEventListener('click', async () => {
   const { id } = project;
   current = PC.run(project.files, startFile(), $('preview'), render, {
     saved: PC.store.saved(id),
-    keep: (json) => PC.store.keep(id, json) || say('What your app wants to keep was not saved: this browser has no room left.', true),
+    give,
+    keep: (json) => (PC.store.keep(id, json) ? keepSafe() : say('What your app wants to keep was not saved: this browser has no room left.', true)),
   });
-  fullScreen(!!project.full && !current.python);
+  fullScreen(!current.python && (project.full ?? (resuming && !wide.matches)));
+  resuming = false;
+  keepSafe();
+  settle(current);
   $('preview').classList.toggle('off', current.python); // Python has no page to look at
   current.version = PC.history.add(project, 'Run');
   $('stop').disabled = false;
@@ -283,6 +293,6 @@ $('begin').addEventListener('click', () => $('ask-ai').click());
 
 openProject(project);
 PC.pictures.tidy().catch(() => {});
-document.fonts?.ready.then(() => select(file)); // the underline is measured, so measure again once fonts are in
+document.fonts?.ready.then(underline); // measure again once fonts are in
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

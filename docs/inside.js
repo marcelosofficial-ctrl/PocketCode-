@@ -48,6 +48,34 @@ globalThis.PC = globalThis.PC || {};
       return w;
     };
 
+    // A download does nothing in a sandbox: hand the file to PocketCode, which asks the user.
+    const blobs = new Map();
+    const address = URL.createObjectURL.bind(URL);
+    const revoke = URL.revokeObjectURL.bind(URL);
+    URL.createObjectURL = (b) => { const at = address(b); if (b instanceof Blob) blobs.set(at, b); return at; };
+    URL.revokeObjectURL = (at) => { blobs.delete(at); revoke(at); };
+    const take = (a) => {
+      if (!a.hasAttribute('download')) return false;
+      let blob = blobs.get(a.href);
+      const data = /^data:([^,]*?)(;base64)?,([^]*)$/i.exec(a.href);
+      try {
+        if (data) blob = new Blob([data[2] ? Uint8Array.from(atob(decodeURIComponent(data[3])), (c) => c.charCodeAt(0)) : decodeURIComponent(data[3])], { type: data[1].split(';')[0] });
+      } catch { /* not a real data: address */ }
+      if (!blob) return false;
+      if (blob.size > 5e6) send('note', 'The file ' + a.download + ' is too big to save from here: up to 5 MB.');
+      else blob.arrayBuffer().then((value) => up.postMessage({ type: 'file', text: a.download, kind: blob.type, value, line: turn }, '*'));
+      return true;
+    };
+    addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[download]');
+      if (a && !e.defaultPrevented && take(a)) e.preventDefault();
+    });
+    // Most code clicks a link that is not on the page, so no event reaches the window.
+    const link = HTMLAnchorElement.prototype;
+    const { click, dispatchEvent } = link;
+    link.click = function () { if (this.isConnected || !take(this)) click.call(this); };
+    link.dispatchEvent = function (e) { return !this.isConnected && e.type === 'click' && take(this) ? true : dispatchEvent.call(this, e); };
+
     // The CSP does not cover WebRTC, which could send data out. A frame made by the code still has its own.
     for (const k of ['RTCPeerConnection', 'webkitRTCPeerConnection']) delete window[k];
 
@@ -112,7 +140,7 @@ globalThis.PC = globalThis.PC || {};
 
     // A script with an address of its own, right here in the page (see put in link.js). base: the number of its first line.
     window.__pcs = (code, base, attrs) => {
-      const at = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+      const at = address(new Blob([code], { type: 'text/javascript' }));
       bases[at] = base;
       if (document.readyState !== 'loading') { // code put this script in later: document.write would wipe the page
         const s = document.createElement('script');

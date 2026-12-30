@@ -18,7 +18,7 @@ globalThis.PC = globalThis.PC || {};
     } catch { return ''; }
   };
 
-  // box: { saved, keep(json) }, what this project's page kept last time and where to put it now.
+  // box: { saved, keep(json), give(name, type, bytes) }: what this project's page kept last time, where to put it now, and a file it made.
   // files: [{ name, text }]. page: the file to show, a .py file, or undefined to run the scripts on an empty page.
   PC.run = (files, page, holder, onChange = () => {}, box = {}) => {
     const kept = new Map(Object.entries(JSON.parse(PC.saved(box.saved || '{}') || '{}')));
@@ -59,6 +59,7 @@ globalThis.PC = globalThis.PC || {};
     };
     // One change of what the page keeps. value: null removes it. Saved at once, then at most five times a second.
     let writing = 0;
+    let gifts = 0;
     let news = false;
     const write = () => {
       clearTimeout(writing);
@@ -88,6 +89,10 @@ globalThis.PC = globalThis.PC || {};
       if (d.type === 'keep' && box.keep && !python) {
         if (d.line !== turn || !booted) return;
         if (typeof d.value === 'string' || d.value === null) keep(d.text, d.value);
+        return;
+      }
+      if (d.type === 'file') { // at most 20 a run: each one opens a window
+        if (box.give && !python && d.line === turn && d.value instanceof ArrayBuffer && d.value.byteLength <= 5e6 && (gifts += 1) <= 20) box.give(d.text.slice(0, 200), String(d.kind).slice(0, 100), d.value);
         return;
       }
       if (d.type === 'loaded') run.loaded = true;

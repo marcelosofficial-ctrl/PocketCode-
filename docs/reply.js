@@ -52,6 +52,7 @@ globalThis.PC = globalThis.PC || {};
     return (all.length === 1 ? all[0] : all.find((f) => f.name === open) || all.find((f) => f.name === usual))?.name || usual || '';
   }
 
+  const PART = 'This looks like only a part of your file. Ask the AI for the complete file, or it replaces everything.';
   // Why the text should not simply replace the file, or ''.
   PC.doubt = (name, text, files, open) => {
     if (open === 'words') return 'Some words of the AI may be in here. Look before you use it.';
@@ -59,8 +60,19 @@ globalThis.PC = globalThis.PC || {};
     if (GAP.test(text)) return 'The AI left parts out here. Ask it for the complete file.';
     if (/\.m?js$/i.test(name) && PC.guard(text, name) === null && PC.guard(text, name, 1, 'module') === null && !(/<\/|\/>/.test(text) && !PC.toJs(text, name)?.error)) return 'This does not read as JavaScript. It may be cut off.';
     if (/\.(?:[jt]sx|ts)$/i.test(name) && PC.toJs(text, name)?.error) return 'This does not read as ' + PC.ext(name).toUpperCase() + '. It may be cut off.';
-    const old = files.find((f) => f.name === name)?.text.trim().split('\n').length || 0;
-    return old > 10 && text.trim().split('\n').length < old / 2 ? 'Much shorter than your file. It may be only a part.' : '';
+    const now = files.find((f) => f.name === name)?.text || '';
+    if (PC.isPage(name) && /<(?:html|body)\b/i.test(now) && !/<(?:html|body|!doctype)\b/i.test(text)) return PART;
+    const old = now.trim().split('\n').length;
+    return old > 3 && text.trim().split('\n').length < old / 2 ? PART : '';
+  };
+
+  // "Just add this CSS": the text to use instead, with the old rules still there, or ''. Later rules win, so adding is safe.
+  PC.addCss = (name, text, files, open) => {
+    const now = files.find((f) => f.name === name)?.text.trimEnd();
+    if (!now || open || PC.lang(name) !== 'css' || GAP.test(text) || now.includes(text.trim())) return '';
+    const rules = (css) => new Set((css.replace(/\/\*[^]*?\*\//g, '').match(/[^{};]+(?=\{)/g) || []).map((r) => r.trim()));
+    const [had, has] = [rules(now), rules(text)];
+    return has.size && [...had].filter((r) => has.has(r)).length < had.size / 2 ? now + '\n\n' + text.trim() + '\n' : '';
   };
 
   const firstName = (text) => {

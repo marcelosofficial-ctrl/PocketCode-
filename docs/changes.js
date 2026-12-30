@@ -46,7 +46,7 @@ function listFound() {
     const tick = make('input', { type: 'checkbox', className: 'tick', checked: item.use, disabled: !item.name });
     tick.setAttribute('aria-label', 'Use ' + (item.name || 'this block'));
     tick.addEventListener('change', () => { touched = true; use(item, tick.checked); listFound(); });
-    const name = make('button', { type: 'button' }, make('b', { textContent: item.name ? PC.short(item.name) : 'Choose a file name' }), make('small', { textContent: !item.name ? '' : old === undefined ? 'new' : old === item.text ? 'same' : 'replace' }));
+    const name = make('button', { type: 'button' }, make('b', { textContent: item.name ? PC.short(item.name) : 'Choose a file name' }), make('small', { textContent: !item.name ? '' : old === undefined ? 'new' : old === item.text ? 'same' : item.added === item.name ? 'add' : 'replace' }));
     name.addEventListener('click', async () => {
       const to = await ask('Put this in which file?', item.name, (n) => PC.badName(n));
       if (!to) return;
@@ -58,6 +58,7 @@ function listFound() {
     const li = make('li', {}, make('div', { className: 'row' }, tick, name));
     const doubt = item.name && PC.doubt(item.name, item.text, project.files, item.open);
     if (doubt) li.append(make('p', { className: 'doubt', textContent: doubt }));
+    else if (item.added === item.name) li.append(make('p', { textContent: 'Only a few rules, so they go at the end. Nothing is removed.' }));
     if (old !== item.text) li.append(changes(old || '', item.text, item.name));
     return li;
   }));
@@ -72,6 +73,11 @@ function readPasted() {
   touched = false;
   const { items, other } = mine ? { items: [], other: 0 } : PC.readReply(reply, project.files, file.name);
   found = items;
+  // A new page comes with new styles. Without one, a few rules are an addition.
+  if (!found.some((f) => PC.isPage(f.name))) for (const item of found) {
+    const all = PC.addCss(item.name, item.text, project.files, item.open);
+    if (all) Object.assign(item, { text: all, added: item.name });
+  }
   // Ticked at first: named, whole and different. Of two blocks for one file, the longer.
   for (const item of [...found].sort((a, b) => a.text.length - b.text.length)) {
     use(item, !!item.name && item.text !== textOf(item.name) && (!textOf(item.name)?.trim() || !PC.doubt(item.name, item.text, project.files, item.open))); // nothing to lose in a new file
