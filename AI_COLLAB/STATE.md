@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1072–U1076. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1077–U1082. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1072 hid `7466c4837a8ac94bf901ea1e584d2757452f5d2d`; U1073 serial `32f8911d15d0f08a99c7492433130fd5a32e98f4`; U1074 usb `3207d2e8341f2a195561df0f57746d6ae829bf7f`; U1076 EyeDropper `d8908b77aeddd5d64b323f0e865e1722807f6a0a`. Prior batches through U1070 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1072-01 through M1076-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1077 AudioContext `a1b159aeddc2a923b693aa621895f7405ade0571`; U1078 OfflineAudioContext `b9b8368cb981bc8b1dc5ff4048810a9ae2a30daa`; U1079 mediaSession `3759511d5bafccbeb004fe845418e71a2d2dc5fd`; U1080 requestPictureInPicture `bb0d44ad4196ded2230c2f4638bbd910172a0266`; U1081 captureStream `294a5b9119969d2137bc12563aa8351db2cf6162`; U1082 enumerateDevices `782a027511f062d0d309b3dc1fb465a0dc89783b`. Prior batches through U1076 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1077-01 through M1082-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
