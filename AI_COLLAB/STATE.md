@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1067–U1070. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1072–U1076. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1067 remotePlayback `1949b47cf2829ac590bc6a5098305947fd784b02`; U1069 requestFullscreen `d4da917a97d9090c63f3a53979748bbbd498462e`; U1070 requestPointerLock `abf864bfedceba00e114372296e5065492200996`. Prior batches through U1065 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1067-01 through M1070-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1072 hid `7466c4837a8ac94bf901ea1e584d2757452f5d2d`; U1073 serial `32f8911d15d0f08a99c7492433130fd5a32e98f4`; U1074 usb `3207d2e8341f2a195561df0f57746d6ae829bf7f`; U1076 EyeDropper `d8908b77aeddd5d64b323f0e865e1722807f6a0a`. Prior batches through U1070 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1072-01 through M1076-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
