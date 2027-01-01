@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1077–U1082. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1083–U1088. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1077 AudioContext `a1b159aeddc2a923b693aa621895f7405ade0571`; U1078 OfflineAudioContext `b9b8368cb981bc8b1dc5ff4048810a9ae2a30daa`; U1079 mediaSession `3759511d5bafccbeb004fe845418e71a2d2dc5fd`; U1080 requestPictureInPicture `bb0d44ad4196ded2230c2f4638bbd910172a0266`; U1081 captureStream `294a5b9119969d2137bc12563aa8351db2cf6162`; U1082 enumerateDevices `782a027511f062d0d309b3dc1fb465a0dc89783b`. Prior batches through U1076 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1077-01 through M1082-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1083 webgl `275e5c1b3ad9cfb3d815433c0db245f9e151b6eb`; U1084 webgl2 `e63b483f4db1badb033c5d19ee0e77534243e35e`; U1085 OffscreenCanvas `9020be95107b20b0b9fb118a5f3555d867f2b0d6`; U1086 createImageBitmap `de4298862b2e0eda904012bb266301916531a366`; U1087 transferControlToOffscreen `ca43f450222773dfc3e600b20c078c9fd77f3e16`; U1088 getImageData `00e0a8ce93e608d1ede6f6fed8631b72290b2a9b`. Prior batches through U1082 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1083-01 through M1088-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
