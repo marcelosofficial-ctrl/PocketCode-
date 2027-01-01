@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1036–U1041. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1042–U1047. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1036 Notification `b4bdac2f9d3982300539afd79d8effc34021402f`; U1037 PushManager `e7dafc10a2e8a66bbc5d166553507ffffd63cae0`; U1038 SyncManager `77eb92efaf5da695e3912ff2004be9d9f476ea88`; U1039 caches.open `004c5d3afbf753a73662ef923e602f197657121d`; U1040 clients.matchAll `b7f1a6654ae77d9507514fb04e38a66dd02bb24d`; U1041 FetchEvent `fe5124df264cc1b9794f5465f17c175e15898b39`. Prior batches through U1035 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1036-01 through M1041-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1042 WebSocket `ea248e323677854f3815dfccfde5e9ce7476ef1b`; U1043 EventSource `47e9ba06c7f14d03a3c555ff930f65fd718ce0fb`; U1044 RTCPeerConnection `f239d29030a50551504a22e1f40098e9ceb63a29`; U1045 getUserMedia `5861229b8660c80f646e0d67241087fcd3bc2c75`; U1046 MediaStream `2b4a14835746e08fef0467ea4886bcc4c90b80c4`; U1047 MediaRecorder `26e58b00718f619e09faffaa1c7ba87989d0bf3e`. Prior batches through U1041 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1042-01 through M1047-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
