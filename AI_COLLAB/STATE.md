@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1113–U1117. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1119–U1123. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1113 readText `c4e0acc173eb19fc52fed23dff3db499de84f6cf`; U1114 writeText `762a43ffd4d0f92458262562788a39412ce86c41`; U1115 ClipboardItem `dde8a98860d5c3e78f037342bc683b570f85659a`; U1117 clipboard.write `838654ac5c39606d30862022611f9f2f563c7f78`. Prior batches through U1111 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1113-01 through M1117-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1119 getCurrentPosition `997a942635d6852a2c027648df9fc158e23d31c6`; U1120 watchPosition `e174cc845fb3df75494e164d855c6c3051a8370c`; U1121 clearWatch `59b9c8f625fa7bf4dec2e59daaccbf6fb4ba2ee2`; U1122 Position `d45dd1a8c4c3e943226c78229ffea1e5442d632a`; U1123 Coordinates `047b98a58efb57440e90f0451c7f310798f2c2dc`. Prior batches through U1117 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1119-01 through M1123-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
