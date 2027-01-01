@@ -16,13 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1076: prior INDEX. Do not redo earlier units.
+Through U1082: prior INDEX. Do not redo earlier units.
 
-- U1077 AudioContext — `a1b159aeddc2a923b693aa621895f7405ade0571`. M1077-01 gated.
-- U1078 OfflineAudioContext — `b9b8368cb981bc8b1dc5ff4048810a9ae2a30daa`. M1078-01 gated.
-- U1079 mediaSession — `3759511d5bafccbeb004fe845418e71a2d2dc5fd`. M1079-01 gated.
-- U1080 requestPictureInPicture — `bb0d44ad4196ded2230c2f4638bbd910172a0266`. M1080-01 gated.
-- U1081 captureStream — `294a5b9119969d2137bc12563aa8351db2cf6162`. M1081-01 gated.
-- U1082 enumerateDevices — `782a027511f062d0d309b3dc1fb465a0dc89783b`. M1082-01 gated.
+- U1083 webgl — `275e5c1b3ad9cfb3d815433c0db245f9e151b6eb`. M1083-01 gated.
+- U1084 webgl2 — `e63b483f4db1badb033c5d19ee0e77534243e35e`. M1084-01 gated.
+- U1085 OffscreenCanvas — `9020be95107b20b0b9fb118a5f3555d867f2b0d6`. M1085-01 gated.
+- U1086 createImageBitmap — `de4298862b2e0eda904012bb266301916531a366`. M1086-01 gated.
+- U1087 transferControlToOffscreen — `ca43f450222773dfc3e600b20c078c9fd77f3e16`. M1087-01 gated.
+- U1088 getImageData — `00e0a8ce93e608d1ede6f6fed8631b72290b2a9b`. M1088-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
