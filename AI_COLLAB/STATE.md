@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1018–U1023. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1024–U1029. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1018 contacts `df9e25c7bd273e7dcf27fb263344730d580fdd35`; U1019 navigator.hid `f771ab05e94df66f0e78963e712eb659a5917fa5`; U1020 requestMIDIAccess `dda019585331ae9adae1b533cb7fec01d1d7e6f3`; U1021 getGamepads `92511c47062f5c8ab89eeb71f481209fcd0f6e3f`; U1022 PresentationRequest `ceb050fabc4fcdb0e23ef18ed1414659221e578c`; U1023 virtualKeyboard `85cab0870901cf2990f0a9eb5debd6a3928c9ff6`. Prior batches through U1017 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1018-01 through M1023-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1024 BarcodeDetector `c9dd79bdfba76228207c7ff3959d72ab10358414`; U1025 NDEFReader `6854a444ac2833351897c4b78352b0fc8ddf4f88`; U1026 IdleDetector `40893fecc411dcd2f65c4d30d607bc0d86b1fb7d`; U1027 showDirectoryPicker `19180d8ba966bab083a6630f7744d7c19d6118f2`; U1028 windowControlsOverlay `ca0d5470547d838c6f9090ee952b533d1f7a365e`; U1029 managed `792c4c769ce13cf29add8d669b34ef76b6b40c22`. Prior batches through U1023 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1024-01 through M1029-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
