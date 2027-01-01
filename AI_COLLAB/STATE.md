@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1060–U1065. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1067–U1070. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1060 BatteryManager `d273537b7dd46d3bf50b241c229a5850c875c82d`; U1061 NetworkInformation `cc17f0192d10c43d1116cdaa5849e28e29f2e92a`; U1063 vibrate `673b723bf967e217e5faa7df1a48355c05d65561`; U1064 clipboard `ea80c77e0cb657a50c0ee9da699a92aa46df08f1`; U1065 credentials `a5e69e9d3d094ed70caf8df959d5ebda7cdfb4fb`. Prior batches through U1059 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1060-01 through M1065-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1067 remotePlayback `1949b47cf2829ac590bc6a5098305947fd784b02`; U1069 requestFullscreen `d4da917a97d9090c63f3a53979748bbbd498462e`; U1070 requestPointerLock `abf864bfedceba00e114372296e5065492200996`. Prior batches through U1065 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1067-01 through M1070-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
