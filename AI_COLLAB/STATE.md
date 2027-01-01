@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1089–U1094. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1095–U1099. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1089 xr `f056720278b999c6ab2e00877f37edac795551ea`; U1090 immersive-ar `cd8ae144a030dd9e7ce7b1433fc38a231c991092`; U1091 immersive-vr `a04e241aab4da968c4c12fca90cb4063c09e62ff`; U1092 XRSession `e33a0eafa30d8fcd3409557f4457c566f6742721`; U1093 XRFrame `6a1e7f7c62f39177be2abd1965a05c90e75951d4`; U1094 XRInputSource `95d356bddae78c4406fc917b60b1014ff080e431`. Prior batches through U1088 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1089-01 through M1094-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1095 showDirectoryPicker `c102fb0752065f529e6074a5ef2e2d978d5379ea`; U1096 FileSystemHandle `c8da9f7944719b102be25483583f1cce79845513`; U1097 getDirectory `7ff89108a7e597b0081250ffb220260da23cad07`; U1099 persist `1ea17b669cd4d405b86d482d4cfcc14b3f18e461`. Prior batches through U1094 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1095-01 through M1099-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
