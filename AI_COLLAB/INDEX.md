@@ -16,13 +16,12 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1099: prior INDEX. Do not redo earlier units.
+Through U1105: prior INDEX. Do not redo earlier units.
 
-- U1100 credentials — `4b758f99a80385d4ef3547fe35ea2f348cf2250a`. M1100-01 gated.
-- U1101 PublicKeyCredential — `edb1268c4288e0a58954b74510c14a712c396bc2`. M1101-01 gated.
-- U1102 PasswordCredential — `93c367a91162833ccc46a6bf2d138f52e213c0c7`. M1102-01 gated.
-- U1103 FederatedCredential — `82a9d74c1e41403a6172751d37be3a7905b3ec0f`. M1103-01 gated.
-- U1104 credentials.create — `887a165389ea392f19d0cb412bfd34b9666d30a5`. M1104-01 gated.
-- U1105 credentials.get — `ad7a7a8278096cd956a65b9b5dad190e752eeccb`. M1105-01 gated.
+- U1107 canMakePayment — `8d227fa4623f65ef709e8e8141a3c02647943565`. M1107-01 gated.
+- U1108 PaymentResponse — `307ed387e7615033e214fc9944a7fb3848a4aa19`. M1108-01 gated.
+- U1109 PaymentMethodData — `d3dfcf2bf018148eb7228def2a343bb21389a521`. M1109-01 gated.
+- U1110 PaymentAddress — `fb3f3a9c4cf70f00117d88994e0ffe9674cee163`. M1110-01 gated.
+- U1111 PaymentRequest.show — `956bacc14ab4ccee0add4dddde204b61c3d43de6`. M1111-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
