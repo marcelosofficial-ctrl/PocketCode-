@@ -16,11 +16,12 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1111: prior INDEX. Do not redo earlier units.
+Through U1117: prior INDEX. Do not redo earlier units.
 
-- U1113 readText — `c4e0acc173eb19fc52fed23dff3db499de84f6cf`. M1113-01 gated.
-- U1114 writeText — `762a43ffd4d0f92458262562788a39412ce86c41`. M1114-01 gated.
-- U1115 ClipboardItem — `dde8a98860d5c3e78f037342bc683b570f85659a`. M1115-01 gated.
-- U1117 clipboard.write — `838654ac5c39606d30862022611f9f2f563c7f78`. M1117-01 gated.
+- U1119 getCurrentPosition — `997a942635d6852a2c027648df9fc158e23d31c6`. M1119-01 gated.
+- U1120 watchPosition — `e174cc845fb3df75494e164d855c6c3051a8370c`. M1120-01 gated.
+- U1121 clearWatch — `59b9c8f625fa7bf4dec2e59daaccbf6fb4ba2ee2`. M1121-01 gated.
+- U1122 Position — `d45dd1a8c4c3e943226c78229ffea1e5442d632a`. M1122-01 gated.
+- U1123 Coordinates — `047b98a58efb57440e90f0451c7f310798f2c2dc`. M1123-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
