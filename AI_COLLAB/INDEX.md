@@ -16,11 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1070: prior INDEX. Do not redo earlier units.
+Through U1076: prior INDEX. Do not redo earlier units.
 
-- U1072 hid — `7466c4837a8ac94bf901ea1e584d2757452f5d2d`. M1072-01 gated.
-- U1073 serial — `32f8911d15d0f08a99c7492433130fd5a32e98f4`. M1073-01 gated.
-- U1074 usb — `3207d2e8341f2a195561df0f57746d6ae829bf7f`. M1074-01 gated.
-- U1076 EyeDropper — `d8908b77aeddd5d64b323f0e865e1722807f6a0a`. M1076-01 gated.
+- U1077 AudioContext — `a1b159aeddc2a923b693aa621895f7405ade0571`. M1077-01 gated.
+- U1078 OfflineAudioContext — `b9b8368cb981bc8b1dc5ff4048810a9ae2a30daa`. M1078-01 gated.
+- U1079 mediaSession — `3759511d5bafccbeb004fe845418e71a2d2dc5fd`. M1079-01 gated.
+- U1080 requestPictureInPicture — `bb0d44ad4196ded2230c2f4638bbd910172a0266`. M1080-01 gated.
+- U1081 captureStream — `294a5b9119969d2137bc12563aa8351db2cf6162`. M1081-01 gated.
+- U1082 enumerateDevices — `782a027511f062d0d309b3dc1fb465a0dc89783b`. M1082-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
