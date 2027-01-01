@@ -16,13 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1011: prior INDEX. Do not redo earlier units.
+Through U1017: prior INDEX. Do not redo earlier units.
 
-- U1012 getBattery — `9074da086cce2455d52fc5e3293b5e327b2b007c`. M1012-01 gated.
-- U1013 navigator.connection — `a2429411ff42258e912c0320b38077d121204c20`. M1013-01 gated.
-- U1014 wakeLock — `9183dfbcf8d6d8f9a62d41b68c899fe6fd24f8d9`. M1014-01 gated.
-- U1015 navigator.keyboard — `1a9c568a7000e8486ae8c191ef581cf2536555d1`. M1015-01 gated.
-- U1016 credentials — `0d185ca95867213e962b2dddb58c25509c5095fa`. M1016-01 gated.
-- U1017 PaymentRequest — `5e6c549b54d4254f16c088d4bed11ab05673ec5e`. M1017-01 gated.
+- U1018 contacts — `df9e25c7bd273e7dcf27fb263344730d580fdd35`. M1018-01 gated.
+- U1019 navigator.hid — `f771ab05e94df66f0e78963e712eb659a5917fa5`. M1019-01 gated.
+- U1020 requestMIDIAccess — `dda019585331ae9adae1b533cb7fec01d1d7e6f3`. M1020-01 gated.
+- U1021 getGamepads — `92511c47062f5c8ab89eeb71f481209fcd0f6e3f`. M1021-01 gated.
+- U1022 PresentationRequest — `ceb050fabc4fcdb0e23ef18ed1414659221e578c`. M1022-01 gated.
+- U1023 virtualKeyboard — `85cab0870901cf2990f0a9eb5debd6a3928c9ff6`. M1023-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
