@@ -16,13 +16,12 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1053: prior INDEX. Do not redo earlier units.
+Through U1059: prior INDEX. Do not redo earlier units.
 
-- U1054 Gyroscope — `483ecb4e8617409719539f04a102e9fd468353c5`. M1054-01 gated.
-- U1055 Accelerometer — `5dce5971d8ffa5ee5f83071be304cb966f4c24cd`. M1055-01 gated.
-- U1056 AbsoluteOrientationSensor — `250cc894f2a595bafb00b69f150f567b2bf89d0f`. M1056-01 gated.
-- U1057 RelativeOrientationSensor — `e121713ae0243c85921ba53c06b717b82838a659`. M1057-01 gated.
-- U1058 LinearAccelerationSensor — `7e5c613ac6c8e8d28c1eab500ed14eeb4b854d48`. M1058-01 gated.
-- U1059 GravitySensor — `4d5caa6cb0b00196fb7a58a1cf13818ee4448531`. M1059-01 gated.
+- U1060 BatteryManager — `d273537b7dd46d3bf50b241c229a5850c875c82d`. M1060-01 gated.
+- U1061 NetworkInformation — `cc17f0192d10c43d1116cdaa5849e28e29f2e92a`. M1061-01 gated.
+- U1063 vibrate — `673b723bf967e217e5faa7df1a48355c05d65561`. M1063-01 gated.
+- U1064 clipboard — `ea80c77e0cb657a50c0ee9da699a92aa46df08f1`. M1064-01 gated.
+- U1065 credentials — `a5e69e9d3d094ed70caf8df959d5ebda7cdfb4fb`. M1065-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
