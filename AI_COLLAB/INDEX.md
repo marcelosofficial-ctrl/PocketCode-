@@ -16,11 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1094: prior INDEX. Do not redo earlier units.
+Through U1099: prior INDEX. Do not redo earlier units.
 
-- U1095 showDirectoryPicker — `c102fb0752065f529e6074a5ef2e2d978d5379ea`. M1095-01 gated.
-- U1096 FileSystemHandle — `c8da9f7944719b102be25483583f1cce79845513`. M1096-01 gated.
-- U1097 getDirectory — `7ff89108a7e597b0081250ffb220260da23cad07`. M1097-01 gated.
-- U1099 persist — `1ea17b669cd4d405b86d482d4cfcc14b3f18e461`. M1099-01 gated.
+- U1100 credentials — `4b758f99a80385d4ef3547fe35ea2f348cf2250a`. M1100-01 gated.
+- U1101 PublicKeyCredential — `edb1268c4288e0a58954b74510c14a712c396bc2`. M1101-01 gated.
+- U1102 PasswordCredential — `93c367a91162833ccc46a6bf2d138f52e213c0c7`. M1102-01 gated.
+- U1103 FederatedCredential — `82a9d74c1e41403a6172751d37be3a7905b3ec0f`. M1103-01 gated.
+- U1104 credentials.create — `887a165389ea392f19d0cb412bfd34b9666d30a5`. M1104-01 gated.
+- U1105 credentials.get — `ad7a7a8278096cd956a65b9b5dad190e752eeccb`. M1105-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
