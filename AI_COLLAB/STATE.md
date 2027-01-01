@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1048–U1053. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1054–U1059. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1048 geolocation `5932e409e38a96fe9e6388f67aeaeda174819f07`; U1049 deviceorientation `cd67bfe872a5060398046a57f772342ebefaf876`; U1050 devicemotion `89949de47da1fa532f7f74ab7f4571c38c8d7091`; U1051 AmbientLightSensor `4b652133a05f68cf56b74d8cd27401fba31a41d2`; U1052 ProximitySensor `ccf23f76840219de770ad8b7fdf4f5528713212d`; U1053 Magnetometer `530a8f73279559c53d1434819320957302ba1d8d`. Prior batches through U1047 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1048-01 through M1053-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1054 Gyroscope `483ecb4e8617409719539f04a102e9fd468353c5`; U1055 Accelerometer `5dce5971d8ffa5ee5f83071be304cb966f4c24cd`; U1056 AbsoluteOrientationSensor `250cc894f2a595bafb00b69f150f567b2bf89d0f`; U1057 RelativeOrientationSensor `e121713ae0243c85921ba53c06b717b82838a659`; U1058 LinearAccelerationSensor `7e5c613ac6c8e8d28c1eab500ed14eeb4b854d48`; U1059 GravitySensor `4d5caa6cb0b00196fb7a58a1cf13818ee4448531`. Prior batches through U1053 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1054-01 through M1059-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
