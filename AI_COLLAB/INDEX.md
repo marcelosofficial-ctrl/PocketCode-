@@ -16,13 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1041: prior INDEX. Do not redo earlier units.
+Through U1047: prior INDEX. Do not redo earlier units.
 
-- U1042 WebSocket — `ea248e323677854f3815dfccfde5e9ce7476ef1b`. M1042-01 gated.
-- U1043 EventSource — `47e9ba06c7f14d03a3c555ff930f65fd718ce0fb`. M1043-01 gated.
-- U1044 RTCPeerConnection — `f239d29030a50551504a22e1f40098e9ceb63a29`. M1044-01 gated.
-- U1045 getUserMedia — `5861229b8660c80f646e0d67241087fcd3bc2c75`. M1045-01 gated.
-- U1046 MediaStream — `2b4a14835746e08fef0467ea4886bcc4c90b80c4`. M1046-01 gated.
-- U1047 MediaRecorder — `26e58b00718f619e09faffaa1c7ba87989d0bf3e`. M1047-01 gated.
+- U1048 geolocation — `5932e409e38a96fe9e6388f67aeaeda174819f07`. M1048-01 gated.
+- U1049 deviceorientation — `cd67bfe872a5060398046a57f772342ebefaf876`. M1049-01 gated.
+- U1050 devicemotion — `89949de47da1fa532f7f74ab7f4571c38c8d7091`. M1050-01 gated.
+- U1051 AmbientLightSensor — `4b652133a05f68cf56b74d8cd27401fba31a41d2`. M1051-01 gated.
+- U1052 ProximitySensor — `ccf23f76840219de770ad8b7fdf4f5528713212d`. M1052-01 gated.
+- U1053 Magnetometer — `530a8f73279559c53d1434819320957302ba1d8d`. M1053-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
