@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1006–U1011. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1012–U1017. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1006 navigator.vibrate `2e60cb793f089df3165d67a29b3ea379b729a32d`; U1007 navigator.share `4cff761fef37ea4346b81fb35af19527dc5cea37`; U1008 fullscreenElement `dc5a512abe52fa2d415fe103ad250d32835ab79b`; U1009 matchMedia `bba7feee3c79799908169b75bf6c156688ef266a`; U1010 screen.orientation `5d98499854341bc1a0d4d92eefdfb2f5d14a4683`; U1011 document.visibilityState `81975abf4bf09ef3723646d6814605eba32af378`. Prior batches through U1005 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1006-01 through M1011-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1012 getBattery `9074da086cce2455d52fc5e3293b5e327b2b007c`; U1013 navigator.connection `a2429411ff42258e912c0320b38077d121204c20`; U1014 wakeLock `9183dfbcf8d6d8f9a62d41b68c899fe6fd24f8d9`; U1015 navigator.keyboard `1a9c568a7000e8486ae8c191ef581cf2536555d1`; U1016 credentials `0d185ca95867213e962b2dddb58c25509c5095fa`; U1017 PaymentRequest `5e6c549b54d4254f16c088d4bed11ab05673ec5e`. Prior batches through U1011 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1012-01 through M1017-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
