@@ -16,13 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1023: prior INDEX. Do not redo earlier units.
+Through U1029: prior INDEX. Do not redo earlier units.
 
-- U1024 BarcodeDetector — `c9dd79bdfba76228207c7ff3959d72ab10358414`. M1024-01 gated.
-- U1025 NDEFReader — `6854a444ac2833351897c4b78352b0fc8ddf4f88`. M1025-01 gated.
-- U1026 IdleDetector — `40893fecc411dcd2f65c4d30d607bc0d86b1fb7d`. M1026-01 gated.
-- U1027 showDirectoryPicker — `19180d8ba966bab083a6630f7744d7c19d6118f2`. M1027-01 gated.
-- U1028 windowControlsOverlay — `ca0d5470547d838c6f9090ee952b533d1f7a365e`. M1028-01 gated.
-- U1029 managed — `792c4c769ce13cf29add8d669b34ef76b6b40c22`. M1029-01 gated.
+- U1030 backgroundFetch — `334ca66515c56d99a9a4fca9f09bf23d14e25eeb`. M1030-01 gated.
+- U1031 periodicSync — `8421c418da9128dbbbf54fbfd6ab805a0cdcb452`. M1031-01 gated.
+- U1032 contentIndex — `019edc8d6a601434504cdd3b163006615a527791`. M1032-01 gated.
+- U1033 cookieStore — `59c53501fbc23075be1462e62adcf4eeef8d6c14`. M1033-01 gated.
+- U1034 storage.estimate — `eb22b9fdf8095bfd261697b0539caf9e80d5a0be`. M1034-01 gated.
+- U1035 permissions.query — `db3b1dcb9f36b34a8ad09e53d95f8c7ddd85475a`. M1035-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
