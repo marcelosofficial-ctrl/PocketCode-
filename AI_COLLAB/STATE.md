@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1095–U1099. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1100–U1105. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1095 showDirectoryPicker `c102fb0752065f529e6074a5ef2e2d978d5379ea`; U1096 FileSystemHandle `c8da9f7944719b102be25483583f1cce79845513`; U1097 getDirectory `7ff89108a7e597b0081250ffb220260da23cad07`; U1099 persist `1ea17b669cd4d405b86d482d4cfcc14b3f18e461`. Prior batches through U1094 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1095-01 through M1099-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1100 credentials `4b758f99a80385d4ef3547fe35ea2f348cf2250a`; U1101 PublicKeyCredential `edb1268c4288e0a58954b74510c14a712c396bc2`; U1102 PasswordCredential `93c367a91162833ccc46a6bf2d138f52e213c0c7`; U1103 FederatedCredential `82a9d74c1e41403a6172751d37be3a7905b3ec0f`; U1104 credentials.create `887a165389ea392f19d0cb412bfd34b9666d30a5`; U1105 credentials.get `ad7a7a8278096cd956a65b9b5dad190e752eeccb`. Prior batches through U1099 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1100-01 through M1105-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
