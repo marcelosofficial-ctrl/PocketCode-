@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1083–U1088. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1089–U1094. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1083 webgl `275e5c1b3ad9cfb3d815433c0db245f9e151b6eb`; U1084 webgl2 `e63b483f4db1badb033c5d19ee0e77534243e35e`; U1085 OffscreenCanvas `9020be95107b20b0b9fb118a5f3555d867f2b0d6`; U1086 createImageBitmap `de4298862b2e0eda904012bb266301916531a366`; U1087 transferControlToOffscreen `ca43f450222773dfc3e600b20c078c9fd77f3e16`; U1088 getImageData `00e0a8ce93e608d1ede6f6fed8631b72290b2a9b`. Prior batches through U1082 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1083-01 through M1088-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1089 xr `f056720278b999c6ab2e00877f37edac795551ea`; U1090 immersive-ar `cd8ae144a030dd9e7ce7b1433fc38a231c991092`; U1091 immersive-vr `a04e241aab4da968c4c12fca90cb4063c09e62ff`; U1092 XRSession `e33a0eafa30d8fcd3409557f4457c566f6742721`; U1093 XRFrame `6a1e7f7c62f39177be2abd1965a05c90e75951d4`; U1094 XRInputSource `95d356bddae78c4406fc917b60b1014ff080e431`. Prior batches through U1088 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1089-01 through M1094-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
