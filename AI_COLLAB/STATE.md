@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1042–U1047. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1048–U1053. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1042 WebSocket `ea248e323677854f3815dfccfde5e9ce7476ef1b`; U1043 EventSource `47e9ba06c7f14d03a3c555ff930f65fd718ce0fb`; U1044 RTCPeerConnection `f239d29030a50551504a22e1f40098e9ceb63a29`; U1045 getUserMedia `5861229b8660c80f646e0d67241087fcd3bc2c75`; U1046 MediaStream `2b4a14835746e08fef0467ea4886bcc4c90b80c4`; U1047 MediaRecorder `26e58b00718f619e09faffaa1c7ba87989d0bf3e`. Prior batches through U1041 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1042-01 through M1047-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1048 geolocation `5932e409e38a96fe9e6388f67aeaeda174819f07`; U1049 deviceorientation `cd67bfe872a5060398046a57f772342ebefaf876`; U1050 devicemotion `89949de47da1fa532f7f74ab7f4571c38c8d7091`; U1051 AmbientLightSensor `4b652133a05f68cf56b74d8cd27401fba31a41d2`; U1052 ProximitySensor `ccf23f76840219de770ad8b7fdf4f5528713212d`; U1053 Magnetometer `530a8f73279559c53d1434819320957302ba1d8d`. Prior batches through U1047 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1048-01 through M1053-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
