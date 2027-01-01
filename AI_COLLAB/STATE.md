@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1024–U1029. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1030–U1035. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1024 BarcodeDetector `c9dd79bdfba76228207c7ff3959d72ab10358414`; U1025 NDEFReader `6854a444ac2833351897c4b78352b0fc8ddf4f88`; U1026 IdleDetector `40893fecc411dcd2f65c4d30d607bc0d86b1fb7d`; U1027 showDirectoryPicker `19180d8ba966bab083a6630f7744d7c19d6118f2`; U1028 windowControlsOverlay `ca0d5470547d838c6f9090ee952b533d1f7a365e`; U1029 managed `792c4c769ce13cf29add8d669b34ef76b6b40c22`. Prior batches through U1023 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1024-01 through M1029-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1030 backgroundFetch `334ca66515c56d99a9a4fca9f09bf23d14e25eeb`; U1031 periodicSync `8421c418da9128dbbbf54fbfd6ab805a0cdcb452`; U1032 contentIndex `019edc8d6a601434504cdd3b163006615a527791`; U1033 cookieStore `59c53501fbc23075be1462e62adcf4eeef8d6c14`; U1034 storage.estimate `eb22b9fdf8095bfd261697b0539caf9e80d5a0be`; U1035 permissions.query `db3b1dcb9f36b34a8ad09e53d95f8c7ddd85475a`. Prior batches through U1029 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1030-01 through M1035-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
