@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1054–U1059. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1060–U1065. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1054 Gyroscope `483ecb4e8617409719539f04a102e9fd468353c5`; U1055 Accelerometer `5dce5971d8ffa5ee5f83071be304cb966f4c24cd`; U1056 AbsoluteOrientationSensor `250cc894f2a595bafb00b69f150f567b2bf89d0f`; U1057 RelativeOrientationSensor `e121713ae0243c85921ba53c06b717b82838a659`; U1058 LinearAccelerationSensor `7e5c613ac6c8e8d28c1eab500ed14eeb4b854d48`; U1059 GravitySensor `4d5caa6cb0b00196fb7a58a1cf13818ee4448531`. Prior batches through U1053 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1054-01 through M1059-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1060 BatteryManager `d273537b7dd46d3bf50b241c229a5850c875c82d`; U1061 NetworkInformation `cc17f0192d10c43d1116cdaa5849e28e29f2e92a`; U1063 vibrate `673b723bf967e217e5faa7df1a48355c05d65561`; U1064 clipboard `ea80c77e0cb657a50c0ee9da699a92aa46df08f1`; U1065 credentials `a5e69e9d3d094ed70caf8df959d5ebda7cdfb4fb`. Prior batches through U1059 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1060-01 through M1065-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
