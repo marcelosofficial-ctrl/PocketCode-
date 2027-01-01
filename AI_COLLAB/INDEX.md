@@ -23,5 +23,6 @@ Through U1117: prior INDEX. Do not redo earlier units.
 - U1121 clearWatch — `59b9c8f625fa7bf4dec2e59daaccbf6fb4ba2ee2`. M1121-01 gated.
 - U1122 Position — `d45dd1a8c4c3e943226c78229ffea1e5442d632a`. M1122-01 gated.
 - U1123 Coordinates — `047b98a58efb57440e90f0451c7f310798f2c2dc`. M1123-01 gated.
+- U1124 MediaDevices.enumerateDevices — report `46260d0812c22a8052d31cae280affaf6d347406`. M1124-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
