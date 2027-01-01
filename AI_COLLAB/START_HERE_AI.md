@@ -1,5 +1,5 @@
 # START HERE (AI chats): PocketCode
-Updated 2027-01-01; T1–T9 complete; U244–U1088 G2 audits complete. Next: continue sequential G2 boundary audits.
+Updated 2027-01-01; T1–T9 complete; U244–U1094 G2 audits complete. Next: continue sequential G2 boundary audits.
 
 ## Rules
 0. Refresh queue; stale blockers are not evidence.
@@ -16,11 +16,11 @@ Updated 2027-01-01; T1–T9 complete; U244–U1088 G2 audits complete. Next: con
 
 2026-12-28: the v1 web app is in `docs/`; read `docs/HANDOFF.md` first (D-V1). The G2 audit line below is unchanged.
 
-Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U1083 `webgl` through U1088 `getImageData` are source-pinned audits. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next: re-scan for further absent APIs. Do not implement M-proposals without approval. Stay on this PocketCode branch.
+Owner selections: D-INT-01 B; D-INT-02 A; D-INT-03 A; D-INT-04 4A A / 4B B / 4C DEFER; D-INT-05 B. T1–T9 are complete. U1089 `xr` through U1094 `XRInputSource` are source-pinned audits. No checker/test/preview/SECURITY edits. Tests/CI NOT RUN. Issue #1 remains OPEN. Next: re-scan for further absent APIs. Do not implement M-proposals without approval. Stay on this PocketCode branch.
 
 ## APPROVED QUEUE
 1. [DONE] Grant-model tests. Exact-head Actions run 47030621343 passed 284 tests at 018be71.
 2. [DONE — Issue #5 closed] Exact-head run 47030621343 (#82) verified SHA 018be711580cbdaafd7d340a8b020fa86288014e.
 
 ## BACKLOG
-G2 units through U1088 are source-pinned audits. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
+G2 units through U1094 are source-pinned audits. See INDEX.md, CHECKPOINT.md, and HANDOFF-NEXT-AI.md.
