@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1107–U1111. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1113–U1117. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1107 canMakePayment `8d227fa4623f65ef709e8e8141a3c02647943565`; U1108 PaymentResponse `307ed387e7615033e214fc9944a7fb3848a4aa19`; U1109 PaymentMethodData `d3dfcf2bf018148eb7228def2a343bb21389a521`; U1110 PaymentAddress `fb3f3a9c4cf70f00117d88994e0ffe9674cee163`; U1111 PaymentRequest.show `956bacc14ab4ccee0add4dddde204b61c3d43de6`. Prior batches through U1105 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1107-01 through M1111-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1113 readText `c4e0acc173eb19fc52fed23dff3db499de84f6cf`; U1114 writeText `762a43ffd4d0f92458262562788a39412ce86c41`; U1115 ClipboardItem `dde8a98860d5c3e78f037342bc683b570f85659a`; U1117 clipboard.write `838654ac5c39606d30862022611f9f2f563c7f78`. Prior batches through U1111 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1113-01 through M1117-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
