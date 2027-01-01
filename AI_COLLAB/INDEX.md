@@ -16,13 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1029: prior INDEX. Do not redo earlier units.
+Through U1035: prior INDEX. Do not redo earlier units.
 
-- U1030 backgroundFetch — `334ca66515c56d99a9a4fca9f09bf23d14e25eeb`. M1030-01 gated.
-- U1031 periodicSync — `8421c418da9128dbbbf54fbfd6ab805a0cdcb452`. M1031-01 gated.
-- U1032 contentIndex — `019edc8d6a601434504cdd3b163006615a527791`. M1032-01 gated.
-- U1033 cookieStore — `59c53501fbc23075be1462e62adcf4eeef8d6c14`. M1033-01 gated.
-- U1034 storage.estimate — `eb22b9fdf8095bfd261697b0539caf9e80d5a0be`. M1034-01 gated.
-- U1035 permissions.query — `db3b1dcb9f36b34a8ad09e53d95f8c7ddd85475a`. M1035-01 gated.
+- U1036 Notification — `b4bdac2f9d3982300539afd79d8effc34021402f`. M1036-01 gated.
+- U1037 PushManager — `e7dafc10a2e8a66bbc5d166553507ffffd63cae0`. M1037-01 gated.
+- U1038 SyncManager — `77eb92efaf5da695e3912ff2004be9d9f476ea88`. M1038-01 gated.
+- U1039 caches.open — `004c5d3afbf753a73662ef923e602f197657121d`. M1039-01 gated.
+- U1040 clients.matchAll — `b7f1a6654ae77d9507514fb04e38a66dd02bb24d`. M1040-01 gated.
+- U1041 FetchEvent — `fe5124df264cc1b9794f5465f17c175e15898b39`. M1041-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
