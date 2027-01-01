@@ -16,13 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1017: prior INDEX. Do not redo earlier units.
+Through U1023: prior INDEX. Do not redo earlier units.
 
-- U1018 contacts — `df9e25c7bd273e7dcf27fb263344730d580fdd35`. M1018-01 gated.
-- U1019 navigator.hid — `f771ab05e94df66f0e78963e712eb659a5917fa5`. M1019-01 gated.
-- U1020 requestMIDIAccess — `dda019585331ae9adae1b533cb7fec01d1d7e6f3`. M1020-01 gated.
-- U1021 getGamepads — `92511c47062f5c8ab89eeb71f481209fcd0f6e3f`. M1021-01 gated.
-- U1022 PresentationRequest — `ceb050fabc4fcdb0e23ef18ed1414659221e578c`. M1022-01 gated.
-- U1023 virtualKeyboard — `85cab0870901cf2990f0a9eb5debd6a3928c9ff6`. M1023-01 gated.
+- U1024 BarcodeDetector — `c9dd79bdfba76228207c7ff3959d72ab10358414`. M1024-01 gated.
+- U1025 NDEFReader — `6854a444ac2833351897c4b78352b0fc8ddf4f88`. M1025-01 gated.
+- U1026 IdleDetector — `40893fecc411dcd2f65c4d30d607bc0d86b1fb7d`. M1026-01 gated.
+- U1027 showDirectoryPicker — `19180d8ba966bab083a6630f7744d7c19d6118f2`. M1027-01 gated.
+- U1028 windowControlsOverlay — `ca0d5470547d838c6f9090ee952b533d1f7a365e`. M1028-01 gated.
+- U1029 managed — `792c4c769ce13cf29add8d669b34ef76b6b40c22`. M1029-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
