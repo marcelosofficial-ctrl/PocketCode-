@@ -16,13 +16,13 @@ Older product and contract rows live in git history. This file tracks the curren
 
 ## G2 mobile-preview audits
 
-Through U1035: prior INDEX. Do not redo earlier units.
+Through U1041: prior INDEX. Do not redo earlier units.
 
-- U1036 Notification — `b4bdac2f9d3982300539afd79d8effc34021402f`. M1036-01 gated.
-- U1037 PushManager — `e7dafc10a2e8a66bbc5d166553507ffffd63cae0`. M1037-01 gated.
-- U1038 SyncManager — `77eb92efaf5da695e3912ff2004be9d9f476ea88`. M1038-01 gated.
-- U1039 caches.open — `004c5d3afbf753a73662ef923e602f197657121d`. M1039-01 gated.
-- U1040 clients.matchAll — `b7f1a6654ae77d9507514fb04e38a66dd02bb24d`. M1040-01 gated.
-- U1041 FetchEvent — `fe5124df264cc1b9794f5465f17c175e15898b39`. M1041-01 gated.
+- U1042 WebSocket — `ea248e323677854f3815dfccfde5e9ce7476ef1b`. M1042-01 gated.
+- U1043 EventSource — `47e9ba06c7f14d03a3c555ff930f65fd718ce0fb`. M1043-01 gated.
+- U1044 RTCPeerConnection — `f239d29030a50551504a22e1f40098e9ceb63a29`. M1044-01 gated.
+- U1045 getUserMedia — `5861229b8660c80f646e0d67241087fcd3bc2c75`. M1045-01 gated.
+- U1046 MediaStream — `2b4a14835746e08fef0467ea4886bcc4c90b80c4`. M1046-01 gated.
+- U1047 MediaRecorder — `26e58b00718f619e09faffaa1c7ba87989d0bf3e`. M1047-01 gated.
 
 Pins unchanged. Tests/CI NOT RUN. Next: re-scan for further absent APIs not previously unitized.
