@@ -83,4 +83,18 @@ function keepSafe() {
 on('safe-zip', () => $('p-save').click());
 on('safe-ok', () => { $('safe').hidden = true; try { localStorage.setItem(SEEN, '1'); } catch { /* full: it asks again */ } });
 
+// The answer held only a part of a file (parts in changes.js).
+on('paste-whole', async () => {
+  const files = project.files.filter((f) => parts().some((p) => p.name === f.name));
+  if (!mayShare(files)) return;
+  const done = await navigator.clipboard.writeText(PC.askWhole(files)).then(() => true, () => false);
+  if (done) {
+    project.asked = true; // the phone may reload this page while you are away
+    PC.store.save(project);
+    $('paste-text').value = '';
+    readPasted();
+  }
+  $('paste-info').textContent = done ? 'Copied. Paste it in the same AI chat and send it. Then paste the new answer here.' : 'The browser did not allow copying. Ask your AI: give me the complete file, with your change in it.';
+});
+
 resume();

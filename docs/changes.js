@@ -43,7 +43,7 @@ const rename = (item, to) => { item.name = project.files.find((f) => f.name.toLo
 function listFound() {
   $('paste-list').replaceChildren(...found.map((item) => {
     const old = textOf(item.name);
-    const tick = make('input', { type: 'checkbox', className: 'tick', checked: item.use, disabled: !item.name });
+    const tick = make('input', { type: 'checkbox', name: 'use', className: 'tick', checked: item.use, disabled: !item.name });
     tick.setAttribute('aria-label', 'Use ' + (item.name || 'this block'));
     tick.addEventListener('change', () => { touched = true; use(item, tick.checked); listFound(); });
     const name = make('button', { type: 'button' }, make('b', { textContent: item.name ? PC.short(item.name) : 'Choose a file name' }), make('small', { textContent: !item.name ? '' : old === undefined ? 'new' : old === item.text ? 'same' : item.added === item.name ? 'add' : 'replace' }));
@@ -62,8 +62,11 @@ function listFound() {
     if (old !== item.text) li.append(changes(old || '', item.text, item.name));
     return li;
   }));
+  $('paste-whole').hidden = !parts().length;
   countChosen();
 }
+// Files the AI gave only in part, of those it can know.
+const parts = () => found.filter((f) => textOf(f.name) && PC.isPart(f.name, f.text, project.files, f.open));
 
 const OURS = 'How to answer:\n- Give the complete content'; // the request itself, copied by PocketCode
 function readPasted() {

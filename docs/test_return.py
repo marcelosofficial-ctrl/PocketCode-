@@ -25,6 +25,7 @@ PAGE = '<!doctype html><html><head><link rel="stylesheet" href="style.css"></hea
 with sync_playwright() as p:
     b = p.chromium.launch()
     ctx = b.new_context(viewport={'width': 390, 'height': 700}, service_workers='block')
+    ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=base)
     ctx.add_init_script("if (top === self) Object.defineProperty(navigator, 'standalone', { value: false, configurable: true })")
     page = ctx.new_page()
     page.goto(base)
@@ -50,7 +51,20 @@ with sync_playwright() as p:
     page.click('#paste-no')
     for name, part in [('html', '<button>new</button>'), ('js', 'function f1() { return 9; }')]:
         ok('only a part' in paste(f'```{name}\n{part}\n```') and page.inner_text('#paste-ok') == 'Use anyway', name + ': a part is not ticked')
+        page.click('#paste-whole')
+        expect(page.locator('#paste-info')).to_contain_text('same AI chat')
+        sent = page.evaluate('navigator.clipboard.readText()')
+        ok('only a part of ' + {'html': 'index.html', 'js': 'script.js'}[name] in sent and text({'html': 'index.html', 'js': 'script.js'}[name]).strip() in sent.replace('\r', ''), name + ': one tap asks for the whole file')
+        page.fill('#paste-text', sent)
+        ok('your request, not the answer' in page.inner_text('#paste-info'), name + ': that request is not taken for an answer')
         page.click('#paste-no')
+    ok(page.evaluate("[...document.querySelectorAll('input, textarea, select')].every(e => e.id || e.name)"), 'every form field has a name')
+    page.evaluate("t => openProject(PC.store.fresh('copy', [{ name: 'index.html', text: t }]))", '<button id="k">copy</button><p id="o"></p><script>document.getElementById("k").onclick = async () => { try { await navigator.clipboard.writeText("from the app"); o.textContent = "done"; } catch (e) { o.textContent = e.name; } };</script>')
+    page.click('#run')
+    page.frame_locator('#preview iframe').locator('#k').click()
+    expect(page.frame_locator('#preview iframe').locator('#o')).to_have_text('done')
+    ok(page.evaluate('navigator.clipboard.readText()') == 'from the app', 'a Copy button in an app copies')
+    page.evaluate("([a, b, c]) => openProject(PC.store.fresh('t', [{ name: 'index.html', text: a }, { name: 'style.css', text: b }, { name: 'script.js', text: c }]))", [PAGE, CSS, JS])
 
     page.click('#run')
     expect(page.locator('#safe')).to_be_visible()

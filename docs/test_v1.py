@@ -288,13 +288,13 @@ with sync_playwright() as p:
 
     ctx.set_offline(False)
     server = serve(port)
-    for name, old, new in [('sw.js', 'pocketcode:v5.5', 'pocketcode:v5.5-test'), ('index.html', 'Code</h1>', 'Code bumped</h1>')]:
+    for name, old, new in [('sw.js', 'pocketcode:v5.6', 'pocketcode:v5.6-test'), ('index.html', 'Code</h1>', 'Code bumped</h1>')]:
         f = site / name
         ok(old in f.read_text(), f'{name} has {old} (update this test when VERSION changes)')
         f.write_text(f.read_text().replace(old, new))
     page.reload()
     for _ in range(100):  # the new worker installs in the background, then drops the old cache
-        if page.evaluate('caches.keys()') == ['pocketcode:v5.5-test']:
+        if page.evaluate('caches.keys()') == ['pocketcode:v5.6-test']:
             break
         page.wait_for_timeout(100)
     page.reload()

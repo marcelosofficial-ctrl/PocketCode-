@@ -76,6 +76,21 @@ globalThis.PC = globalThis.PC || {};
     link.click = function () { if (this.isConnected || !take(this)) click.call(this); };
     link.dispatchEvent = function (e) { return !this.isConnected && e.type === 'click' && take(this) ? true : dispatchEvent.call(this, e); };
 
+    // A sandbox may not use the clipboard, but after a tap the old way still works.
+    const writeText = async (text) => {
+      const back = document.activeElement;
+      const box = Object.assign(document.createElement('textarea'), { value: String(text), readOnly: true });
+      box.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+      document.documentElement.append(box);
+      box.select();
+      const ok = document.execCommand('copy');
+      box.remove();
+      if (back && back.focus) back.focus({ preventScroll: true });
+      if (!ok) throw new DOMException('Copying needs a tap.', 'NotAllowedError');
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText = writeText;
+    else Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+
     // The CSP does not cover WebRTC, which could send data out. A frame made by the code still has its own.
     for (const k of ['RTCPeerConnection', 'webkitRTCPeerConnection']) delete window[k];
 

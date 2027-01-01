@@ -33,6 +33,13 @@ globalThis.PC = globalThis.PC || {};
   PC.secretIn = (files) => files.find((f) => SECRET.test(f.text))?.name || '';
 
   PC.END = '(End of the request)'; // someone may copy it together with the answer
+  const block = (f) => {
+    const fence = '`'.repeat(Math.max(3, ...(f.text.match(/`+/g) || []).map((t) => t.length + 1)));
+    return f.name + '\n' + fence + PC.ext(f.name) + '\n' + f.text + '\n' + fence;
+  };
+  // The AI gave only the changed part. For the same chat, so it knows the change.
+  PC.askWhole = (files) => ['Your last answer had only a part of ' + files.map((f) => f.name).join(' and ') + '. Please put your change in and give me the whole file.', '',
+    'How to answer:', '- Give the complete content, not just the changed part.', '- Put each file in its own code block, with the file name alone on the line above it.', '', 'FILES AS THEY ARE NOW', '', files.map(block).join('\n\n'), '', PC.END].join('\n');
   // A request any AI can answer, in the form reply.js reads back. run: the last run, if these files have run. goal: the user's words.
   PC.packet = (files, run, agent, goal = '') => {
     const python = files.some((f) => PC.isPython(f.name));
@@ -41,10 +48,7 @@ globalThis.PC = globalThis.PC || {};
     const pictures = files.filter((f) => PC.isPicture(f.name)).map((f) => f.name + ' (' + PC.pictures.about(f.text) + ')');
     const app = python && !web ? 'my small Python program' : 'my small web app';
     const failed = run && PC.verdict(run) !== 'NO ERRORS OBSERVED';
-    const blocks = code.map((f) => {
-      const fence = '`'.repeat(Math.max(3, ...(f.text.match(/`+/g) || []).map((t) => t.length + 1)));
-      return f.name + '\n' + fence + PC.ext(f.name) + '\n' + f.text + '\n' + fence;
-    });
+    const blocks = code.map(block);
     return [
       !code.length ? 'Please build this for me as ' + app.replace('my', 'a') + ': ' + goal
         : goal ? 'This is ' + app + '. What I want: ' + goal

@@ -107,7 +107,7 @@ function view(f) {
     pane.setAttribute('role', 'tabpanel');
     return { tab, pane };
   }
-  const area = make('textarea', { wrap: 'off', spellcheck: false, autocapitalize: 'off', autocomplete: 'off' });
+  const area = make('textarea', { name: id, wrap: 'off', spellcheck: false, autocapitalize: 'off', autocomplete: 'off' });
   area.setAttribute('autocorrect', 'off');
   const gutter = make('pre', { className: 'gutter' });
   const colours = make('pre', { className: 'hl' });
@@ -281,7 +281,6 @@ async function copy(text, done) {
   $('copied').scrollIntoView({ block: 'nearest' });
   return true;
 }
-// Everything copied here is meant for an AI, so ask before a key goes along.
 function loadExample() {
   const files = Object.entries(EXAMPLE).map(([name, text]) => ({ name, text }));
   if (isEmpty()) project.files = files; // nothing to lose

@@ -81,6 +81,18 @@ try:
     good = got.startswith('x.csv, 1 bytes1 app') and 'full' in got
     print('ok  ' if good else 'FAIL', 'an export, and coming back to the app', '' if good else got)
     failed += [] if good else [got]
+    # a Copy button in an app, with a real tap
+    page = '<button id="k">Copy</button><p id="o">-</p><script>document.getElementById("k").onclick = () => navigator.clipboard.writeText("hi").then(() => { o.textContent = "done"; }, (e) => { o.textContent = e.name; });</script>'
+    js("project.asked = false; openProject(PC.store.fresh('c', [{ name: 'index.html', text: " + json.dumps(page) + " }])); $('run').click();")
+    time.sleep(1.5)
+    call('POST', s + '/frame', {'id': call('POST', s + '/element', {'using': 'css selector', 'value': '#preview iframe'})})
+    key = call('POST', s + '/element', {'using': 'css selector', 'value': '#k'})
+    call('POST', s + '/element/' + list(key.values())[0] + '/click', {})
+    time.sleep(.5)
+    got = js("return document.getElementById('o').textContent")
+    call('POST', s + '/frame', {'id': None})
+    print('ok  ' if got == 'done' else 'FAIL', 'a Copy button in an app', '' if got == 'done' else got)
+    failed += [] if got == 'done' else [got]
     call('DELETE', s)
 finally:
     for p in reversed(programs):
