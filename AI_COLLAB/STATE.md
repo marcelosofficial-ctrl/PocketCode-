@@ -1,10 +1,10 @@
 # STATE: PocketCode
 
-Updated: 2027-01-01 after U1030–U1035. Current facts; see INDEX.md and CHECKPOINT.md.
+Updated: 2027-01-01 after U1036–U1041. Current facts; see INDEX.md and CHECKPOINT.md.
 
 ## Current queue
 
-T1–T9 model-only derivations are complete. Latest: U1030 backgroundFetch `334ca66515c56d99a9a4fca9f09bf23d14e25eeb`; U1031 periodicSync `8421c418da9128dbbbf54fbfd6ab805a0cdcb452`; U1032 contentIndex `019edc8d6a601434504cdd3b163006615a527791`; U1033 cookieStore `59c53501fbc23075be1462e62adcf4eeef8d6c14`; U1034 storage.estimate `eb22b9fdf8095bfd261697b0539caf9e80d5a0be`; U1035 permissions.query `db3b1dcb9f36b34a8ad09e53d95f8c7ddd85475a`. Prior batches through U1029 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1030-01 through M1035-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
+T1–T9 model-only derivations are complete. Latest: U1036 Notification `b4bdac2f9d3982300539afd79d8effc34021402f`; U1037 PushManager `e7dafc10a2e8a66bbc5d166553507ffffd63cae0`; U1038 SyncManager `77eb92efaf5da695e3912ff2004be9d9f476ea88`; U1039 caches.open `004c5d3afbf753a73662ef923e602f197657121d`; U1040 clients.matchAll `b7f1a6654ae77d9507514fb04e38a66dd02bb24d`; U1041 FetchEvent `fe5124df264cc1b9794f5465f17c175e15898b39`. Prior batches through U1035 remain valid. No checker, test, preview, or SECURITY edits. Tests/CI NOT RUN. M1036-01 through M1041-01 remain owner-gated. Issue #1 OPEN. Next: re-scan for further absent APIs not previously unitized.
 
 ## Current gates
 - Issue #1 remains OPEN with seven unchecked acceptance criteria.
